@@ -179,7 +179,7 @@ export const FOREX_101_QUIZ = [
 
 export const FOREX_101_FAQS = [
   {
-    q: 'Khóa học Forex 101 trên SINVEST có thu phí hay bắt mở tài khoản sàn nào không?',
+    q: 'Khóa học Forex 101 trên TAKEPROFIT (takeprofit.cloud) có thu phí hay bắt mở tài khoản sàn nào không?',
     a: 'Hoàn toàn miễn phí 100%, không cần đăng ký tài khoản, không ép buộc mở tài khoản tại bất kỳ sàn nào. Tiến độ học của bạn được lưu tự động ngay trên trình duyệt thiết bị của bạn.',
   },
   {

@@ -4,7 +4,7 @@ const CORE_VALUES = [
   {
     num: '01',
     title: 'Be Trader - For Traders',
-    desc: 'SINVEST được xây dựng bởi đội ngũ founder là những trader chuyên nghiệp. Chúng tôi là trader, và những gì chúng tôi xây dựng đều dành cho trader.',
+    desc: 'TAKEPROFIT được xây dựng bởi đội ngũ founder là những trader chuyên nghiệp. Chúng tôi là trader, và những gì chúng tôi xây dựng đều dành cho trader.',
   },
   {
     num: '02',
@@ -83,7 +83,7 @@ export const AboutPage: React.FC = () => {
             <b className="rounded-full bg-brand/15 px-2.5 py-0.5 text-[0.75rem] font-semibold text-accent">
               Từ 2019
             </b>
-            Về SINVEST
+            Về TAKEPROFIT
           </span>
 
           <h1
@@ -119,7 +119,7 @@ export const AboutPage: React.FC = () => {
           </h2>
           <div className="space-y-5 text-[1.05rem] leading-relaxed text-muted">
             <p>
-              SINVEST ra đời năm 2019 sau một quãng thời gian dài ấp ủ. Chúng tôi muốn làm nên một nền tảng tri thức thực chất cho cộng đồng trader Việt — ghi lại những hệ thống giao dịch và kinh nghiệm mà mình đã trải qua, cả những lần chiến thắng lẫn những bài học phải trả giá đắt.
+              TAKEPROFIT ra đời năm 2019 sau một quãng thời gian dài ấp ủ. Chúng tôi muốn làm nên một nền tảng tri thức & phân tích định lượng thực chất cho cộng đồng trader Việt — ghi lại những hệ thống giao dịch và kinh nghiệm mà mình đã trải qua, cả những lần chiến thắng lẫn những bài học phải trả giá đắt.
             </p>
             <p>
               Đi trên con đường này, chúng ta dù chưa từng biết nhau thì vẫn là những người đồng hành, để thấy rằng mình không đơn độc trên hành trình đầu tư.
@@ -130,7 +130,7 @@ export const AboutPage: React.FC = () => {
               rel="noopener noreferrer"
               className="btn btn-primary !mt-6"
             >
-              Tham gia cộng đồng SINVEST
+              Tham gia cộng đồng TAKEPROFIT
             </a>
           </div>
         </div>
@@ -231,15 +231,16 @@ export const AboutPage: React.FC = () => {
           <div>
             <p className="tag">Liên hệ &amp; Góp ý</p>
             <h2 className="mt-2 font-display text-2xl font-bold text-strong sm:text-3xl">
-              Kết nối với đội ngũ SINVEST
+              Kết nối với đội ngũ TAKEPROFIT
             </h2>
             <p className="mt-3 leading-relaxed text-muted">
               Bạn phát hiện thông tin giấy phép sàn thay đổi, muốn đóng góp hiệu đính bài viết hoặc trao đổi hợp tác truyền thông minh bạch? Hãy gửi tin nhắn cho chúng tôi.
             </p>
             <div className="mt-6 space-y-3 text-sm text-soft">
-              <p>📧 Email: <strong className="text-strong">admin@sinvest.io</strong></p>
+              <p>📧 Email: <strong className="text-strong">contact@takeprofit.cloud</strong></p>
+              <p>🌐 Website chính thức: <strong className="text-strong">https://takeprofit.cloud</strong></p>
               <p>💬 Zalo hỗ trợ: <strong className="text-strong">0888.91.91.98</strong></p>
-              <p>🌐 Cộng đồng: <strong className="text-strong">Group Đảo Trader (25.200+ thành viên)</strong></p>
+              <p>👥 Cộng đồng: <strong className="text-strong">Group Đảo Trader (25.200+ thành viên)</strong></p>
             </div>
           </div>
 
@@ -247,7 +248,7 @@ export const AboutPage: React.FC = () => {
             <div className="flex flex-col items-center justify-center rounded-2xl border border-success/30 bg-success/10 p-8 text-center">
               <p className="font-display text-xl font-bold text-success">✓ Đã gửi tin nhắn thành công!</p>
               <p className="mt-2 text-sm text-soft">
-                Cảm ơn bạn đã đóng góp cho SINVEST. Ban biên tập sẽ phản hồi qua email sớm nhất.
+                Cảm ơn bạn đã đóng góp cho TAKEPROFIT. Ban biên tập sẽ phản hồi qua email sớm nhất.
               </p>
               <button
                 type="button"
@@ -286,7 +287,7 @@ export const AboutPage: React.FC = () => {
                 className="w-full rounded-2xl border border-tint/12 bg-tint/[0.03] px-4 py-3 text-sm text-strong outline-none focus:border-accent"
               />
               <button type="submit" className="btn btn-primary !py-2.5 !text-sm">
-                Gửi tin nhắn tới SINVEST
+                Gửi tin nhắn tới TAKEPROFIT
               </button>
             </form>
           )}

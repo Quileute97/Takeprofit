@@ -81,7 +81,7 @@ export const BrokersPage: React.FC = () => {
             data-hero=""
             style={{ '--d': '160ms' } as React.CSSProperties}
           >
-            SINVEST không tự chấm điểm. Điểm lấy từ Trustpilot và Forex Peace Army, tổng hợp 290.705 đánh giá công khai, bấm vào là kiểm chứng được.
+            TAKEPROFIT không tự chấm điểm. Điểm lấy từ Trustpilot và Forex Peace Army, tổng hợp 290.705 đánh giá công khai, bấm vào là kiểm chứng được.
           </p>
         </div>
       </section>

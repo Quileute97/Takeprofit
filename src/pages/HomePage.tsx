@@ -164,7 +164,7 @@ export const HomePage: React.FC = () => {
               data-reveal=""
               style={{ '--d': '80ms' } as React.CSSProperties}
             >
-              <p className="text-sm text-muted">Bài viết trên SINVEST</p>
+              <p className="text-sm text-muted">Bài viết trên TAKEPROFIT</p>
               <p className="text-num font-display mt-2 text-6xl font-bold">704</p>
               <svg
                 className="absolute bottom-0 right-0 h-20 w-[75%]"
@@ -269,10 +269,10 @@ export const HomePage: React.FC = () => {
       {/* 2. BROKER MARQUEE */}
       <section
         className="mx-auto mt-20 max-w-[1240px] px-5 sm:mt-24 sm:px-8"
-        aria-label="Các sàn được SINVEST đánh giá"
+        aria-label="Các sàn được TAKEPROFIT đánh giá"
       >
         <p className="text-center text-sm text-muted" data-reveal="">
-          56 sàn forex đã có bài đánh giá trên SINVEST
+          56 sàn forex đã có bài đánh giá trên TAKEPROFIT
         </p>
         <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_15%,#000_85%,transparent)]">
           <div className="marquee flex w-max gap-3">
@@ -562,7 +562,7 @@ export const HomePage: React.FC = () => {
               <span className="text-aurora">không bằng quảng cáo.</span>
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-muted">
-              SINVEST KHÔNG tự chấm điểm. Thứ hạng tổng hợp từ đánh giá công khai của trader trên Trustpilot và Forex Peace Army, bấm vào là kiểm chứng được tận nguồn.
+              TAKEPROFIT KHÔNG tự chấm điểm. Thứ hạng tổng hợp từ đánh giá công khai của trader trên Trustpilot và Forex Peace Army, bấm vào là kiểm chứng được tận nguồn.
             </p>
             <Link to="/san" className="btn btn-primary mt-8">
               Xem bảng xếp hạng đầy đủ
@@ -684,7 +684,7 @@ export const HomePage: React.FC = () => {
                 Tham gia group Đảo Trader
               </a>
               <Link to="/gioi-thieu" className="btn btn-ghost">
-                Về SINVEST
+                Về TAKEPROFIT
               </Link>
             </div>
           </div>

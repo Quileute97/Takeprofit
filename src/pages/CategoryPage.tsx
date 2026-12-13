@@ -14,7 +14,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
     ? {
         slug: 'blog',
         name: 'Tất cả bài viết',
-        shortDesc: 'Kho lưu trữ bài học thực chiến trên SINVEST.',
+        shortDesc: 'Kho lưu trữ bài học thực chiến trên TAKEPROFIT (takeprofit.cloud).',
         longDesc:
           'Tổng hợp toàn bộ bài viết chuyên sâu về kiến thức Forex, Smart Money Concepts, đầu tư chứng khoán, tâm lý giao dịch và đánh giá sàn minh bạch.',
         badgeCount: `704 bài`,
@@ -74,7 +74,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
             <b className="rounded-full bg-brand/15 px-2.5 py-0.5 text-[0.75rem] font-semibold text-accent">
               {meta.badgeCount}
             </b>
-            {allBlog ? 'Blog SINVEST' : 'Chuyên mục'}
+            {allBlog ? 'Blog TAKEPROFIT' : 'Chuyên mục'}
           </span>
 
           <h1

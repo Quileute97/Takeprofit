@@ -1,6 +1,6 @@
-# SINVEST Clone — Nền tảng Kiến thức Đầu tư, Forex & Xếp hạng Sàn
+# TAKEPROFIT (takeprofit.cloud) — Nền tảng Kiến thức Đầu tư, Xếp hạng Sàn & Macro Terminal
 
-Website đầu tư & kiến thức giao dịch được thiết kế theo giao diện và cấu trúc tính năng của **sinvest.io** (phiên bản thiết kế Aurora Glassmorphism Dark/Light).
+Website chính thức: **https://takeprofit.cloud/** (triển khai trên **Cloudflare Workers Static Assets**).
 
 ## Tính năng nổi bật
 

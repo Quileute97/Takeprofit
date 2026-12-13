@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { BROKERS } from '../data/brokers';
 import { BrokerBadge, DaoTraderCard, SinvestLogo } from './Visuals';
+import { SeoHead } from './SeoHead';
 
 export const Layout: React.FC = () => {
   const location = useLocation();
@@ -116,6 +117,7 @@ export const Layout: React.FC = () => {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <SeoHead />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-inverse focus:px-4 focus:py-2 focus:text-on-inverse"
@@ -134,7 +136,7 @@ export const Layout: React.FC = () => {
         />
 
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-6 px-5 sm:px-8">
-          <Link to="/" className="flex shrink-0 items-center" aria-label="SINVEST, trang chủ">
+          <Link to="/" className="flex shrink-0 items-center" aria-label="TAKEPROFIT, trang chủ">
             <SinvestLogo height={34} />
           </Link>
 
@@ -519,7 +521,7 @@ export const Layout: React.FC = () => {
                   { to: '/chuyen-muc/danh-gia-chi-tiet-cac-san-forex', title: 'Đánh giá sàn Forex', sub: 'Giấy phép FCA, ASIC, CySEC & nạp rút' },
                   { to: '/chuyen-muc/bai-viet', title: 'Chuyện Trading', sub: 'Tâm lý giao dịch, kinh nghiệm thi quỹ' },
                   { to: '/chuyen-muc/tong-hop-khuyen-mai-forex', title: 'Khuyến mãi & Sự kiện', sub: 'Bonus sàn & giải đấu trading' },
-                  { to: '/gioi-thieu', title: 'Giới thiệu SINVEST', sub: 'Về đội ngũ sáng lập từ 2019' },
+                  { to: '/gioi-thieu', title: 'Giới thiệu TAKEPROFIT', sub: 'Về đội ngũ sáng lập từ 2019' },
                 ].map((m) => (
                   <Link
                     key={m.to}
@@ -548,17 +550,17 @@ export const Layout: React.FC = () => {
         <Outlet />
       </main>
 
-      {/* Exact SINVEST Footer */}
+      {/* TAKEPROFIT Footer (takeprofit.cloud) */}
       <footer className="relative mt-24 overflow-hidden border-t border-line sm:mt-32">
         <div className="aurora aurora-soft !top-auto !-bottom-[500px]" />
         <div className="relative mx-auto max-w-[1240px] px-5 pb-10 pt-20 sm:px-8">
           <div className="grid gap-14 lg:grid-cols-[1.2fr_2fr]">
             <div>
-              <Link to="/" className="flex shrink-0 items-center" aria-label="SINVEST, trang chủ">
+              <Link to="/" className="flex shrink-0 items-center" aria-label="TAKEPROFIT, trang chủ">
                 <SinvestLogo height={40} />
               </Link>
               <p className="mt-6 max-w-sm leading-relaxed text-muted">
-                Nền tảng kiến thức giao dịch cho trader Việt. Bài học thực chiến, đánh giá sàn minh bạch, miễn phí từ 2019.
+                Nền tảng kiến thức giao dịch, đánh giá sàn minh bạch &amp; phân tích vĩ mô định lượng cho trader Việt tại <strong className="font-semibold text-soft">takeprofit.cloud</strong>.
               </p>
               <div className="mt-7 flex items-center gap-2.5">
                 <a
@@ -688,7 +690,7 @@ export const Layout: React.FC = () => {
               </div>
 
               <div>
-                <p className="font-display text-sm font-semibold text-strong">SINVEST</p>
+                <p className="font-display text-sm font-semibold text-strong">TAKEPROFIT</p>
                 <ul className="mt-5 space-y-3.5 leading-snug">
                   <li>
                     <Link to="/gioi-thieu" className="text-sm text-muted transition-colors hover:text-accent">
@@ -721,9 +723,9 @@ export const Layout: React.FC = () => {
           </div>
 
           <div className="mt-20 flex flex-col gap-4 border-t border-line pt-8 text-xs leading-relaxed text-faint sm:flex-row sm:items-start sm:justify-between">
-            <p>© 2019–2026 SINVEST. Bảo lưu mọi quyền.</p>
+            <p>© 2019–2026 TAKEPROFIT (takeprofit.cloud). Bảo lưu mọi quyền.</p>
             <p className="max-w-xl sm:text-right">
-              Giao dịch forex và CFD có rủi ro cao, bạn có thể mất toàn bộ vốn. Nội dung trên SINVEST chỉ nhằm chia sẻ kiến thức, không phải lời khuyên đầu tư. SINVEST là trang thông tin độc lập và không phải là trang web chính thức, đại diện ủy quyền hoặc thuộc sở hữu của bất kỳ sàn giao dịch nào được nhắc tới.
+              Giao dịch forex và CFD có rủi ro cao, bạn có thể mất toàn bộ vốn. Nội dung trên TAKEPROFIT (takeprofit.cloud) chỉ nhằm chia sẻ kiến thức &amp; dữ liệu tham khảo, không phải lời khuyên đầu tư. TAKEPROFIT là nền tảng thông tin độc lập và không thuộc sở hữu của bất kỳ sàn giao dịch nào được nhắc tới.
             </p>
           </div>
         </div>

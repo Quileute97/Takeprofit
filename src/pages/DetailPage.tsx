@@ -4,6 +4,7 @@ import { ARTICLES, findArticleBySlug, type Article } from '../data/articles';
 import { BROKERS, type Broker } from '../data/brokers';
 import { FOREX_101_CHAPTERS } from '../data/course';
 import { ArticleVisual, BrokerBadge, DaoTraderCard } from '../components/Visuals';
+import { buildCanonicalUrl } from '../config/site';
 
 const COURSE_STORAGE_KEY = 'sinvest-forex101-done';
 
@@ -59,12 +60,12 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
       return {
         slug: lesson.slug,
         title: `${lesson.title} — Bài ${lesson.number} (Forex 101)`,
-        excerpt: `Bài học số ${lesson.number} thuộc Chương ${chapter.number}: "${chapter.title}" trong lộ trình nhập môn Forex 101 miễn phí trên SINVEST.`,
+        excerpt: `Bài học số ${lesson.number} thuộc Chương ${chapter.number}: "${chapter.title}" trong lộ trình nhập môn Forex 101 miễn phí trên TAKEPROFIT (takeprofit.cloud).`,
         categorySlug: 'khoa-hoc-forex-cho-nguoi-moi-bat-dau',
         categoryName: 'Khóa học Forex 101',
         date: '7 tháng 12, 2026',
         readMinutes: lesson.readMinutes,
-        author: 'SINVEST',
+        author: 'TAKEPROFIT',
         authorRole: 'Giáo trình Forex 101',
         sourcesCount: 4,
         visualType: 'backtest',
@@ -99,7 +100,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
               'Mở phần mềm MT5 hoặc WebTrader trên tài khoản Demo, tự tay thao tác và ghi lại kết quả vào sổ tay giao dịch của bạn. Sau khi hoàn tất, hãy nhấn nút "Đánh dấu đã học" bên dưới để lưu tiến độ vào khóa Forex 101.',
             ],
             callout: {
-              title: 'Nguyên tắc an toàn vốn từ SINVEST',
+              title: 'Nguyên tắc an toàn vốn từ TAKEPROFIT',
               text: 'Không bao giờ thay đổi khối lượng lệnh dựa trên cảm giác "lệnh này chắc thắng". Mọi lệnh đều có xác suất thua như nhau nên rủi ro % phải giữ cố định.',
             },
           },
@@ -147,9 +148,14 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
     });
   };
 
+  const canonicalShareUrl =
+    typeof window !== 'undefined'
+      ? buildCanonicalUrl(window.location.pathname)
+      : buildCanonicalUrl(`/${cleanSlug}`);
+
   const handleCopyLink = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(canonicalShareUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {}
@@ -215,7 +221,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                   <div className="flex flex-wrap items-center gap-2">
                     {brokerRank > 0 && (
                       <span className="num rounded-full bg-brand/20 px-2.5 py-0.5 text-xs font-bold text-accent">
-                        Hạng #{brokerRank} trên SINVEST
+                        Hạng #{brokerRank} trên TAKEPROFIT
                       </span>
                     )}
                     {broker.status === 'warning' && (
@@ -238,7 +244,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
               {/* Score Summary Glass Box */}
               <div className="glass mt-7 grid gap-4 p-5 sm:grid-cols-3">
                 <div className="rounded-2xl border border-line bg-tint/[0.02] p-4">
-                  <p className="text-xs text-muted">Điểm tổng hợp SINVEST</p>
+                  <p className="text-xs text-muted">Điểm tổng hợp TAKEPROFIT</p>
                   <p className="num mt-1 font-display text-3xl font-bold text-accent">
                     {broker.overallScore.toFixed(1)}
                     <span className="text-sm font-normal text-faint"> / 5.0</span>
@@ -323,7 +329,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
 
                 <h2 id="2-giay-phep">2. Sàn {broker.name} có uy tín không? Giấy phép hoạt động</h2>
                 <p>
-                  Khi đánh giá bất kỳ sàn môi giới nào, tiêu chí đầu tiên SINVEST kiểm tra là hệ thống giấy phép pháp lý và cơ chế tách biệt tiền gửi khách hàng (Segregated Accounts). Hiện tại, <strong>{broker.name}</strong> hoạt động từ năm <strong>{broker.founded}</strong> với các giấy phép đăng ký gồm: <strong>{broker.licenses.join(', ')}</strong>.
+                  Khi đánh giá bất kỳ sàn môi giới nào, tiêu chí đầu tiên TAKEPROFIT kiểm tra là hệ thống giấy phép pháp lý và cơ chế tách biệt tiền gửi khách hàng (Segregated Accounts). Hiện tại, <strong>{broker.name}</strong> hoạt động từ năm <strong>{broker.founded}</strong> với các giấy phép đăng ký gồm: <strong>{broker.licenses.join(', ')}</strong>.
                 </p>
                 {broker.warningNote && (
                   <blockquote>
@@ -585,7 +591,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                     </button>
                     <a
                       href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-                        window.location.href
+                        canonicalShareUrl
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -596,7 +602,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                     </a>
                     <a
                       href={`https://t.me/share/url?url=${encodeURIComponent(
-                        window.location.href
+                        canonicalShareUrl
                       )}&text=${encodeURIComponent(article.title)}`}
                       target="_blank"
                       rel="noopener noreferrer"

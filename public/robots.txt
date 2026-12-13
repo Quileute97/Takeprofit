@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Host: takeprofit.cloud
+Sitemap: https://takeprofit.cloud/sitemap.xml

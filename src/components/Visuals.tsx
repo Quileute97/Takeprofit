@@ -1,7 +1,7 @@
 import React from 'react';
 import type { BookReview } from '../data/books';
 
-/** SINVEST Brand Logo — crisp SVG adapting cleanly to both dark & light themes */
+/** TAKEPROFIT Brand Logo (takeprofit.cloud) — crisp SVG adapting cleanly to dark & light themes */
 export const SinvestLogo: React.FC<{ height?: number }> = ({ height = 34 }) => {
   return (
     <span className="inline-flex items-center gap-2.5 select-none" style={{ height }}>
@@ -12,42 +12,50 @@ export const SinvestLogo: React.FC<{ height?: number }> = ({ height = 34 }) => {
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="sinvest-mark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#7cc8ff" />
+          <linearGradient id="takeprofit-mark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#00e5ff" />
             <stop offset="50%" stopColor="#2f86f0" />
-            <stop offset="100%" stopColor="#3d5ce0" />
+            <stop offset="100%" stopColor="#00e676" />
           </linearGradient>
         </defs>
-        <rect width="40" height="40" rx="11" fill="url(#sinvest-mark)" fillOpacity="0.16" />
+        <rect width="40" height="40" rx="11" fill="url(#takeprofit-mark)" fillOpacity="0.16" />
         <rect
           x="0.5"
           y="0.5"
           width="39"
           height="39"
           rx="10.5"
-          stroke="url(#sinvest-mark)"
-          strokeOpacity="0.45"
+          stroke="url(#takeprofit-mark)"
+          strokeOpacity="0.48"
         />
         <path
           d="M11 26.5L17.8 19.8L22.5 23.8L29.5 13.5"
-          stroke="url(#sinvest-mark)"
+          stroke="url(#takeprofit-mark)"
           strokeWidth="3.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M24.2 13.5H29.5V18.8"
-          stroke="#7cc8ff"
+          stroke="#00e676"
           strokeWidth="3.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
       </svg>
-      <span
-        className="font-display font-extrabold tracking-[-0.03em] text-strong"
-        style={{ fontSize: height * 0.64, lineHeight: 1 }}
-      >
-        SINVEST
+      <span className="inline-flex items-baseline gap-1">
+        <span
+          className="font-display font-extrabold tracking-[-0.03em] text-strong"
+          style={{ fontSize: height * 0.6, lineHeight: 1 }}
+        >
+          TAKEPROFIT
+        </span>
+        <span
+          className="rounded bg-brand/15 px-1.5 py-0.5 font-mono font-bold text-accent"
+          style={{ fontSize: Math.max(9.5, height * 0.27), lineHeight: 1 }}
+        >
+          .CLOUD
+        </span>
       </span>
     </span>
   );
@@ -352,7 +360,7 @@ export const DaoTraderCard: React.FC<{ compact?: boolean }> = ({ compact = false
               ĐẢO TRADER
             </span>
             <span className="block text-[0.68rem] font-medium text-[#7cc8ff]">
-              CỘNG ĐỒNG SINVEST VIỆT NAM
+              CỘNG ĐỒNG TAKEPROFIT VIỆT NAM
             </span>
           </div>
         </div>

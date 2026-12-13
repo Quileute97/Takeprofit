@@ -1,0 +1,19 @@
+{
+  "name": "TAKEPROFIT — Kiến thức Forex, Xếp hạng Sàn & Macro Terminal",
+  "short_name": "TAKEPROFIT",
+  "description": "Nền tảng kiến thức Forex, chứng khoán, xếp hạng 56 sàn minh bạch và Multi-Asset Macro & Rate Spread Terminal tại takeprofit.cloud.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#06070b",
+  "theme_color": "#06070b",
+  "lang": "vi-VN",
+  "icons": [
+    {
+      "src": "/og-cover.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
