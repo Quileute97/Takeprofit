@@ -1,0 +1,695 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ARTICLES } from '../data/articles';
+import { BOOKS } from '../data/books';
+import { BROKERS, MARQUEE_BROKERS } from '../data/brokers';
+import { ArticleVisual, BookCoverArt, BrokerBadge } from '../components/Visuals';
+
+export const HomePage: React.FC = () => {
+  const heroArticle = ARTICLES.find((a) => a.slug === 'backtest-la-gi')!;
+  const sponsorArticle = ARTICLES.find((a) => a.slug === 'xm-nen-tang-giao-dich-da-tai-san')!;
+  const smcArticle = ARTICLES.find((a) => a.slug === 'bos-choch-la-gi')!;
+
+  const latestSlugs = [
+    'breakout-la-gi',
+    'ea-forex-la-gi',
+    'gio-giao-dich-vang',
+    'ke-hoach-giao-dich',
+    'nhat-ky-giao-dich',
+    'phan-ky-la-gi',
+  ];
+  const latestArticles = latestSlugs
+    .map((s) => ARTICLES.find((a) => a.slug === s)!)
+    .filter(Boolean);
+
+  const quadrantBlocks = [
+    {
+      tag: 'Nền tảng',
+      title: 'Kiến thức Forex',
+      to: '/chuyen-muc/kien-thuc-forex',
+      items: ARTICLES.filter((a) =>
+        ['quan-ly-von-khi-thi-quy', 'quet-thanh-khoan-la-gi', 'tai-khoan-demo-la-gi', 'vung-cung-cau-la-gi'].includes(
+          a.slug
+        )
+      ),
+    },
+    {
+      tag: 'Góc nhìn',
+      title: 'Chuyện Trading',
+      to: '/chuyen-muc/bai-viet',
+      items: ARTICLES.filter((a) => a.categorySlug === 'bai-viet').slice(0, 4),
+    },
+    {
+      tag: 'Chọn sàn',
+      title: 'Đánh giá sàn Forex',
+      to: '/chuyen-muc/danh-gia-chi-tiet-cac-san-forex',
+      items: ARTICLES.filter((a) => a.categorySlug === 'danh-gia-chi-tiet-cac-san-forex').slice(0, 4),
+    },
+    {
+      tag: 'Cho người mới',
+      title: 'Khóa học Forex cho người mới',
+      to: '/khoa-hoc/forex-101',
+      items: ARTICLES.filter((a) =>
+        ['lich-kinh-te-la-gi', 'webtrader-la-gi', 'cap-tien-te-trong-forex-la-gi', 'cpi-la-gi'].includes(a.slug)
+      ),
+    },
+  ];
+
+  const topBrokers = BROKERS.filter((b) => b.status === 'active').slice(0, 6);
+
+  return (
+    <>
+      {/* 1. HERO + BENTO GRID */}
+      <section className="relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
+          aria-hidden="true"
+        >
+          <div className="aurora" />
+          <div className="grid-bg" />
+        </div>
+
+        <div className="relative mx-auto max-w-[1240px] px-5 pt-36 text-center sm:px-8 sm:pt-44">
+          <Link
+            to={`/${heroArticle.slug}`}
+            className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-tint/[0.12] bg-tint/[0.03] py-1.5 pl-1.5 pr-4 text-[0.84rem] text-soft backdrop-blur transition-colors hover:border-tint/25"
+            data-hero=""
+          >
+            <b className="shrink-0 rounded-full bg-brand/15 px-2.5 py-0.5 text-[0.75rem] font-semibold text-accent">
+              Mới
+            </b>
+            <span className="truncate">{heroArticle.title}</span>
+            <svg
+              className="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-0.5"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
+              <path d="M3 8h10m-4-4 4 4-4 4" />
+            </svg>
+          </Link>
+
+          <h1
+            className="text-grad tight mx-auto mt-8 max-w-[980px] text-[min(2.35rem,7.9vw)] font-bold leading-[1.04] sm:text-[min(4.5rem,8.4vw)] lg:text-[5.2rem]"
+            data-hero=""
+            style={{ '--d': '80ms' } as React.CSSProperties}
+          >
+            Học forex có hệ thống,
+            <br />
+            <span className="text-aurora accent-line">chọn sàn bằng dữ liệu.</span>
+          </h1>
+
+          <p
+            className="mx-auto mt-7 max-w-[620px] text-[1.08rem] leading-relaxed text-muted sm:text-[1.2rem]"
+            data-hero=""
+            style={{ '--d': '160ms' } as React.CSSProperties}
+          >
+            Nền tảng kiến thức forex &amp; đầu tư cho trader Việt. Bài học thực chiến, đánh giá sàn minh bạch, hoàn toàn miễn phí.
+          </p>
+
+          <div
+            className="mt-10 flex flex-wrap justify-center gap-3"
+            data-hero=""
+            style={{ '--d': '240ms' } as React.CSSProperties}
+          >
+            <Link to="/khoa-hoc/forex-101" className="btn btn-primary">
+              Bắt đầu học
+              <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7">
+                <path d="M3 8h10m-4-4 4 4-4 4" />
+              </svg>
+            </Link>
+            <Link to="/san" className="btn btn-ghost">
+              Xếp hạng sàn
+            </Link>
+            <Link to="/macro-terminal" className="btn btn-ghost !border-accent/35 !text-accent">
+              <span className="h-2 w-2 rounded-full bg-[#00e676]" />
+              Macro Terminal (2020–2026)
+            </Link>
+          </div>
+        </div>
+
+        {/* Bento Showcase */}
+        <div className="relative mx-auto mt-20 max-w-[1240px] px-5 sm:px-8">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[auto_auto]">
+            {/* Lead 2x2 Card */}
+            <div className="md:col-span-2 lg:row-span-2" data-reveal="">
+              <Link
+                to={`/${heroArticle.slug}`}
+                className="glass glass-hover spot group flex h-full flex-col overflow-hidden"
+              >
+                <div className="thumb relative aspect-[16/9] overflow-hidden border-b border-tint/[0.07] bg-card-2">
+                  <ArticleVisual type={heroArticle.visualType} />
+                </div>
+                <div className="flex flex-1 flex-col p-6 sm:p-8">
+                  <p className="tag flex flex-wrap items-center gap-2">
+                    <span>{heroArticle.categoryName}</span>
+                  </p>
+                  <h3 className="mt-3 text-[1.6rem] font-semibold leading-[1.16] text-strong sm:text-[1.95rem]">
+                    {heroArticle.title}
+                  </h3>
+                  <p className="mt-3 line-clamp-2 text-[0.95rem] leading-relaxed text-muted">
+                    {heroArticle.excerpt}
+                  </p>
+                  <p className="num mt-auto pt-5 text-[0.8rem] text-faint">
+                    {heroArticle.date} · {heroArticle.readMinutes} phút đọc
+                  </p>
+                </div>
+              </Link>
+            </div>
+
+            {/* 704 Articles Stat Card */}
+            <div
+              className="glass spot relative overflow-hidden p-6"
+              data-reveal=""
+              style={{ '--d': '80ms' } as React.CSSProperties}
+            >
+              <p className="text-sm text-muted">Bài viết trên SINVEST</p>
+              <p className="text-num font-display mt-2 text-6xl font-bold">704</p>
+              <svg
+                className="absolute bottom-0 right-0 h-20 w-[75%]"
+                viewBox="0 0 200 60"
+                preserveAspectRatio="none"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="sl" x1="0" x2="1">
+                    <stop stopColor="#2f86f0" />
+                    <stop offset="1" stopColor="#8ba6ff" />
+                  </linearGradient>
+                  <linearGradient id="sf" x1="0" x2="0" y1="0" y2="1">
+                    <stop stopColor="#2f86f0" stopOpacity=".25" />
+                    <stop offset="1" stopColor="#2f86f0" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0.0 57.9 L25.0 48.2 L50.0 44.6 L75.0 36.5 L100.0 30.7 L125.0 10.4 L150.0 9.5 L175.0 9.1 L200.0 6.0 L200 60 L0 60 Z"
+                  fill="url(#sf)"
+                />
+                <path
+                  d="M0.0 57.9 L25.0 48.2 L50.0 44.6 L75.0 36.5 L100.0 30.7 L125.0 10.4 L150.0 9.5 L175.0 9.1 L200.0 6.0"
+                  stroke="url(#sl)"
+                  strokeWidth="2"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+              <p className="relative mt-10 text-xs text-faint">Tích lũy từ 2018 đến nay</p>
+            </div>
+
+            {/* 49 Ranked Brokers Stat Card */}
+            <Link
+              to="/san"
+              className="glass glass-hover spot group relative overflow-hidden p-6"
+              data-reveal=""
+              style={{ '--d': '140ms' } as React.CSSProperties}
+            >
+              <p className="text-sm text-muted">Sàn được xếp hạng</p>
+              <p className="text-num font-display mt-2 text-6xl font-bold">49</p>
+              <div className="mt-6 flex -space-x-2.5">
+                {topBrokers.slice(0, 5).map((b) => (
+                  <span
+                    key={b.id}
+                    className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border-[3px] border-card"
+                  >
+                    <BrokerBadge
+                      name={b.name}
+                      shortCode={b.shortCode}
+                      bg={b.brandBg}
+                      fg={b.brandFg}
+                      size={36}
+                      radius={999}
+                    />
+                  </span>
+                ))}
+                <span className="grid h-10 w-10 place-items-center rounded-full border-[3px] border-card bg-card-2 text-[0.72rem] font-semibold text-soft">
+                  +44
+                </span>
+              </div>
+            </Link>
+
+            {/* Sponsored Partner Card */}
+            <Link
+              to={`/${sponsorArticle.slug}`}
+              className="glass glass-hover spot group flex flex-col p-6"
+              data-reveal=""
+              style={{ '--d': '200ms' } as React.CSSProperties}
+            >
+              <p className="tag flex flex-wrap items-center gap-2">
+                <span>{sponsorArticle.categoryName}</span>
+                <span className="inline-flex shrink-0 items-center rounded-full border border-tint/20 bg-tint/[0.08] px-2 py-px font-sans text-[0.68rem] font-semibold text-strong">
+                  Sponsored
+                </span>
+              </p>
+              <h3 className="mt-2.5 line-clamp-3 text-[1.08rem] font-semibold leading-snug text-strong">
+                {sponsorArticle.title}
+              </h3>
+              <p className="num mt-auto pt-4 text-[0.78rem] text-faint">{sponsorArticle.date}</p>
+            </Link>
+
+            {/* SMC BOS/CHoCH Card */}
+            <Link
+              to={`/${smcArticle.slug}`}
+              className="glass glass-hover spot group flex flex-col p-6"
+              data-reveal=""
+              style={{ '--d': '260ms' } as React.CSSProperties}
+            >
+              <p className="tag flex flex-wrap items-center gap-2">
+                <span>{smcArticle.categoryName}</span>
+              </p>
+              <h3 className="mt-2.5 line-clamp-3 text-[1.08rem] font-semibold leading-snug text-strong">
+                {smcArticle.title}
+              </h3>
+              <p className="num mt-auto pt-4 text-[0.78rem] text-faint">{smcArticle.date}</p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. BROKER MARQUEE */}
+      <section
+        className="mx-auto mt-20 max-w-[1240px] px-5 sm:mt-24 sm:px-8"
+        aria-label="Các sàn được SINVEST đánh giá"
+      >
+        <p className="text-center text-sm text-muted" data-reveal="">
+          56 sàn forex đã có bài đánh giá trên SINVEST
+        </p>
+        <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_15%,#000_85%,transparent)]">
+          <div className="marquee flex w-max gap-3">
+            {[...MARQUEE_BROKERS, ...MARQUEE_BROKERS].map((item, idx) => (
+              <Link
+                key={`${item.slug}-${idx}`}
+                to={`/${item.slug}`}
+                className="flex shrink-0 items-center gap-3 rounded-2xl border border-tint/[0.07] bg-tint/[0.025] py-2 pl-2 pr-5 transition-colors hover:border-tint/20 hover:bg-tint/[0.05]"
+              >
+                <BrokerBadge
+                  name={item.name}
+                  shortCode={item.code}
+                  bg={item.bg}
+                  fg={item.fg}
+                  size={36}
+                  radius={9}
+                />
+                <span className="font-display text-sm font-semibold text-soft">{item.name}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2.5 FEATURED TOOL: MULTI-ASSET MACRO & RATE SPREAD TERMINAL */}
+      <section className="mx-auto mt-20 max-w-[1240px] px-5 sm:mt-24 sm:px-8">
+        <Link
+          to="/macro-terminal"
+          className="glass glass-hover spot group relative block overflow-hidden p-6 sm:p-8"
+          data-reveal=""
+        >
+          <div className="grid items-center gap-6 lg:grid-cols-[1.35fr_1fr]">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-brand/15 px-3 py-0.5 font-mono text-xs font-semibold text-accent">
+                  <span className="h-1.5 w-1.5 rounded-full bg-success" />
+                  LIVE MACRO TERMINAL
+                </span>
+                <span className="rounded-full border border-tint/10 bg-tint/[0.04] px-2.5 py-0.5 font-mono text-[0.72rem] text-muted">
+                  7-YEAR CYCLE (2020–2026) • SWING H4–D1
+                </span>
+              </div>
+              <h2 className="text-grad tight mt-3.5 text-2xl font-bold sm:text-3xl">
+                Multi-Asset Macro &amp; Rate Spread Terminal
+              </h2>
+              <p className="mt-2.5 max-w-xl text-[0.96rem] leading-relaxed text-muted">
+                Mô phỏng định giá Fair Value cho <strong className="text-strong">GBP/USD</strong>,{' '}
+                <strong className="text-strong">EUR/USD</strong> và{' '}
+                <strong className="text-strong">XAU/USD</strong> theo chênh lệch lợi suất trái phiếu 2Y, hợp đồng tương lai SONIA/SOFR/Euribor, US 10Y TIPS &amp; DXY, tích hợp Twelve Data Realtime và xuất CSV cho cTrader.
+              </p>
+              <span className="mt-5 inline-flex items-center gap-2 font-display text-sm font-semibold text-accent group-hover:underline">
+                Mở Macro Terminal ngay →
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5 rounded-2xl border border-tint/10 bg-bg/60 p-3.5 font-mono text-xs">
+              <div className="rounded-xl border border-tint/10 bg-card p-3">
+                <span className="block text-[10px] text-accent">GBP/USD</span>
+                <span className="num mt-1 block text-base font-bold text-strong">1.2935</span>
+                <span className="num mt-0.5 block text-[10px] text-muted">-3 bps (UK-US)</span>
+              </div>
+              <div className="rounded-xl border border-tint/10 bg-card p-3">
+                <span className="block text-[10px] text-cobalt">EUR/USD</span>
+                <span className="num mt-1 block text-base font-bold text-strong">1.07855</span>
+                <span className="num mt-0.5 block text-[10px] text-muted">-174 bps (DE-US)</span>
+              </div>
+              <div className="rounded-xl border border-tint/10 bg-card p-3">
+                <span className="block text-[10px] text-success">XAU/USD</span>
+                <span className="num mt-1 block text-base font-bold text-strong">$3,721</span>
+                <span className="num mt-0.5 block text-[10px] text-muted">TIPS +2.78%</span>
+              </div>
+            </div>
+          </div>
+        </Link>
+      </section>
+
+      {/* 3. LATEST ARTICLES */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-32 sm:px-8">
+        <div
+          className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+          data-reveal=""
+        >
+          <div>
+            <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
+              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
+              Blog
+            </p>
+            <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
+              Bài viết mới nhất
+            </h2>
+          </div>
+          <Link to="/blog" className="btn btn-ghost shrink-0 self-start !py-2.5 !text-sm sm:self-auto">
+            Xem tất cả
+            <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M3 8h10m-4-4 4 4-4 4" />
+            </svg>
+          </Link>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {latestArticles.map((art, idx) => (
+            <div
+              key={art.slug}
+              data-reveal=""
+              style={{ '--d': `${(idx % 3) * 70}ms` } as React.CSSProperties}
+            >
+              <Link
+                to={`/${art.slug}`}
+                className="glass glass-hover spot group flex h-full flex-col overflow-hidden"
+              >
+                <div className="thumb relative aspect-[16/10] overflow-hidden border-b border-tint/[0.07] bg-card-2">
+                  <ArticleVisual type={art.visualType} />
+                </div>
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <p className="tag flex flex-wrap items-center gap-2">
+                    <span>{art.categoryName}</span>
+                  </p>
+                  <h3 className="mt-2.5 line-clamp-3 text-[1.15rem] font-semibold leading-[1.4] text-strong">
+                    {art.title}
+                  </h3>
+                  <p className="num mt-auto pt-5 text-[0.8rem] text-faint">
+                    {art.date} · {art.readMinutes} phút đọc
+                  </p>
+                </div>
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. LEARN BY TOPIC (5+1 Cards with Aurora Backdrop) */}
+      <section className="relative mt-24 sm:mt-36">
+        <div className="aurora aurora-soft" />
+        <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div className="mb-10 flex flex-col items-center gap-6 text-center" data-reveal="">
+            <div className="flex flex-col items-center">
+              <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
+                <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
+                Chuyên mục
+              </p>
+              <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
+                Học theo chủ đề
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted">
+                Mỗi chủ đề một chuyên mục, bạn chọn đúng phần mình cần học.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                to: '/chuyen-muc/kien-thuc-forex',
+                count: '117 bài',
+                title: 'Kiến thức Forex',
+                desc: 'Phân tích kỹ thuật, mô hình nến, chỉ báo và quản lý vốn.',
+                icon: 'M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25a8.97 8.97 0 0 1 6-2.29c1.05 0 2.06.18 3 .51v14.25A8.99 8.99 0 0 0 18 18a8.97 8.97 0 0 0-6 2.29m0-14.25v14.25',
+              },
+              {
+                to: '/khoa-hoc/forex-101',
+                count: '43 bài · 9 chương',
+                title: 'Khóa học Forex cho người mới',
+                desc: 'Lộ trình bài bản cho người mới, từ con số 0 có lưu tiến độ.',
+                icon: 'M4.26 10.15A50.6 50.6 0 0 0 2.66 15.6 60.4 60.4 0 0 1 12 20.9a60.4 60.4 0 0 1 9.34-5.3 50.6 50.6 0 0 0-1.6-5.45m-15.48 0A50.7 50.7 0 0 1 12 6.1a50.7 50.7 0 0 1 7.74 4.05M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.68A55.4 55.4 0 0 1 12 8.44',
+              },
+              {
+                to: '/chuyen-muc/kien-thuc-chung-khoan',
+                count: '101 bài',
+                title: 'Kiến thức chứng khoán',
+                desc: 'Cổ phiếu, chỉ số P/E, ROE, Beta, đọc bảng giá và báo cáo tài chính.',
+                icon: 'M2.25 18 9 11.25l4.3 4.3a11.95 11.95 0 0 1 5.81-5.52l2.74-1.22m0 0-5.94-2.28m5.94 2.28-2.28 5.94',
+              },
+              {
+                to: '/chuyen-muc/danh-gia-chi-tiet-cac-san-forex',
+                count: '58 bài',
+                title: 'Đánh giá sàn Forex',
+                desc: 'Giấy phép FCA, ASIC, CySEC, phí giao dịch, nạp rút của từng sàn.',
+                icon: 'M9 12.75 11.25 15 15 9.75m-3-7.04A11.96 11.96 0 0 1 3.6 6 12 12 0 0 0 3 9.75c0 5.6 3.82 10.3 9 11.62 5.18-1.33 9-6.03 9-11.62 0-1.31-.21-2.57-.6-3.75h-.15c-3.2 0-6.1-1.25-8.25-3.29Z',
+              },
+              {
+                to: '/chuyen-muc/tong-hop-khuyen-mai-forex',
+                count: '12 bài',
+                title: 'Khuyến mãi Forex',
+                desc: 'Bonus, hoàn phí và các chương trình ưu đãi đang diễn ra.',
+                icon: 'M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.88A2.63 2.63 0 1 0 9.38 7.5H12m0-2.63V7.5m0-2.63A2.63 2.63 0 1 1 14.63 7.5H12m0 0V21m-8.63-9.75h17.25c.62 0 1.13-.5 1.13-1.13v-1.5c0-.62-.5-1.12-1.13-1.12H3.38c-.63 0-1.13.5-1.13 1.13v1.5c0 .62.5 1.12 1.13 1.12Z',
+              },
+              {
+                to: '/chuyen-muc/review-sach',
+                count: '20 cuốn',
+                title: 'Review sách tài chính, trading',
+                desc: 'Review sách trading, đầu tư: tóm tắt, bài học và nơi mua sách bản quyền.',
+                icon: 'M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25v14.25M15.75 3.75h4.5v16.5h-4.5z',
+              },
+            ].map((topic, idx) => (
+              <Link
+                key={topic.to}
+                to={topic.to}
+                className="glass glass-hover spot group flex flex-col p-7"
+                data-reveal=""
+                style={{ '--d': `${(idx % 3) * 70}ms` } as React.CSSProperties}
+              >
+                <div className="flex items-start justify-between">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-tint/10 bg-gradient-to-br from-brand/20 to-royal/20 text-accent">
+                    <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" d={topic.icon} />
+                    </svg>
+                  </span>
+                  <span className="num rounded-full border border-tint/10 px-2.5 py-1 text-xs text-muted">
+                    {topic.count}
+                  </span>
+                </div>
+                <h3 className="tight mt-8 text-[1.4rem] font-semibold leading-[1.2] text-strong">
+                  {topic.title}
+                </h3>
+                <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">{topic.desc}</p>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent opacity-80 transition-all group-hover:gap-2.5 group-hover:opacity-100">
+                  Xem chuyên mục
+                  <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7">
+                    <path d="M3 8h10m-4-4 4 4-4 4" />
+                  </svg>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. 4-QUADRANT CATEGORY SHOWCASE */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-36 sm:px-8">
+        <div className="grid gap-5 lg:grid-cols-2">
+          {quadrantBlocks.map((block, bIdx) => (
+            <div
+              key={block.title}
+              className="glass p-5 sm:p-7"
+              data-reveal=""
+              style={{ '--d': `${(bIdx % 2) * 80}ms` } as React.CSSProperties}
+            >
+              <div className="mb-4 flex items-end justify-between gap-4 px-1">
+                <div>
+                  <p className="tag">{block.tag}</p>
+                  <h2 className="mt-1.5 text-[1.375rem] font-bold text-strong sm:text-2xl">
+                    {block.title}
+                  </h2>
+                </div>
+                <Link
+                  to={block.to}
+                  className="shrink-0 text-sm text-muted transition-colors hover:text-strong"
+                >
+                  Xem tất cả →
+                </Link>
+              </div>
+
+              <div className="space-y-2.5">
+                {block.items.map((art) => (
+                  <Link
+                    key={art.slug}
+                    to={`/${art.slug}`}
+                    className="glass glass-hover spot group flex items-center gap-4 overflow-hidden !rounded-[18px] p-3 pr-5"
+                  >
+                    <div className="thumb relative aspect-square w-[76px] shrink-0 overflow-hidden rounded-[14px] bg-card-2 sm:w-[88px]">
+                      <ArticleVisual type={art.visualType} />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="mt-0.5 line-clamp-2 text-[0.98rem] font-semibold leading-snug text-strong group-hover:text-accent transition-colors">
+                        {art.title}
+                      </h3>
+                      <p className="num mt-1.5 text-[0.75rem] text-faint">{art.date}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. DATA-DRIVEN BROKER RANKING PREVIEW */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-36 sm:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+          <div data-reveal="">
+            <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
+              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
+              Xếp hạng sàn
+            </p>
+            <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
+              Chọn sàn bằng dữ liệu,{' '}
+              <span className="text-aurora">không bằng quảng cáo.</span>
+            </h2>
+            <p className="mt-5 max-w-md leading-relaxed text-muted">
+              SINVEST KHÔNG tự chấm điểm. Thứ hạng tổng hợp từ đánh giá công khai của trader trên Trustpilot và Forex Peace Army, bấm vào là kiểm chứng được tận nguồn.
+            </p>
+            <Link to="/san" className="btn btn-primary mt-8">
+              Xem bảng xếp hạng đầy đủ
+            </Link>
+          </div>
+
+          <div
+            className="glass overflow-hidden p-2"
+            data-reveal=""
+            style={{ '--d': '100ms' } as React.CSSProperties}
+          >
+            {topBrokers.map((b, i) => (
+              <Link
+                key={b.id}
+                to={`/${b.slug}`}
+                className="group grid grid-cols-[2rem_2.75rem_1fr_auto] items-center gap-4 rounded-2xl px-4 py-3.5 transition-colors hover:bg-tint/[0.04] sm:grid-cols-[2rem_2.75rem_1fr_8rem_auto]"
+              >
+                <span className="num text-sm font-semibold text-faint">{i + 1}</span>
+                <BrokerBadge
+                  name={b.name}
+                  shortCode={b.shortCode}
+                  bg={b.brandBg}
+                  fg={b.brandFg}
+                  size={44}
+                  radius={11}
+                />
+                <span className="truncate font-display font-semibold text-strong group-hover:text-accent transition-colors">
+                  {b.name}
+                </span>
+                <span
+                  className="hidden h-1.5 overflow-hidden rounded-full bg-tint/[0.06] sm:block"
+                  aria-hidden="true"
+                >
+                  <span
+                    className="block h-full rounded-full bg-gradient-to-r from-brand to-cobalt"
+                    style={{ width: `${Math.round((b.overallScore / 5) * 100)}%` }}
+                  />
+                </span>
+                <span className="text-num font-display text-xl font-bold">
+                  {b.overallScore.toFixed(1)}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. BOOKSHELF WITH 3D PERSPECTIVE TILT */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-36 sm:px-8">
+        <div
+          className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+          data-reveal=""
+        >
+          <div>
+            <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
+              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
+              Review sách
+            </p>
+            <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
+              Tủ sách nên đọc
+            </h2>
+          </div>
+          <Link
+            to="/chuyen-muc/review-sach"
+            className="btn btn-ghost shrink-0 self-start !py-2.5 !text-sm sm:self-auto"
+          >
+            Xem tủ sách
+            <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M3 8h10m-4-4 4 4-4 4" />
+            </svg>
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-6">
+          {BOOKS.map((book, idx) => (
+            <Link
+              key={book.id}
+              to={`/chuyen-muc/review-sach#${book.id}`}
+              className="group"
+              data-reveal=""
+              style={{ '--d': `${idx * 60}ms` } as React.CSSProperties}
+            >
+              <div className="relative transition-transform duration-500 [transform:perspective(900px)_rotateY(0deg)] group-hover:-translate-y-2 group-hover:[transform:perspective(900px)_rotateY(-8deg)]">
+                <div className="relative aspect-[2/3] overflow-hidden rounded-xl border border-tint/10 bg-card-2 shadow-[0_24px_50px_-18px_rgb(0_0_0/0.85)]">
+                  <BookCoverArt book={book} />
+                </div>
+                <div className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br from-brand/0 to-royal/0 opacity-0 blur-2xl transition-opacity duration-500 group-hover:from-brand/25 group-hover:to-royal/25 group-hover:opacity-100" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 8. COMMUNITY CTA BANNER */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-36 sm:px-8">
+        <div
+          className="glass relative overflow-hidden px-6 py-16 text-center sm:px-16 sm:py-28"
+          style={{ borderRadius: 32 }}
+          data-reveal=""
+        >
+          <div className="aurora !inset-0 !h-full" />
+          <div className="grid-bg" />
+          <div className="relative">
+            <h2 className="text-grad tight mx-auto max-w-3xl text-[min(2.3rem,8.2vw)] font-bold leading-[1.05] sm:text-6xl">
+              Trên thị trường,
+              <br />
+              <span className="text-aurora accent-line">bạn không đơn độc.</span>
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl leading-relaxed text-muted sm:text-lg">
+              Nơi trader Việt chia sẻ góc nhìn, kinh nghiệm và cả những bài học đắt giá mỗi ngày.
+            </p>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <a
+                href="https://www.facebook.com/groups/daotrader/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                Tham gia group Đảo Trader
+              </a>
+              <Link to="/gioi-thieu" className="btn btn-ghost">
+                Về SINVEST
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};

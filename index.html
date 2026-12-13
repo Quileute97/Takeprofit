@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" class="js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#06070b" />
+    <title>SINVEST — Học forex có hệ thống, chọn sàn bằng dữ liệu</title>
+    <meta
+      name="description"
+      content="Nền tảng kiến thức forex & đầu tư chứng khoán cho trader Việt. Bài học thực chiến, đánh giá sàn minh bạch từ dữ liệu Trustpilot & FPA, hoàn toàn miễn phí."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237cc8ff'/%3E%3Cstop offset='0.5' stop-color='%232f86f0'/%3E%3Cstop offset='1' stop-color='%233d5ce0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230a0d16'/%3E%3Cpath d='M18 42l10-10 7 6 11-16' fill='none' stroke='url(%23g)' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M38 22h8v8' fill='none' stroke='%237cc8ff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..800;1,400..800&family=Inter:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var d = document.documentElement,
+          K = 'sinvest-theme',
+          DEF = 'dark',
+          C = { dark: '#06070b', light: '#e9ecf1' },
+          s = null;
+        try {
+          s = localStorage.getItem(K);
+        } catch (e) {}
+        var t = s === 'light' || s === 'dark' ? s : DEF;
+        d.setAttribute('data-theme', t);
+        var m = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < m.length; i++) m[i].setAttribute('content', C[t]);
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh overflow-x-clip" data-backdrop="aurora">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
