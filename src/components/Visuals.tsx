@@ -1,58 +1,33 @@
 import React from 'react';
 import type { BookReview } from '../data/books';
 
-/** TAKEPROFIT Brand Logo (takeprofit.cloud) — crisp SVG adapting cleanly to dark & light themes */
+/** TAKEPROFIT Brand Logo (takeprofit.cloud) — renders the user's official brand emblem */
 export const SinvestLogo: React.FC<{ height?: number }> = ({ height = 34 }) => {
+  const iconSize = Math.round(height * 0.96);
   return (
     <span className="inline-flex items-center gap-2.5 select-none" style={{ height }}>
-      <svg
-        viewBox="0 0 40 40"
-        style={{ height: height * 0.94, width: height * 0.94 }}
-        fill="none"
-        aria-hidden="true"
+      <span
+        className="relative inline-flex shrink-0 overflow-hidden rounded-[10px] shadow-[0_4px_14px_-4px_rgba(45,140,165,0.55)] ring-1 ring-white/15"
+        style={{ width: iconSize, height: iconSize }}
       >
-        <defs>
-          <linearGradient id="takeprofit-mark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#00e5ff" />
-            <stop offset="50%" stopColor="#2f86f0" />
-            <stop offset="100%" stopColor="#00e676" />
-          </linearGradient>
-        </defs>
-        <rect width="40" height="40" rx="11" fill="url(#takeprofit-mark)" fillOpacity="0.16" />
-        <rect
-          x="0.5"
-          y="0.5"
-          width="39"
-          height="39"
-          rx="10.5"
-          stroke="url(#takeprofit-mark)"
-          strokeOpacity="0.48"
+        <img
+          src="/brand-logo.jpg"
+          alt="TAKEPROFIT Logo"
+          width={iconSize}
+          height={iconSize}
+          className="h-full w-full object-cover"
         />
-        <path
-          d="M11 26.5L17.8 19.8L22.5 23.8L29.5 13.5"
-          stroke="url(#takeprofit-mark)"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M24.2 13.5H29.5V18.8"
-          stroke="#00e676"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      </span>
       <span className="inline-flex items-baseline gap-1">
         <span
           className="font-display font-extrabold tracking-[-0.03em] text-strong"
-          style={{ fontSize: height * 0.6, lineHeight: 1 }}
+          style={{ fontSize: height * 0.58, lineHeight: 1 }}
         >
           TAKEPROFIT
         </span>
         <span
           className="rounded bg-brand/15 px-1.5 py-0.5 font-mono font-bold text-accent"
-          style={{ fontSize: Math.max(9.5, height * 0.27), lineHeight: 1 }}
+          style={{ fontSize: Math.max(9.5, height * 0.26), lineHeight: 1 }}
         >
           .CLOUD
         </span>
@@ -61,17 +36,95 @@ export const SinvestLogo: React.FC<{ height?: number }> = ({ height = 34 }) => {
   );
 };
 
-/** Crisp Vector Broker Badge */
+const OFFICIAL_BROKER_LOGO_BY_NAME: Record<string, string> = {
+  'global prime': '/brokers/global-prime.png',
+  'ic markets': '/brokers/icmarkets.png',
+  icmarkets: '/brokers/icmarkets.png',
+  nordfx: '/brokers/nordfx.png',
+  'fp markets': '/brokers/fp-markets.png',
+  exness: '/brokers/exness.jpg',
+  pepperstone: '/brokers/pepperstone.png',
+  xm: '/brokers/xm.png',
+  tickmill: '/brokers/tickmill.jpeg',
+  ig: '/brokers/ig.png',
+  oanda: '/brokers/oanda.png',
+  'interactive brokers': '/brokers/interactive-brokers.png',
+  darwinex: '/brokers/darwinex.png',
+  dukascopy: '/brokers/dukascopy.png',
+  fbs: '/brokers/fbs.png',
+  vantage: '/brokers/vantage.png',
+  fxpro: '/brokers/fxpro.png',
+  avatrade: '/brokers/avatrade.png',
+  etoro: '/brokers/etoro.jpg',
+  'octa (octafx)': '/brokers/octafx.png',
+  octafx: '/brokers/octafx.png',
+  tigerwit: '/brokers/quotex-inactive.png',
+  'admiral markets': '/brokers/admiral-markets.png',
+  admirals: '/brokers/admiral-markets.png',
+  fxcm: '/brokers/fxcm.png',
+  'go markets': '/brokers/go-markets.jpg',
+  axi: '/brokers/axi.png',
+  thinkmarkets: '/brokers/thinkmarkets.png',
+  'saxo bank': '/brokers/saxo-bank.png',
+  'cmc markets': '/brokers/cmc-markets.png',
+  plus500: '/brokers/plus500.png',
+  fxtm: '/brokers/fxtm.png',
+  roboforex: '/brokers/roboforex.png',
+  hfm: '/brokers/hfm.jpg',
+  hotforex: '/brokers/hfm.jpg',
+  swissquote: '/brokers/swissquote.jpg',
+  'vt markets': '/brokers/vt-markets.png',
+  atfx: '/brokers/atfx.png',
+  mitrade: '/brokers/mitrade.png',
+  litefinance: '/brokers/litefinance.png',
+};
+
+/** Official Forex Broker Logo Badge (with automatic lookup & vector fallback) */
 export const BrokerBadge: React.FC<{
   name: string;
   shortCode: string;
   bg: string;
   fg: string;
+  logoUrl?: string;
   size?: number;
   radius?: number;
   className?: string;
-}> = ({ name, shortCode, bg, fg, size = 44, radius = 11, className = '' }) => {
-  const fontSize = shortCode.length >= 4 ? size * 0.25 : shortCode.length === 3 ? size * 0.29 : size * 0.35;
+}> = ({ name, shortCode, bg, fg, logoUrl, size = 44, radius = 11, className = '' }) => {
+  const [imgFailed, setImgFailed] = React.useState(false);
+  const resolvedLogo =
+    logoUrl || OFFICIAL_BROKER_LOGO_BY_NAME[name.trim().toLowerCase()];
+  const fontSize =
+    shortCode.length >= 4 ? size * 0.25 : shortCode.length === 3 ? size * 0.29 : size * 0.35;
+
+  if (resolvedLogo && !imgFailed) {
+    return (
+      <span
+        className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-white select-none ${className}`}
+        style={{
+          width: size,
+          height: size,
+          borderRadius: radius,
+        }}
+        title={name}
+        aria-label={name}
+      >
+        <img
+          src={resolvedLogo}
+          alt={name}
+          width={size}
+          height={size}
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+          className="h-full w-full object-contain"
+        />
+        <span
+          className="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgb(15_23_42/0.12)]"
+          style={{ borderRadius: radius }}
+        />
+      </span>
+    );
+  }
+
   return (
     <span
       className={`relative inline-grid shrink-0 place-items-center overflow-hidden font-display font-extrabold select-none ${className}`}

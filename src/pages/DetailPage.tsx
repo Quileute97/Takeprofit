@@ -5,10 +5,12 @@ import { BROKERS, type Broker } from '../data/brokers';
 import { FOREX_101_CHAPTERS } from '../data/course';
 import { ArticleVisual, BrokerBadge, DaoTraderCard } from '../components/Visuals';
 import { buildCanonicalUrl } from '../config/site';
+import { useI18n } from '../i18n/I18nContext';
 
 const COURSE_STORAGE_KEY = 'sinvest-forex101-done';
 
 export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId }) => {
+  const { t, lp } = useI18n();
   const { slug = '' } = useParams<{ slug: string }>();
   const cleanSlug = slug.replace(/\/+$/, '');
 
@@ -283,6 +285,53 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                 </a>
               </div>
 
+              {/* Official Trader & Sub-IB Partner Registration Box (IC Markets & FxPro) */}
+              {(broker.traderRefUrl || broker.ibRefUrl) && (
+                <div className="glass mt-6 space-y-4 border border-[#00e676]/35 bg-[#00e676]/[0.04] p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span className="font-mono text-xs font-bold tracking-wider text-[#00e676] uppercase">
+                        ★ {t.ib.badge} ({broker.name})
+                      </span>
+                      <p className="mt-0.5 text-xs text-soft">
+                        {t.ib.partnerIdLabel} <strong className="font-mono text-accent">{broker.partnerCode}</strong> · Link đăng ký trực tiếp chính chủ TAKEPROFIT
+                      </p>
+                    </div>
+                    <Link
+                      to={lp('/doi-tac-ib')}
+                      className="text-xs font-semibold text-accent hover:underline"
+                    >
+                      {t.home.viewIbHubBtn} →
+                    </Link>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {broker.traderRefUrl && (
+                      <a
+                        href={broker.traderRefUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary flex items-center justify-center gap-2 !py-3 !text-sm"
+                      >
+                        <span>🔹 {t.ib.openTraderCta}</span>
+                        <span>↗</span>
+                      </a>
+                    )}
+                    {broker.ibRefUrl && (
+                      <a
+                        href={broker.ibRefUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 rounded-full border border-[#00e676]/50 bg-[#00e676]/20 px-5 py-3 font-display text-sm font-bold text-[#00e676] transition hover:bg-[#00e676]/30"
+                      >
+                        <span>🤝 {t.ib.registerSubIbCta}</span>
+                        <span>↗</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
+
               {/* Prose Body */}
               <div id="article-body" className="rp-prose mt-8">
                 <p>{broker.summary}</p>
@@ -432,6 +481,37 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                   ))}
                 </ol>
               </nav>
+
+              {(broker.traderRefUrl || broker.ibRefUrl) && (
+                <div className="glass space-y-2.5 border border-[#00e676]/30 p-4">
+                  <p className="font-mono text-[11px] font-bold text-[#00e676] uppercase">
+                    {broker.name} · ID {broker.partnerCode}
+                  </p>
+                  {broker.traderRefUrl && (
+                    <a
+                      href={broker.traderRefUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary flex w-full items-center justify-center gap-1.5 !py-2.5 !text-xs"
+                    >
+                      <span>🔹 {t.home.openTraderBtn}</span>
+                      <span>↗</span>
+                    </a>
+                  )}
+                  {broker.ibRefUrl && (
+                    <a
+                      href={broker.ibRefUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#00e676]/45 bg-[#00e676]/15 px-4 py-2.5 font-display text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
+                    >
+                      <span>🤝 {t.home.registerIbBtn}</span>
+                      <span>↗</span>
+                    </a>
+                  )}
+                </div>
+              )}
+
               <DaoTraderCard compact />
             </aside>
           </div>

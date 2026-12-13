@@ -6,6 +6,12 @@ export interface Broker {
   brandBg: string;
   brandFg: string;
   brandAccent?: string;
+  logoUrl?: string;
+  traderRefUrl?: string;
+  ibRefUrl?: string;
+  partnerCode?: string;
+  ibBadge?: string;
+  ibHighlights?: string[];
   tpScore: number | null;
   tpReviews: number;
   tpUrl: string;
@@ -83,6 +89,17 @@ export const BROKERS: Broker[] = [
     shortCode: 'IC',
     brandBg: '#0b0e14',
     brandFg: '#32e875',
+    logoUrl: '/brokers/icmarkets.png',
+    traderRefUrl: 'https://ic.com/?camp=84126',
+    ibRefUrl: 'https://www.icmarkets-vno.com/vn/open-trading-account/live?camp=84126',
+    partnerCode: '84126',
+    ibBadge: 'Đối tác Raw ECN Chiến lược',
+    ibHighlights: [
+      'Chiết khấu Sub-IB minh bạch trực tiếp trên cả tài khoản Raw Spread & Standard',
+      'Sàn ECN khối lượng lớn nhất thế giới — tỷ lệ giữ chân Trader & EA cực cao',
+      'Hỗ trợ đầy đủ MT4, MT5, cTrader & kết nối trực tiếp TradingView',
+      'Nạp rút VietQR / Internet Banking siêu tốc, hệ thống thống kê lot theo thời gian thực',
+    ],
     tpScore: 4.8,
     tpReviews: 57055,
     tpUrl: 'https://www.trustpilot.com/review/icmarkets.com',
@@ -618,6 +635,17 @@ export const BROKERS: Broker[] = [
     shortCode: 'FXP',
     brandBg: '#b81d24',
     brandFg: '#ffffff',
+    logoUrl: '/brokers/fxpro.png',
+    traderRefUrl: 'https://direct.promo.investments/vi/partner/256f5243B',
+    ibRefUrl: 'https://direct.promo.investments/vi/register/sub-ib/256f5243B?platform=web',
+    partnerCode: '256f5243B',
+    ibBadge: 'Đối tác IB Đa Tầng Châu Âu',
+    ibHighlights: [
+      'Cổng đăng ký Sub-IB tự động kích hoạt cây đối tác đa cấp (Partner ID: 256f5243B)',
+      'Thương hiệu FCA (Anh) từ 2006 — Đối tác toàn cầu đội đua McLaren Formula 1',
+      'Khớp lệnh No Dealing Desk chuẩn mực trên MT4, MT5, cTrader & FxPro Edge',
+      'Thanh toán hoa hồng IB đều đặn, công cụ marketing & báo cáo đối tác chuyên sâu',
+    ],
     tpScore: 4.3,
     tpReviews: 1210,
     tpUrl: 'https://www.trustpilot.com/review/fxpro.com',
@@ -780,22 +808,36 @@ export const BROKERS: Broker[] = [
 ];
 
 export const MARQUEE_BROKERS = [
-  { name: 'Exness', slug: 'danh-gia-san-exness', code: 'EX', bg: '#ffcf01', fg: '#0f1115' },
-  { name: 'IC Markets', slug: 'danh-gia-san-icmarkets', code: 'IC', bg: '#0b0e14', fg: '#32e875' },
-  { name: 'XM', slug: 'danh-gia-san-xm', code: 'XM', bg: '#d91c24', fg: '#ffffff' },
-  { name: 'Tickmill', slug: 'danh-gia-san-tickmill', code: 'TM', bg: '#172026', fg: '#00b49d' },
-  { name: 'FBS', slug: 'danh-gia-san-fbs', code: 'FBS', bg: '#0b3d20', fg: '#4ade80' },
-  { name: 'Global Prime', slug: 'danh-gia-san-global-prime', code: 'GP', bg: '#12131f', fg: '#7cc8ff' },
-  { name: 'Pepperstone', slug: 'danh-gia-san-pepperstone', code: 'PS', bg: '#161b26', fg: '#ff4b3a' },
-  { name: 'FP Markets', slug: 'danh-gia-san-fp-markets', code: 'FP', bg: '#0a1936', fg: '#00c8ff' },
-  { name: 'NordFX', slug: 'danh-gia-san-nordfx', code: 'NFX', bg: '#0c2754', fg: '#ffffff' },
-  { name: 'IG', slug: 'danh-gia-san-ig', code: 'IG', bg: '#e62e25', fg: '#ffffff' },
-  { name: 'Interactive Brokers', slug: 'danh-gia-san-interactive-brokers', code: 'IB', bg: '#220b10', fg: '#ff3b4e' },
-  { name: 'OANDA', slug: 'danh-gia-san-oanda', code: 'OA', bg: '#0b192e', fg: '#32d74b' },
-  { name: 'Dukascopy', slug: 'danh-gia-san-dukascopy', code: 'DK', bg: '#8b1a1a', fg: '#ffffff' },
-  { name: 'Darwinex', slug: 'danh-gia-san-darwinex', code: 'DW', bg: '#0f172a', fg: '#38bdf8' },
-  { name: 'Vantage', slug: 'danh-gia-san-vantage-fx', code: 'VT', bg: '#1c1833', fg: '#ff7849' },
-  { name: 'FxPro', slug: 'danh-gia-san-fxpro', code: 'FXP', bg: '#b81d24', fg: '#ffffff' },
-  { name: 'AvaTrade', slug: 'danh-gia-san-avatrade', code: 'AVA', bg: '#0c3b75', fg: '#7cc8ff' },
-  { name: 'eToro', slug: 'danh-gia-san-etoro', code: 'eT', bg: '#132a17', fg: '#5ad08f' },
+  { name: 'IC Markets', slug: 'danh-gia-san-icmarkets', code: 'IC', bg: '#0b0e14', fg: '#32e875', logoUrl: '/brokers/icmarkets.png' },
+  { name: 'FxPro', slug: 'danh-gia-san-fxpro', code: 'FXP', bg: '#b81d24', fg: '#ffffff', logoUrl: '/brokers/fxpro.png' },
+  { name: 'Exness', slug: 'danh-gia-san-exness', code: 'EX', bg: '#ffcf01', fg: '#0f1115', logoUrl: '/brokers/exness.jpg' },
+  { name: 'XM', slug: 'danh-gia-san-xm', code: 'XM', bg: '#d91c24', fg: '#ffffff', logoUrl: '/brokers/xm.png' },
+  { name: 'Tickmill', slug: 'danh-gia-san-tickmill', code: 'TM', bg: '#172026', fg: '#00b49d', logoUrl: '/brokers/tickmill.jpeg' },
+  { name: 'Pepperstone', slug: 'danh-gia-san-pepperstone', code: 'PS', bg: '#161b26', fg: '#ff4b3a', logoUrl: '/brokers/pepperstone.png' },
+  { name: 'Global Prime', slug: 'danh-gia-san-global-prime', code: 'GP', bg: '#12131f', fg: '#7cc8ff', logoUrl: '/brokers/global-prime.png' },
+  { name: 'FP Markets', slug: 'danh-gia-san-fp-markets', code: 'FP', bg: '#0a1936', fg: '#00c8ff', logoUrl: '/brokers/fp-markets.png' },
+  { name: 'FBS', slug: 'danh-gia-san-fbs', code: 'FBS', bg: '#0b3d20', fg: '#4ade80', logoUrl: '/brokers/fbs.png' },
+  { name: 'Vantage', slug: 'danh-gia-san-vantage-fx', code: 'VT', bg: '#1c1833', fg: '#ff7849', logoUrl: '/brokers/vantage.png' },
+  { name: 'IG', slug: 'danh-gia-san-ig', code: 'IG', bg: '#e62e25', fg: '#ffffff', logoUrl: '/brokers/ig.png' },
+  { name: 'Interactive Brokers', slug: 'danh-gia-san-interactive-brokers', code: 'IB', bg: '#220b10', fg: '#ff3b4e', logoUrl: '/brokers/interactive-brokers.png' },
+  { name: 'OANDA', slug: 'danh-gia-san-oanda', code: 'OA', bg: '#0b192e', fg: '#32d74b', logoUrl: '/brokers/oanda.png' },
+  { name: 'Dukascopy', slug: 'danh-gia-san-dukascopy', code: 'DK', bg: '#8b1a1a', fg: '#ffffff', logoUrl: '/brokers/dukascopy.png' },
+  { name: 'Darwinex', slug: 'danh-gia-san-darwinex', code: 'DW', bg: '#0f172a', fg: '#38bdf8', logoUrl: '/brokers/darwinex.png' },
+  { name: 'NordFX', slug: 'danh-gia-san-nordfx', code: 'NFX', bg: '#0c2754', fg: '#ffffff', logoUrl: '/brokers/nordfx.png' },
+  { name: 'AvaTrade', slug: 'danh-gia-san-avatrade', code: 'AVA', bg: '#0c3b75', fg: '#7cc8ff', logoUrl: '/brokers/avatrade.png' },
+  { name: 'eToro', slug: 'danh-gia-san-etoro', code: 'eT', bg: '#132a17', fg: '#5ad08f', logoUrl: '/brokers/etoro.jpg' },
+  { name: 'Saxo Bank', slug: 'san', code: 'SAXO', bg: '#0a192f', fg: '#ffffff', logoUrl: '/brokers/saxo-bank.png' },
+  { name: 'CMC Markets', slug: 'san', code: 'CMC', bg: '#0d1f33', fg: '#38bdf8', logoUrl: '/brokers/cmc-markets.png' },
+  { name: 'Swissquote', slug: 'san', code: 'SQ', bg: '#2b1212', fg: '#ff6b6b', logoUrl: '/brokers/swissquote.jpg' },
+  { name: 'ThinkMarkets', slug: 'san', code: 'THK', bg: '#112218', fg: '#4ade80', logoUrl: '/brokers/thinkmarkets.png' },
+  { name: 'Axi', slug: 'san', code: 'AXI', bg: '#261212', fg: '#ff5252', logoUrl: '/brokers/axi.png' },
+  { name: 'GO Markets', slug: 'san', code: 'GO', bg: '#0e1d36', fg: '#60a5fa', logoUrl: '/brokers/go-markets.jpg' },
+  { name: 'Admiral Markets', slug: 'san', code: 'ADM', bg: '#0d1a3a', fg: '#60a5fa', logoUrl: '/brokers/admiral-markets.png' },
+  { name: 'HFM', slug: 'san', code: 'HFM', bg: '#240c0c', fg: '#ef4444', logoUrl: '/brokers/hfm.jpg' },
+  { name: 'FXTM', slug: 'san', code: 'FXTM', bg: '#111827', fg: '#f59e0b', logoUrl: '/brokers/fxtm.png' },
+  { name: 'RoboForex', slug: 'san', code: 'RFX', bg: '#0c1c36', fg: '#38bdf8', logoUrl: '/brokers/roboforex.png' },
+  { name: 'Plus500', slug: 'san', code: 'P500', bg: '#0c2442', fg: '#60a5fa', logoUrl: '/brokers/plus500.png' },
+  { name: 'VT Markets', slug: 'san', code: 'VTM', bg: '#111827', fg: '#38bdf8', logoUrl: '/brokers/vt-markets.png' },
+  { name: 'ATFX', slug: 'san', code: 'ATFX', bg: '#1f120c', fg: '#fb923c', logoUrl: '/brokers/atfx.png' },
+  { name: 'LiteFinance', slug: 'san', code: 'LF', bg: '#0f172a', fg: '#38bdf8', logoUrl: '/brokers/litefinance.png' },
 ];

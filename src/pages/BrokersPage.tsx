@@ -2,14 +2,17 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BROKERS, type Broker } from '../data/brokers';
 import { BrokerBadge } from '../components/Visuals';
+import { useI18n } from '../i18n/I18nContext';
 
 export const BrokersPage: React.FC = () => {
+  const { t, lp } = useI18n();
   const [sortBy, setSortBy] = useState<'all' | 'tp' | 'fpa'>('all');
   const [query, setQuery] = useState('');
   const [scoreInfoOpen, setScoreInfoOpen] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const xmBroker = BROKERS.find((b) => b.id === 'xm')!;
+  const icPartner = BROKERS.find((b) => b.id === 'icmarkets')!;
+  const fxproPartner = BROKERS.find((b) => b.id === 'fxpro')!;
 
   const normalize = (str: string) =>
     str
@@ -62,9 +65,9 @@ export const BrokersPage: React.FC = () => {
             data-hero=""
           >
             <b className="rounded-full bg-brand/15 px-2.5 py-0.5 text-[0.75rem] font-semibold text-accent">
-              49 sàn
+              {t.brokersPage.heroBadge}
             </b>
-            Cập nhật 13/10/2026
+            {t.brokersPage.heroUpdated}
           </span>
 
           <h1
@@ -72,8 +75,8 @@ export const BrokersPage: React.FC = () => {
             data-hero=""
             style={{ '--d': '80ms' } as React.CSSProperties}
           >
-            Xếp hạng sàn theo <br />
-            <span className="text-aurora accent-line">đánh giá của trader thật.</span>
+            {t.brokersPage.heroTitle1} <br />
+            <span className="text-aurora accent-line">{t.brokersPage.heroTitle2}</span>
           </h1>
 
           <p
@@ -81,84 +84,93 @@ export const BrokersPage: React.FC = () => {
             data-hero=""
             style={{ '--d': '160ms' } as React.CSSProperties}
           >
-            TAKEPROFIT không tự chấm điểm. Điểm lấy từ Trustpilot và Forex Peace Army, tổng hợp 290.705 đánh giá công khai, bấm vào là kiểm chứng được.
+            {t.brokersPage.heroDesc}
           </p>
         </div>
       </section>
 
-      {/* Sponsored Feature Card: XM */}
-      <section className="mx-auto mb-14 max-w-[1240px] px-5 sm:px-8" aria-label="Tài trợ" data-reveal="">
+      {/* Official Partner Showcase: IC Markets & FxPro (Trader + Sub-IB) */}
+      <section className="mx-auto mb-14 max-w-[1240px] px-5 sm:px-8" aria-label="Official Partners" data-reveal="">
         <aside className="sp-card relative overflow-hidden p-5 sm:p-7">
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(42% 105% at 100% 0%, rgba(235,36,39,0.16), transparent 70%), radial-gradient(38% 95% at 0% 100%, rgba(47,134,240,0.09), transparent 70%)',
+                'radial-gradient(45% 110% at 0% 0%, rgba(0,230,118,0.13), transparent 70%), radial-gradient(45% 105% at 100% 100%, rgba(235,36,39,0.14), transparent 70%)',
             }}
           />
-          <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:gap-10">
-            <div>
-              <div className="flex items-start gap-4">
-                <BrokerBadge
-                  name={xmBroker.name}
-                  shortCode={xmBroker.shortCode}
-                  bg={xmBroker.brandBg}
-                  fg={xmBroker.brandFg}
-                  size={64}
-                  radius={16}
-                  className="shadow-[0_10px_28px_-6px_rgba(217,28,36,0.55)]"
-                />
-                <div className="min-w-0">
-                  <p className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex shrink-0 items-center rounded-full border border-tint/20 bg-tint/[0.08] px-2.5 py-0.5 text-[0.75rem] font-semibold text-strong">
-                      Sponsored
-                    </span>
-                    <span className="font-display font-semibold text-strong">XM</span>
-                  </p>
-                  <p className="mt-1.5 font-display text-[1.2rem] font-semibold leading-snug text-strong sm:text-[1.4rem]">
-                    Giao dịch đa tài sản cùng XM
-                  </p>
-                  <p className="mt-1 text-[0.92rem] leading-relaxed text-muted">
-                    Forex, vàng, chỉ số, cổ phiếu và hàng hóa trên MT4, MT5 và XM App.
-                  </p>
-                </div>
+          <div className="relative space-y-5">
+            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <div>
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#00e676]">
+                  <span className="h-2 w-2 rounded-full bg-[#00e676] shadow-[0_0_8px_#00e676]" />
+                  {t.brokersPage.partnerSpotlightBadge}
+                </span>
+                <h2 className="mt-1 font-display text-xl font-bold text-strong sm:text-2xl">
+                  {t.brokersPage.partnerSpotlightTitle}
+                </h2>
               </div>
-
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {['Hơn 1.400 tài sản', 'MT4, MT5, XM App', 'Nạp từ 5 USD', 'Hoạt động từ 2009'].map(
-                  (fact) => (
-                    <li
-                      key={fact}
-                      className="rounded-full border border-tint/10 bg-tint/[0.04] px-3 py-1 text-[0.8rem] text-muted"
-                    >
-                      <strong className="font-semibold text-strong">{fact}</strong>
-                    </li>
-                  )
-                )}
-              </ul>
+              <Link to={lp('/doi-tac-ib')} className="text-sm font-semibold text-accent hover:underline">
+                {t.home.viewIbHubBtn} →
+              </Link>
             </div>
 
-            <div className="border-t border-tint/10 pt-5 lg:border-l lg:border-t-0 lg:pl-9 lg:pt-0">
-              <p className="inline-flex items-center gap-2 font-display text-[0.85rem] font-semibold text-strong">
-                <span className="h-2 w-2 rounded-full bg-[#eb2427] shadow-[0_0_10px_rgba(235,36,39,0.8)]" />
-                XM Siêu thưởng cuối năm
-              </p>
-              <p className="mt-2 flex items-baseline gap-2.5">
-                <span className="font-display text-[1.15rem] font-semibold text-strong">Nhận ngay</span>
-                <span className="text-grad font-display text-[2.6rem] font-bold leading-none">100%</span>
-              </p>
-              <p className="mt-1 text-[0.94rem] text-soft">
-                Thưởng Nạp Tiền lần đầu lên đến <b className="font-semibold text-strong">500$</b>
-              </p>
-              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                <Link to="/danh-gia-san-xm" className="btn btn-primary !py-2.5 !text-sm">
-                  Xem đánh giá &amp; ưu đãi
-                  <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M5 11 11 5M6 5h5v5" />
-                  </svg>
-                </Link>
-                <span className="text-[0.75rem] text-muted">Áp dụng điều khoản &amp; điều kiện.</span>
-              </div>
+            <div className="grid gap-4 lg:grid-cols-2">
+              {[icPartner, fxproPartner].map((p) => (
+                <div
+                  key={p.id}
+                  className="flex flex-col justify-between gap-4 rounded-2xl border border-tint/12 bg-bg/60 p-4 backdrop-blur sm:p-5"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <BrokerBadge
+                      name={p.name}
+                      shortCode={p.shortCode}
+                      bg={p.brandBg}
+                      fg={p.brandFg}
+                      logoUrl={p.logoUrl}
+                      size={56}
+                      radius={14}
+                    />
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          to={lp(`/${p.slug}`)}
+                          className="font-display text-lg font-bold text-strong hover:text-accent"
+                        >
+                          {p.name}
+                        </Link>
+                        <span className="rounded-full border border-[#00e676]/35 bg-[#00e676]/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[#00e676]">
+                          ID: {p.partnerCode}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 truncate text-xs text-muted">
+                        ★ {p.tpScore?.toFixed(1)} Trustpilot · Spread {p.spreadFrom} · {p.platforms.join(', ')}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <a
+                      href={p.traderRefUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary flex items-center justify-center gap-1.5 !py-2.5 !text-xs"
+                    >
+                      <span>🔹 {t.home.openTraderBtn}</span>
+                      <span>↗</span>
+                    </a>
+                    <a
+                      href={p.ibRefUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#00e676]/45 bg-[#00e676]/15 px-4 py-2.5 font-display text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
+                    >
+                      <span>🤝 {t.home.registerIbBtn}</span>
+                      <span>↗</span>
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </aside>
@@ -349,12 +361,34 @@ export const BrokersPage: React.FC = () => {
                       />
 
                       <div className="min-w-0">
-                        <Link
-                          to={`/${b.slug}`}
-                          className="block truncate font-display text-[1.05rem] font-semibold text-strong transition-colors hover:text-accent"
-                        >
-                          {b.name}
-                        </Link>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Link
+                            to={lp(`/${b.slug}`)}
+                            className="truncate font-display text-[1.05rem] font-semibold text-strong transition-colors hover:text-accent"
+                          >
+                            {b.name}
+                          </Link>
+                          {b.traderRefUrl && (
+                            <a
+                              href={b.traderRefUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="rounded-full bg-brand/20 px-2.5 py-0.5 font-display text-[11px] font-bold text-accent transition hover:bg-brand/30"
+                            >
+                              Trader ↗
+                            </a>
+                          )}
+                          {b.ibRefUrl && (
+                            <a
+                              href={b.ibRefUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="rounded-full border border-[#00e676]/35 bg-[#00e676]/15 px-2.5 py-0.5 font-display text-[11px] font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
+                            >
+                              Sub-IB ↗
+                            </a>
+                          )}
+                        </div>
                         <p className="mt-0.5 truncate text-xs text-muted">
                           {b.licenses.slice(0, 2).join(' · ')} · Nạp từ {b.minDeposit}
                         </p>

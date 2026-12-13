@@ -1,7 +1,7 @@
 {
-  "name": "TAKEPROFIT — Kiến thức Forex, Xếp hạng Sàn & Macro Terminal",
+  "name": "TAKEPROFIT — Kiến thức Forex, Xếp hạng Sàn, Đối tác IB & Macro Terminal",
   "short_name": "TAKEPROFIT",
-  "description": "Nền tảng kiến thức Forex, chứng khoán, xếp hạng 56 sàn minh bạch và Multi-Asset Macro & Rate Spread Terminal tại takeprofit.cloud.",
+  "description": "Nền tảng kiến thức Forex, xếp hạng 56 sàn minh bạch, chương trình Đối tác IB/Sub-IB IC Markets & FxPro và Multi-Asset Macro Terminal tại takeprofit.cloud.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,9 +10,9 @@
   "lang": "vi-VN",
   "icons": [
     {
-      "src": "/og-cover.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/brand-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]

@@ -9,6 +9,14 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+/brokers/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
+/brand-logo.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
 /og-cover.svg
   ! Cache-Control
   Cache-Control: public, max-age=86400

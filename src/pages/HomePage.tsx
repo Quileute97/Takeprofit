@@ -4,8 +4,12 @@ import { ARTICLES } from '../data/articles';
 import { BOOKS } from '../data/books';
 import { BROKERS, MARQUEE_BROKERS } from '../data/brokers';
 import { ArticleVisual, BookCoverArt, BrokerBadge } from '../components/Visuals';
+import { useI18n } from '../i18n/I18nContext';
 
 export const HomePage: React.FC = () => {
+  const { t, lp } = useI18n();
+  const icPartner = BROKERS.find((b) => b.id === 'icmarkets')!;
+  const fxproPartner = BROKERS.find((b) => b.id === 'fxpro')!;
   const heroArticle = ARTICLES.find((a) => a.slug === 'backtest-la-gi')!;
   const sponsorArticle = ARTICLES.find((a) => a.slug === 'xm-nen-tang-giao-dich-da-tai-san')!;
   const smcArticle = ARTICLES.find((a) => a.slug === 'bos-choch-la-gi')!;
@@ -91,21 +95,21 @@ export const HomePage: React.FC = () => {
           </Link>
 
           <h1
-            className="text-grad tight mx-auto mt-8 max-w-[980px] text-[min(2.35rem,7.9vw)] font-bold leading-[1.04] sm:text-[min(4.5rem,8.4vw)] lg:text-[5.2rem]"
+            className="text-grad tight mx-auto mt-8 max-w-[980px] text-[min(2.35rem,7.9vw)] font-bold leading-[1.06] sm:text-[min(4.3rem,8vw)] lg:text-[4.9rem]"
             data-hero=""
             style={{ '--d': '80ms' } as React.CSSProperties}
           >
-            Học forex có hệ thống,
+            {t.home.heroTitle1}
             <br />
-            <span className="text-aurora accent-line">chọn sàn bằng dữ liệu.</span>
+            <span className="text-aurora accent-line">{t.home.heroTitle2}</span>
           </h1>
 
           <p
-            className="mx-auto mt-7 max-w-[620px] text-[1.08rem] leading-relaxed text-muted sm:text-[1.2rem]"
+            className="mx-auto mt-7 max-w-[680px] text-[1.05rem] leading-relaxed text-muted sm:text-[1.16rem]"
             data-hero=""
             style={{ '--d': '160ms' } as React.CSSProperties}
           >
-            Nền tảng kiến thức forex &amp; đầu tư cho trader Việt. Bài học thực chiến, đánh giá sàn minh bạch, hoàn toàn miễn phí.
+            {t.home.heroDesc}
           </p>
 
           <div
@@ -113,17 +117,20 @@ export const HomePage: React.FC = () => {
             data-hero=""
             style={{ '--d': '240ms' } as React.CSSProperties}
           >
-            <Link to="/khoa-hoc/forex-101" className="btn btn-primary">
-              Bắt đầu học
+            <Link to={lp('/khoa-hoc/forex-101')} className="btn btn-primary">
+              {t.home.ctaStartCourse}
               <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7">
                 <path d="M3 8h10m-4-4 4 4-4 4" />
               </svg>
             </Link>
-            <Link to="/san" className="btn btn-ghost">
-              Xếp hạng sàn
+            <Link to={lp('/doi-tac-ib')} className="btn btn-ghost !border-[#00e676]/40 !text-[#00e676]">
+              <span className="h-2 w-2 rounded-full bg-[#00e676] shadow-[0_0_8px_#00e676]" />
+              {t.home.ctaIbPartner}
             </Link>
-            <Link to="/macro-terminal" className="btn btn-ghost !border-accent/35 !text-accent">
-              <span className="h-2 w-2 rounded-full bg-[#00e676]" />
+            <Link to={lp('/san')} className="btn btn-ghost">
+              {t.home.ctaBrokerRank}
+            </Link>
+            <Link to={lp('/macro-terminal')} className="btn btn-ghost !border-accent/35 !text-accent">
               Macro Terminal (2020–2026)
             </Link>
           </div>
@@ -164,7 +171,7 @@ export const HomePage: React.FC = () => {
               data-reveal=""
               style={{ '--d': '80ms' } as React.CSSProperties}
             >
-              <p className="text-sm text-muted">Bài viết trên TAKEPROFIT</p>
+              <p className="text-sm text-muted">{t.home.articlesStatLabel}</p>
               <p className="text-num font-display mt-2 text-6xl font-bold">704</p>
               <svg
                 className="absolute bottom-0 right-0 h-20 w-[75%]"
@@ -266,32 +273,114 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. BROKER MARQUEE */}
+      {/* 2. BROKER MARQUEE WITH OFFICIAL BROKER LOGOS */}
       <section
         className="mx-auto mt-20 max-w-[1240px] px-5 sm:mt-24 sm:px-8"
-        aria-label="Các sàn được TAKEPROFIT đánh giá"
+        aria-label="Official Forex Broker Logos"
       >
         <p className="text-center text-sm text-muted" data-reveal="">
-          56 sàn forex đã có bài đánh giá trên TAKEPROFIT
+          {t.home.marqueeCaption}
         </p>
-        <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_15%,#000_85%,transparent)]">
+        <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
           <div className="marquee flex w-max gap-3">
             {[...MARQUEE_BROKERS, ...MARQUEE_BROKERS].map((item, idx) => (
               <Link
-                key={`${item.slug}-${idx}`}
-                to={`/${item.slug}`}
-                className="flex shrink-0 items-center gap-3 rounded-2xl border border-tint/[0.07] bg-tint/[0.025] py-2 pl-2 pr-5 transition-colors hover:border-tint/20 hover:bg-tint/[0.05]"
+                key={`${item.name}-${idx}`}
+                to={lp(`/${item.slug}`)}
+                className="flex shrink-0 items-center gap-3 rounded-2xl border border-tint/[0.08] bg-tint/[0.025] py-2 pl-2 pr-5 transition-colors hover:border-tint/20 hover:bg-tint/[0.05]"
               >
                 <BrokerBadge
                   name={item.name}
                   shortCode={item.code}
                   bg={item.bg}
                   fg={item.fg}
+                  logoUrl={item.logoUrl}
                   size={36}
                   radius={9}
                 />
                 <span className="font-display text-sm font-semibold text-soft">{item.name}</span>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2B. OFFICIAL TRADER & SUB-IB PARTNER SPOTLIGHT (IC MARKETS & FXPRO) */}
+      <section className="mx-auto mt-16 max-w-[1240px] px-5 sm:mt-20 sm:px-8">
+        <div className="glass relative overflow-hidden p-6 sm:p-9" style={{ borderRadius: 28 }}>
+          <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 lg:flex-row lg:items-end">
+            <div>
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-[#00e676] uppercase">
+                <span className="h-2 w-2 rounded-full bg-[#00e676] shadow-[0_0_8px_#00e676]" />
+                {t.home.partnerSectionTag}
+              </span>
+              <h2 className="text-grad tight mt-2 text-2xl font-bold sm:text-3xl">
+                {t.home.partnerSectionTitle}
+              </h2>
+              <p className="mt-1.5 max-w-2xl text-sm text-muted">{t.home.partnerSectionDesc}</p>
+            </div>
+            <Link to={lp('/doi-tac-ib')} className="btn btn-ghost shrink-0 self-start !py-2.5 !text-sm lg:self-auto">
+              {t.home.viewIbHubBtn} →
+            </Link>
+          </div>
+
+          <div className="mt-6 grid gap-5 lg:grid-cols-2">
+            {[icPartner, fxproPartner].map((partner) => (
+              <div
+                key={partner.id}
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-tint/10 bg-tint/[0.025] p-5"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <BrokerBadge
+                      name={partner.name}
+                      shortCode={partner.shortCode}
+                      bg={partner.brandBg}
+                      fg={partner.brandFg}
+                      logoUrl={partner.logoUrl}
+                      size={54}
+                      radius={13}
+                    />
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          to={lp(`/${partner.slug}`)}
+                          className="font-display text-xl font-bold text-strong hover:text-accent"
+                        >
+                          {partner.name}
+                        </Link>
+                        <span className="rounded-full border border-[#00e676]/30 bg-[#00e676]/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[#00e676]">
+                          ID: {partner.partnerCode}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-muted">
+                        ★ {partner.tpScore?.toFixed(1)} Trustpilot · Spread {partner.spreadFrom} · {partner.licenses.slice(0, 2).join(', ')}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  <a
+                    href={partner.traderRefUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary flex items-center justify-center gap-1.5 !py-2.5 !text-xs"
+                  >
+                    <span>🔹 {t.home.openTraderBtn}</span>
+                    <span>↗</span>
+                  </a>
+                  <a
+                    href={partner.ibRefUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#00e676]/45 bg-[#00e676]/15 px-4 py-2.5 font-display text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
+                  >
+                    <span>🤝 {t.home.registerIbBtn}</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+              </div>
             ))}
           </div>
         </div>
@@ -555,17 +644,17 @@ export const HomePage: React.FC = () => {
           <div data-reveal="">
             <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
               <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
-              Xếp hạng sàn
+              {t.home.rankingSectionTag}
             </p>
             <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
-              Chọn sàn bằng dữ liệu,{' '}
-              <span className="text-aurora">không bằng quảng cáo.</span>
+              {t.home.rankingSectionTitle1}{' '}
+              <span className="text-aurora">{t.home.rankingSectionTitle2}</span>
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-muted">
-              TAKEPROFIT KHÔNG tự chấm điểm. Thứ hạng tổng hợp từ đánh giá công khai của trader trên Trustpilot và Forex Peace Army, bấm vào là kiểm chứng được tận nguồn.
+              {t.home.rankingSectionDesc}
             </p>
-            <Link to="/san" className="btn btn-primary mt-8">
-              Xem bảng xếp hạng đầy đủ
+            <Link to={lp('/san')} className="btn btn-primary mt-8">
+              {t.nav.viewFullRanking}
             </Link>
           </div>
 
