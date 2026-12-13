@@ -8,4 +8,20 @@ export default defineConfig({
     port: 5173,
     host: true,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('chart.js')) return 'vendor-chart';
+            if (id.includes('lucide-react')) return 'vendor-icons';
+            return 'vendor-react';
+          }
+          if (id.includes('MacroTerminalPage') || id.includes('macroTerminalData')) {
+            return 'macro-terminal';
+          }
+        },
+      },
+    },
+  },
 });
