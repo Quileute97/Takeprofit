@@ -1,6 +1,13 @@
 export type AssetId = 'gbpusd' | 'eurusd' | 'xauusd';
-export type TimeframeId = 'M1' | 'Q1' | 'D1';
-export type CycleFilterId = 'all' | 'tightening' | 'recent2y' | 'last20';
+export type TimeframeId = 'H4' | 'D1' | 'W1' | 'M1' | 'Q1';
+export type CycleFilterId =
+  | 'all'
+  | 'covid_qe'
+  | 'tightening'
+  | 'pivot2024'
+  | 'recent2y'
+  | 'last60'
+  | 'last30';
 
 export interface AssetDriverState {
   d1: number;
@@ -16,7 +23,10 @@ export interface MacroBarPoint {
   date: string;
   label: string;
   year: number;
-  spot: number;
+  open: number;
+  high: number;
+  low: number;
+  spot: number; // Close price
   d1: number;
   d2: number;
   d3: number;
@@ -24,7 +34,153 @@ export interface MacroBarPoint {
   primary: number;
   secondary: number;
   isCurrent?: boolean;
+  isLiveOhlc?: boolean;
+  eventTag?: string;
+  eventDetail?: string;
+  eventTone?: 'cyan' | 'amber' | 'rose' | 'emerald' | 'purple';
 }
+
+export interface EnrichedMacroBarPoint extends MacroBarPoint {
+  fairValue: number;
+  fvUpper: number;
+  fvLower: number;
+  deviation: number; // pips for FX, USD for XAU
+  zScore: number;
+  ema20: number;
+  sma50: number;
+  barRange: number; // pips for FX, USD for XAU
+  changePct: number;
+  spreadSma20: number;
+  spreadUpper: number;
+  spreadLower: number;
+  spreadDelta: number;
+  rollingCorr: number;
+}
+
+export interface MacroRegimeZone {
+  id: string;
+  startYearMonth: string; // YYYY-MM
+  endYearMonth: string;   // YYYY-MM
+  shortLabel: string;
+  fullTitle: string;
+  fillColor: string;
+  borderColor: string;
+}
+
+export interface HistoricalEventDef {
+  yearMonth: string; // YYYY-MM
+  exactDate: string; // YYYY-MM-DD
+  tag: string;
+  detail: string;
+  tone: 'cyan' | 'amber' | 'rose' | 'emerald' | 'purple';
+  assets?: AssetId[];
+}
+
+export const MACRO_REGIME_ZONES: MacroRegimeZone[] = [
+  {
+    id: 'zirp',
+    startYearMonth: '2020-03',
+    endYearMonth: '2021-12',
+    shortLabel: 'COVID ZIRP & QE',
+    fullTitle: '2020–2021: Lãi suất 0% & Nới lỏng định lượng (QE Vô hạn)',
+    fillColor: 'rgba(0, 229, 255, 0.045)',
+    borderColor: 'rgba(0, 229, 255, 0.25)',
+  },
+  {
+    id: 'tightening',
+    startYearMonth: '2022-03',
+    endYearMonth: '2023-10',
+    shortLabel: 'THẮT CHẶT +525bps',
+    fullTitle: '2022–2023: Chu kỳ Thắt chặt Lịch sử của Fed, BoE & ECB',
+    fillColor: 'rgba(255, 82, 82, 0.05)',
+    borderColor: 'rgba(255, 82, 82, 0.25)',
+  },
+  {
+    id: 'pivot',
+    startYearMonth: '2024-07',
+    endYearMonth: '2025-06',
+    shortLabel: 'FED PIVOT & VÀNG BỨT PHÁ',
+    fullTitle: '2024–2025: Đảo chiều Cắt giảm Lãi suất & Dòng vốn Trú ẩn Vàng',
+    fillColor: 'rgba(0, 230, 118, 0.045)',
+    borderColor: 'rgba(0, 230, 118, 0.25)',
+  },
+  {
+    id: 'regime2026',
+    startYearMonth: '2026-01',
+    endYearMonth: '2026-12',
+    shortLabel: 'ĐỊNH CHẾ LỢI SUẤT MỚI 2026',
+    fullTitle: '2026: Đỉnh Vàng Lịch sử & Tái định giá Lợi suất Thực (Fed Warsh)',
+    fillColor: 'rgba(179, 136, 255, 0.05)',
+    borderColor: 'rgba(179, 136, 255, 0.28)',
+  },
+];
+
+export const HISTORICAL_EVENTS: HistoricalEventDef[] = [
+  {
+    yearMonth: '2020-03',
+    exactDate: '2020-03-15',
+    tag: 'COVID ZIRP 0%',
+    detail: 'Fed cắt khẩn cấp lãi suất về 0–0.25% & kích hoạt QE vô hạn',
+    tone: 'cyan',
+  },
+  {
+    yearMonth: '2020-08',
+    exactDate: '2020-08-07',
+    tag: 'TIPS -1.08%',
+    detail: 'Lợi suất thực US10Y âm sâu kỷ lục (-1.08%), Vàng lập đỉnh $2,075',
+    tone: 'emerald',
+    assets: ['xauusd', 'eurusd'],
+  },
+  {
+    yearMonth: '2022-03',
+    exactDate: '2022-03-16',
+    tag: 'Fed Liftoff',
+    detail: 'Fed bắt đầu chu kỳ tăng lãi suất mạnh nhất 4 thập kỷ (+525 bps)',
+    tone: 'amber',
+  },
+  {
+    yearMonth: '2022-09',
+    exactDate: '2022-09-26',
+    tag: 'UK Gilt Shock / DXY 114',
+    detail: 'Khủng hoảng Mini-Budget Anh đẩy UK2Y vọt 4.25%; EUR/USD xuyên thủng Parity (0.97)',
+    tone: 'rose',
+  },
+  {
+    yearMonth: '2023-10',
+    exactDate: '2023-10-19',
+    tag: 'Đỉnh US10Y 5.0%',
+    detail: 'Lợi suất trái phiếu Mỹ chạm đỉnh 16 năm (US2Y 5.09%, US10Y ~5.0%)',
+    tone: 'rose',
+  },
+  {
+    yearMonth: '2024-09',
+    exactDate: '2024-09-18',
+    tag: 'Fed Pivot -50bps',
+    detail: 'Fed đảo chiều cắt giảm 50 bps mở màn chu kỳ hạ lãi suất',
+    tone: 'emerald',
+  },
+  {
+    yearMonth: '2025-04',
+    exactDate: '2025-04-09',
+    tag: 'Tariff Shock',
+    detail: 'Cú sốc thuế quan toàn cầu kích hoạt làn sóng mua Vàng vượt $3,300 & bán USD',
+    tone: 'amber',
+  },
+  {
+    yearMonth: '2026-01',
+    exactDate: '2026-01-30',
+    tag: 'Đỉnh Vàng $5,520',
+    detail: 'Đỉnh chu kỳ Vàng trước khi lợi suất thực tăng trở lại dưới kỳ vọng Fed mới',
+    tone: 'purple',
+  },
+  {
+    yearMonth: '2026-12',
+    exactDate: '2026-12-11',
+    tag: 'FOMC T12/2026',
+    detail: 'Chốt mặt bằng lợi suất cuối năm 2026 & đồng bộ Realtime Twelve Data',
+    tone: 'cyan',
+  },
+];
 
 export interface SliderSpec {
   label: string;
@@ -46,6 +202,18 @@ export interface ComputedMacroOutput {
   radarDriver: string;
 }
 
+export interface RawMonthlySeed {
+  date: string;
+  label: string;
+  year: number;
+  spot: number;
+  d1: number;
+  d2: number;
+  d3: number;
+  d4: number;
+  isCurrent?: boolean;
+}
+
 export interface AssetConfig {
   id: AssetId;
   name: string;
@@ -56,6 +224,7 @@ export interface AssetConfig {
   accentColor: string;
   decimals: number;
   threshold: number;
+  unitLabel: string;
   defaults: AssetDriverState;
   sliders: {
     d1: SliderSpec;
@@ -84,7 +253,7 @@ export interface AssetConfig {
     yRightInverted: boolean;
   };
   compute: (st: AssetDriverState) => ComputedMacroOutput;
-  historyM1: Omit<MacroBarPoint, 'primary' | 'secondary'>[];
+  historyM1: RawMonthlySeed[];
 }
 
 export const ASSET_CONFIGS: Record<AssetId, AssetConfig> = {
@@ -94,10 +263,11 @@ export const ASSET_CONFIGS: Record<AssetId, AssetConfig> = {
     subTag: 'BoE vs Fed',
     tdSymbol: 'GBP/USD',
     csvFilename: 'gbpusd_spread',
-    csvHeader: 'Date,UK2Y,US2Y,SONIA,SOFR',
+    csvHeader: 'Date,Open,High,Low,Close,UK2Y,US2Y,Spread2Y,SONIA,SOFR,FairValue,GapPips',
     accentColor: '#00e5ff',
     decimals: 4,
     threshold: 80,
+    unitLabel: 'pips',
     defaults: {
       d1: 4.73,
       d2: 4.76,
@@ -127,7 +297,7 @@ export const ASSET_CONFIGS: Record<AssetId, AssetConfig> = {
       kpi3Label: 'SONIA - SOFR Spread',
       kpi3Tag: 'FUTURES',
       corrTag: 'r = 0.85',
-      chart1Title: 'Biểu đồ 1: Tương quan Đa trục GBP/USD vs. Spread Lãi suất (2020–2026)',
+      chart1Title: 'Biểu đồ 1: Cấu trúc Giá OHLC, Fair Value Band & Spread Lãi suất GBP/USD',
       series0: 'GBP/USD',
       series1: 'Spread 2Y (UK2Y - US2Y %)',
       series2: 'Spread Kỳ vọng (SONIA - SOFR %)',
@@ -244,10 +414,11 @@ export const ASSET_CONFIGS: Record<AssetId, AssetConfig> = {
     subTag: 'ECB vs Fed',
     tdSymbol: 'EUR/USD',
     csvFilename: 'eurusd_spread',
-    csvHeader: 'Date,DE2Y,US2Y,EURIBOR,SOFR',
+    csvHeader: 'Date,Open,High,Low,Close,DE2Y,US2Y,Spread2Y,EURIBOR,SOFR,FairValue,GapPips',
     accentColor: '#b388ff',
     decimals: 5,
     threshold: 75,
+    unitLabel: 'pips',
     defaults: {
       d1: 3.02,
       d2: 4.76,
@@ -277,7 +448,7 @@ export const ASSET_CONFIGS: Record<AssetId, AssetConfig> = {
       kpi3Label: 'Euribor - SOFR Spread',
       kpi3Tag: 'FUTURES',
       corrTag: 'r = 0.88',
-      chart1Title: 'Biểu đồ 1: Tương quan Đa trục EUR/USD vs. Spread DE2Y – US2Y (2020–2026)',
+      chart1Title: 'Biểu đồ 1: Cấu trúc Giá OHLC, Fair Value Band & Spread DE2Y – US2Y',
       series0: 'EUR/USD',
       series1: 'Spread 2Y (DE2Y - US2Y %)',
       series2: 'Spread Kỳ vọng (Euribor - SOFR %)',
@@ -394,10 +565,11 @@ export const ASSET_CONFIGS: Record<AssetId, AssetConfig> = {
     subTag: 'TIPS & DXY',
     tdSymbol: 'XAU/USD',
     csvFilename: 'xauusd_macro',
-    csvHeader: 'Date,US10Y_NOMINAL,BREAKEVEN_10Y,REAL_YIELD_TIPS,DXY',
+    csvHeader: 'Date,Open,High,Low,Close,US10Y_NOMINAL,BREAKEVEN_10Y,REAL_YIELD_TIPS,DXY,FairValue,GapUSD',
     accentColor: '#00e676',
     decimals: 2,
     threshold: 45,
+    unitLabel: 'USD',
     defaults: {
       d1: 4.90,
       d2: 2.12,
@@ -427,7 +599,7 @@ export const ASSET_CONFIGS: Record<AssetId, AssetConfig> = {
       kpi3Label: 'Chỉ số sức mạnh DXY',
       kpi3Tag: 'USD INDEX',
       corrTag: 'r = -0.79',
-      chart1Title: 'Biểu đồ 1: Tương quan Nghịch đảo XAU/USD vs. Lợi suất Thực US 10Y (2020–2026)',
+      chart1Title: 'Biểu đồ 1: Cấu trúc Giá OHLC, Fair Value Band & Lợi suất Thực US 10Y TIPS',
       series0: 'XAU/USD ($)',
       series1: 'US 10Y Real Yield TIPS (% - Đảo trục)',
       series2: '10Y Breakeven Inflation (%)',
@@ -539,95 +711,470 @@ export const ASSET_CONFIGS: Record<AssetId, AssetConfig> = {
   },
 };
 
-export function buildInitialTimeframes(): Record<AssetId, Record<TimeframeId, MacroBarPoint[]>> {
-  const tradingDatesD1 = [
-    '2026-10-12', '2026-10-13', '2026-10-14', '2026-10-15', '2026-10-16',
-    '2026-10-19', '2026-10-20', '2026-10-21', '2026-10-22', '2026-10-23',
-    '2026-10-26', '2026-10-27', '2026-10-28', '2026-10-29', '2026-10-30',
-    '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06',
-    '2026-11-09', '2026-11-10', '2026-11-11', '2026-11-12', '2026-11-13',
-    '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20',
-    '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27',
-    '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04',
-    '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11',
-  ];
+function findEventForDate(assetId: AssetId, dateStr: string, tf: TimeframeId): HistoricalEventDef | undefined {
+  const ym = dateStr.slice(0, 7);
+  return HISTORICAL_EVENTS.find((ev) => {
+    if (ev.assets && !ev.assets.includes(assetId)) return false;
+    if (tf === 'M1' || tf === 'Q1') {
+      return ev.yearMonth === ym;
+    }
+    if (tf === 'W1') {
+      const d0 = new Date(`${dateStr.slice(0, 10)}T00:00:00Z`).getTime();
+      const dEv = new Date(`${ev.exactDate}T00:00:00Z`).getTime();
+      return Math.abs(d0 - dEv) <= 3.5 * 86400000;
+    }
+    return dateStr.slice(0, 10) === ev.exactDate;
+  });
+}
 
+function synthesizeOhlc(
+  openVal: number,
+  closeVal: number,
+  idx: number,
+  decimals: number,
+  volScale: number
+): { open: number; high: number; low: number; spot: number } {
+  const body = Math.abs(closeVal - openVal);
+  const upperWickRatio = 0.35 + Math.abs(Math.sin(idx * 1.73 + 0.4)) * 0.65;
+  const lowerWickRatio = 0.35 + Math.abs(Math.cos(idx * 1.37 + 0.9)) * 0.65;
+  const minWick = volScale * (0.45 + Math.abs(Math.sin(idx * 2.11)) * 0.55);
+  const high = Math.max(openVal, closeVal) + Math.max(body * upperWickRatio, minWick);
+  const low = Math.min(openVal, closeVal) - Math.max(body * lowerWickRatio, minWick);
+  return {
+    open: Number(openVal.toFixed(decimals)),
+    high: Number(high.toFixed(decimals)),
+    low: Number(Math.max(0.0001, low).toFixed(decimals)),
+    spot: Number(closeVal.toFixed(decimals)),
+  };
+}
+
+function generateWeekdays(startIso: string, endIso: string): string[] {
+  const dates: string[] = [];
+  const cur = new Date(`${startIso}T00:00:00Z`);
+  const end = new Date(`${endIso}T00:00:00Z`);
+  while (cur <= end) {
+    const day = cur.getUTCDay();
+    if (day !== 0 && day !== 6) {
+      dates.push(cur.toISOString().slice(0, 10));
+    }
+    cur.setUTCDate(cur.getUTCDate() + 1);
+  }
+  return dates;
+}
+
+function generateFridays(startIso: string, endIso: string): string[] {
+  const dates: string[] = [];
+  const cur = new Date(`${startIso}T00:00:00Z`);
+  const end = new Date(`${endIso}T00:00:00Z`);
+  while (cur.getUTCDay() !== 5) {
+    cur.setUTCDate(cur.getUTCDate() + 1);
+  }
+  while (cur <= end) {
+    dates.push(cur.toISOString().slice(0, 10));
+    cur.setUTCDate(cur.getUTCDate() + 7);
+  }
+  return dates;
+}
+
+export function buildInitialTimeframes(): Record<AssetId, Record<TimeframeId, MacroBarPoint[]>> {
   const out = {} as Record<AssetId, Record<TimeframeId, MacroBarPoint[]>>;
+  const weeklyFridays = generateFridays('2020-01-03', '2026-12-11');
+  const daily2026 = generateWeekdays('2025-12-15', '2026-12-11'); // ~260 trading days (1 full year)
 
   (['gbpusd', 'eurusd', 'xauusd'] as AssetId[]).forEach((key) => {
     const cfg = ASSET_CONFIGS[key];
+    const isXau = key === 'xauusd';
 
-    const m1: MacroBarPoint[] = cfg.historyM1.map((item) => {
+    // 1. M1 (84 monthly bars 2020-2026 with realistic monthly OHLC)
+    const m1: MacroBarPoint[] = cfg.historyM1.map((item, idx, arr) => {
+      const prevClose = idx > 0 ? arr[idx - 1].spot : item.spot * (isXau ? 0.988 : 0.996);
+      const ohlc = synthesizeOhlc(
+        prevClose,
+        item.spot,
+        idx,
+        cfg.decimals,
+        isXau ? item.spot * 0.022 : 0.0115
+      );
       const primary = Number((item.d1 - item.d2).toFixed(2));
-      const secondary =
-        key === 'xauusd'
-          ? Number(item.d2.toFixed(2))
-          : Number((100 - item.d3 - (100 - item.d4)).toFixed(2));
-      return { ...item, primary, secondary };
+      const secondary = isXau
+        ? Number(item.d2.toFixed(2))
+        : Number((100 - item.d3 - (100 - item.d4)).toFixed(2));
+      const ev = findEventForDate(key, item.date, 'M1');
+      return {
+        ...item,
+        ...ohlc,
+        primary,
+        secondary,
+        eventTag: ev?.tag,
+        eventDetail: ev?.detail,
+        eventTone: ev?.tone,
+      };
     });
 
-    const lastM = m1[m1.length - 1];
-
+    // 2. Q1 (28 quarterly bars 2020-2026 aggregated accurately from M1 OHLC)
     const q1: MacroBarPoint[] = [];
     for (let i = 0; i < m1.length; i += 3) {
       const qSlice = m1.slice(i, i + 3);
+      const firstPt = qSlice[0];
       const endPt = qSlice[qSlice.length - 1];
+      const qHigh = Math.max(...qSlice.map((p) => p.high));
+      const qLow = Math.min(...qSlice.map((p) => p.low));
+      const qEv = qSlice.find((p) => p.eventTag);
       const qNum = Math.floor((i % 12) / 3) + 1;
       const yrShort = String(endPt.year).slice(-2);
       q1.push({
         ...endPt,
+        open: firstPt.open,
+        high: qHigh,
+        low: qLow,
         label: `Q${qNum}/${yrShort}`,
         isCurrent: i + 3 >= m1.length,
+        eventTag: qEv?.eventTag,
+        eventDetail: qEv?.eventDetail,
+        eventTone: qEv?.eventTone,
       });
     }
 
-    const mQ4 = m1.slice(-3);
-    const d1Series: MacroBarPoint[] = tradingDatesD1.map((dateStr, idx) => {
-      if (idx === tradingDatesD1.length - 1) {
-        return { ...lastM, date: '2026-12-11', label: '11/12', isCurrent: true };
+    // Helper to interpolate between monthly anchor points by date timestamp
+    const m1Times = m1.map((p) => new Date(`${p.date}T00:00:00Z`).getTime());
+    const interpAtTime = (ms: number, waveIdx: number, noiseAmpSpot: number, noiseAmpYield: number) => {
+      if (ms <= m1Times[0]) return m1[0];
+      if (ms >= m1Times[m1Times.length - 1]) return m1[m1.length - 1];
+      let i0 = 0;
+      while (i0 < m1Times.length - 2 && m1Times[i0 + 1] < ms) {
+        i0++;
       }
-      const pos = (idx / (tradingDatesD1.length - 1)) * (mQ4.length - 1);
-      const i0 = Math.floor(pos);
-      const i1 = Math.min(mQ4.length - 1, i0 + 1);
-      const t = pos - i0;
-      const a = mQ4[i0];
-      const b = mQ4[i1];
+      const i1 = i0 + 1;
+      const span = Math.max(1, m1Times[i1] - m1Times[i0]);
+      const t = (ms - m1Times[i0]) / span;
+      const a = m1[i0];
+      const b = m1[i1];
       const lerp = (v0: number, v1: number) => v0 + (v1 - v0) * t;
+      const bridge = Math.sin(Math.PI * t); // 0 at monthly anchor endpoints!
+      const wave =
+        (Math.sin(waveIdx * 1.29) * 0.52 +
+          Math.cos(waveIdx * 0.67) * 0.31 +
+          Math.sin(waveIdx * 2.43) * 0.17) *
+        bridge;
 
-      const wave = Math.sin(idx * 1.15) * 0.30 + Math.cos(idx * 0.55) * 0.16;
-      const fomcShock = idx >= 42 ? 1.0 : 0.0;
+      const d1 = Number((lerp(a.d1, b.d1) + wave * noiseAmpYield).toFixed(2));
+      const d2 = Number((lerp(a.d2, b.d2) - wave * noiseAmpYield * 0.7).toFixed(2));
+      const d3 = Number(
+        (lerp(a.d3, b.d3) + wave * (isXau ? noiseAmpYield * 11 : noiseAmpYield * 0.8)).toFixed(2)
+      );
+      const d4 = isXau ? 0 : Number((lerp(a.d4, b.d4) - wave * noiseAmpYield * 0.75).toFixed(2));
+      const spotBase = lerp(a.spot, b.spot);
+      const spot = Number(
+        (spotBase + wave * (isXau ? spotBase * noiseAmpSpot : noiseAmpSpot)).toFixed(cfg.decimals)
+      );
+      return { spot, d1, d2, d3, d4 };
+    };
 
-      const d1 = Number((lerp(a.d1, b.d1) + wave * 0.02).toFixed(2));
-      const d2 = Number((lerp(a.d2, b.d2) - wave * 0.015 + fomcShock * 0.02).toFixed(2));
-      const d3 = Number((lerp(a.d3, b.d3) + wave * (key === 'xauusd' ? 0.18 : 0.015)).toFixed(2));
-      const d4 = key === 'xauusd' ? 0 : Number((lerp(a.d4, b.d4) - wave * 0.015).toFixed(2));
-
-      const spotRaw =
-        lerp(a.spot, b.spot) +
-        wave * (key === 'xauusd' ? 14.0 : 0.0024) -
-        fomcShock * (key === 'xauusd' ? 18.0 : 0.0030);
-      const spot = Number(spotRaw.toFixed(cfg.decimals));
-      const primary = Number((d1 - d2).toFixed(2));
-      const secondary = key === 'xauusd' ? d2 : Number((100 - d3 - (100 - d4)).toFixed(2));
+    // 3. W1 (~362 weekly bars 2020-2026)
+    let prevWClose = m1[0].open;
+    const w1: MacroBarPoint[] = weeklyFridays.map((dateStr, idx) => {
+      const isLast = idx === weeklyFridays.length - 1;
+      const ms = new Date(`${dateStr}T00:00:00Z`).getTime();
+      const raw = isLast
+        ? m1[m1.length - 1]
+        : interpAtTime(ms, idx, isXau ? 0.011 : 0.0065, 0.06);
+      const ohlc = synthesizeOhlc(
+        prevWClose,
+        raw.spot,
+        idx + 17,
+        cfg.decimals,
+        isXau ? raw.spot * 0.009 : 0.0048
+      );
+      prevWClose = ohlc.spot;
+      const primary = Number((raw.d1 - raw.d2).toFixed(2));
+      const secondary = isXau
+        ? Number(raw.d2.toFixed(2))
+        : Number((100 - raw.d3 - (100 - raw.d4)).toFixed(2));
       const parts = dateStr.split('-');
-
+      const yr = parseInt(parts[0], 10);
+      const ev = findEventForDate(key, dateStr, 'W1');
       return {
         date: dateStr,
-        label: `${parts[2]}/${parts[1]}`,
-        year: 2026,
-        spot,
-        d1,
-        d2,
-        d3,
-        d4,
+        label: `${parts[2]}/${parts[1]}/${parts[0].slice(-2)}`,
+        year: yr,
+        ...ohlc,
+        d1: raw.d1,
+        d2: raw.d2,
+        d3: raw.d3,
+        d4: raw.d4,
         primary,
         secondary,
-        isCurrent: false,
+        isCurrent: isLast,
+        eventTag: ev?.tag,
+        eventDetail: ev?.detail,
+        eventTone: ev?.tone,
       };
     });
 
-    out[key] = { M1: m1, Q1: q1, D1: d1Series };
+    // 4. D1 (~260 daily bars covering full 12-month trading cycle)
+    const firstD1Ms = new Date(`${daily2026[0]}T00:00:00Z`).getTime();
+    let prevDClose = interpAtTime(firstD1Ms - 86400000, 0, isXau ? 0.006 : 0.0032, 0.03).spot;
+    const d1Series: MacroBarPoint[] = daily2026.map((dateStr, idx) => {
+      const isLast = idx === daily2026.length - 1;
+      const ms = new Date(`${dateStr}T00:00:00Z`).getTime();
+      const raw = isLast
+        ? m1[m1.length - 1]
+        : interpAtTime(ms, idx * 1.35, isXau ? 0.0075 : 0.0038, 0.035);
+      const ohlc = synthesizeOhlc(
+        prevDClose,
+        raw.spot,
+        idx + 53,
+        cfg.decimals,
+        isXau ? raw.spot * 0.0042 : 0.0022
+      );
+      prevDClose = ohlc.spot;
+      const primary = Number((raw.d1 - raw.d2).toFixed(2));
+      const secondary = isXau
+        ? Number(raw.d2.toFixed(2))
+        : Number((100 - raw.d3 - (100 - raw.d4)).toFixed(2));
+      const parts = dateStr.split('-');
+      const ev = findEventForDate(key, dateStr, 'D1');
+      return {
+        date: dateStr,
+        label: `${parts[2]}/${parts[1]}`,
+        year: parseInt(parts[0], 10),
+        ...ohlc,
+        d1: raw.d1,
+        d2: raw.d2,
+        d3: raw.d3,
+        d4: raw.d4,
+        primary,
+        secondary,
+        isCurrent: isLast,
+        eventTag: ev?.tag,
+        eventDetail: ev?.detail,
+        eventTone: ev?.tone,
+      };
+    });
+
+    // 5. H4 (120 4-Hour swing bars across the latest 20 trading days, 6 bars/day)
+    const recent20D = d1Series.slice(-20);
+    const hours = ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'];
+    const h4Series: MacroBarPoint[] = [];
+    let prevH4Close = recent20D[0].open;
+
+    recent20D.forEach((dayBar, dIdx) => {
+      const nextDay = recent20D[Math.min(recent20D.length - 1, dIdx + 1)];
+      hours.forEach((hr, hIdx) => {
+        const gIdx = dIdx * 6 + hIdx;
+        const isLast = dIdx === recent20D.length - 1 && hIdx === hours.length - 1;
+        const t = (hIdx + 1) / hours.length;
+        const intraWave =
+          Math.sin(gIdx * 1.45) * 0.35 + Math.cos(gIdx * 0.85) * 0.22;
+        const targetClose = isLast
+          ? dayBar.spot
+          : dayBar.open +
+            (dayBar.spot - dayBar.open) * t +
+            intraWave * (isXau ? dayBar.spot * 0.0018 : 0.0009);
+        const ohlc = synthesizeOhlc(
+          prevH4Close,
+          targetClose,
+          gIdx + 101,
+          cfg.decimals,
+          isXau ? dayBar.spot * 0.0016 : 0.00085
+        );
+        prevH4Close = ohlc.spot;
+
+        const d1Val = Number(
+          (dayBar.d1 + (nextDay.d1 - dayBar.d1) * t * 0.35 + intraWave * 0.01).toFixed(2)
+        );
+        const d2Val = Number(
+          (dayBar.d2 + (nextDay.d2 - dayBar.d2) * t * 0.35 - intraWave * 0.008).toFixed(2)
+        );
+        const d3Val = Number(
+          (
+            dayBar.d3 +
+            (nextDay.d3 - dayBar.d3) * t * 0.35 +
+            intraWave * (isXau ? 0.08 : 0.008)
+          ).toFixed(2)
+        );
+        const d4Val = isXau
+          ? 0
+          : Number((dayBar.d4 + (nextDay.d4 - dayBar.d4) * t * 0.35 - intraWave * 0.008).toFixed(2));
+        const primary = Number((d1Val - d2Val).toFixed(2));
+        const secondary = isXau
+          ? d2Val
+          : Number((100 - d3Val - (100 - d4Val)).toFixed(2));
+
+        h4Series.push({
+          date: `${dayBar.date} ${hr}`,
+          label: `${dayBar.label} ${hr.slice(0, 2)}h`,
+          year: dayBar.year,
+          ...ohlc,
+          d1: isLast ? dayBar.d1 : d1Val,
+          d2: isLast ? dayBar.d2 : d2Val,
+          d3: isLast ? dayBar.d3 : d3Val,
+          d4: isLast ? dayBar.d4 : d4Val,
+          primary: isLast ? dayBar.primary : primary,
+          secondary: isLast ? dayBar.secondary : secondary,
+          isCurrent: isLast,
+          eventTag: isLast ? dayBar.eventTag : undefined,
+          eventDetail: isLast ? dayBar.eventDetail : undefined,
+          eventTone: isLast ? dayBar.eventTone : undefined,
+        });
+      });
+    });
+
+    out[key] = { H4: h4Series, D1: d1Series, W1: w1, M1: m1, Q1: q1 };
   });
 
   return out;
+}
+
+/**
+ * Enriches a series of MacroBarPoints with dynamic Fair Value, Equilibrium Bands,
+ * EMA 20, SMA 50, Spread Bollinger Bands, Mispricing Z-Score, and Rolling Correlation r.
+ */
+export function enrichMacroSeries(
+  assetId: AssetId,
+  bars: MacroBarPoint[],
+  currentDriver: AssetDriverState
+): EnrichedMacroBarPoint[] {
+  if (bars.length === 0) return [];
+  const cfg = ASSET_CONFIGS[assetId];
+  const isXau = assetId === 'xauusd';
+  const pipScale = isXau ? 1 : 10000;
+  const bandDeltaPrice = isXau ? cfg.threshold : cfg.threshold * 0.0001;
+
+  // Compute dynamic historical Fair Value anchored gracefully across regimes:
+  // For FX: FV(t) = rollingAnchorBase + yieldSpread(t) * 10 * beta * 0.0001
+  // For XAU: structural regime anchor + TIPS & DXY sensitivity so FV tracks the 2020-2026 supercycle realistically
+  const rawFv: number[] = bars.map((b, idx) => {
+    if (idx === bars.length - 1) {
+      return cfg.compute(currentDriver).fairValue;
+    }
+    if (!isXau) {
+      const yieldSpread = b.d1 - b.d2;
+      return currentDriver.base + yieldSpread * 10 * currentDriver.beta * 0.0001;
+    }
+    // For Gold across 2020-2026, central bank reserve accumulation shifted structural base upward while real yields + DXY drive swing deviations around trend
+    const windowStart = Math.max(0, idx - 8);
+    const slice = bars.slice(windowStart, idx + 1);
+    const meanSpot = slice.reduce((s, p) => s + p.spot, 0) / slice.length;
+    const meanTips = slice.reduce((s, p) => s + (p.d1 - p.d2), 0) / slice.length;
+    const meanDxy = slice.reduce((s, p) => s + p.d3, 0) / slice.length;
+    const realYield = b.d1 - b.d2;
+    return (
+      meanSpot +
+      (realYield - meanTips) * currentDriver.beta * 0.55 -
+      (b.d3 - meanDxy) * 16
+    );
+  });
+
+  // EMA 20 & SMA 50 on Spot
+  const k20 = 2 / (20 + 1);
+  let emaVal = bars[0].spot;
+  const ema20Arr: number[] = [];
+  const sma50Arr: number[] = [];
+
+  bars.forEach((b, idx) => {
+    emaVal = idx === 0 ? b.spot : b.spot * k20 + emaVal * (1 - k20);
+    ema20Arr.push(Number(emaVal.toFixed(cfg.decimals)));
+    const sStart = Math.max(0, idx - 49);
+    const sSlice = bars.slice(sStart, idx + 1);
+    const sMean = sSlice.reduce((acc, p) => acc + p.spot, 0) / sSlice.length;
+    sma50Arr.push(Number(sMean.toFixed(cfg.decimals)));
+  });
+
+  // Deviations, Z-Score (rolling 24 bars), Spread SMA20 + Bollinger (±1.5σ), Rolling Correlation (16 bars)
+  const deviations = bars.map((b, idx) => (rawFv[idx] - b.spot) * pipScale);
+
+  return bars.map((b, idx) => {
+    const fv = Number(rawFv[idx].toFixed(cfg.decimals));
+    const dev = Number(deviations[idx].toFixed(isXau ? 1 : 0));
+
+    // Rolling Z-Score of mispricing gap
+    const zStart = Math.max(0, idx - 23);
+    const devWin = deviations.slice(zStart, idx + 1);
+    const devMean = devWin.reduce((a, v) => a + v, 0) / devWin.length;
+    const devVar =
+      devWin.reduce((a, v) => a + (v - devMean) * (v - devMean), 0) /
+      Math.max(1, devWin.length);
+    const devStd = Math.max(isXau ? 12 : 18, Math.sqrt(devVar));
+    const zScore = Number(((deviations[idx] - devMean) / devStd).toFixed(2));
+
+    // Spread SMA 20 & ±1.5σ Bollinger
+    const spStart = Math.max(0, idx - 19);
+    const spWin = bars.slice(spStart, idx + 1).map((p) => p.primary);
+    const spMean = spWin.reduce((a, v) => a + v, 0) / spWin.length;
+    const spStd = Math.sqrt(
+      spWin.reduce((a, v) => a + (v - spMean) * (v - spMean), 0) /
+        Math.max(1, spWin.length)
+    );
+    const spreadSma20 = Number(spMean.toFixed(3));
+    const spreadUpper = Number((spMean + 1.5 * spStd).toFixed(3));
+    const spreadLower = Number((spMean - 1.5 * spStd).toFixed(3));
+    const spreadDelta =
+      idx === 0 ? 0 : Number((b.primary - bars[idx - 1].primary).toFixed(3));
+
+    // Rolling Pearson Correlation r between Spot and Primary Spread (window = 16 bars)
+    const cWinLen = Math.min(16, idx + 1);
+    let rollingCorr = 0;
+    if (cWinLen >= 5) {
+      const cSlice = bars.slice(idx - cWinLen + 1, idx + 1);
+      const xs = cSlice.map((p) => p.spot);
+      const ys = cSlice.map((p) => p.primary);
+      const mx = xs.reduce((a, v) => a + v, 0) / cWinLen;
+      const my = ys.reduce((a, v) => a + v, 0) / cWinLen;
+      let num = 0;
+      let dx2 = 0;
+      let dy2 = 0;
+      for (let j = 0; j < cWinLen; j++) {
+        const dx = xs[j] - mx;
+        const dy = ys[j] - my;
+        num += dx * dy;
+        dx2 += dx * dx;
+        dy2 += dy * dy;
+      }
+      const denom = Math.sqrt(dx2 * dy2);
+      rollingCorr = denom > 1e-12 ? Number((num / denom).toFixed(2)) : 0;
+    }
+
+    const prevSpot = idx > 0 ? bars[idx - 1].spot : b.open;
+    const changePct =
+      prevSpot > 0 ? Number((((b.spot - prevSpot) / prevSpot) * 100).toFixed(2)) : 0;
+    const barRange = Number(((b.high - b.low) * pipScale).toFixed(isXau ? 1 : 0));
+
+    return {
+      ...b,
+      fairValue: fv,
+      fvUpper: Number((fv + bandDeltaPrice).toFixed(cfg.decimals)),
+      fvLower: Number((fv - bandDeltaPrice).toFixed(cfg.decimals)),
+      deviation: dev,
+      zScore,
+      ema20: ema20Arr[idx],
+      sma50: sma50Arr[idx],
+      barRange,
+      changePct,
+      spreadSma20,
+      spreadUpper,
+      spreadLower,
+      spreadDelta,
+      rollingCorr,
+    };
+  });
+}
+
+export function computePearsonCorrelation(xs: number[], ys: number[]): number {
+  const n = Math.min(xs.length, ys.length);
+  if (n < 3) return 0;
+  const mx = xs.reduce((a, v) => a + v, 0) / n;
+  const my = ys.reduce((a, v) => a + v, 0) / n;
+  let num = 0;
+  let dx2 = 0;
+  let dy2 = 0;
+  for (let i = 0; i < n; i++) {
+    const dx = xs[i] - mx;
+    const dy = ys[i] - my;
+    num += dx * dy;
+    dx2 += dx * dx;
+    dy2 += dy * dy;
+  }
+  const denom = Math.sqrt(dx2 * dy2);
+  return denom > 1e-12 ? Number((num / denom).toFixed(2)) : 0;
 }
