@@ -84,6 +84,30 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
       description,
     };
   } else if (
+    basePath === '/ctrader-license' ||
+    basePath === '/license' ||
+    basePath === '/quan-ly-license'
+  ) {
+    title =
+      locale === 'vi'
+        ? 'Quản Lý Bản Quyền License Key — cTrader Algo & Tool (ECDSA P-256) | TAKEPROFIT'
+        : 'cTrader Algo & Tool Cryptographic License Manager (ECDSA P-256) | TAKEPROFIT';
+    description =
+      locale === 'vi'
+        ? 'Hệ thống cấp phát, ký số ECDSA P-256, kiểm tra bản quyền trực tuyến & sinh mã C# tích hợp cTrader Automate cho cBot, Indicator & Trading Tool tại takeprofit.cloud.'
+        : 'Cryptographic ECDSA P-256 license key issuance, account/broker binding, live heartbeat validation API & C# SDK generator for cTrader cBots and Indicators.';
+    breadcrumbName = 'cTrader License Manager';
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'TAKEPROFIT cTrader Algo & Tool License Manager',
+      url: canonicalUrl,
+      inLanguage: locale,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Windows, Web',
+      description,
+    };
+  } else if (
     basePath === '/doi-tac-ib' ||
     basePath === '/ib' ||
     basePath === '/chuyen-muc/doi-tac-ib'

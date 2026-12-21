@@ -8,6 +8,7 @@ import { BooksPage } from './pages/BooksPage';
 import { BrokersPage } from './pages/BrokersPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { CoursePage } from './pages/CoursePage';
+import { CtraderLicensePage } from './pages/CtraderLicensePage';
 import { DetailPage } from './pages/DetailPage';
 import { HomePage } from './pages/HomePage';
 import { IbPartnersPage } from './pages/IbPartnersPage';
@@ -25,6 +26,9 @@ function renderLocalizedChildRoutes(prefix = '') {
       )}
       <Route path={p('/macro-terminal')} element={<MacroTerminalPage />} />
       <Route path={p('/terminal')} element={<MacroTerminalPage />} />
+      <Route path={p('/ctrader-license')} element={<CtraderLicensePage />} />
+      <Route path={p('/license')} element={<CtraderLicensePage />} />
+      <Route path={p('/quan-ly-license')} element={<CtraderLicensePage />} />
       <Route path={p('/doi-tac-ib')} element={<IbPartnersPage />} />
       <Route path={p('/ib')} element={<IbPartnersPage />} />
       <Route path={p('/chuyen-muc/doi-tac-ib')} element={<IbPartnersPage />} />

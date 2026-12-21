@@ -20,6 +20,9 @@ export default defineConfig({
           if (id.includes('MacroTerminalPage') || id.includes('macroTerminalData')) {
             return 'macro-terminal';
           }
+          if (id.includes('CtraderLicensePage')) {
+            return 'ctrader-license';
+          }
         },
       },
     },

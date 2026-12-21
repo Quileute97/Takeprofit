@@ -382,6 +382,14 @@ export const Layout: React.FC = () => {
               {t.nav.macroTerminal}
             </Link>
 
+            {/* 4B. cTrader Algo License Manager */}
+            <Link
+              to={lp('/ctrader-license')}
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-display text-[0.86rem] font-medium text-soft transition-colors hover:bg-tint/[0.06] hover:text-strong xl:px-3.5"
+            >
+              🔑 cTrader License
+            </Link>
+
             {/* 5. Review sách */}
             <Link
               to={lp('/chuyen-muc/review-sach')}
@@ -561,9 +569,9 @@ export const Layout: React.FC = () => {
               <div className="mt-3 grid grid-cols-2 gap-2.5">
                 {[
                   { to: lp('/doi-tac-ib'), label: t.nav.ibPartners, green: true },
+                  { to: lp('/ctrader-license'), label: 'cTrader License Key', green: true },
                   { to: lp('/macro-terminal'), label: t.nav.macroTerminal, green: false },
                   { to: lp('/san'), label: t.nav.brokers, green: false },
-                  { to: lp('/khoa-hoc/forex-101'), label: 'Forex 101', green: false },
                 ].map((q) => (
                   <Link
                     key={q.to}
@@ -699,6 +707,11 @@ export const Layout: React.FC = () => {
                   <li>
                     <Link to={lp('/macro-terminal')} className="text-sm font-medium text-accent transition-colors hover:underline">
                       Macro &amp; Rate Spread Terminal
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to={lp('/ctrader-license')} className="text-sm font-medium text-[#00e676] transition-colors hover:underline">
+                      cTrader Algo / Tool License Manager
                     </Link>
                   </li>
                   <li>

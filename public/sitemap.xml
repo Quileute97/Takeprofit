@@ -145,6 +145,78 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/doi-tac-ib" />
   </url>
   <url>
+    <loc>https://takeprofit.cloud/ctrader-license</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.96</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ctrader-license" />
+  </url>
+  <url>
+    <loc>https://takeprofit.cloud/en/ctrader-license</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.96</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ctrader-license" />
+  </url>
+  <url>
+    <loc>https://takeprofit.cloud/zh/ctrader-license</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.96</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ctrader-license" />
+  </url>
+  <url>
+    <loc>https://takeprofit.cloud/ja/ctrader-license</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.96</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ctrader-license" />
+  </url>
+  <url>
+    <loc>https://takeprofit.cloud/ko/ctrader-license</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.96</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ctrader-license" />
+  </url>
+  <url>
+    <loc>https://takeprofit.cloud/th/ctrader-license</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.96</priority>
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ctrader-license" />
+  </url>
+  <url>
     <loc>https://takeprofit.cloud/macro-terminal</loc>
     <changefreq>hourly</changefreq>
     <priority>0.95</priority>
