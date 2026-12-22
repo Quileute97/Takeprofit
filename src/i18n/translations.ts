@@ -10,16 +10,9 @@ export interface LocaleMeta {
   htmlLang: string;
 }
 
+export const DEFAULT_LOCALE: LocaleCode = 'en';
+
 export const SUPPORTED_LOCALES: LocaleMeta[] = [
-  {
-    code: 'vi',
-    label: 'Tiếng Việt',
-    shortLabel: 'VI',
-    flag: '🇻🇳',
-    hreflang: 'vi-VN',
-    ogLocale: 'vi_VN',
-    htmlLang: 'vi',
-  },
   {
     code: 'en',
     label: 'English',
@@ -28,6 +21,15 @@ export const SUPPORTED_LOCALES: LocaleMeta[] = [
     hreflang: 'en',
     ogLocale: 'en_US',
     htmlLang: 'en',
+  },
+  {
+    code: 'vi',
+    label: 'Tiếng Việt',
+    shortLabel: 'VI',
+    flag: '🇻🇳',
+    hreflang: 'vi-VN',
+    ogLocale: 'vi_VN',
+    htmlLang: 'vi',
   },
   {
     code: 'zh',
@@ -67,27 +69,27 @@ export const SUPPORTED_LOCALES: LocaleMeta[] = [
   },
 ];
 
-export const NON_DEFAULT_LOCALE_CODES: Exclude<LocaleCode, 'vi'>[] = ['en', 'zh', 'ja', 'ko', 'th'];
+export const NON_DEFAULT_LOCALE_CODES: Exclude<LocaleCode, 'en'>[] = ['vi', 'zh', 'ja', 'ko', 'th'];
 
 export function parsePathnameLocale(pathname: string): {
   locale: LocaleCode;
   basePath: string;
 } {
   const clean = pathname || '/';
-  const match = clean.match(/^\/(en|zh|ja|ko|th)(?:\/(.*))?$/i);
+  const match = clean.match(/^\/(vi|en|zh|ja|ko|th)(?:\/(.*))?$/i);
   if (match) {
     const code = match[1].toLowerCase() as LocaleCode;
     const rest = match[2] ? `/${match[2].replace(/\/+$/, '')}` : '/';
     return { locale: code, basePath: rest || '/' };
   }
   const normalized = clean === '/' ? '/' : clean.replace(/\/+$/, '');
-  return { locale: 'vi', basePath: normalized || '/' };
+  return { locale: 'en', basePath: normalized || '/' };
 }
 
 export function buildLocalizedPath(basePath: string, locale: LocaleCode): string {
   const cleanBase = !basePath || basePath === '/' ? '/' : basePath.startsWith('/') ? basePath : `/${basePath}`;
   const stripped = cleanBase === '/' ? '/' : cleanBase.replace(/\/+$/, '');
-  if (locale === 'vi') return stripped;
+  if (locale === 'en') return stripped;
   return stripped === '/' ? `/${locale}` : `/${locale}${stripped}`;
 }
 

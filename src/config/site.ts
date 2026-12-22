@@ -1,9 +1,10 @@
 export const SITE_NAME = 'TAKEPROFIT';
 export const SITE_DOMAIN = 'takeprofit.cloud';
 export const SITE_ORIGIN = 'https://takeprofit.cloud';
-export const SITE_TAGLINE = 'Học Forex có hệ thống, Chọn sàn bằng dữ liệu & Macro Terminal';
+export const SITE_TAGLINE =
+  'Forex Academy, Verified Broker Rankings, Sub-IB Hub, cTrader Algo Licensing & Macro Rate Spread Terminal';
 export const SITE_DESCRIPTION =
-  'Nền tảng kiến thức Forex, chứng khoán, xếp hạng 56 sàn minh bạch từ Trustpilot & FPA và trạm phân tích vĩ mô Multi-Asset Macro & Rate Spread Terminal tại takeprofit.cloud.';
+  'Global Forex & macro trading platform featuring 56 data-ranked brokers via Trustpilot & FPA, official IC Markets & FxPro Sub-IB portals, ECDSA P-256 cTrader Algo license management, and live Multi-Asset Macro Rate Spread Terminal at takeprofit.cloud.';
 export const SITE_OG_IMAGE = `${SITE_ORIGIN}/og-cover.svg`;
 export const SITE_EMAIL = 'contact@takeprofit.cloud';
 export const SITE_FB_GROUP_URL = 'https://www.facebook.com/groups/1728973975626329';

@@ -11,6 +11,7 @@ export const Layout: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { locale, localeMeta, basePath, t, lp, switchLocale } = useI18n();
+  const isVi = locale === 'vi';
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -221,38 +222,38 @@ export const Layout: React.FC = () => {
                     {[
                       {
                         to: lp('/chuyen-muc/kien-thuc-forex'),
-                        title: 'Kiến thức Forex',
-                        desc: 'Phân tích kỹ thuật, nến, chỉ báo',
+                        title: isVi ? 'Kiến thức Forex' : 'Forex Academy',
+                        desc: isVi ? 'Phân tích kỹ thuật, nến, chỉ báo' : 'Price Action, SMC, candlesticks & indicators',
                         icon: 'M3 13.13C3 12.5 3.5 12 4.13 12h2.25c.62 0 1.12.5 1.12 1.13v6.75c0 .62-.5 1.12-1.12 1.12H4.13C3.5 21 3 20.5 3 19.88v-6.75ZM9.75 8.63c0-.63.5-1.13 1.13-1.13h2.25c.62 0 1.12.5 1.12 1.13v11.25c0 .62-.5 1.12-1.12 1.12h-2.25c-.63 0-1.13-.5-1.13-1.12V8.63ZM16.5 4.13c0-.63.5-1.13 1.13-1.13h2.25C20.5 3 21 3.5 21 4.13v15.75c0 .62-.5 1.12-1.12 1.12h-2.25c-.63 0-1.13-.5-1.13-1.12V4.13Z',
                       },
                       {
                         to: lp('/chuyen-muc/kien-thuc-chung-khoan'),
-                        title: 'Kiến thức chứng khoán',
-                        desc: 'Cổ phiếu, định giá, đầu tư dài hạn',
+                        title: isVi ? 'Kiến thức chứng khoán' : 'Equities & Investing',
+                        desc: isVi ? 'Cổ phiếu, định giá, đầu tư dài hạn' : 'Stocks, valuation ratios & macro cycles',
                         icon: 'M2.25 18 9 11.25l4.3 4.3a11.95 11.95 0 0 1 5.81-5.52l2.74-1.22m0 0-5.94-2.28m5.94 2.28-2.28 5.94',
                       },
                       {
                         to: lp('/khoa-hoc/forex-101'),
                         title: 'Forex 101 Course',
-                        desc: '9 chương · 39 bài từ con số 0',
+                        desc: isVi ? '9 chương · 39 bài từ con số 0' : '9 chapters · 39 structured lessons from zero',
                         icon: 'M4.26 10.15A50.6 50.6 0 0 0 2.66 15.6 60.4 60.4 0 0 1 12 20.9a60.4 60.4 0 0 1 9.34-5.3 50.6 50.6 0 0 0-1.6-5.45m-15.48 0A50.7 50.7 0 0 1 12 6.1a50.7 50.7 0 0 1 7.74 4.05M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.68A55.4 55.4 0 0 1 12 8.44',
                       },
                       {
                         to: lp('/chuyen-muc/huong-dan-mo-tai-khoan-forex'),
-                        title: 'Hướng dẫn mở tài khoản',
-                        desc: 'Đăng ký, xác minh KYC, nạp rút',
+                        title: isVi ? 'Hướng dẫn mở tài khoản' : 'Account & KYC Guides',
+                        desc: isVi ? 'Đăng ký, xác minh KYC, nạp rút' : 'Registration, KYC verification & funding',
                         icon: 'M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.13a3.38 3.38 0 1 1-6.75 0 3.38 3.38 0 0 1 6.75 0ZM3 19.24v-.12a6.38 6.38 0 0 1 12.75 0v.12A12.32 12.32 0 0 1 9.37 21c-2.33 0-4.5-.64-6.37-1.76Z',
                       },
                       {
                         to: lp('/chuyen-muc/ngoi-den-huyen-thoai'),
-                        title: 'Ngôi đền huyền thoại',
-                        desc: 'Chân dung các trader huyền thoại',
+                        title: isVi ? 'Ngôi đền huyền thoại' : 'Market Legends',
+                        desc: isVi ? 'Chân dung các trader huyền thoại' : 'Profiles of legendary macro & quant traders',
                         icon: 'M11.48 3.5a.56.56 0 0 1 1.04 0l2.13 5.11c.08.2.27.33.47.34l5.52.45c.5.04.7.66.32.99l-4.2 3.6a.56.56 0 0 0-.18.56l1.28 5.38a.56.56 0 0 1-.84.61l-4.72-2.88a.56.56 0 0 0-.59 0l-4.72 2.88a.56.56 0 0 1-.84-.61l1.28-5.38a.56.56 0 0 0-.18-.56l-4.2-3.6a.56.56 0 0 1 .32-.99l5.52-.45c.2-.01.39-.14.47-.34L11.48 3.5Z',
                       },
                       {
                         to: lp('/chuyen-muc/bai-viet'),
-                        title: 'Chuyện Trading',
-                        desc: 'Góc nhìn, tâm lý, bài học thực chiến',
+                        title: isVi ? 'Chuyện Trading' : 'Trading Insights',
+                        desc: isVi ? 'Góc nhìn, tâm lý, bài học thực chiến' : 'Psychology, prop-firm risk & real lessons',
                         icon: 'M8.63 12a.38.38 0 1 1-.75 0 .38.38 0 0 1 .75 0Zm4.13 0a.38.38 0 1 1-.75 0 .38.38 0 0 1 .75 0Zm4.12 0a.38.38 0 1 1-.75 0 .38.38 0 0 1 .75 0ZM21 12c0 4.56-4.03 8.25-9 8.25a9.76 9.76 0 0 1-2.54-.33 5.97 5.97 0 0 1-3.9 1.29c.32-.38.56-.84.68-1.33.08-.37-.03-.75-.29-1.02C4.53 17.24 3 14.82 3 12c0-4.56 4.03-8.25 9-8.25s9 3.69 9 8.25Z',
                       },
                     ].map((item) => (
@@ -664,7 +665,7 @@ export const Layout: React.FC = () => {
             <div className="flex min-h-[60vh] items-center justify-center px-5 pt-28 text-center">
               <div className="inline-flex items-center gap-3 rounded-full border border-tint/10 bg-tint/[0.04] px-5 py-2.5 text-sm font-medium text-soft">
                 <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-accent shadow-[0_0_10px_#7cc8ff]" />
-                <span>Đang tải dữ liệu TAKEPROFIT...</span>
+                <span>{isVi ? 'Đang tải dữ liệu TAKEPROFIT...' : 'Loading TAKEPROFIT...'}</span>
               </div>
             </div>
           }
@@ -695,7 +696,7 @@ export const Layout: React.FC = () => {
                   <svg className="h-4 w-4 text-[#1877F2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" />
                   </svg>
-                  <span>Tham gia Group Facebook TAKEPROFIT ↗</span>
+                  <span>{isVi ? 'Tham gia Group Facebook TAKEPROFIT ↗' : 'Join Official TAKEPROFIT Facebook Group ↗'}</span>
                 </a>
               </div>
 
@@ -724,12 +725,12 @@ export const Layout: React.FC = () => {
                 <ul className="mt-5 space-y-3.5 leading-snug">
                   <li>
                     <Link to={lp('/chuyen-muc/kien-thuc-forex')} className="text-sm text-muted transition-colors hover:text-accent">
-                      Kiến thức Forex
+                      {isVi ? 'Kiến thức Forex' : 'Forex Academy'}
                     </Link>
                   </li>
                   <li>
                     <Link to={lp('/chuyen-muc/kien-thuc-chung-khoan')} className="text-sm text-muted transition-colors hover:text-accent">
-                      Kiến thức chứng khoán
+                      {isVi ? 'Kiến thức chứng khoán' : 'Equities & Investing'}
                     </Link>
                   </li>
                   <li>
@@ -791,7 +792,7 @@ export const Layout: React.FC = () => {
                       rel="noopener noreferrer"
                       className="text-sm font-medium text-[#60a5fa] transition-colors hover:underline"
                     >
-                      Group Facebook Cộng đồng ↗
+                      {isVi ? 'Group Facebook Cộng đồng ↗' : 'Official Facebook Group ↗'}
                     </a>
                   </li>
                   <li>

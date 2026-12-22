@@ -35,26 +35,26 @@
   <rect x="394" y="110" width="92" height="32" rx="8" fill="#00e5ff" fill-opacity="0.14" stroke="#00e5ff" stroke-opacity="0.4" />
   <text x="440" y="131" fill="#00e5ff" font-family="Consolas, monospace" font-size="16" font-weight="700" text-anchor="middle">.CLOUD</text>
 
-  <!-- Main Headline -->
-  <text x="96" y="242" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">Học Forex Có Hệ Thống.</text>
-  <text x="96" y="308" fill="url(#brand-grad)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">Định Giá Vĩ Mô &amp; Chọn Sàn Bằng Dữ Liệu.</text>
+  <!-- Main Headline (English Primary SEO) -->
+  <text x="96" y="242" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="50" font-weight="800" letter-spacing="-1.2">Master Forex Systematically.</text>
+  <text x="96" y="308" fill="url(#brand-grad)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.1">Macro Rate Spreads &amp; Verified Broker Data.</text>
 
-  <text x="96" y="368" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="500">
-    Xếp hạng 56 sàn từ Trustpilot &amp; FPA • Giáo trình Forex 101 • Multi-Asset Macro &amp; Rate Spread Terminal
+  <text x="96" y="368" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="500">
+    56 Regulated Brokers Ranked • Official Sub-IB Hub • cTrader Algo Licensing • Live Macro Terminal
   </text>
 
-  <!-- Decorative Candle & Yield Spread Sparkline -->
+  <!-- Bottom Feature Modules -->
   <g transform="translate(96, 424)">
     <rect x="0" y="0" width="305" height="96" rx="16" fill="#131826" stroke="#243046" />
     <text x="22" y="34" fill="#94a3b8" font-family="Consolas, monospace" font-size="14">MACRO &amp; RATE SPREAD</text>
     <text x="22" y="68" fill="#00e5ff" font-family="Consolas, monospace" font-size="24" font-weight="700">GBP • EUR • XAU LIVE</text>
 
     <rect x="330" y="0" width="305" height="96" rx="16" fill="#131826" stroke="#243046" />
-    <text x="352" y="34" fill="#94a3b8" font-family="Consolas, monospace" font-size="14">XẾP HẠNG MINH BẠCH</text>
-    <text x="352" y="68" fill="#00e676" font-family="Consolas, monospace" font-size="24" font-weight="700">56 SÀN • 290K+ REVIEWS</text>
+    <text x="352" y="34" fill="#94a3b8" font-family="Consolas, monospace" font-size="14">VERIFIED BROKER DATA</text>
+    <text x="352" y="68" fill="#00e676" font-family="Consolas, monospace" font-size="24" font-weight="700">56 BROKERS • 290K+ REV</text>
 
     <rect x="660" y="0" width="348" height="96" rx="16" fill="#131826" stroke="#243046" />
-    <text x="682" y="34" fill="#94a3b8" font-family="Consolas, monospace" font-size="14">OFFICIAL DOMAIN</text>
+    <text x="682" y="34" fill="#94a3b8" font-family="Consolas, monospace" font-size="14">OFFICIAL PLATFORM</text>
     <text x="682" y="68" fill="#fde047" font-family="Consolas, monospace" font-size="24" font-weight="700">https://takeprofit.cloud</text>
   </g>
 </svg>

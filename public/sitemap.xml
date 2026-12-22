@@ -4,8 +4,8 @@
     <loc>https://takeprofit.cloud/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
@@ -13,11 +13,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/" />
   </url>
   <url>
-    <loc>https://takeprofit.cloud/en</loc>
+    <loc>https://takeprofit.cloud/vi</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
@@ -28,8 +28,8 @@
     <loc>https://takeprofit.cloud/zh</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
@@ -40,8 +40,8 @@
     <loc>https://takeprofit.cloud/ja</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
@@ -52,8 +52,8 @@
     <loc>https://takeprofit.cloud/ko</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
@@ -64,8 +64,8 @@
     <loc>https://takeprofit.cloud/th</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
@@ -76,8 +76,8 @@
     <loc>https://takeprofit.cloud/doi-tac-ib</loc>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/doi-tac-ib" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/doi-tac-ib" />
@@ -85,11 +85,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/doi-tac-ib" />
   </url>
   <url>
-    <loc>https://takeprofit.cloud/en/doi-tac-ib</loc>
+    <loc>https://takeprofit.cloud/vi/doi-tac-ib</loc>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/doi-tac-ib" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/doi-tac-ib" />
@@ -100,8 +100,8 @@
     <loc>https://takeprofit.cloud/zh/doi-tac-ib</loc>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/doi-tac-ib" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/doi-tac-ib" />
@@ -112,8 +112,8 @@
     <loc>https://takeprofit.cloud/ja/doi-tac-ib</loc>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/doi-tac-ib" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/doi-tac-ib" />
@@ -124,8 +124,8 @@
     <loc>https://takeprofit.cloud/ko/doi-tac-ib</loc>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/doi-tac-ib" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/doi-tac-ib" />
@@ -136,8 +136,8 @@
     <loc>https://takeprofit.cloud/th/doi-tac-ib</loc>
     <changefreq>daily</changefreq>
     <priority>0.98</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/doi-tac-ib" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/doi-tac-ib" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/doi-tac-ib" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/doi-tac-ib" />
@@ -148,8 +148,8 @@
     <loc>https://takeprofit.cloud/ctrader-license</loc>
     <changefreq>daily</changefreq>
     <priority>0.96</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
@@ -157,11 +157,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ctrader-license" />
   </url>
   <url>
-    <loc>https://takeprofit.cloud/en/ctrader-license</loc>
+    <loc>https://takeprofit.cloud/vi/ctrader-license</loc>
     <changefreq>daily</changefreq>
     <priority>0.96</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
@@ -172,8 +172,8 @@
     <loc>https://takeprofit.cloud/zh/ctrader-license</loc>
     <changefreq>daily</changefreq>
     <priority>0.96</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
@@ -184,8 +184,8 @@
     <loc>https://takeprofit.cloud/ja/ctrader-license</loc>
     <changefreq>daily</changefreq>
     <priority>0.96</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
@@ -196,8 +196,8 @@
     <loc>https://takeprofit.cloud/ko/ctrader-license</loc>
     <changefreq>daily</changefreq>
     <priority>0.96</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
@@ -208,8 +208,8 @@
     <loc>https://takeprofit.cloud/th/ctrader-license</loc>
     <changefreq>daily</changefreq>
     <priority>0.96</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ctrader-license" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ctrader-license" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ctrader-license" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ctrader-license" />
@@ -220,8 +220,8 @@
     <loc>https://takeprofit.cloud/macro-terminal</loc>
     <changefreq>hourly</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
@@ -229,11 +229,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/macro-terminal" />
   </url>
   <url>
-    <loc>https://takeprofit.cloud/en/macro-terminal</loc>
+    <loc>https://takeprofit.cloud/vi/macro-terminal</loc>
     <changefreq>hourly</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
@@ -244,8 +244,8 @@
     <loc>https://takeprofit.cloud/zh/macro-terminal</loc>
     <changefreq>hourly</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
@@ -256,8 +256,8 @@
     <loc>https://takeprofit.cloud/ja/macro-terminal</loc>
     <changefreq>hourly</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
@@ -268,8 +268,8 @@
     <loc>https://takeprofit.cloud/ko/macro-terminal</loc>
     <changefreq>hourly</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
@@ -280,8 +280,8 @@
     <loc>https://takeprofit.cloud/th/macro-terminal</loc>
     <changefreq>hourly</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
@@ -292,8 +292,8 @@
     <loc>https://takeprofit.cloud/san</loc>
     <changefreq>daily</changefreq>
     <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/san" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/san" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/san" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/san" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/san" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/san" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/san" />
@@ -301,11 +301,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/san" />
   </url>
   <url>
-    <loc>https://takeprofit.cloud/en/san</loc>
+    <loc>https://takeprofit.cloud/vi/san</loc>
     <changefreq>daily</changefreq>
     <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/san" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/san" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/san" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/san" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/san" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/san" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/san" />
@@ -316,8 +316,8 @@
     <loc>https://takeprofit.cloud/zh/san</loc>
     <changefreq>daily</changefreq>
     <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/san" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/san" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/san" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/san" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/san" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/san" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/san" />
@@ -328,8 +328,8 @@
     <loc>https://takeprofit.cloud/ja/san</loc>
     <changefreq>daily</changefreq>
     <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/san" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/san" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/san" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/san" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/san" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/san" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/san" />
@@ -340,8 +340,8 @@
     <loc>https://takeprofit.cloud/ko/san</loc>
     <changefreq>daily</changefreq>
     <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/san" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/san" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/san" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/san" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/san" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/san" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/san" />
@@ -352,8 +352,8 @@
     <loc>https://takeprofit.cloud/th/san</loc>
     <changefreq>daily</changefreq>
     <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/san" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/san" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/san" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/san" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/san" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/san" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/san" />
@@ -364,8 +364,8 @@
     <loc>https://takeprofit.cloud/khoa-hoc/forex-101</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/khoa-hoc/forex-101" />
@@ -373,11 +373,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
   </url>
   <url>
-    <loc>https://takeprofit.cloud/en/khoa-hoc/forex-101</loc>
+    <loc>https://takeprofit.cloud/vi/khoa-hoc/forex-101</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/khoa-hoc/forex-101" />
@@ -388,8 +388,8 @@
     <loc>https://takeprofit.cloud/zh/khoa-hoc/forex-101</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/khoa-hoc/forex-101" />
@@ -400,8 +400,8 @@
     <loc>https://takeprofit.cloud/ja/khoa-hoc/forex-101</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/khoa-hoc/forex-101" />
@@ -412,8 +412,8 @@
     <loc>https://takeprofit.cloud/ko/khoa-hoc/forex-101</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/khoa-hoc/forex-101" />
@@ -424,8 +424,8 @@
     <loc>https://takeprofit.cloud/th/khoa-hoc/forex-101</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/khoa-hoc/forex-101" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/khoa-hoc/forex-101" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/khoa-hoc/forex-101" />
@@ -436,8 +436,8 @@
     <loc>https://takeprofit.cloud/chuyen-muc/review-sach</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/review-sach" />
@@ -445,11 +445,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
   </url>
   <url>
-    <loc>https://takeprofit.cloud/en/chuyen-muc/review-sach</loc>
+    <loc>https://takeprofit.cloud/vi/chuyen-muc/review-sach</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/review-sach" />
@@ -460,8 +460,8 @@
     <loc>https://takeprofit.cloud/zh/chuyen-muc/review-sach</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/review-sach" />
@@ -472,8 +472,8 @@
     <loc>https://takeprofit.cloud/ja/chuyen-muc/review-sach</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/review-sach" />
@@ -484,8 +484,8 @@
     <loc>https://takeprofit.cloud/ko/chuyen-muc/review-sach</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/review-sach" />
@@ -496,8 +496,8 @@
     <loc>https://takeprofit.cloud/th/chuyen-muc/review-sach</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/review-sach" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/review-sach" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/review-sach" />
@@ -508,8 +508,8 @@
     <loc>https://takeprofit.cloud/blog</loc>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/blog" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
@@ -517,11 +517,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/blog" />
   </url>
   <url>
-    <loc>https://takeprofit.cloud/en/blog</loc>
+    <loc>https://takeprofit.cloud/vi/blog</loc>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/blog" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
@@ -532,8 +532,8 @@
     <loc>https://takeprofit.cloud/zh/blog</loc>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/blog" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
@@ -544,8 +544,8 @@
     <loc>https://takeprofit.cloud/ja/blog</loc>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/blog" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
@@ -556,8 +556,8 @@
     <loc>https://takeprofit.cloud/ko/blog</loc>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/blog" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
@@ -568,8 +568,8 @@
     <loc>https://takeprofit.cloud/th/blog</loc>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/blog" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
@@ -580,8 +580,8 @@
     <loc>https://takeprofit.cloud/gioi-thieu</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/gioi-thieu" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/gioi-thieu" />
@@ -589,11 +589,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/gioi-thieu" />
   </url>
   <url>
-    <loc>https://takeprofit.cloud/en/gioi-thieu</loc>
+    <loc>https://takeprofit.cloud/vi/gioi-thieu</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/gioi-thieu" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/gioi-thieu" />
@@ -604,8 +604,8 @@
     <loc>https://takeprofit.cloud/zh/gioi-thieu</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/gioi-thieu" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/gioi-thieu" />
@@ -616,8 +616,8 @@
     <loc>https://takeprofit.cloud/ja/gioi-thieu</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/gioi-thieu" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/gioi-thieu" />
@@ -628,8 +628,8 @@
     <loc>https://takeprofit.cloud/ko/gioi-thieu</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/gioi-thieu" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/gioi-thieu" />
@@ -640,8 +640,8 @@
     <loc>https://takeprofit.cloud/th/gioi-thieu</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/gioi-thieu" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/gioi-thieu" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/gioi-thieu" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/gioi-thieu" />
@@ -652,68 +652,8 @@
     <loc>https://takeprofit.cloud/tim-kiem</loc>
     <changefreq>weekly</changefreq>
     <priority>0.65</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/tim-kiem" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/en/tim-kiem</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/tim-kiem" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/tim-kiem</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/tim-kiem" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/tim-kiem</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/tim-kiem" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/tim-kiem</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/tim-kiem" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/tim-kiem</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/tim-kiem" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/tim-kiem" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/tim-kiem" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/tim-kiem" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/tim-kiem" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/tim-kiem" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/tim-kiem" />
@@ -724,8 +664,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-global-prime</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-global-prime" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-global-prime" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-global-prime" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-global-prime" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-global-prime" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-global-prime" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-global-prime" />
@@ -736,68 +676,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-icmarkets</loc>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/en/danh-gia-san-icmarkets</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/danh-gia-san-icmarkets</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/danh-gia-san-icmarkets</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/danh-gia-san-icmarkets</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/danh-gia-san-icmarkets</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-icmarkets" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-icmarkets" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-icmarkets" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-icmarkets" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-icmarkets" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-icmarkets" />
@@ -808,8 +688,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-nordfx</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-nordfx" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-nordfx" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-nordfx" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-nordfx" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-nordfx" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-nordfx" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-nordfx" />
@@ -820,8 +700,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-fp-markets</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-fp-markets" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-fp-markets" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-fp-markets" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-fp-markets" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-fp-markets" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-fp-markets" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-fp-markets" />
@@ -832,8 +712,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-exness</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-exness" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-exness" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-exness" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-exness" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-exness" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-exness" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-exness" />
@@ -844,8 +724,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-pepperstone</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-pepperstone" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-pepperstone" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-pepperstone" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-pepperstone" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-pepperstone" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-pepperstone" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-pepperstone" />
@@ -856,8 +736,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-xm</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-xm" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-xm" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-xm" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-xm" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-xm" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-xm" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-xm" />
@@ -868,8 +748,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-tickmill</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-tickmill" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-tickmill" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-tickmill" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-tickmill" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-tickmill" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-tickmill" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-tickmill" />
@@ -880,8 +760,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-ig</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-ig" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-ig" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-ig" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-ig" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-ig" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-ig" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-ig" />
@@ -892,8 +772,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-oanda</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-oanda" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-oanda" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-oanda" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-oanda" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-oanda" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-oanda" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-oanda" />
@@ -904,8 +784,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-interactive-brokers</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-interactive-brokers" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-interactive-brokers" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-interactive-brokers" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-interactive-brokers" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-interactive-brokers" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-interactive-brokers" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-interactive-brokers" />
@@ -916,8 +796,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-darwinex</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-darwinex" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-darwinex" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-darwinex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-darwinex" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-darwinex" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-darwinex" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-darwinex" />
@@ -928,8 +808,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-dukascopy</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-dukascopy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-dukascopy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-dukascopy" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-dukascopy" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-dukascopy" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-dukascopy" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-dukascopy" />
@@ -940,8 +820,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-fbs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-fbs" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-fbs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-fbs" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-fbs" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-fbs" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-fbs" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-fbs" />
@@ -952,8 +832,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-vantage-fx</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-vantage-fx" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-vantage-fx" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-vantage-fx" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-vantage-fx" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-vantage-fx" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-vantage-fx" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-vantage-fx" />
@@ -964,68 +844,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-fxpro</loc>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/en/danh-gia-san-fxpro</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/danh-gia-san-fxpro</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/danh-gia-san-fxpro</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/danh-gia-san-fxpro</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/danh-gia-san-fxpro</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.92</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-fxpro" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-fxpro" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-fxpro" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-fxpro" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-fxpro" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-fxpro" />
@@ -1036,8 +856,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-avatrade</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-avatrade" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-avatrade" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-avatrade" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-avatrade" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-avatrade" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-avatrade" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-avatrade" />
@@ -1048,8 +868,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-etoro</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-etoro" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-etoro" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-etoro" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-etoro" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-etoro" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-etoro" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-etoro" />
@@ -1060,8 +880,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-octafx</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-octafx" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-octafx" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-octafx" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-octafx" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-octafx" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-octafx" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-octafx" />
@@ -1072,8 +892,8 @@
     <loc>https://takeprofit.cloud/danh-gia-san-tigerwit</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/danh-gia-san-tigerwit" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/danh-gia-san-tigerwit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/danh-gia-san-tigerwit" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/danh-gia-san-tigerwit" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/danh-gia-san-tigerwit" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/danh-gia-san-tigerwit" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/danh-gia-san-tigerwit" />
@@ -1084,8 +904,8 @@
     <loc>https://takeprofit.cloud/chuyen-muc/kien-thuc-forex</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/kien-thuc-forex" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/kien-thuc-forex" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/kien-thuc-forex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/kien-thuc-forex" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/kien-thuc-forex" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/kien-thuc-forex" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/kien-thuc-forex" />
@@ -1096,8 +916,8 @@
     <loc>https://takeprofit.cloud/chuyen-muc/kien-thuc-chung-khoan</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/kien-thuc-chung-khoan" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/kien-thuc-chung-khoan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/kien-thuc-chung-khoan" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/kien-thuc-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/kien-thuc-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/kien-thuc-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/kien-thuc-chung-khoan" />
@@ -1108,8 +928,8 @@
     <loc>https://takeprofit.cloud/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau" />
@@ -1120,8 +940,8 @@
     <loc>https://takeprofit.cloud/chuyen-muc/danh-gia-chi-tiet-cac-san-forex</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/danh-gia-chi-tiet-cac-san-forex" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/danh-gia-chi-tiet-cac-san-forex" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/danh-gia-chi-tiet-cac-san-forex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/danh-gia-chi-tiet-cac-san-forex" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/danh-gia-chi-tiet-cac-san-forex" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/danh-gia-chi-tiet-cac-san-forex" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/danh-gia-chi-tiet-cac-san-forex" />
@@ -1132,8 +952,8 @@
     <loc>https://takeprofit.cloud/chuyen-muc/bai-viet</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/bai-viet" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/bai-viet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/bai-viet" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/bai-viet" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/bai-viet" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/bai-viet" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/bai-viet" />
@@ -1144,8 +964,8 @@
     <loc>https://takeprofit.cloud/chuyen-muc/huong-dan-mo-tai-khoan-forex</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/huong-dan-mo-tai-khoan-forex" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/huong-dan-mo-tai-khoan-forex" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/huong-dan-mo-tai-khoan-forex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/huong-dan-mo-tai-khoan-forex" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/huong-dan-mo-tai-khoan-forex" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/huong-dan-mo-tai-khoan-forex" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/huong-dan-mo-tai-khoan-forex" />
@@ -1156,8 +976,8 @@
     <loc>https://takeprofit.cloud/chuyen-muc/ngoi-den-huyen-thoai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/ngoi-den-huyen-thoai" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/ngoi-den-huyen-thoai" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/ngoi-den-huyen-thoai" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/ngoi-den-huyen-thoai" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/ngoi-den-huyen-thoai" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/ngoi-den-huyen-thoai" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/ngoi-den-huyen-thoai" />
@@ -1168,8 +988,8 @@
     <loc>https://takeprofit.cloud/chuyen-muc/tong-hop-khuyen-mai-forex</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/tong-hop-khuyen-mai-forex" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/tong-hop-khuyen-mai-forex" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/tong-hop-khuyen-mai-forex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/tong-hop-khuyen-mai-forex" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/tong-hop-khuyen-mai-forex" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/tong-hop-khuyen-mai-forex" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/tong-hop-khuyen-mai-forex" />
@@ -1180,8 +1000,8 @@
     <loc>https://takeprofit.cloud/chuyen-muc/tong-hop-cuoc-thi-forex</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/tong-hop-cuoc-thi-forex" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/tong-hop-cuoc-thi-forex" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/tong-hop-cuoc-thi-forex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/tong-hop-cuoc-thi-forex" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/tong-hop-cuoc-thi-forex" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/tong-hop-cuoc-thi-forex" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/tong-hop-cuoc-thi-forex" />
@@ -1192,8 +1012,8 @@
     <loc>https://takeprofit.cloud/chuyen-muc/tin-doi-tac</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/chuyen-muc/tin-doi-tac" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/chuyen-muc/tin-doi-tac" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/chuyen-muc/tin-doi-tac" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/chuyen-muc/tin-doi-tac" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/chuyen-muc/tin-doi-tac" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/chuyen-muc/tin-doi-tac" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/chuyen-muc/tin-doi-tac" />
@@ -1204,8 +1024,8 @@
     <loc>https://takeprofit.cloud/backtest-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/backtest-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/backtest-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/backtest-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/backtest-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/backtest-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/backtest-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/backtest-la-gi" />
@@ -1216,8 +1036,8 @@
     <loc>https://takeprofit.cloud/bos-choch-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/bos-choch-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/bos-choch-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/bos-choch-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/bos-choch-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/bos-choch-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/bos-choch-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/bos-choch-la-gi" />
@@ -1228,8 +1048,8 @@
     <loc>https://takeprofit.cloud/xm-nen-tang-giao-dich-da-tai-san</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/xm-nen-tang-giao-dich-da-tai-san" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/xm-nen-tang-giao-dich-da-tai-san" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/xm-nen-tang-giao-dich-da-tai-san" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/xm-nen-tang-giao-dich-da-tai-san" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/xm-nen-tang-giao-dich-da-tai-san" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/xm-nen-tang-giao-dich-da-tai-san" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/xm-nen-tang-giao-dich-da-tai-san" />
@@ -1240,8 +1060,8 @@
     <loc>https://takeprofit.cloud/breakout-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/breakout-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/breakout-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/breakout-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/breakout-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/breakout-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/breakout-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/breakout-la-gi" />
@@ -1252,8 +1072,8 @@
     <loc>https://takeprofit.cloud/ea-forex-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ea-forex-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ea-forex-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ea-forex-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ea-forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ea-forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ea-forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ea-forex-la-gi" />
@@ -1264,8 +1084,8 @@
     <loc>https://takeprofit.cloud/gio-giao-dich-vang</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/gio-giao-dich-vang" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/gio-giao-dich-vang" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/gio-giao-dich-vang" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/gio-giao-dich-vang" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/gio-giao-dich-vang" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/gio-giao-dich-vang" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/gio-giao-dich-vang" />
@@ -1276,8 +1096,8 @@
     <loc>https://takeprofit.cloud/ke-hoach-giao-dich</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ke-hoach-giao-dich" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ke-hoach-giao-dich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ke-hoach-giao-dich" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ke-hoach-giao-dich" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ke-hoach-giao-dich" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ke-hoach-giao-dich" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ke-hoach-giao-dich" />
@@ -1288,8 +1108,8 @@
     <loc>https://takeprofit.cloud/nhat-ky-giao-dich</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/nhat-ky-giao-dich" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/nhat-ky-giao-dich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/nhat-ky-giao-dich" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/nhat-ky-giao-dich" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/nhat-ky-giao-dich" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/nhat-ky-giao-dich" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/nhat-ky-giao-dich" />
@@ -1300,8 +1120,8 @@
     <loc>https://takeprofit.cloud/phan-ky-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/phan-ky-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/phan-ky-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/phan-ky-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/phan-ky-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/phan-ky-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/phan-ky-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/phan-ky-la-gi" />
@@ -1312,8 +1132,8 @@
     <loc>https://takeprofit.cloud/quan-ly-von-khi-thi-quy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/quan-ly-von-khi-thi-quy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/quan-ly-von-khi-thi-quy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/quan-ly-von-khi-thi-quy" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/quan-ly-von-khi-thi-quy" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/quan-ly-von-khi-thi-quy" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/quan-ly-von-khi-thi-quy" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/quan-ly-von-khi-thi-quy" />
@@ -1324,8 +1144,8 @@
     <loc>https://takeprofit.cloud/quet-thanh-khoan-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/quet-thanh-khoan-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/quet-thanh-khoan-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/quet-thanh-khoan-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/quet-thanh-khoan-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/quet-thanh-khoan-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/quet-thanh-khoan-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/quet-thanh-khoan-la-gi" />
@@ -1336,8 +1156,8 @@
     <loc>https://takeprofit.cloud/tai-khoan-demo-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/tai-khoan-demo-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/tai-khoan-demo-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/tai-khoan-demo-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/tai-khoan-demo-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/tai-khoan-demo-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/tai-khoan-demo-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/tai-khoan-demo-la-gi" />
@@ -1348,8 +1168,8 @@
     <loc>https://takeprofit.cloud/vung-cung-cau-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vung-cung-cau-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/vung-cung-cau-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/vung-cung-cau-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/vung-cung-cau-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/vung-cung-cau-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/vung-cung-cau-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/vung-cung-cau-la-gi" />
@@ -1360,8 +1180,8 @@
     <loc>https://takeprofit.cloud/nen-trade-quy-hay-tai-khoan-ca-nhan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/nen-trade-quy-hay-tai-khoan-ca-nhan" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/nen-trade-quy-hay-tai-khoan-ca-nhan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/nen-trade-quy-hay-tai-khoan-ca-nhan" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/nen-trade-quy-hay-tai-khoan-ca-nhan" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/nen-trade-quy-hay-tai-khoan-ca-nhan" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/nen-trade-quy-hay-tai-khoan-ca-nhan" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/nen-trade-quy-hay-tai-khoan-ca-nhan" />
@@ -1372,8 +1192,8 @@
     <loc>https://takeprofit.cloud/vi-sao-lai-100-thi-be-teo-ma-mat-100-thi-dau-the</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi-sao-lai-100-thi-be-teo-ma-mat-100-thi-dau-the" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/vi-sao-lai-100-thi-be-teo-ma-mat-100-thi-dau-the" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/vi-sao-lai-100-thi-be-teo-ma-mat-100-thi-dau-the" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/vi-sao-lai-100-thi-be-teo-ma-mat-100-thi-dau-the" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/vi-sao-lai-100-thi-be-teo-ma-mat-100-thi-dau-the" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/vi-sao-lai-100-thi-be-teo-ma-mat-100-thi-dau-the" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/vi-sao-lai-100-thi-be-teo-ma-mat-100-thi-dau-the" />
@@ -1384,8 +1204,8 @@
     <loc>https://takeprofit.cloud/dep-dat-muc-tieu-theo-ngay-di</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/dep-dat-muc-tieu-theo-ngay-di" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/dep-dat-muc-tieu-theo-ngay-di" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/dep-dat-muc-tieu-theo-ngay-di" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/dep-dat-muc-tieu-theo-ngay-di" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/dep-dat-muc-tieu-theo-ngay-di" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/dep-dat-muc-tieu-theo-ngay-di" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/dep-dat-muc-tieu-theo-ngay-di" />
@@ -1396,8 +1216,8 @@
     <loc>https://takeprofit.cloud/toi-bi-quy-funding-traders-tu-choi-tai-khoan-100k</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/toi-bi-quy-funding-traders-tu-choi-tai-khoan-100k" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/toi-bi-quy-funding-traders-tu-choi-tai-khoan-100k" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/toi-bi-quy-funding-traders-tu-choi-tai-khoan-100k" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/toi-bi-quy-funding-traders-tu-choi-tai-khoan-100k" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/toi-bi-quy-funding-traders-tu-choi-tai-khoan-100k" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/toi-bi-quy-funding-traders-tu-choi-tai-khoan-100k" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/toi-bi-quy-funding-traders-tu-choi-tai-khoan-100k" />
@@ -1408,8 +1228,8 @@
     <loc>https://takeprofit.cloud/top-san-forex-o-nhat</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/top-san-forex-o-nhat" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/top-san-forex-o-nhat" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/top-san-forex-o-nhat" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/top-san-forex-o-nhat" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/top-san-forex-o-nhat" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/top-san-forex-o-nhat" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/top-san-forex-o-nhat" />
@@ -1420,8 +1240,8 @@
     <loc>https://takeprofit.cloud/top-san-forex-dao-sip</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/top-san-forex-dao-sip" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/top-san-forex-dao-sip" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/top-san-forex-dao-sip" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/top-san-forex-dao-sip" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/top-san-forex-dao-sip" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/top-san-forex-dao-sip" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/top-san-forex-dao-sip" />
@@ -1432,8 +1252,8 @@
     <loc>https://takeprofit.cloud/top-san-forex-o-anh</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/top-san-forex-o-anh" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/top-san-forex-o-anh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/top-san-forex-o-anh" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/top-san-forex-o-anh" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/top-san-forex-o-anh" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/top-san-forex-o-anh" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/top-san-forex-o-anh" />
@@ -1444,8 +1264,8 @@
     <loc>https://takeprofit.cloud/top-san-forex-o-my</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/top-san-forex-o-my" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/top-san-forex-o-my" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/top-san-forex-o-my" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/top-san-forex-o-my" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/top-san-forex-o-my" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/top-san-forex-o-my" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/top-san-forex-o-my" />
@@ -1456,8 +1276,8 @@
     <loc>https://takeprofit.cloud/lich-kinh-te-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/lich-kinh-te-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/lich-kinh-te-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/lich-kinh-te-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/lich-kinh-te-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/lich-kinh-te-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/lich-kinh-te-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/lich-kinh-te-la-gi" />
@@ -1468,8 +1288,8 @@
     <loc>https://takeprofit.cloud/webtrader-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/webtrader-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/webtrader-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/webtrader-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/webtrader-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/webtrader-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/webtrader-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/webtrader-la-gi" />
@@ -1480,8 +1300,8 @@
     <loc>https://takeprofit.cloud/cap-tien-te-trong-forex-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/cap-tien-te-trong-forex-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/cap-tien-te-trong-forex-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/cap-tien-te-trong-forex-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/cap-tien-te-trong-forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/cap-tien-te-trong-forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/cap-tien-te-trong-forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/cap-tien-te-trong-forex-la-gi" />
@@ -1492,8 +1312,8 @@
     <loc>https://takeprofit.cloud/cpi-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/cpi-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/cpi-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/cpi-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/cpi-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/cpi-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/cpi-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/cpi-la-gi" />
@@ -1504,8 +1324,8 @@
     <loc>https://takeprofit.cloud/co-phieu-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/co-phieu-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/co-phieu-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/co-phieu-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/co-phieu-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/co-phieu-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/co-phieu-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/co-phieu-la-gi" />
@@ -1516,8 +1336,8 @@
     <loc>https://takeprofit.cloud/mo-tai-khoan-chung-khoan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/mo-tai-khoan-chung-khoan" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/mo-tai-khoan-chung-khoan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/mo-tai-khoan-chung-khoan" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/mo-tai-khoan-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/mo-tai-khoan-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/mo-tai-khoan-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/mo-tai-khoan-chung-khoan" />
@@ -1528,8 +1348,8 @@
     <loc>https://takeprofit.cloud/cach-doc-bang-gia-chung-khoan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/cach-doc-bang-gia-chung-khoan" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/cach-doc-bang-gia-chung-khoan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/cach-doc-bang-gia-chung-khoan" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/cach-doc-bang-gia-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/cach-doc-bang-gia-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/cach-doc-bang-gia-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/cach-doc-bang-gia-chung-khoan" />
@@ -1540,8 +1360,8 @@
     <loc>https://takeprofit.cloud/cach-doc-bao-cao-tai-chinh</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/cach-doc-bao-cao-tai-chinh" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/cach-doc-bao-cao-tai-chinh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/cach-doc-bao-cao-tai-chinh" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/cach-doc-bao-cao-tai-chinh" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/cach-doc-bao-cao-tai-chinh" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/cach-doc-bao-cao-tai-chinh" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/cach-doc-bao-cao-tai-chinh" />
@@ -1552,8 +1372,8 @@
     <loc>https://takeprofit.cloud/he-so-beta-trong-chung-khoan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/he-so-beta-trong-chung-khoan" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/he-so-beta-trong-chung-khoan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/he-so-beta-trong-chung-khoan" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/he-so-beta-trong-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/he-so-beta-trong-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/he-so-beta-trong-chung-khoan" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/he-so-beta-trong-chung-khoan" />
@@ -1564,8 +1384,8 @@
     <loc>https://takeprofit.cloud/roce-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/roce-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/roce-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/roce-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/roce-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/roce-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/roce-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/roce-la-gi" />
@@ -1576,8 +1396,8 @@
     <loc>https://takeprofit.cloud/roi-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/roi-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/roi-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/roi-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/roi-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/roi-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/roi-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/roi-la-gi" />
@@ -1588,8 +1408,8 @@
     <loc>https://takeprofit.cloud/paul-tudor-jones-huyen-thoai-quan-tri-rui-ro</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/paul-tudor-jones-huyen-thoai-quan-tri-rui-ro" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/paul-tudor-jones-huyen-thoai-quan-tri-rui-ro" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/paul-tudor-jones-huyen-thoai-quan-tri-rui-ro" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/paul-tudor-jones-huyen-thoai-quan-tri-rui-ro" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/paul-tudor-jones-huyen-thoai-quan-tri-rui-ro" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/paul-tudor-jones-huyen-thoai-quan-tri-rui-ro" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/paul-tudor-jones-huyen-thoai-quan-tri-rui-ro" />
@@ -1600,8 +1420,8 @@
     <loc>https://takeprofit.cloud/huong-dan-xac-minh-kyc-va-bao-mat-tai-khoan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/huong-dan-xac-minh-kyc-va-bao-mat-tai-khoan" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/huong-dan-xac-minh-kyc-va-bao-mat-tai-khoan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/huong-dan-xac-minh-kyc-va-bao-mat-tai-khoan" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/huong-dan-xac-minh-kyc-va-bao-mat-tai-khoan" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/huong-dan-xac-minh-kyc-va-bao-mat-tai-khoan" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/huong-dan-xac-minh-kyc-va-bao-mat-tai-khoan" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/huong-dan-xac-minh-kyc-va-bao-mat-tai-khoan" />
@@ -1612,8 +1432,8 @@
     <loc>https://takeprofit.cloud/luu-y-khi-nhan-bonus-san-forex</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/luu-y-khi-nhan-bonus-san-forex" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/luu-y-khi-nhan-bonus-san-forex" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/luu-y-khi-nhan-bonus-san-forex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/luu-y-khi-nhan-bonus-san-forex" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/luu-y-khi-nhan-bonus-san-forex" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/luu-y-khi-nhan-bonus-san-forex" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/luu-y-khi-nhan-bonus-san-forex" />
@@ -1624,8 +1444,8 @@
     <loc>https://takeprofit.cloud/forex-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/forex-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/forex-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/forex-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/forex-la-gi" />
@@ -1636,8 +1456,8 @@
     <loc>https://takeprofit.cloud/cfd-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/cfd-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/cfd-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/cfd-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/cfd-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/cfd-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/cfd-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/cfd-la-gi" />
@@ -1648,8 +1468,8 @@
     <loc>https://takeprofit.cloud/forex-co-hop-phap-o-viet-nam-khong</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/forex-co-hop-phap-o-viet-nam-khong" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/forex-co-hop-phap-o-viet-nam-khong" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/forex-co-hop-phap-o-viet-nam-khong" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/forex-co-hop-phap-o-viet-nam-khong" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/forex-co-hop-phap-o-viet-nam-khong" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/forex-co-hop-phap-o-viet-nam-khong" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/forex-co-hop-phap-o-viet-nam-khong" />
@@ -1660,8 +1480,8 @@
     <loc>https://takeprofit.cloud/bid-ask-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/bid-ask-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/bid-ask-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/bid-ask-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/bid-ask-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/bid-ask-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/bid-ask-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/bid-ask-la-gi" />
@@ -1672,8 +1492,8 @@
     <loc>https://takeprofit.cloud/long-short-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/long-short-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/long-short-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/long-short-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/long-short-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/long-short-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/long-short-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/long-short-la-gi" />
@@ -1684,8 +1504,8 @@
     <loc>https://takeprofit.cloud/pip-va-point-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/pip-va-point-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/pip-va-point-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/pip-va-point-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/pip-va-point-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/pip-va-point-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/pip-va-point-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/pip-va-point-la-gi" />
@@ -1696,8 +1516,8 @@
     <loc>https://takeprofit.cloud/lot-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/lot-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/lot-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/lot-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/lot-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/lot-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/lot-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/lot-la-gi" />
@@ -1708,8 +1528,8 @@
     <loc>https://takeprofit.cloud/don-bay-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/don-bay-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/don-bay-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/don-bay-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/don-bay-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/don-bay-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/don-bay-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/don-bay-la-gi" />
@@ -1720,8 +1540,8 @@
     <loc>https://takeprofit.cloud/margin-forex-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/margin-forex-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/margin-forex-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/margin-forex-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/margin-forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/margin-forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/margin-forex-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/margin-forex-la-gi" />
@@ -1732,8 +1552,8 @@
     <loc>https://takeprofit.cloud/thuat-ngu-trong-giao-dich-ky-quy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/thuat-ngu-trong-giao-dich-ky-quy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/thuat-ngu-trong-giao-dich-ky-quy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/thuat-ngu-trong-giao-dich-ky-quy" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/thuat-ngu-trong-giao-dich-ky-quy" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/thuat-ngu-trong-giao-dich-ky-quy" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/thuat-ngu-trong-giao-dich-ky-quy" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/thuat-ngu-trong-giao-dich-ky-quy" />
@@ -1744,8 +1564,8 @@
     <loc>https://takeprofit.cloud/stop-out-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/stop-out-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/stop-out-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/stop-out-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/stop-out-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/stop-out-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/stop-out-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/stop-out-la-gi" />
@@ -1756,8 +1576,8 @@
     <loc>https://takeprofit.cloud/spread-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/spread-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/spread-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/spread-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/spread-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/spread-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/spread-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/spread-la-gi" />
@@ -1768,8 +1588,8 @@
     <loc>https://takeprofit.cloud/commission-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/commission-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/commission-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/commission-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/commission-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/commission-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/commission-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/commission-la-gi" />
@@ -1780,8 +1600,8 @@
     <loc>https://takeprofit.cloud/swap-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/swap-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/swap-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/swap-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/swap-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/swap-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/swap-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/swap-la-gi" />
@@ -1792,8 +1612,8 @@
     <loc>https://takeprofit.cloud/truot-gia-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/truot-gia-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/truot-gia-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/truot-gia-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/truot-gia-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/truot-gia-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/truot-gia-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/truot-gia-la-gi" />
@@ -1804,8 +1624,8 @@
     <loc>https://takeprofit.cloud/cac-loai-lenh-giao-dich</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/cac-loai-lenh-giao-dich" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/cac-loai-lenh-giao-dich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/cac-loai-lenh-giao-dich" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/cac-loai-lenh-giao-dich" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/cac-loai-lenh-giao-dich" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/cac-loai-lenh-giao-dich" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/cac-loai-lenh-giao-dich" />
@@ -1816,8 +1636,8 @@
     <loc>https://takeprofit.cloud/stop-loss-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/stop-loss-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/stop-loss-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/stop-loss-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/stop-loss-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/stop-loss-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/stop-loss-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/stop-loss-la-gi" />
@@ -1828,8 +1648,8 @@
     <loc>https://takeprofit.cloud/take-profit-la-gi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/take-profit-la-gi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/take-profit-la-gi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/take-profit-la-gi" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/take-profit-la-gi" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/take-profit-la-gi" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/take-profit-la-gi" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/take-profit-la-gi" />
@@ -1840,8 +1660,8 @@
     <loc>https://takeprofit.cloud/dau-hieu-san-forex-lua-dao</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/dau-hieu-san-forex-lua-dao" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/dau-hieu-san-forex-lua-dao" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/dau-hieu-san-forex-lua-dao" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/dau-hieu-san-forex-lua-dao" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/dau-hieu-san-forex-lua-dao" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/dau-hieu-san-forex-lua-dao" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/dau-hieu-san-forex-lua-dao" />
@@ -1852,8 +1672,8 @@
     <loc>https://takeprofit.cloud/huong-dan-nap-rut-an-toan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/huong-dan-nap-rut-an-toan" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/huong-dan-nap-rut-an-toan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/huong-dan-nap-rut-an-toan" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/huong-dan-nap-rut-an-toan" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/huong-dan-nap-rut-an-toan" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/huong-dan-nap-rut-an-toan" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/huong-dan-nap-rut-an-toan" />
@@ -1864,8 +1684,8 @@
     <loc>https://takeprofit.cloud/ty-le-risk-reward</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/ty-le-risk-reward" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/ty-le-risk-reward" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ty-le-risk-reward" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ty-le-risk-reward" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ty-le-risk-reward" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ty-le-risk-reward" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ty-le-risk-reward" />
@@ -1876,8 +1696,8 @@
     <loc>https://takeprofit.cloud/khi-nao-len-tai-khoan-that</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/khi-nao-len-tai-khoan-that" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/en/khi-nao-len-tai-khoan-that" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/khi-nao-len-tai-khoan-that" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/khi-nao-len-tai-khoan-that" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/khi-nao-len-tai-khoan-that" />
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/khi-nao-len-tai-khoan-that" />
     <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/khi-nao-len-tai-khoan-that" />

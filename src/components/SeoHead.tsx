@@ -2,6 +2,9 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
   SITE_DOMAIN,
+  SITE_FOUNDER_AVATAR,
+  SITE_FOUNDER_FB_URL,
+  SITE_FOUNDER_NAME,
   SITE_NAME,
   SITE_OG_IMAGE,
   SITE_ORIGIN,
@@ -11,12 +14,56 @@ import { CATEGORIES, findArticleBySlug } from '../data/articles';
 import { BROKERS } from '../data/brokers';
 import { FOREX_101_CHAPTERS } from '../data/course';
 import {
+  DEFAULT_LOCALE,
   SUPPORTED_LOCALES,
   TRANSLATIONS,
   buildLocalizedPath,
   parsePathnameLocale,
   type LocaleCode,
 } from '../i18n/translations';
+
+const EN_CATEGORY_SEO: Record<string, { title: string; desc: string; name: string }> = {
+  'kien-thuc-forex': {
+    name: 'Forex Trading Academy',
+    title: 'Forex Trading Academy — Price Action, SMC & Risk Management | TAKEPROFIT',
+    desc: 'In-depth Forex trading tutorials covering candlestick patterns, Smart Money Concepts (BOS/CHoCH), liquidity sweeps, backtesting, and position sizing.',
+  },
+  'kien-thuc-chung-khoan': {
+    name: 'Equities & Stock Investing',
+    title: 'Stock Market & Equity Valuation Guides (P/E, ROE, Macro) | TAKEPROFIT',
+    desc: 'Fundamental equity analysis, financial statement valuation, market cycles, and portfolio construction guides for long-term investors.',
+  },
+  'huong-dan-mo-tai-khoan-forex': {
+    name: 'Broker Account Setup & KYC Guides',
+    title: 'How to Open & Verify Regulated Forex Trading Accounts | TAKEPROFIT',
+    desc: 'Step-by-step account registration, KYC verification, deposit, and fast withdrawal guides for Tier-1 regulated Forex brokers.',
+  },
+  'danh-gia-chi-tiet-cac-san-forex': {
+    name: 'In-Depth Forex Broker Reviews',
+    title: 'Verified Forex Broker Reviews — Regulation, Spreads & Fees | TAKEPROFIT',
+    desc: 'Independent data-backed broker reviews cross-verified against FCA, ASIC, CySEC licenses, raw ECN spreads, and 290,000+ Trustpilot & FPA trader ratings.',
+  },
+  'ngoi-den-huyen-thoai': {
+    name: 'Wall Street & Macro Legends',
+    title: 'Legendary Traders & Macro Hedge Fund Profiles | TAKEPROFIT',
+    desc: 'Trading philosophies, risk frameworks, and timeless lessons from the greatest macro and quantitative traders in financial history.',
+  },
+  'bai-viet': {
+    name: 'Trading Psychology & Market Insights',
+    title: 'Trading Psychology, Prop-Firm Risk & Execution Insights | TAKEPROFIT',
+    desc: 'Real-world trading psychology, prop-firm drawdown management, algorithmic trading discipline, and institutional execution notes.',
+  },
+  'tong-hop-khuyen-mai-forex': {
+    name: 'Broker Rebates & Promotions',
+    title: 'Official Forex Broker Promotions, Cashback & Rebates | TAKEPROFIT',
+    desc: 'Verified trading fee rebates, deposit programs, and partner incentives from regulated global Forex brokers.',
+  },
+  'khoa-hoc-forex-cho-nguoi-moi-bat-dau': {
+    name: 'Forex 101 Beginner Course',
+    title: 'Free Forex 101 Course for Beginners (9 Chapters · 39 Lessons) | TAKEPROFIT',
+    desc: 'Complete structured Forex curriculum from zero: pips, lot sizing, margin, execution platforms, technical analysis, and risk management.',
+  },
+};
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
@@ -57,6 +104,7 @@ function upsertLink(rel: string, href: string, hreflang?: string) {
 
 function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
   const dict = TRANSLATIONS[locale].seo;
+  const isVi = locale === 'vi';
   const localizedPath = buildLocalizedPath(basePath, locale);
   const canonicalUrl = buildCanonicalUrl(localizedPath);
 
@@ -88,14 +136,12 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
     basePath === '/license' ||
     basePath === '/quan-ly-license'
   ) {
-    title =
-      locale === 'vi'
-        ? 'Quản Lý Bản Quyền License Key — cTrader Algo & Tool (ECDSA P-256) | TAKEPROFIT'
-        : 'cTrader Algo & Tool Cryptographic License Manager (ECDSA P-256) | TAKEPROFIT';
-    description =
-      locale === 'vi'
-        ? 'Hệ thống cấp phát, ký số ECDSA P-256, kiểm tra bản quyền trực tuyến & sinh mã C# tích hợp cTrader Automate cho cBot, Indicator & Trading Tool tại takeprofit.cloud.'
-        : 'Cryptographic ECDSA P-256 license key issuance, account/broker binding, live heartbeat validation API & C# SDK generator for cTrader cBots and Indicators.';
+    title = isVi
+      ? 'Quản Lý Bản Quyền License Key — cTrader Algo & Tool (ECDSA P-256) | TAKEPROFIT'
+      : 'cTrader Algo & Tool Cryptographic License Manager (ECDSA P-256) | TAKEPROFIT';
+    description = isVi
+      ? 'Hệ thống cấp phát, ký số ECDSA P-256, kiểm tra bản quyền trực tuyến & sinh mã C# tích hợp cTrader Automate cho cBot, Indicator & Trading Tool tại takeprofit.cloud.'
+      : 'Cryptographic ECDSA P-256 license key issuance, account & broker binding, live edge heartbeat validation API, and C# SDK generator for cTrader cBots and Indicators.';
     breadcrumbName = 'cTrader License Manager';
     extraSchema = {
       '@context': 'https://schema.org',
@@ -110,6 +156,7 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
   } else if (
     basePath === '/doi-tac-ib' ||
     basePath === '/ib' ||
+    basePath === '/ib-partners' ||
     basePath === '/chuyen-muc/doi-tac-ib'
   ) {
     title = dict.ibTitle;
@@ -128,11 +175,15 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
       },
       description,
     };
-  } else if (basePath === '/san') {
+  } else if (basePath === '/san' || basePath === '/brokers') {
     title = dict.brokersTitle;
     description = dict.brokersDesc;
     breadcrumbName = TRANSLATIONS[locale].nav.brokers;
-  } else if (basePath === '/khoa-hoc' || basePath === '/khoa-hoc/forex-101') {
+  } else if (
+    basePath === '/khoa-hoc' ||
+    basePath === '/course' ||
+    basePath === '/khoa-hoc/forex-101'
+  ) {
     title = dict.courseTitle;
     description = dict.courseDesc;
     breadcrumbName = 'Forex 101';
@@ -148,23 +199,78 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
         sameAs: SITE_ORIGIN,
       },
     };
-  } else if (basePath === '/chuyen-muc/review-sach') {
+  } else if (basePath === '/chuyen-muc/review-sach' || basePath === '/books') {
     title = dict.booksTitle;
     description = dict.booksDesc;
     breadcrumbName = TRANSLATIONS[locale].nav.books;
+  } else if (
+    basePath === '/gioi-thieu' ||
+    basePath === '/about' ||
+    basePath === '/lien-he' ||
+    basePath === '/media-kit'
+  ) {
+    title = isVi
+      ? `Về TAKEPROFIT & Nhà Sáng Lập ${SITE_FOUNDER_NAME} | ${SITE_NAME}`
+      : `About TAKEPROFIT & Founder ${SITE_FOUNDER_NAME} — Quantitative Forex & Macro Platform`;
+    description = isVi
+      ? `Câu chuyện ra đời, 6 giá trị cốt lõi và thông tin Nhà sáng lập ${SITE_FOUNDER_NAME} của nền tảng TAKEPROFIT (takeprofit.cloud).`
+      : `Meet Founder ${SITE_FOUNDER_NAME} and explore TAKEPROFIT's mission: quantitative Multi-Asset Macro Rate Spread analysis, transparent broker rankings, and cTrader Algo software.`;
+    breadcrumbName = TRANSLATIONS[locale].nav.about;
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: title,
+      url: canonicalUrl,
+      inLanguage: locale,
+      mainEntity: {
+        '@type': 'Person',
+        name: SITE_FOUNDER_NAME,
+        jobTitle: 'Founder & Quantitative Architect',
+        url: SITE_FOUNDER_FB_URL,
+        image: `${SITE_ORIGIN}${SITE_FOUNDER_AVATAR}`,
+        worksFor: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: SITE_ORIGIN,
+        },
+      },
+    };
+  } else if (basePath === '/blog') {
+    title = isVi
+      ? `Tất Cả Bài Viết Phân Tích Forex, SMC & Vĩ Mô | ${SITE_NAME}`
+      : `Forex Trading Research, Smart Money Concepts & Macro Blog | ${SITE_NAME}`;
+    description = isVi
+      ? 'Kho lưu trữ 704 bài nghiên cứu chuyên sâu về Price Action, SMC, quản trị vốn thi quỹ và đánh giá sàn Forex trên takeprofit.cloud.'
+      : 'Explore 704+ research articles on Price Action, Smart Money Concepts (SMC), prop-firm risk management, macro rate spreads, and regulated broker reviews.';
+    breadcrumbName = 'Research Blog';
+  } else if (basePath === '/tim-kiem' || basePath === '/search') {
+    title = isVi
+      ? `Tìm Kiếm Bài Viết, Sàn Forex & Công Cụ Vĩ Mô | ${SITE_NAME}`
+      : `Search 700+ Forex Guides, Broker Reviews & Macro Tools | ${SITE_NAME}`;
+    description = isVi
+      ? 'Tra cứu nhanh kiến thức giao dịch Forex, bảng xếp hạng 56 sàn và thuật ngữ tài chính trên TAKEPROFIT.'
+      : 'Instant search across 704 Forex tutorials, 56 verified broker profiles, Forex 101 lessons, and quantitative macro tools on takeprofit.cloud.';
+    breadcrumbName = TRANSLATIONS[locale].nav.search;
   } else if (basePath.startsWith('/chuyen-muc/')) {
     const catSlug = basePath.replace('/chuyen-muc/', '');
     const brokerAlias = BROKERS.find((b) => b.id === catSlug);
     if (brokerAlias) {
-      title = `${brokerAlias.name} (${brokerAlias.overallScore.toFixed(1)}/5.0) — ${
-        TRANSLATIONS[locale].brokersPage.reviewBtn
-      } | ${SITE_NAME}`;
-      description = brokerAlias.summary;
+      title = isVi
+        ? `${brokerAlias.name} (${brokerAlias.overallScore.toFixed(1)}/5.0) — Đánh giá chi tiết | ${SITE_NAME}`
+        : `${brokerAlias.name} Review (${brokerAlias.overallScore.toFixed(1)}/5.0) — Regulation, Spreads & Trustpilot Data | ${SITE_NAME}`;
+      description = isVi
+        ? brokerAlias.summary
+        : `Independent ${brokerAlias.name} review (${brokerAlias.overallScore.toFixed(1)}/5.0): regulated by ${brokerAlias.licenses.join(', ')}, spreads from ${brokerAlias.spreadFrom}, max leverage ${brokerAlias.maxLeverage}, and verified trader ratings.`;
       ogType = 'article';
       breadcrumbName = brokerAlias.name;
     } else {
+      const enCat = !isVi ? EN_CATEGORY_SEO[catSlug] : undefined;
       const cat = CATEGORIES[catSlug];
-      if (cat) {
+      if (enCat) {
+        title = enCat.title;
+        description = enCat.desc;
+        breadcrumbName = enCat.name;
+      } else if (cat) {
         title = `${cat.name} | ${SITE_NAME}`;
         description = cat.longDesc;
         breadcrumbName = cat.name;
@@ -176,10 +282,12 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
       (b) => b.slug === slug || `danh-gia-san-${b.id}` === slug || b.id === slug
     );
     if (broker) {
-      title = `${broker.name} (${broker.overallScore.toFixed(1)}/5.0) — Trustpilot & FPA ${
-        TRANSLATIONS[locale].brokersPage.reviewBtn
-      } | ${SITE_NAME}`;
-      description = `${broker.summary} (${broker.licenses.join(', ')}) — ${SITE_DOMAIN}.`;
+      title = isVi
+        ? `${broker.name} (${broker.overallScore.toFixed(1)}/5.0) — Đánh giá từ Trustpilot & FPA | ${SITE_NAME}`
+        : `${broker.name} Broker Review (${broker.overallScore.toFixed(1)}/5.0) — Spreads, Regulation & Trustpilot Score | ${SITE_NAME}`;
+      description = isVi
+        ? `${broker.summary} (${broker.licenses.join(', ')}) — ${SITE_DOMAIN}.`
+        : `${broker.name} data-driven review on ${SITE_DOMAIN}: overall score ${broker.overallScore.toFixed(1)}/5.0, regulated under ${broker.licenses.join(', ')}, spreads from ${broker.spreadFrom}, platforms ${broker.platforms.join(', ')}.`;
       ogType = 'article';
       breadcrumbName = broker.name;
       extraSchema = {
@@ -189,7 +297,7 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
         inLanguage: locale,
         description,
         mainEntityOfPage: canonicalUrl,
-        author: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
+        author: { '@type': 'Person', name: SITE_FOUNDER_NAME, url: SITE_FOUNDER_FB_URL },
         publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
       };
     } else {
@@ -206,7 +314,7 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
           inLanguage: locale,
           description: article.excerpt,
           mainEntityOfPage: canonicalUrl,
-          author: { '@type': 'Organization', name: article.author, url: SITE_ORIGIN },
+          author: { '@type': 'Person', name: SITE_FOUNDER_NAME, url: SITE_FOUNDER_FB_URL },
           publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
         };
       } else {
@@ -215,8 +323,8 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
         );
         const foundLesson = flatLessons.find((x) => x.lesson.slug === slug);
         if (foundLesson) {
-          title = `${foundLesson.lesson.title} — #${foundLesson.lesson.number} (Forex 101) | ${SITE_NAME}`;
-          description = `${foundLesson.lesson.title} — ${foundLesson.chapter.title} (${SITE_DOMAIN}).`;
+          title = `${foundLesson.lesson.title} — Lesson #${foundLesson.lesson.number} (Forex 101) | ${SITE_NAME}`;
+          description = `${foundLesson.lesson.title} — Chapter ${foundLesson.chapter.number}: ${foundLesson.chapter.title} (${SITE_DOMAIN}).`;
           ogType = 'article';
           breadcrumbName = foundLesson.lesson.title;
         }
@@ -261,14 +369,18 @@ export const SeoHead: React.FC = () => {
     // Self-referencing canonical per Google International SEO spec
     upsertLink('canonical', seo.canonicalUrl);
 
-    // Full bidirectional hreflang cluster across all 6 languages + x-default
+    // Full bidirectional hreflang cluster across all 6 languages + English x-default
     SUPPORTED_LOCALES.forEach((loc) => {
       const altUrl = buildCanonicalUrl(buildLocalizedPath(basePath, loc.code));
       upsertLink('alternate', altUrl, loc.hreflang);
     });
-    upsertLink('alternate', buildCanonicalUrl(buildLocalizedPath(basePath, 'vi')), 'x-default');
+    upsertLink(
+      'alternate',
+      buildCanonicalUrl(buildLocalizedPath(basePath, DEFAULT_LOCALE)),
+      'x-default'
+    );
 
-    // Multilingual Open Graph
+    // Multilingual Open Graph (en_US primary default)
     upsertMeta('property', 'og:site_name', SITE_NAME);
     upsertMeta('property', 'og:locale', activeLocaleMeta.ogLocale);
     syncAlternateOgLocales(activeLocaleMeta.ogLocale);

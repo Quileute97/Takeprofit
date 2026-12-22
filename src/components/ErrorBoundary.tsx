@@ -71,10 +71,10 @@ export class ErrorBoundary extends React.Component<
               TAKEPROFIT.CLOUD
             </p>
             <h1 style={{ margin: '10px 0 8px', fontSize: '20px', fontWeight: 700 }}>
-              Phiên bản website vừa được cập nhật
+              A new version of TAKEPROFIT is available
             </h1>
             <p style={{ margin: '0 0 20px', fontSize: '14px', color: '#a3a8b8', lineHeight: 1.6 }}>
-              Trình duyệt đang giữ bộ nhớ đệm cũ. Nhấn nút bên dưới để tải lại phiên bản mới nhất.
+              Your browser cached an older bundle. Click below to load the latest release.
             </p>
             <button
               type="button"
@@ -90,7 +90,7 @@ export class ErrorBoundary extends React.Component<
                 color: '#06070b',
               }}
             >
-              Tải lại trang ngay ↻
+              Reload Page ↻
             </button>
           </div>
         </div>

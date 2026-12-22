@@ -1,13 +1,13 @@
 {
-  "name": "TAKEPROFIT — Kiến thức Forex, Xếp hạng Sàn, Đối tác IB & Macro Terminal",
+  "name": "TAKEPROFIT — Forex Academy, Verified Broker Rankings, IB Hub & Macro Terminal",
   "short_name": "TAKEPROFIT",
-  "description": "Nền tảng kiến thức Forex, xếp hạng 56 sàn minh bạch, chương trình Đối tác IB/Sub-IB IC Markets & FxPro và Multi-Asset Macro Terminal tại takeprofit.cloud.",
+  "description": "Global Forex trading academy, 56 data-ranked brokers via Trustpilot & FPA, official IC Markets & FxPro Sub-IB portals, cTrader Algo licensing, and Multi-Asset Macro Rate Spread Terminal at takeprofit.cloud.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#06070b",
   "theme_color": "#06070b",
-  "lang": "vi-VN",
+  "lang": "en-US",
   "icons": [
     {
       "src": "/brand-logo.jpg",

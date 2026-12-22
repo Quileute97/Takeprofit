@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
 import { I18nProvider } from './i18n/I18nContext';
@@ -25,10 +25,17 @@ const RouteLoadingFallback: React.FC = () => (
   <div className="flex min-h-[60vh] items-center justify-center px-5 pt-28 text-center">
     <div className="inline-flex items-center gap-3 rounded-full border border-tint/10 bg-tint/[0.04] px-5 py-2.5 text-sm font-medium text-soft">
       <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-accent shadow-[0_0_10px_#7cc8ff]" />
-      <span>Đang tải dữ liệu TAKEPROFIT...</span>
+      <span>Loading TAKEPROFIT...</span>
     </div>
   </div>
 );
+
+/** Redirects legacy /en and /en/* paths to canonical root /* so Google indexes English at / without duplicates */
+const LegacyEnRedirect: React.FC = () => {
+  const location = useLocation();
+  const stripped = location.pathname.replace(/^\/en(?=\/|$)/i, '') || '/';
+  return <Navigate to={`${stripped}${location.search}${location.hash}`} replace />;
+};
 
 function renderLocalizedChildRoutes(prefix = '') {
   const p = (sub: string) => (prefix ? `${prefix}${sub}` : sub);
@@ -45,13 +52,17 @@ function renderLocalizedChildRoutes(prefix = '') {
       <Route path={p('/license')} element={<CtraderLicensePage />} />
       <Route path={p('/quan-ly-license')} element={<CtraderLicensePage />} />
       <Route path={p('/doi-tac-ib')} element={<IbPartnersPage />} />
+      <Route path={p('/ib-partners')} element={<IbPartnersPage />} />
       <Route path={p('/ib')} element={<IbPartnersPage />} />
       <Route path={p('/chuyen-muc/doi-tac-ib')} element={<IbPartnersPage />} />
       <Route path={p('/san')} element={<BrokersPage />} />
+      <Route path={p('/brokers')} element={<BrokersPage />} />
       <Route path={p('/khoa-hoc')} element={<CoursePage />} />
+      <Route path={p('/course')} element={<CoursePage />} />
       <Route path={p('/khoa-hoc/forex-101')} element={<CoursePage />} />
       <Route path={p('/blog')} element={<CategoryPage allBlog />} />
       <Route path={p('/chuyen-muc/review-sach')} element={<BooksPage />} />
+      <Route path={p('/books')} element={<BooksPage />} />
 
       {/* Broker category aliases */}
       <Route path={p('/chuyen-muc/exness')} element={<DetailPage brokerAliasId="exness" />} />
@@ -65,7 +76,9 @@ function renderLocalizedChildRoutes(prefix = '') {
 
       <Route path={p('/chuyen-muc/:slug')} element={<CategoryPage />} />
       <Route path={p('/tim-kiem')} element={<SearchPage />} />
+      <Route path={p('/search')} element={<SearchPage />} />
       <Route path={p('/gioi-thieu')} element={<AboutPage />} />
+      <Route path={p('/about')} element={<AboutPage />} />
       <Route path={p('/lien-he')} element={<AboutPage />} />
       <Route path={p('/media-kit')} element={<AboutPage />} />
 
@@ -82,11 +95,15 @@ export const App: React.FC = () => {
         <I18nProvider>
           <Suspense fallback={<RouteLoadingFallback />}>
             <Routes>
+              {/* Canonicalize legacy /en & /en/* URLs to root English URLs */}
+              <Route path="/en" element={<LegacyEnRedirect />} />
+              <Route path="/en/*" element={<LegacyEnRedirect />} />
+
               <Route element={<Layout />}>
-                {/* Default Vietnamese (vi) routes */}
+                {/* Official Primary English (en) routes at / */}
                 {renderLocalizedChildRoutes('')}
 
-                {/* Multilingual SEO routes (/en/*, /zh/*, /ja/*, /ko/*, /th/*) */}
+                {/* Localized SEO subpaths (/vi/*, /zh/*, /ja/*, /ko/*, /th/*) */}
                 {NON_DEFAULT_LOCALE_CODES.map((code) => (
                   <React.Fragment key={code}>
                     {renderLocalizedChildRoutes(`/${code}`)}

@@ -7,7 +7,8 @@ import { ArticleVisual, BookCoverArt, BrokerBadge } from '../components/Visuals'
 import { useI18n } from '../i18n/I18nContext';
 
 export const HomePage: React.FC = () => {
-  const { t, lp } = useI18n();
+  const { locale, t, lp } = useI18n();
+  const isVi = locale === 'vi';
   const icPartner = BROKERS.find((b) => b.id === 'icmarkets')!;
   const fxproPartner = BROKERS.find((b) => b.id === 'fxpro')!;
   const heroArticle = ARTICLES.find((a) => a.slug === 'backtest-la-gi')!;
@@ -28,9 +29,9 @@ export const HomePage: React.FC = () => {
 
   const quadrantBlocks = [
     {
-      tag: 'Nền tảng',
-      title: 'Kiến thức Forex',
-      to: '/chuyen-muc/kien-thuc-forex',
+      tag: isVi ? 'Nền tảng' : 'Core Strategy',
+      title: isVi ? 'Kiến thức Forex' : 'Forex Academy',
+      to: lp('/chuyen-muc/kien-thuc-forex'),
       items: ARTICLES.filter((a) =>
         ['quan-ly-von-khi-thi-quy', 'quet-thanh-khoan-la-gi', 'tai-khoan-demo-la-gi', 'vung-cung-cau-la-gi'].includes(
           a.slug
@@ -38,21 +39,21 @@ export const HomePage: React.FC = () => {
       ),
     },
     {
-      tag: 'Góc nhìn',
-      title: 'Chuyện Trading',
-      to: '/chuyen-muc/bai-viet',
+      tag: isVi ? 'Góc nhìn' : 'Mindset & Risk',
+      title: isVi ? 'Chuyện Trading' : 'Trading Insights',
+      to: lp('/chuyen-muc/bai-viet'),
       items: ARTICLES.filter((a) => a.categorySlug === 'bai-viet').slice(0, 4),
     },
     {
-      tag: 'Chọn sàn',
-      title: 'Đánh giá sàn Forex',
-      to: '/chuyen-muc/danh-gia-chi-tiet-cac-san-forex',
+      tag: isVi ? 'Chọn sàn' : 'Due Diligence',
+      title: isVi ? 'Đánh giá sàn Forex' : 'Verified Broker Reviews',
+      to: lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex'),
       items: ARTICLES.filter((a) => a.categorySlug === 'danh-gia-chi-tiet-cac-san-forex').slice(0, 4),
     },
     {
-      tag: 'Cho người mới',
-      title: 'Khóa học Forex cho người mới',
-      to: '/khoa-hoc/forex-101',
+      tag: isVi ? 'Cho người mới' : 'Structured Path',
+      title: isVi ? 'Khóa học Forex cho người mới' : 'Forex 101 Beginner Course',
+      to: lp('/khoa-hoc/forex-101'),
       items: ARTICLES.filter((a) =>
         ['lich-kinh-te-la-gi', 'webtrader-la-gi', 'cap-tien-te-trong-forex-la-gi', 'cpi-la-gi'].includes(a.slug)
       ),
@@ -75,14 +76,14 @@ export const HomePage: React.FC = () => {
 
         <div className="relative mx-auto max-w-[1240px] px-5 pt-36 text-center sm:px-8 sm:pt-44">
           <Link
-            to={`/${heroArticle.slug}`}
+            to={lp('/macro-terminal')}
             className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-tint/[0.12] bg-tint/[0.03] py-1.5 pl-1.5 pr-4 text-[0.84rem] text-soft backdrop-blur transition-colors hover:border-tint/25"
             data-hero=""
           >
             <b className="shrink-0 rounded-full bg-brand/15 px-2.5 py-0.5 text-[0.75rem] font-semibold text-accent">
-              Mới
+              {t.home.heroPillBadge}
             </b>
-            <span className="truncate">{heroArticle.title}</span>
+            <span className="truncate">{t.home.heroPillText}</span>
             <svg
               className="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-0.5"
               viewBox="0 0 16 16"
@@ -201,17 +202,19 @@ export const HomePage: React.FC = () => {
                   vectorEffect="non-scaling-stroke"
                 />
               </svg>
-              <p className="relative mt-10 text-xs text-faint">Tích lũy từ 2018 đến nay</p>
+              <p className="relative mt-10 text-xs text-faint">
+                {isVi ? 'Tích lũy từ 2018 đến nay' : 'Published since 2018'}
+              </p>
             </div>
 
             {/* 49 Ranked Brokers Stat Card */}
             <Link
-              to="/san"
+              to={lp('/san')}
               className="glass glass-hover spot group relative overflow-hidden p-6"
               data-reveal=""
               style={{ '--d': '140ms' } as React.CSSProperties}
             >
-              <p className="text-sm text-muted">Sàn được xếp hạng</p>
+              <p className="text-sm text-muted">{t.home.brokersStatLabel}</p>
               <p className="text-num font-display mt-2 text-6xl font-bold">49</p>
               <div className="mt-6 flex -space-x-2.5">
                 {topBrokers.slice(0, 5).map((b) => (
@@ -389,7 +392,7 @@ export const HomePage: React.FC = () => {
       {/* 2.5 FEATURED TOOL: MULTI-ASSET MACRO & RATE SPREAD TERMINAL */}
       <section className="mx-auto mt-20 max-w-[1240px] px-5 sm:mt-24 sm:px-8">
         <Link
-          to="/macro-terminal"
+          to={lp('/macro-terminal')}
           className="glass glass-hover spot group relative block overflow-hidden p-6 sm:p-8"
           data-reveal=""
         >
@@ -401,19 +404,30 @@ export const HomePage: React.FC = () => {
                   LIVE MACRO TERMINAL
                 </span>
                 <span className="rounded-full border border-tint/10 bg-tint/[0.04] px-2.5 py-0.5 font-mono text-[0.72rem] text-muted">
-                  7-YEAR CYCLE (2020–2026) • SWING H4–D1
+                  7-YEAR CYCLE (2020–2026) • SWING H4–Q1
                 </span>
               </div>
               <h2 className="text-grad tight mt-3.5 text-2xl font-bold sm:text-3xl">
                 Multi-Asset Macro &amp; Rate Spread Terminal
               </h2>
               <p className="mt-2.5 max-w-xl text-[0.96rem] leading-relaxed text-muted">
-                Mô phỏng định giá Fair Value cho <strong className="text-strong">GBP/USD</strong>,{' '}
-                <strong className="text-strong">EUR/USD</strong> và{' '}
-                <strong className="text-strong">XAU/USD</strong> theo chênh lệch lợi suất trái phiếu 2Y, hợp đồng tương lai SONIA/SOFR/Euribor, US 10Y TIPS &amp; DXY, tích hợp Twelve Data Realtime và xuất CSV cho cTrader.
+                {isVi ? (
+                  <>
+                    Mô phỏng định giá Fair Value cho <strong className="text-strong">GBP/USD</strong>,{' '}
+                    <strong className="text-strong">EUR/USD</strong> và{' '}
+                    <strong className="text-strong">XAU/USD</strong> theo chênh lệch lợi suất trái phiếu 2Y, hợp đồng tương lai SONIA/SOFR/Euribor, US 10Y TIPS &amp; DXY, tích hợp Twelve Data Realtime và xuất CSV cho cTrader.
+                  </>
+                ) : (
+                  <>
+                    Model institutional Fair Value &amp; Mispricing Z-Scores across{' '}
+                    <strong className="text-strong">GBP/USD</strong>,{' '}
+                    <strong className="text-strong">EUR/USD</strong>, and{' '}
+                    <strong className="text-strong">XAU/USD</strong> driven by 2Y sovereign yield differentials, SONIA/SOFR/Euribor futures, US 10Y TIPS &amp; DXY — with live Twelve Data OHLC sync and cTrader CSV export.
+                  </>
+                )}
               </p>
               <span className="mt-5 inline-flex items-center gap-2 font-display text-sm font-semibold text-accent group-hover:underline">
-                Mở Macro Terminal ngay →
+                {isVi ? 'Mở Macro Terminal ngay →' : 'Launch Macro Terminal →'}
               </span>
             </div>
 
@@ -447,14 +461,14 @@ export const HomePage: React.FC = () => {
           <div>
             <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
               <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
-              Blog
+              {isVi ? 'Blog' : 'Research'}
             </p>
             <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
-              Bài viết mới nhất
+              {isVi ? 'Bài viết mới nhất' : 'Latest Research & Guides'}
             </h2>
           </div>
-          <Link to="/blog" className="btn btn-ghost shrink-0 self-start !py-2.5 !text-sm sm:self-auto">
-            Xem tất cả
+          <Link to={lp('/blog')} className="btn btn-ghost shrink-0 self-start !py-2.5 !text-sm sm:self-auto">
+            {isVi ? 'Xem tất cả' : 'View all articles'}
             <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
               <path d="M3 8h10m-4-4 4 4-4 4" />
             </svg>
@@ -500,13 +514,15 @@ export const HomePage: React.FC = () => {
             <div className="flex flex-col items-center">
               <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
                 <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
-                Chuyên mục
+                {isVi ? 'Chuyên mục' : 'Curriculum'}
               </p>
               <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
-                Học theo chủ đề
+                {isVi ? 'Học theo chủ đề' : 'Explore by Topic'}
               </h2>
               <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted">
-                Mỗi chủ đề một chuyên mục, bạn chọn đúng phần mình cần học.
+                {isVi
+                  ? 'Mỗi chủ đề một chuyên mục, bạn chọn đúng phần mình cần học.'
+                  : 'Structured modules covering technical execution, macro valuation, equities, and regulated broker due diligence.'}
               </p>
             </div>
           </div>
@@ -514,45 +530,57 @@ export const HomePage: React.FC = () => {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
-                to: '/chuyen-muc/kien-thuc-forex',
-                count: '117 bài',
-                title: 'Kiến thức Forex',
-                desc: 'Phân tích kỹ thuật, mô hình nến, chỉ báo và quản lý vốn.',
+                to: lp('/chuyen-muc/kien-thuc-forex'),
+                count: isVi ? '117 bài' : '117 guides',
+                title: isVi ? 'Kiến thức Forex' : 'Forex Trading Academy',
+                desc: isVi
+                  ? 'Phân tích kỹ thuật, mô hình nến, chỉ báo và quản lý vốn.'
+                  : 'Technical structure, candlesticks, Smart Money Concepts & risk sizing.',
                 icon: 'M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25a8.97 8.97 0 0 1 6-2.29c1.05 0 2.06.18 3 .51v14.25A8.99 8.99 0 0 0 18 18a8.97 8.97 0 0 0-6 2.29m0-14.25v14.25',
               },
               {
-                to: '/khoa-hoc/forex-101',
-                count: '43 bài · 9 chương',
-                title: 'Khóa học Forex cho người mới',
-                desc: 'Lộ trình bài bản cho người mới, từ con số 0 có lưu tiến độ.',
+                to: lp('/khoa-hoc/forex-101'),
+                count: isVi ? '43 bài · 9 chương' : '39 lessons · 9 chapters',
+                title: isVi ? 'Khóa học Forex cho người mới' : 'Forex 101 Beginner Course',
+                desc: isVi
+                  ? 'Lộ trình bài bản cho người mới, từ con số 0 có lưu tiến độ.'
+                  : 'Step-by-step curriculum from zero with interactive quiz & progress tracking.',
                 icon: 'M4.26 10.15A50.6 50.6 0 0 0 2.66 15.6 60.4 60.4 0 0 1 12 20.9a60.4 60.4 0 0 1 9.34-5.3 50.6 50.6 0 0 0-1.6-5.45m-15.48 0A50.7 50.7 0 0 1 12 6.1a50.7 50.7 0 0 1 7.74 4.05M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.68A55.4 55.4 0 0 1 12 8.44',
               },
               {
-                to: '/chuyen-muc/kien-thuc-chung-khoan',
-                count: '101 bài',
-                title: 'Kiến thức chứng khoán',
-                desc: 'Cổ phiếu, chỉ số P/E, ROE, Beta, đọc bảng giá và báo cáo tài chính.',
+                to: lp('/chuyen-muc/kien-thuc-chung-khoan'),
+                count: isVi ? '101 bài' : '101 guides',
+                title: isVi ? 'Kiến thức chứng khoán' : 'Equities & Stock Valuation',
+                desc: isVi
+                  ? 'Cổ phiếu, chỉ số P/E, ROE, Beta, đọc bảng giá và báo cáo tài chính.'
+                  : 'Equity fundamentals, P/E, ROE, Beta, financial statements & macro cycles.',
                 icon: 'M2.25 18 9 11.25l4.3 4.3a11.95 11.95 0 0 1 5.81-5.52l2.74-1.22m0 0-5.94-2.28m5.94 2.28-2.28 5.94',
               },
               {
-                to: '/chuyen-muc/danh-gia-chi-tiet-cac-san-forex',
-                count: '58 bài',
-                title: 'Đánh giá sàn Forex',
-                desc: 'Giấy phép FCA, ASIC, CySEC, phí giao dịch, nạp rút của từng sàn.',
+                to: lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex'),
+                count: isVi ? '58 bài' : '58 reviews',
+                title: isVi ? 'Đánh giá sàn Forex' : 'In-Depth Broker Reviews',
+                desc: isVi
+                  ? 'Giấy phép FCA, ASIC, CySEC, phí giao dịch, nạp rút của từng sàn.'
+                  : 'FCA, ASIC & CySEC regulation checks, raw ECN spreads, fees & withdrawals.',
                 icon: 'M9 12.75 11.25 15 15 9.75m-3-7.04A11.96 11.96 0 0 1 3.6 6 12 12 0 0 0 3 9.75c0 5.6 3.82 10.3 9 11.62 5.18-1.33 9-6.03 9-11.62 0-1.31-.21-2.57-.6-3.75h-.15c-3.2 0-6.1-1.25-8.25-3.29Z',
               },
               {
-                to: '/chuyen-muc/tong-hop-khuyen-mai-forex',
-                count: '12 bài',
-                title: 'Khuyến mãi Forex',
-                desc: 'Bonus, hoàn phí và các chương trình ưu đãi đang diễn ra.',
-                icon: 'M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.88A2.63 2.63 0 1 0 9.38 7.5H12m0-2.63V7.5m0-2.63A2.63 2.63 0 1 1 14.63 7.5H12m0 0V21m-8.63-9.75h17.25c.62 0 1.13-.5 1.13-1.13v-1.5c0-.62-.5-1.12-1.13-1.12H3.38c-.63 0-1.13.5-1.13 1.13v1.5c0 .62.5 1.12 1.13 1.12Z',
+                to: lp('/ctrader-license'),
+                count: 'ECDSA P-256',
+                title: isVi ? 'Quản lý License cTrader Algo' : 'cTrader Algo License Manager',
+                desc: isVi
+                  ? 'Cấp phát khóa bản quyền ECDSA P-256, kiểm tra Heartbeat & mã C# cho cBot/Tool.'
+                  : 'Cryptographic ECDSA P-256 license issuance, live heartbeat API & C# SDK for cBots.',
+                icon: 'M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z',
               },
               {
-                to: '/chuyen-muc/review-sach',
-                count: '20 cuốn',
-                title: 'Review sách tài chính, trading',
-                desc: 'Review sách trading, đầu tư: tóm tắt, bài học và nơi mua sách bản quyền.',
+                to: lp('/chuyen-muc/review-sach'),
+                count: isVi ? '20 cuốn' : '20 classics',
+                title: isVi ? 'Review sách tài chính, trading' : 'Trading & Investing Books',
+                desc: isVi
+                  ? 'Review sách trading, đầu tư: tóm tắt, bài học và nơi mua sách bản quyền.'
+                  : 'Key takeaways from classic books on trading psychology, risk & Wall Street.',
                 icon: 'M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25v14.25M15.75 3.75h4.5v16.5h-4.5z',
               },
             ].map((topic, idx) => (
@@ -578,7 +606,7 @@ export const HomePage: React.FC = () => {
                 </h3>
                 <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">{topic.desc}</p>
                 <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent opacity-80 transition-all group-hover:gap-2.5 group-hover:opacity-100">
-                  Xem chuyên mục
+                  {isVi ? 'Xem chuyên mục' : 'Explore module'}
                   <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7">
                     <path d="M3 8h10m-4-4 4 4-4 4" />
                   </svg>
@@ -610,7 +638,7 @@ export const HomePage: React.FC = () => {
                   to={block.to}
                   className="shrink-0 text-sm text-muted transition-colors hover:text-strong"
                 >
-                  Xem tất cả →
+                  {isVi ? 'Xem tất cả →' : 'View all →'}
                 </Link>
               </div>
 
@@ -708,17 +736,17 @@ export const HomePage: React.FC = () => {
           <div>
             <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
               <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
-              Review sách
+              {t.nav.books}
             </p>
             <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
-              Tủ sách nên đọc
+              {isVi ? 'Tủ sách nên đọc' : 'Essential Trading Library'}
             </h2>
           </div>
           <Link
-            to="/chuyen-muc/review-sach"
+            to={lp('/chuyen-muc/review-sach')}
             className="btn btn-ghost shrink-0 self-start !py-2.5 !text-sm sm:self-auto"
           >
-            Xem tủ sách
+            {isVi ? 'Xem tủ sách' : 'Browse book reviews'}
             <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
               <path d="M3 8h10m-4-4 4 4-4 4" />
             </svg>
@@ -756,12 +784,24 @@ export const HomePage: React.FC = () => {
           <div className="grid-bg" />
           <div className="relative">
             <h2 className="text-grad tight mx-auto max-w-3xl text-[min(2.3rem,8.2vw)] font-bold leading-[1.05] sm:text-6xl">
-              Trên thị trường,
-              <br />
-              <span className="text-aurora accent-line">bạn không đơn độc.</span>
+              {isVi ? (
+                <>
+                  Trên thị trường,
+                  <br />
+                  <span className="text-aurora accent-line">bạn không đơn độc.</span>
+                </>
+              ) : (
+                <>
+                  In the global markets,
+                  <br />
+                  <span className="text-aurora accent-line">you never trade alone.</span>
+                </>
+              )}
             </h2>
             <p className="mx-auto mt-6 max-w-xl leading-relaxed text-muted sm:text-lg">
-              Nơi trader Việt chia sẻ góc nhìn, kinh nghiệm và cả những bài học đắt giá mỗi ngày.
+              {isVi
+                ? 'Nơi cộng đồng trader chia sẻ góc nhìn vĩ mô lãi suất, công cụ cTrader Algo và kinh nghiệm thực chiến mỗi ngày.'
+                : 'Join traders worldwide sharing sovereign rate-spread setups, automated cTrader Algo strategies, and verified broker insights.'}
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <a
@@ -770,10 +810,10 @@ export const HomePage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="btn btn-primary"
               >
-                Tham gia Group Facebook TAKEPROFIT ↗
+                {isVi ? 'Tham gia Group Facebook TAKEPROFIT ↗' : 'Join Official TAKEPROFIT Facebook Group ↗'}
               </a>
               <Link to={lp('/gioi-thieu')} className="btn btn-ghost">
-                Về TAKEPROFIT
+                {isVi ? 'Về TAKEPROFIT' : 'About TAKEPROFIT'}
               </Link>
             </div>
           </div>

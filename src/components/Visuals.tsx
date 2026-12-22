@@ -1,5 +1,6 @@
 import React from 'react';
 import type { BookReview } from '../data/books';
+import { useI18n } from '../i18n/I18nContext';
 
 /** TAKEPROFIT Brand Logo (takeprofit.cloud) — renders the user's official brand emblem */
 export const SinvestLogo: React.FC<{ height?: number }> = ({ height = 34 }) => {
@@ -386,6 +387,9 @@ export const BookCoverArt: React.FC<{ book: BookReview; className?: string }> = 
 
 /** Official TAKEPROFIT Facebook Group Community Card (Mobile Drawer & Article/Broker Sidebars) */
 export const DaoTraderCard: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
+  const { locale } = useI18n();
+  const isVi = locale === 'vi';
+
   return (
     <a
       href="https://www.facebook.com/groups/1728973975626329"
@@ -432,22 +436,24 @@ export const DaoTraderCard: React.FC<{ compact?: boolean }> = ({ compact = false
               <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" />
             </svg>
           </span>
-          Group Facebook
+          Facebook Group
         </span>
       </span>
 
       <span className={`block ${compact ? 'p-5' : 'px-5 pb-6 pt-4 sm:flex sm:flex-col sm:justify-center sm:p-7'}`}>
         <span className="block font-display text-[1.08rem] font-semibold leading-snug text-strong">
-          Cộng đồng TAKEPROFIT Chính Thức
+          {isVi ? 'Cộng đồng TAKEPROFIT Chính Thức' : 'Official TAKEPROFIT Community'}
         </span>
         <span className="mt-1.5 flex items-center gap-1.5 text-[0.8rem] text-muted">
-          Facebook Group · Vĩ mô, Forex &amp; cTrader Algo
+          {isVi ? 'Facebook Group · Vĩ mô, Forex & cTrader Algo' : 'Facebook Group · Macro, Forex & cTrader Algo'}
         </span>
         <span className="mt-2.5 block text-[0.86rem] leading-relaxed text-soft">
-          Thảo luận chiến lược vĩ mô lãi suất, nhận công cụ cTrader Algo &amp; hỗ trợ Đối tác IB trực tiếp.
+          {isVi
+            ? 'Thảo luận chiến lược vĩ mô lãi suất, nhận công cụ cTrader Algo & hỗ trợ Đối tác IB trực tiếp.'
+            : 'Discuss yield-spread macro setups, access cTrader Algo tools & get direct Sub-IB partner support.'}
         </span>
         <span className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#1877F2] px-5 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-[#166fe5]">
-          Tham gia Group Facebook ↗
+          {isVi ? 'Tham gia Group Facebook ↗' : 'Join Official Facebook Group ↗'}
         </span>
       </span>
     </a>
