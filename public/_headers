@@ -17,6 +17,10 @@
   ! Cache-Control
   Cache-Control: public, max-age=2592000
 
+/founder-avatar.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
 /og-cover.svg
   ! Cache-Control
   Cache-Control: public, max-age=86400

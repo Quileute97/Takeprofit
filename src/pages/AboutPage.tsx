@@ -29,36 +29,24 @@ const CORE_VALUES = [
   {
     num: '06',
     title: 'Phát triển cùng cộng đồng',
-    desc: 'Hướng đến sự phát triển bền vững, xây dựng cộng đồng Đảo Trader văn minh, tử tế, nâng cao vị thế trader Việt Nam.',
+    desc: 'Hướng đến sự phát triển bền vững, xây dựng cộng đồng TAKEPROFIT văn minh, thực chiến bằng dữ liệu vĩ mô & công nghệ.',
   },
 ];
 
-const FOUNDERS = [
-  {
-    name: 'Trần Minh Sơn',
-    initials: 'MS',
-    role: 'CEO & Founder',
-    highlights: [
-      'Tham gia thị trường tài chính từ 2015',
-      'Trader toàn thời gian',
-      'Giải nhì Vietnam Trading Challenge 2020',
-      'Giải ba cuộc thi Go Markets 2022',
-    ],
-    fbUrl: 'https://www.facebook.com/minhson1203',
-  },
-  {
-    name: 'Thang Tran',
-    initials: 'TT',
-    role: 'Co-Founder',
-    highlights: [
-      'Tham gia thị trường từ 2016',
-      'Trader toàn thời gian',
-      'Vô địch cuộc thi giao dịch Tickmill 2022',
-      'Đồng sáng lập cộng đồng Đảo Trader',
-    ],
-    fbUrl: 'https://www.facebook.com/thangtran2603',
-  },
-];
+const SOLE_FOUNDER = {
+  name: 'Nguyễn Minh Đạt',
+  role: 'Founder & Quantitative Architect — TAKEPROFIT',
+  avatarUrl: '/founder-avatar.jpg',
+  fbUrl: 'https://www.facebook.com/profile.php?id=61592223457328',
+  groupUrl: 'https://www.facebook.com/groups/1728973975626329',
+  bio: 'Nhà sáng lập nền tảng TAKEPROFIT (takeprofit.cloud) — kết hợp phân tích định lượng vĩ mô chênh lệch lãi suất liên thị trường (Multi-Asset Macro & Rate Spread), dữ liệu xếp hạng sàn độc lập và hệ sinh thái phần mềm giao dịch thuật toán cTrader Automate.',
+  highlights: [
+    'Sáng lập & Kiến trúc sư trưởng nền tảng TAKEPROFIT (takeprofit.cloud)',
+    'Chuyên sâu giao dịch Vĩ mô Lãi suất Trái phiếu (Macro Rate Spread) & XAU/USD, GBP/USD, EUR/USD',
+    'Phát triển hệ thống cBot, Indicator & Giải pháp bảo vệ bản quyền cTrader Algo (ECDSA P-256)',
+    'Đối tác Chiến lược Chính thức IC Markets (Camp 84126) & FxPro (Partner 256f5243B)',
+  ],
+};
 
 export const AboutPage: React.FC = () => {
   const [sent, setSent] = useState(false);
@@ -167,42 +155,62 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Founders */}
+      {/* Sole Founder Spotlight */}
       <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-32 sm:px-8">
         <div className="mb-10 flex flex-col items-center text-center" data-reveal="">
           <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
             <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
-            Con người
+            Nhà sáng lập
           </p>
           <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
-            Đội ngũ sáng lập
+            Người sáng lập TAKEPROFIT
           </h2>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {FOUNDERS.map((f, idx) => (
-            <div
-              key={f.name}
-              className="glass spot p-8"
-              data-reveal=""
-              style={{ '--d': `${idx * 80}ms` } as React.CSSProperties}
-            >
-              <div className="flex items-center gap-5">
-                <div className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand/25 to-royal/35 font-display text-2xl font-extrabold text-accent ring-1 ring-tint/15">
-                  {f.initials}
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-strong">{f.name}</h3>
-                  <span className="mt-1.5 inline-block rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-semibold text-accent">
-                    {f.role}
-                  </span>
-                </div>
-              </div>
+        <div
+          className="glass spot mx-auto max-w-4xl overflow-hidden p-7 sm:p-10"
+          style={{ borderRadius: 28 }}
+          data-reveal=""
+        >
+          <div className="grid items-center gap-8 md:grid-cols-[240px_1fr] md:gap-10">
+            <div className="mx-auto flex flex-col items-center">
+              <a
+                href={SOLE_FOUNDER.fbUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative block h-52 w-52 overflow-hidden rounded-3xl bg-white shadow-[0_20px_50px_-15px_rgba(0,229,255,0.35)] ring-2 ring-accent/40 transition-transform duration-300 hover:scale-[1.02] sm:h-56 sm:w-56"
+              >
+                <img
+                  src={SOLE_FOUNDER.avatarUrl}
+                  alt={SOLE_FOUNDER.name}
+                  className="h-full w-full object-cover object-top"
+                />
+              </a>
+            </div>
 
-              <ul className="mt-7 space-y-3 border-t border-line pt-6">
-                {f.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-3 text-[0.95rem] text-soft">
-                    <svg className="mt-0.5 h-5 w-5 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-block rounded-full bg-brand/15 px-3 py-1 text-xs font-bold text-accent">
+                  {SOLE_FOUNDER.role}
+                </span>
+              </div>
+              <h3 className="mt-3 font-display text-3xl font-extrabold text-strong sm:text-4xl">
+                {SOLE_FOUNDER.name}
+              </h3>
+              <p className="mt-3 text-[0.96rem] leading-relaxed text-muted">
+                {SOLE_FOUNDER.bio}
+              </p>
+
+              <ul className="mt-6 space-y-2.5 border-t border-line pt-5">
+                {SOLE_FOUNDER.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-3 text-[0.93rem] text-soft">
+                    <svg
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[#00e676]"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                    >
                       <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                     </svg>
                     <span>{h}</span>
@@ -210,18 +218,29 @@ export const AboutPage: React.FC = () => {
                 ))}
               </ul>
 
-              <div className="mt-7 flex flex-wrap gap-2.5">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <a
-                  href={f.fbUrl}
+                  href={SOLE_FOUNDER.fbUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1877F2] px-5 py-2.5 font-display text-sm font-bold text-white shadow-lg shadow-[#1877F2]/25 transition hover:bg-[#166fe5]"
+                >
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" />
+                  </svg>
+                  <span>Facebook cá nhân ↗</span>
+                </a>
+                <a
+                  href={SOLE_FOUNDER.groupUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-ghost !py-2.5 !text-sm"
                 >
-                  Facebook cá nhân ↗
+                  Tham gia Group Cộng đồng ↗
                 </a>
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
@@ -240,6 +259,17 @@ export const AboutPage: React.FC = () => {
               <p>📧 Email: <strong className="text-strong">contact@takeprofit.cloud</strong></p>
               <p>🌐 Website chính thức: <strong className="text-strong">https://takeprofit.cloud</strong></p>
               <p>💬 Zalo hỗ trợ: <strong className="text-strong">0888.91.91.98</strong></p>
+              <p>
+                👤 Nhà sáng lập:{' '}
+                <a
+                  href="https://www.facebook.com/profile.php?id=61592223457328"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-accent hover:underline"
+                >
+                  Nguyễn Minh Đạt (Facebook ↗)
+                </a>
+              </p>
               <p>
                 👥 Cộng đồng:{' '}
                 <a

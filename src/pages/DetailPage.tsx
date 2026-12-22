@@ -619,14 +619,20 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
             <div className="mt-6 flex items-center justify-between gap-3 text-[0.875rem]">
               <div className="flex min-w-0 items-center gap-3">
                 <Link
-                  to="/gioi-thieu"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand/25 to-royal/30 font-display text-sm font-bold text-accent ring-1 ring-tint/15"
+                  to={lp('/gioi-thieu')}
+                  className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-accent/40"
                 >
-                  {article.author.slice(0, 2).toUpperCase()}
+                  <img
+                    src="/founder-avatar.jpg"
+                    alt={article.author}
+                    width={40}
+                    height={40}
+                    className="h-full w-full object-cover object-top"
+                  />
                 </Link>
                 <div className="min-w-0 leading-snug">
                   <Link
-                    to="/gioi-thieu"
+                    to={lp('/gioi-thieu')}
                     className="block font-medium text-strong transition-colors hover:text-accent"
                   >
                     {article.author}
