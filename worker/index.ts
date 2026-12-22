@@ -114,6 +114,15 @@ async function verifyEcdsaToken(
   }
 }
 
+const OFFICIAL_BROKER_REDIRECTS: Record<string, string> = {
+  '/go/icmarkets': 'https://ic.com/?camp=84126',
+  '/go/icmarkets-trader': 'https://ic.com/?camp=84126',
+  '/go/icmarkets-ib': 'https://www.icmarkets-vno.com/vn/open-trading-account/live?camp=84126',
+  '/go/fxpro': 'https://direct.promo.investments/vi/partner/256f5243B',
+  '/go/fxpro-trader': 'https://direct.promo.investments/vi/partner/256f5243B',
+  '/go/fxpro-ib': 'https://direct.promo.investments/vi/register/sub-ib/256f5243B?platform=web',
+};
+
 const DEFAULT_CATALOG = [
   {
     id: 'MACRO_SPREAD_OVERLAY',
@@ -403,6 +412,23 @@ async function evaluateLicenseValidation(
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const url = new URL(request.url);
+    const cleanPath = url.pathname.replace(/\/+$/, '').toLowerCase();
+
+    // Clean branded broker & IB redirects so camp/partner parameters are never exposed in embedded UI URLs
+    if (cleanPath.startsWith('/go/')) {
+      const targetUrl = OFFICIAL_BROKER_REDIRECTS[cleanPath];
+      if (targetUrl) {
+        return new Response(null, {
+          status: 302,
+          headers: {
+            Location: targetUrl,
+            'Cache-Control': 'no-store, no-cache, must-revalidate',
+            'Referrer-Policy': 'no-referrer-when-downgrade',
+          },
+        });
+      }
+      return Response.redirect(`${url.origin}/doi-tac-ib`, 302);
+    }
 
     if (url.pathname.startsWith('/api/')) {
       if (request.method === 'OPTIONS') {

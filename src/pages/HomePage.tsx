@@ -308,7 +308,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2B. OFFICIAL TRADER & SUB-IB PARTNER SPOTLIGHT (IC MARKETS & FXPRO) */}
+      {/* 2B. OFFICIAL TRADER & IB SPOTLIGHT (IC MARKETS & FXPRO) */}
       <section className="mx-auto mt-16 max-w-[1240px] px-5 sm:mt-20 sm:px-8">
         <div className="glass relative overflow-hidden p-6 sm:p-9" style={{ borderRadius: 28 }}>
           <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 lg:flex-row lg:items-end">
@@ -353,7 +353,7 @@ export const HomePage: React.FC = () => {
                           {partner.name}
                         </Link>
                         <span className="rounded-full border border-[#00e676]/30 bg-[#00e676]/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[#00e676]">
-                          ID: {partner.partnerCode}
+                          IB
                         </span>
                       </div>
                       <p className="mt-0.5 text-xs text-muted">

@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BrokerBadge } from '../components/Visuals';
+import { SITE_FB_GROUP_URL } from '../config/site';
 import { BROKERS } from '../data/brokers';
 import { useI18n } from '../i18n/I18nContext';
 
-type PartnerFilterTab = 'all' | 'trader' | 'ib';
+type IbFilterTab = 'all' | 'trader' | 'ib';
 
 export const IbPartnersPage: React.FC = () => {
-  const { t, lp } = useI18n();
-  const [activeTab, setActiveTab] = useState<PartnerFilterTab>('all');
+  const { locale, t, lp } = useI18n();
+  const isVi = locale === 'vi';
+  const [activeTab, setActiveTab] = useState<IbFilterTab>('all');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const icBroker = BROKERS.find((b) => b.id === 'icmarkets')!;
   const fxproBroker = BROKERS.find((b) => b.id === 'fxpro')!;
-  const partnerBrokers = [icBroker, fxproBroker];
+  const featuredBrokers = [icBroker, fxproBroker];
 
   const handleCopy = async (key: string, url: string) => {
     try {
@@ -50,13 +52,13 @@ export const IbPartnersPage: React.FC = () => {
             {t.ib.heroDesc}
           </p>
 
-          {/* Filter Tabs: All | Trader | Sub-IB */}
+          {/* Filter Tabs: All | Trader | IB */}
           <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-tint/12 bg-tint/[0.04] p-1.5 backdrop-blur-xl">
             {(
               [
                 { id: 'all', label: t.ib.tabAll },
                 { id: 'trader', label: t.ib.tabTrader },
-                { id: 'ib', label: t.ib.tabSubIb },
+                { id: 'ib', label: t.ib.tabIb },
               ] as const
             ).map((tab) => {
               const active = activeTab === tab.id;
@@ -79,10 +81,10 @@ export const IbPartnersPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Main 2 Official Partner Cards: IC Markets & FxPro */}
+      {/* Main 2 Official Broker Cards: IC Markets & FxPro */}
       <section className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="grid gap-6 lg:grid-cols-2">
-          {partnerBrokers.map((broker) => {
+          {featuredBrokers.map((broker) => {
             const isIc = broker.id === 'icmarkets';
             const traderUrl = broker.traderRefUrl!;
             const ibUrl = broker.ibRefUrl!;
@@ -128,7 +130,7 @@ export const IbPartnersPage: React.FC = () => {
                                 : 'border border-rose-400/35 bg-rose-500/15 text-rose-300'
                             }`}
                           >
-                            {t.ib.partnerIdLabel} {broker.partnerCode}
+                            IB
                           </span>
                         </div>
                         <p className="mt-1 text-xs font-medium text-muted">
@@ -186,10 +188,6 @@ export const IbPartnersPage: React.FC = () => {
                         </button>
                       </div>
 
-                      <div className="truncate rounded-xl border border-line bg-bg/70 px-3 py-2 font-mono text-xs text-soft">
-                        {traderUrl}
-                      </div>
-
                       <a
                         href={traderUrl}
                         target="_blank"
@@ -204,12 +202,12 @@ export const IbPartnersPage: React.FC = () => {
                     </div>
                   )}
 
-                  {/* 2. IB / SUB-IB PARTNER REGISTRATION PORTAL BOX */}
+                  {/* 2. IB REGISTRATION PORTAL BOX */}
                   {(activeTab === 'all' || activeTab === 'ib') && (
                     <div className="space-y-3 rounded-2xl border border-[#00e676]/35 bg-[#00e676]/[0.06] p-4">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-[11px] font-bold tracking-wider text-[#00e676] uppercase">
-                          🤝 {t.ib.subIbCardLabel}
+                          🤝 {t.ib.ibCardLabel}
                         </span>
                         <button
                           type="button"
@@ -220,17 +218,13 @@ export const IbPartnersPage: React.FC = () => {
                         </button>
                       </div>
 
-                      <div className="truncate rounded-xl border border-line bg-bg/70 px-3 py-2 font-mono text-xs text-soft">
-                        {ibUrl}
-                      </div>
-
                       <a
                         href={ibUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#00e676]/50 bg-[#00e676]/20 px-5 py-3 font-display text-sm font-bold text-[#00e676] transition hover:bg-[#00e676]/30"
                       >
-                        <span>{t.ib.registerSubIbCta} ({broker.name})</span>
+                        <span>{t.ib.registerIbCta} ({broker.name})</span>
                         <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
                           <path d="M5 11 11 5M6 5h5v5" />
                         </svg>
@@ -262,19 +256,18 @@ export const IbPartnersPage: React.FC = () => {
             {t.ib.matrixTitle}
           </h2>
           <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-line text-xs font-semibold tracking-wider text-muted uppercase">
                   <th className="pb-3.5 pr-4">{t.ib.colBroker}</th>
                   <th className="pb-3.5 pr-4">{t.ib.colLicenses}</th>
                   <th className="pb-3.5 pr-4">{t.ib.colSpread}</th>
                   <th className="pb-3.5 pr-4">{t.ib.colPlatforms}</th>
-                  <th className="pb-3.5 pr-4">{t.ib.colPartnerCode}</th>
                   <th className="pb-3.5 text-right">{t.ib.colActions}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {partnerBrokers.map((b) => (
+                {featuredBrokers.map((b) => (
                   <tr key={b.id}>
                     <td className="py-4 pr-4">
                       <div className="flex items-center gap-3">
@@ -296,11 +289,6 @@ export const IbPartnersPage: React.FC = () => {
                     <td className="py-4 pr-4 text-xs text-soft">{b.licenses.join(', ')}</td>
                     <td className="num py-4 pr-4 font-semibold text-strong">{b.spreadFrom}</td>
                     <td className="py-4 pr-4 text-xs text-soft">{b.platforms.join(', ')}</td>
-                    <td className="py-4 pr-4">
-                      <code className="rounded-lg border border-accent/30 bg-brand/10 px-2.5 py-1 font-mono text-xs font-bold text-accent">
-                        {b.partnerCode}
-                      </code>
-                    </td>
                     <td className="py-4 text-right">
                       <div className="inline-flex flex-wrap justify-end gap-2">
                         <a
@@ -317,7 +305,7 @@ export const IbPartnersPage: React.FC = () => {
                           rel="noopener noreferrer"
                           className="rounded-full border border-[#00e676]/45 bg-[#00e676]/15 px-3.5 py-1.5 font-display text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
                         >
-                          Sub-IB ↗
+                          IB ↗
                         </a>
                       </div>
                     </td>
@@ -366,19 +354,23 @@ export const IbPartnersPage: React.FC = () => {
           <div className="mt-7 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#1877F2]/35 bg-[#1877F2]/10 p-5 sm:flex-row sm:items-center">
             <div>
               <strong className="block font-display text-base text-strong">
-                Cộng Đồng Facebook Group Hỗ Trợ Đối Tác IB &amp; Nhận License cTrader VIP
+                {isVi
+                  ? 'Cộng Đồng Facebook Group Hỗ Trợ IB & Nhận License cTrader VIP'
+                  : 'Official Facebook Group — IB Onboarding & Free VIP cTrader License'}
               </strong>
               <span className="text-xs text-soft sm:text-sm">
-                Sau khi mở tài khoản hoặc đăng ký Sub-IB, tham gia Group Facebook chính thức để nhận hỗ trợ kích hoạt cây IB &amp; License cBot/Tool miễn phí.
+                {isVi
+                  ? 'Sau khi mở tài khoản giao dịch hoặc đăng ký IB, tham gia Group Facebook chính thức để nhận hỗ trợ kích hoạt IB & License cBot/Tool miễn phí.'
+                  : 'After registering your trading or IB account, join our official Facebook Group for direct IB activation and complimentary cTrader Algo licenses.'}
               </span>
             </div>
             <a
-              href="https://www.facebook.com/groups/1728973975626329"
+              href={SITE_FB_GROUP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#1877F2] px-5 py-2.5 font-display text-sm font-bold text-white transition hover:bg-[#166fe5]"
             >
-              <span>Tham gia Group Facebook ↗</span>
+              <span>{isVi ? 'Tham gia Group Facebook ↗' : 'Join Official Facebook Group ↗'}</span>
             </a>
           </div>
         </div>

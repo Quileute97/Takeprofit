@@ -38,7 +38,7 @@ const CORE_VALUES_EN = [
   {
     num: '06',
     title: 'Sustainable Algo & Macro Ecosystem',
-    desc: 'Connecting disciplined traders and Sub-IB partners with Tier-1 ECN liquidity, cryptographic cTrader tools, and live macro intelligence.',
+    desc: 'Connecting disciplined traders and IB networks with Tier-1 ECN liquidity, cryptographic cTrader tools, and live macro intelligence.',
   },
 ];
 
@@ -91,13 +91,13 @@ export const AboutPage: React.FC = () => {
         'Sáng lập & Kiến trúc sư trưởng nền tảng TAKEPROFIT (takeprofit.cloud)',
         'Chuyên sâu giao dịch Vĩ mô Lãi suất Trái phiếu (Macro Rate Spread) & XAU/USD, GBP/USD, EUR/USD',
         'Phát triển hệ thống cBot, Indicator & Giải pháp bảo vệ bản quyền cTrader Algo (ECDSA P-256)',
-        'Đối tác Chiến lược Chính thức IC Markets (Camp 84126) & FxPro (Partner 256f5243B)',
+        'Đối tác IB Chiến lược Chính thức tại IC Markets & FxPro',
       ]
     : [
         'Founder & Lead Quantitative Architect of TAKEPROFIT (takeprofit.cloud)',
         'Specialist in Multi-Asset Sovereign Yield Spreads (2Y/10Y TIPS) across GBP/USD, EUR/USD & XAU/USD',
         'Creator of Institutional cTrader cBots, Indicators & ECDSA P-256 Cryptographic Licensing Engine',
-        'Official Strategic Partner for IC Markets (Camp 84126) & FxPro (Partner 256f5243B)',
+        'Official Strategic IB for IC Markets & FxPro',
       ];
 
   return (
@@ -184,7 +184,7 @@ export const AboutPage: React.FC = () => {
             <p>
               {isVi
                 ? 'Dù bạn là người mới bắt đầu với Forex 101, nhà giao dịch định lượng trên cTrader hay Đối tác IB phát triển cộng đồng, TAKEPROFIT luôn đồng hành cùng bạn bằng dữ liệu minh bạch.'
-                : 'Whether you are mastering fundamentals in Forex 101, running automated cBots on Raw ECN liquidity, or scaling a global Sub-IB business, TAKEPROFIT equips you with verified data at every step.'}
+                : 'Whether you are mastering fundamentals in Forex 101, running automated cBots on Raw ECN liquidity, or scaling a global IB network, TAKEPROFIT equips you with verified data at every step.'}
             </p>
             <a
               href={SITE_FB_GROUP_URL}
@@ -326,8 +326,8 @@ export const AboutPage: React.FC = () => {
             </h2>
             <p className="mt-3 leading-relaxed text-muted">
               {isVi
-                ? 'Cần hỗ trợ kích hoạt cTrader Algo License, hợp tác Đối tác Sub-IB hoặc đóng góp hiệu đính dữ liệu sàn? Hãy gửi tin nhắn trực tiếp cho chúng tôi.'
-                : 'Questions regarding cTrader Algo licensing, official IC Markets & FxPro Sub-IB partnerships, or broker data verification? Reach out directly below.'}
+                ? 'Cần hỗ trợ kích hoạt cTrader Algo License, hợp tác Đối tác IB hoặc đóng góp hiệu đính dữ liệu sàn? Hãy gửi tin nhắn trực tiếp cho chúng tôi.'
+                : 'Questions regarding cTrader Algo licensing, official IC Markets & FxPro IB registration, or broker data verification? Reach out directly below.'}
             </p>
             <div className="mt-6 space-y-3 text-sm text-soft">
               <p>
@@ -407,7 +407,7 @@ export const AboutPage: React.FC = () => {
                 placeholder={
                   isVi
                     ? 'Nội dung góp ý, câu hỏi hoặc đề xuất hợp tác...'
-                    : 'How can we help? (Sub-IB partnership, cTrader license, broker review...)'
+                    : 'How can we help? (IB program, cTrader license, broker review...)'
                 }
                 className="w-full rounded-2xl border border-tint/12 bg-tint/[0.03] px-4 py-3 text-sm text-strong outline-none focus:border-accent"
               />

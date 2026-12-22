@@ -285,7 +285,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                 </a>
               </div>
 
-              {/* Official Trader & Sub-IB Partner Registration Box (IC Markets & FxPro) */}
+              {/* Official Trader & IB Registration Box (IC Markets & FxPro) */}
               {(broker.traderRefUrl || broker.ibRefUrl) && (
                 <div className="glass mt-6 space-y-4 border border-[#00e676]/35 bg-[#00e676]/[0.04] p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -294,7 +294,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                         ★ {t.ib.badge} ({broker.name})
                       </span>
                       <p className="mt-0.5 text-xs text-soft">
-                        {t.ib.partnerIdLabel} <strong className="font-mono text-accent">{broker.partnerCode}</strong> · Link đăng ký trực tiếp chính chủ TAKEPROFIT
+                        {t.nav.ibMenuDesc}
                       </p>
                     </div>
                     <Link
@@ -324,7 +324,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 rounded-full border border-[#00e676]/50 bg-[#00e676]/20 px-5 py-3 font-display text-sm font-bold text-[#00e676] transition hover:bg-[#00e676]/30"
                       >
-                        <span>🤝 {t.ib.registerSubIbCta}</span>
+                        <span>🤝 {t.ib.registerIbCta}</span>
                         <span>↗</span>
                       </a>
                     )}
@@ -485,7 +485,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
               {(broker.traderRefUrl || broker.ibRefUrl) && (
                 <div className="glass space-y-2.5 border border-[#00e676]/30 p-4">
                   <p className="font-mono text-[11px] font-bold text-[#00e676] uppercase">
-                    {broker.name} · ID {broker.partnerCode}
+                    {broker.name} · Official IB
                   </p>
                   {broker.traderRefUrl && (
                     <a

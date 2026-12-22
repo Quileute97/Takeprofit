@@ -89,7 +89,7 @@ export const BrokersPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Official Partner Showcase: IC Markets & FxPro (Trader + Sub-IB) */}
+      {/* Official Showcase: IC Markets & FxPro (Trader + IB) */}
       <section className="mx-auto mb-14 max-w-[1240px] px-5 sm:px-8" aria-label="Official Partners" data-reveal="">
         <aside className="sp-card relative overflow-hidden p-5 sm:p-7">
           <div
@@ -140,7 +140,7 @@ export const BrokersPage: React.FC = () => {
                           {p.name}
                         </Link>
                         <span className="rounded-full border border-[#00e676]/35 bg-[#00e676]/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[#00e676]">
-                          ID: {p.partnerCode}
+                          IB
                         </span>
                       </div>
                       <p className="mt-0.5 truncate text-xs text-muted">
@@ -385,7 +385,7 @@ export const BrokersPage: React.FC = () => {
                               rel="noopener noreferrer"
                               className="rounded-full border border-[#00e676]/35 bg-[#00e676]/15 px-2.5 py-0.5 font-display text-[11px] font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
                             >
-                              Sub-IB ↗
+                              IB ↗
                             </a>
                           )}
                         </div>

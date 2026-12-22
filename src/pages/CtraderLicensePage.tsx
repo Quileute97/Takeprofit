@@ -383,7 +383,7 @@ export const CtraderLicensePage: React.FC = () => {
   const [formBroker, setFormBroker] = useState('*');
   const [formEnv, setFormEnv] = useState<EnvMode>('both');
   const [formDurationDays, setFormDurationDays] = useState<number>(365); // 0 = lifetime
-  const [formPlanLabel, setFormPlanLabel] = useState('IB Partner Annual (365d)');
+  const [formPlanLabel, setFormPlanLabel] = useState('IB Annual (365d)');
   const [formMaxDevices, setFormMaxDevices] = useState(2);
   const [formNotes, setFormNotes] = useState('');
 
@@ -406,7 +406,7 @@ export const CtraderLicensePage: React.FC = () => {
   // Live Validator & Heartbeat Simulator State
   const [testKey, setTestKey] = useState('');
   const [testProductId, setTestProductId] = useState('MACRO_SPREAD_OVERLAY');
-  const [testAccountNum, setTestAccountNum] = useState('8412601');
+  const [testAccountNum, setTestAccountNum] = useState('5019201');
   const [testBroker, setTestBroker] = useState('IC Markets');
   const [testEnv, setTestEnv] = useState<'live' | 'demo'>('live');
   const [validating, setValidating] = useState(false);
@@ -487,7 +487,7 @@ export const CtraderLicensePage: React.FC = () => {
         setTestProductId(existingLics[0].productId);
         setTestAccountNum(
           existingLics[0].accountNumbers === '*'
-            ? '8412601'
+            ? '5019201'
             : existingLics[0].accountNumbers.split(',')[0].trim()
         );
         setTestBroker(
@@ -502,38 +502,38 @@ export const CtraderLicensePage: React.FC = () => {
       const nowSec = Math.floor(Date.now() / 1000);
       const seeds: Omit<ManagedLicenseRecord, 'token'>[] = [
         {
-          id: 'TP-IC84-1001',
+          id: 'TP-IC-1001',
           productId: 'MACRO_SPREAD_OVERLAY',
           customerName: 'NGUYEN DAT (IB VIP)',
           customerEmail: 'vip.icmarkets@takeprofit.cloud',
-          accountNumbers: '8412601, 8412602',
+          accountNumbers: '5019201, 5019202',
           brokerConstraint: 'IC Markets',
           environment: 'both',
-          planLabel: 'IC Markets Sub-IB VIP (365d)',
+          planLabel: 'IC Markets IB VIP (365d)',
           maxDevices: 3,
           boundHwid: 'WIN11-CT5-9A82F1',
           status: 'active',
           issuedAt: new Date().toISOString(),
           expiresAtEpochSec: nowSec + 365 * 86400,
           lastCheckAt: new Date().toISOString(),
-          notes: 'Miễn phí trọn gói cho khách mở TK qua link IB IC Markets (Camp 84126)',
+          notes: 'Miễn phí trọn gói cho tài khoản mở qua cổng IB IC Markets',
         },
         {
-          id: 'TP-FX25-1002',
+          id: 'TP-FX-1002',
           productId: 'GBPUSD_ALCHEMIST',
           customerName: 'Trần Hoàng Nam',
           customerEmail: 'nam.fxpro@gmail.com',
           accountNumbers: '9920415',
           brokerConstraint: 'FxPro',
           environment: 'live',
-          planLabel: 'FxPro Partner Pro (180d)',
+          planLabel: 'FxPro IB Pro (180d)',
           maxDevices: 2,
           boundHwid: 'WIN11-CT5-3C71B9',
           status: 'active',
           issuedAt: new Date().toISOString(),
           expiresAtEpochSec: nowSec + 180 * 86400,
           lastCheckAt: new Date().toISOString(),
-          notes: 'Khách thuộc nhánh Partner FxPro (256f5243B)',
+          notes: 'Tài khoản thuộc hệ thống IB FxPro',
         },
         {
           id: 'TP-TRIAL-1003',
@@ -1247,7 +1247,7 @@ export const CtraderLicensePage: React.FC = () => {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Tìm mã License, Số TK cTrader (VD: 8412601), tên khách, email..."
+                  placeholder="Tìm mã License, Số TK cTrader (VD: 5019201), tên khách, email..."
                   className="min-w-[240px] flex-1 rounded-xl border border-line bg-bg/70 px-3.5 py-2 text-xs text-strong outline-none focus:border-accent sm:text-sm"
                 />
                 <select
@@ -1269,8 +1269,8 @@ export const CtraderLicensePage: React.FC = () => {
                 >
                   <option value="all">Tất cả sàn (Brokers)</option>
                   <option value="*">Không giới hạn sàn (*)</option>
-                  <option value="IC Markets">Chỉ IC Markets (IB 84126)</option>
-                  <option value="FxPro">Chỉ FxPro (IB 256f5243B)</option>
+                  <option value="IC Markets">Chỉ IC Markets (IB)</option>
+                  <option value="FxPro">Chỉ FxPro (IB)</option>
                   <option value="Pepperstone">Pepperstone</option>
                   <option value="Tickmill">Tickmill</option>
                 </select>
@@ -1456,7 +1456,7 @@ export const CtraderLicensePage: React.FC = () => {
                                   onClick={() => {
                                     const firstAcc =
                                       lic.accountNumbers === '*'
-                                        ? '8412601'
+                                        ? '5019201'
                                         : lic.accountNumbers.split(',')[0].trim();
                                     const brk =
                                       lic.brokerConstraint === '*'
@@ -1581,7 +1581,7 @@ export const CtraderLicensePage: React.FC = () => {
                     if (licenses[0]) {
                       const l = licenses[0];
                       const acc =
-                        l.accountNumbers === '*' ? '8412601' : l.accountNumbers.split(',')[0].trim();
+                        l.accountNumbers === '*' ? '5019201' : l.accountNumbers.split(',')[0].trim();
                       const brk = l.brokerConstraint === '*' ? 'IC Markets' : l.brokerConstraint;
                       setTestKey(l.token);
                       setTestProductId(l.productId === '*' ? 'MACRO_SPREAD_OVERLAY' : l.productId);
@@ -2074,16 +2074,16 @@ export const CtraderLicensePage: React.FC = () => {
           </div>
         )}
 
-        {/* IB PARTNER CROSS-PROMO FOOTER BANNER */}
+        {/* IB CROSS-PROMO FOOTER BANNER */}
         <div className="glass flex flex-col items-start justify-between gap-4 border border-[#00e676]/30 bg-[#00e676]/[0.04] p-5 sm:flex-row sm:items-center">
           <div>
             <span className="font-mono text-xs font-bold text-[#00e676]">
-              🤝 CHÍNH SÁCH CẤP LICENSE MIỄN PHÍ CHO KHÁCH ĐỐI TÁC IB
+              🤝 CHÍNH SÁCH CẤP LICENSE MIỄN PHÍ CHO KHÁCH HÀNG IB
             </span>
             <p className="mt-1 text-xs text-soft sm:text-sm">
-              Trader mở tài khoản giao dịch Live qua mã Đối tác IB chính thức của TAKEPROFIT tại{' '}
-              <strong className="text-strong">IC Markets (Camp 84126)</strong> hoặc{' '}
-              <strong className="text-strong">FxPro (Partner 256f5243B)</strong> được cấp License Key VIP miễn phí 100%.
+              Trader mở tài khoản giao dịch Live qua cổng IB chính thức của TAKEPROFIT tại{' '}
+              <strong className="text-strong">IC Markets</strong> hoặc{' '}
+              <strong className="text-strong">FxPro</strong> được cấp License Key VIP miễn phí 100%.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2.5">
@@ -2186,7 +2186,7 @@ export const CtraderLicensePage: React.FC = () => {
                   type="text"
                   value={formAccounts}
                   onChange={(e) => setFormAccounts(e.target.value)}
-                  placeholder="VD: 8412601, 8412609 (Để trống = * cho phép mọi TK)"
+                  placeholder="VD: 5019201, 5019209 (Để trống = * cho phép mọi TK)"
                   className="w-full rounded-xl border border-slate-700 bg-[#090d16] px-3 py-2 font-mono text-xs font-bold text-white outline-none focus:border-cyan-400"
                 />
               </div>
@@ -2201,8 +2201,8 @@ export const CtraderLicensePage: React.FC = () => {
                   className="w-full rounded-xl border border-slate-700 bg-[#090d16] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-cyan-400"
                 >
                   <option value="*">Mọi sàn cTrader (*)</option>
-                  <option value="IC Markets">Chỉ IC Markets (Khách IB 84126)</option>
-                  <option value="FxPro">Chỉ FxPro (Khách IB 256f5243B)</option>
+                  <option value="IC Markets">Chỉ IC Markets (IB)</option>
+                  <option value="FxPro">Chỉ FxPro (IB)</option>
                   <option value="Pepperstone">Chỉ Pepperstone</option>
                   <option value="Tickmill">Chỉ Tickmill</option>
                 </select>
@@ -2276,7 +2276,7 @@ export const CtraderLicensePage: React.FC = () => {
                   type="text"
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
-                  placeholder="VD: Khách Sub-IB IC Markets..."
+                  placeholder="VD: Khách IB IC Markets..."
                   className="w-full rounded-xl border border-slate-700 bg-[#090d16] px-3 py-2 text-xs text-white outline-none"
                 />
               </div>

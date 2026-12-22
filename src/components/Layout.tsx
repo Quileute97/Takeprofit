@@ -356,7 +356,7 @@ export const Layout: React.FC = () => {
                         <span className="min-w-0">
                           <span className="flex items-center gap-1.5 text-[0.9rem] font-semibold text-strong">
                             <span>{b.name}</span>
-                            {b.partnerCode && (
+                            {b.ibRefUrl && (
                               <span className="rounded bg-[#00e676]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#00e676]">
                                 IB
                               </span>
@@ -761,12 +761,12 @@ export const Layout: React.FC = () => {
                   </li>
                   <li>
                     <Link to={lp('/danh-gia-san-icmarkets')} className="text-sm text-muted transition-colors hover:text-accent">
-                      IC Markets (Camp 84126)
+                      IC Markets
                     </Link>
                   </li>
                   <li>
                     <Link to={lp('/danh-gia-san-fxpro')} className="text-sm text-muted transition-colors hover:text-accent">
-                      FxPro (Partner 256f5243B)
+                      FxPro
                     </Link>
                   </li>
                 </ul>

@@ -450,7 +450,7 @@ export const DaoTraderCard: React.FC<{ compact?: boolean }> = ({ compact = false
         <span className="mt-2.5 block text-[0.86rem] leading-relaxed text-soft">
           {isVi
             ? 'Thảo luận chiến lược vĩ mô lãi suất, nhận công cụ cTrader Algo & hỗ trợ Đối tác IB trực tiếp.'
-            : 'Discuss yield-spread macro setups, access cTrader Algo tools & get direct Sub-IB partner support.'}
+            : 'Discuss yield-spread macro setups, access cTrader Algo tools & get direct IB support.'}
         </span>
         <span className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#1877F2] px-5 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-[#166fe5]">
           {isVi ? 'Tham gia Group Facebook ↗' : 'Join Official Facebook Group ↗'}

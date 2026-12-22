@@ -9,7 +9,6 @@ export interface Broker {
   logoUrl?: string;
   traderRefUrl?: string;
   ibRefUrl?: string;
-  partnerCode?: string;
   ibBadge?: string;
   ibHighlights?: string[];
   tpScore: number | null;
@@ -90,15 +89,14 @@ export const BROKERS: Broker[] = [
     brandBg: '#0b0e14',
     brandFg: '#32e875',
     logoUrl: '/brokers/icmarkets.png',
-    traderRefUrl: 'https://ic.com/?camp=84126',
-    ibRefUrl: 'https://www.icmarkets-vno.com/vn/open-trading-account/live?camp=84126',
-    partnerCode: '84126',
-    ibBadge: 'Đối tác Raw ECN Chiến lược',
+    traderRefUrl: 'https://takeprofit.cloud/go/icmarkets',
+    ibRefUrl: 'https://takeprofit.cloud/go/icmarkets-ib',
+    ibBadge: 'Official Raw ECN & IB Partner',
     ibHighlights: [
-      'Chiết khấu Sub-IB minh bạch trực tiếp trên cả tài khoản Raw Spread & Standard',
-      'Sàn ECN khối lượng lớn nhất thế giới — tỷ lệ giữ chân Trader & EA cực cao',
-      'Hỗ trợ đầy đủ MT4, MT5, cTrader & kết nối trực tiếp TradingView',
-      'Nạp rút VietQR / Internet Banking siêu tốc, hệ thống thống kê lot theo thời gian thực',
+      'Transparent real-time IB rebates across both Raw Spread & Standard accounts',
+      'World’s largest Raw ECN volume broker — ultra-high trader & EA retention',
+      'Full connectivity across MT4, MT5, cTrader & TradingView',
+      'Instant funding & real-time lot tracking inside the official IB portal',
     ],
     tpScore: 4.8,
     tpReviews: 57055,
@@ -636,15 +634,14 @@ export const BROKERS: Broker[] = [
     brandBg: '#b81d24',
     brandFg: '#ffffff',
     logoUrl: '/brokers/fxpro.png',
-    traderRefUrl: 'https://direct.promo.investments/vi/partner/256f5243B',
-    ibRefUrl: 'https://direct.promo.investments/vi/register/sub-ib/256f5243B?platform=web',
-    partnerCode: '256f5243B',
-    ibBadge: 'Đối tác IB Đa Tầng Châu Âu',
+    traderRefUrl: 'https://takeprofit.cloud/go/fxpro',
+    ibRefUrl: 'https://takeprofit.cloud/go/fxpro-ib',
+    ibBadge: 'Official FCA Regulated IB Partner',
     ibHighlights: [
-      'Cổng đăng ký Sub-IB tự động kích hoạt cây đối tác đa cấp (Partner ID: 256f5243B)',
-      'Thương hiệu FCA (Anh) từ 2006 — Đối tác toàn cầu đội đua McLaren Formula 1',
-      'Khớp lệnh No Dealing Desk chuẩn mực trên MT4, MT5, cTrader & FxPro Edge',
-      'Thanh toán hoa hồng IB đều đặn, công cụ marketing & báo cáo đối tác chuyên sâu',
+      'Automated IB partner portal with multi-tier client volume tracking',
+      'FCA (UK) regulated since 2006 — Global McLaren Formula 1 Partner',
+      'No Dealing Desk execution across MT4, MT5, cTrader & FxPro Edge',
+      'Consistent IB commission settlements with dedicated partner analytics',
     ],
     tpScore: 4.3,
     tpReviews: 1210,
