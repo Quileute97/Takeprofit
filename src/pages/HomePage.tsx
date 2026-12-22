@@ -765,14 +765,14 @@ export const HomePage: React.FC = () => {
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <a
-                href="https://www.facebook.com/groups/daotrader/"
+                href="https://www.facebook.com/groups/1728973975626329"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"
               >
-                Tham gia group Đảo Trader
+                Tham gia Group Facebook TAKEPROFIT ↗
               </a>
-              <Link to="/gioi-thieu" className="btn btn-ghost">
+              <Link to={lp('/gioi-thieu')} className="btn btn-ghost">
                 Về TAKEPROFIT
               </Link>
             </div>

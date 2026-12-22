@@ -125,12 +125,12 @@ export const AboutPage: React.FC = () => {
               Đi trên con đường này, chúng ta dù chưa từng biết nhau thì vẫn là những người đồng hành, để thấy rằng mình không đơn độc trên hành trình đầu tư.
             </p>
             <a
-              href="https://www.facebook.com/groups/daotrader/"
+              href="https://www.facebook.com/groups/1728973975626329"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary !mt-6"
             >
-              Tham gia cộng đồng TAKEPROFIT
+              Tham gia Group Facebook TAKEPROFIT ↗
             </a>
           </div>
         </div>
@@ -240,7 +240,17 @@ export const AboutPage: React.FC = () => {
               <p>📧 Email: <strong className="text-strong">contact@takeprofit.cloud</strong></p>
               <p>🌐 Website chính thức: <strong className="text-strong">https://takeprofit.cloud</strong></p>
               <p>💬 Zalo hỗ trợ: <strong className="text-strong">0888.91.91.98</strong></p>
-              <p>👥 Cộng đồng: <strong className="text-strong">Group Đảo Trader (25.200+ thành viên)</strong></p>
+              <p>
+                👥 Cộng đồng:{' '}
+                <a
+                  href="https://www.facebook.com/groups/1728973975626329"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-accent hover:underline"
+                >
+                  Group Facebook TAKEPROFIT Chính Thức ↗
+                </a>
+              </p>
             </div>
           </div>
 

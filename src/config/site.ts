@@ -6,6 +6,7 @@ export const SITE_DESCRIPTION =
   'Nền tảng kiến thức Forex, chứng khoán, xếp hạng 56 sàn minh bạch từ Trustpilot & FPA và trạm phân tích vĩ mô Multi-Asset Macro & Rate Spread Terminal tại takeprofit.cloud.';
 export const SITE_OG_IMAGE = `${SITE_ORIGIN}/og-cover.svg`;
 export const SITE_EMAIL = 'contact@takeprofit.cloud';
+export const SITE_FB_GROUP_URL = 'https://www.facebook.com/groups/1728973975626329';
 
 export function buildCanonicalUrl(pathname: string): string {
   if (!pathname || pathname === '/') return `${SITE_ORIGIN}/`;

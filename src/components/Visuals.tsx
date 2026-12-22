@@ -384,11 +384,11 @@ export const BookCoverArt: React.FC<{ book: BookReview; className?: string }> = 
   );
 };
 
-/** Community Card: Đảo Trader (used in Mobile Drawer & Article Sidebar) */
+/** Official TAKEPROFIT Facebook Group Community Card (Mobile Drawer & Article/Broker Sidebars) */
 export const DaoTraderCard: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   return (
     <a
-      href="https://www.facebook.com/groups/daotrader/"
+      href="https://www.facebook.com/groups/1728973975626329"
       target="_blank"
       rel="noopener noreferrer"
       className={`glass glass-hover group relative block overflow-hidden ${
@@ -405,16 +405,25 @@ export const DaoTraderCard: React.FC<{ compact?: boolean }> = ({ compact = false
         <div
           className="art-visual absolute inset-0 flex h-full w-full flex-col items-center justify-center p-4 transition-transform duration-500 group-hover:scale-[1.04]"
           style={{
-            background: 'radial-gradient(90% 100% at 30% 20%, #163a70, #081021 80%)',
+            background: 'radial-gradient(90% 100% at 30% 20%, #1b4d6e, #081021 82%)',
           }}
         >
-          <div className="rounded-2xl border border-white/15 bg-white/8 px-4 py-2 text-center backdrop-blur">
-            <span className="block font-display text-lg font-extrabold tracking-tight text-white">
-              ĐẢO TRADER
-            </span>
-            <span className="block text-[0.68rem] font-medium text-[#7cc8ff]">
-              CỘNG ĐỒNG TAKEPROFIT VIỆT NAM
-            </span>
+          <div className="flex flex-col items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-4 py-2.5 text-center backdrop-blur">
+            <img
+              src="/brand-logo.jpg"
+              alt="TAKEPROFIT Group"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-lg object-cover ring-1 ring-white/25"
+            />
+            <div>
+              <span className="block font-display text-sm font-extrabold tracking-tight text-white">
+                TAKEPROFIT GROUP
+              </span>
+              <span className="block text-[0.66rem] font-medium text-[#7cc8ff]">
+                MACRO · FOREX · CTRADER ALGO
+              </span>
+            </div>
           </div>
         </div>
         <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 py-1 pl-1 pr-2.5 text-[0.7rem] font-semibold text-white">
@@ -428,17 +437,17 @@ export const DaoTraderCard: React.FC<{ compact?: boolean }> = ({ compact = false
       </span>
 
       <span className={`block ${compact ? 'p-5' : 'px-5 pb-6 pt-4 sm:flex sm:flex-col sm:justify-center sm:p-7'}`}>
-        <span className="block font-display text-[1.12rem] font-semibold leading-snug text-strong">
-          Đảo Trader - Cùng anh em vào bờ
+        <span className="block font-display text-[1.08rem] font-semibold leading-snug text-strong">
+          Cộng đồng TAKEPROFIT Chính Thức
         </span>
         <span className="mt-1.5 flex items-center gap-1.5 text-[0.8rem] text-muted">
-          Nhóm công khai · 25,2K thành viên
+          Facebook Group · Vĩ mô, Forex &amp; cTrader Algo
         </span>
-        <span className="mt-2.5 block text-[0.88rem] leading-relaxed text-soft">
-          Hỏi đáp, chia sẻ kinh nghiệm giao dịch cùng anh em trader Việt.
+        <span className="mt-2.5 block text-[0.86rem] leading-relaxed text-soft">
+          Thảo luận chiến lược vĩ mô lãi suất, nhận công cụ cTrader Algo &amp; hỗ trợ Đối tác IB trực tiếp.
         </span>
         <span className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#1877F2] px-5 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-[#166fe5]">
-          Tham gia group
+          Tham gia Group Facebook ↗
         </span>
       </span>
     </a>

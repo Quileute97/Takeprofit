@@ -362,6 +362,25 @@ export const IbPartnersPage: React.FC = () => {
               </div>
             ))}
           </div>
+
+          <div className="mt-7 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#1877F2]/35 bg-[#1877F2]/10 p-5 sm:flex-row sm:items-center">
+            <div>
+              <strong className="block font-display text-base text-strong">
+                Cộng Đồng Facebook Group Hỗ Trợ Đối Tác IB &amp; Nhận License cTrader VIP
+              </strong>
+              <span className="text-xs text-soft sm:text-sm">
+                Sau khi mở tài khoản hoặc đăng ký Sub-IB, tham gia Group Facebook chính thức để nhận hỗ trợ kích hoạt cây IB &amp; License cBot/Tool miễn phí.
+              </span>
+            </div>
+            <a
+              href="https://www.facebook.com/groups/1728973975626329"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#1877F2] px-5 py-2.5 font-display text-sm font-bold text-white transition hover:bg-[#166fe5]"
+            >
+              <span>Tham gia Group Facebook ↗</span>
+            </a>
+          </div>
         </div>
       </section>
     </div>

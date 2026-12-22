@@ -2086,12 +2086,22 @@ export const CtraderLicensePage: React.FC = () => {
               <strong className="text-strong">FxPro (Partner 256f5243B)</strong> được cấp License Key VIP miễn phí 100%.
             </p>
           </div>
-          <Link
-            to={lp('/doi-tac-ib')}
-            className="btn btn-primary shrink-0 !px-5 !py-2.5 !text-xs"
-          >
-            Xem Cổng Đăng Ký IB →
-          </Link>
+          <div className="flex shrink-0 flex-wrap gap-2.5">
+            <a
+              href="https://www.facebook.com/groups/1728973975626329"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#1877F2]/45 bg-[#1877F2]/20 px-4 py-2.5 font-display text-xs font-bold text-[#93c5fd] transition hover:bg-[#1877F2]/30"
+            >
+              Group Facebook Hỗ Trợ ↗
+            </a>
+            <Link
+              to={lp('/doi-tac-ib')}
+              className="btn btn-primary shrink-0 !px-5 !py-2.5 !text-xs"
+            >
+              Xem Cổng Đăng Ký IB →
+            </Link>
+          </div>
         </div>
       </div>
 
