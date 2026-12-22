@@ -504,7 +504,7 @@ export const CtraderLicensePage: React.FC = () => {
         {
           id: 'TP-IC84-1001',
           productId: 'MACRO_SPREAD_OVERLAY',
-          customerName: 'Nguyễn Minh Đạt (IB VIP)',
+          customerName: 'NGUYEN DAT (IB VIP)',
           customerEmail: 'vip.icmarkets@takeprofit.cloud',
           accountNumbers: '8412601, 8412602',
           brokerConstraint: 'IC Markets',

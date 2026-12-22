@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
 import { I18nProvider } from './i18n/I18nContext';
 import { NON_DEFAULT_LOCALE_CODES } from './i18n/translations';
@@ -8,12 +9,26 @@ import { BooksPage } from './pages/BooksPage';
 import { BrokersPage } from './pages/BrokersPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { CoursePage } from './pages/CoursePage';
-import { CtraderLicensePage } from './pages/CtraderLicensePage';
 import { DetailPage } from './pages/DetailPage';
 import { HomePage } from './pages/HomePage';
 import { IbPartnersPage } from './pages/IbPartnersPage';
-import { MacroTerminalPage } from './pages/MacroTerminalPage';
 import { SearchPage } from './pages/SearchPage';
+
+const MacroTerminalPage = lazy(() =>
+  import('./pages/MacroTerminalPage').then((m) => ({ default: m.MacroTerminalPage }))
+);
+const CtraderLicensePage = lazy(() =>
+  import('./pages/CtraderLicensePage').then((m) => ({ default: m.CtraderLicensePage }))
+);
+
+const RouteLoadingFallback: React.FC = () => (
+  <div className="flex min-h-[60vh] items-center justify-center px-5 pt-28 text-center">
+    <div className="inline-flex items-center gap-3 rounded-full border border-tint/10 bg-tint/[0.04] px-5 py-2.5 text-sm font-medium text-soft">
+      <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-accent shadow-[0_0_10px_#7cc8ff]" />
+      <span>Đang tải dữ liệu TAKEPROFIT...</span>
+    </div>
+  </div>
+);
 
 function renderLocalizedChildRoutes(prefix = '') {
   const p = (sub: string) => (prefix ? `${prefix}${sub}` : sub);
@@ -62,25 +77,29 @@ function renderLocalizedChildRoutes(prefix = '') {
 
 export const App: React.FC = () => {
   return (
-    <BrowserRouter>
-      <I18nProvider>
-        <Routes>
-          <Route element={<Layout />}>
-            {/* Default Vietnamese (vi) routes */}
-            {renderLocalizedChildRoutes('')}
+    <ErrorBoundary>
+      <BrowserRouter>
+        <I18nProvider>
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <Routes>
+              <Route element={<Layout />}>
+                {/* Default Vietnamese (vi) routes */}
+                {renderLocalizedChildRoutes('')}
 
-            {/* Multilingual SEO routes (/en/*, /zh/*, /ja/*, /ko/*, /th/*) */}
-            {NON_DEFAULT_LOCALE_CODES.map((code) => (
-              <React.Fragment key={code}>
-                {renderLocalizedChildRoutes(`/${code}`)}
-              </React.Fragment>
-            ))}
+                {/* Multilingual SEO routes (/en/*, /zh/*, /ja/*, /ko/*, /th/*) */}
+                {NON_DEFAULT_LOCALE_CODES.map((code) => (
+                  <React.Fragment key={code}>
+                    {renderLocalizedChildRoutes(`/${code}`)}
+                  </React.Fragment>
+                ))}
 
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
-      </I18nProvider>
-    </BrowserRouter>
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Route>
+            </Routes>
+          </Suspense>
+        </I18nProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 };
 

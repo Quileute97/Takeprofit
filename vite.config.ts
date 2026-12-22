@@ -17,12 +17,6 @@ export default defineConfig({
             if (id.includes('lucide-react')) return 'vendor-icons';
             return 'vendor-react';
           }
-          if (id.includes('MacroTerminalPage') || id.includes('macroTerminalData')) {
-            return 'macro-terminal';
-          }
-          if (id.includes('CtraderLicensePage')) {
-            return 'ctrader-license';
-          }
         },
       },
     },

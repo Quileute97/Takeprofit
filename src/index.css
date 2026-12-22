@@ -416,6 +416,16 @@ h1, h2, h3, h4, h5, h6 {
   transform: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  [data-hero],
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Marquee */
 .marquee {
   animation: marquee 85s linear infinite;

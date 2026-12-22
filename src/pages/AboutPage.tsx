@@ -34,7 +34,7 @@ const CORE_VALUES = [
 ];
 
 const SOLE_FOUNDER = {
-  name: 'Nguyễn Minh Đạt',
+  name: 'NGUYEN DAT',
   role: 'Founder & Quantitative Architect — TAKEPROFIT',
   avatarUrl: '/founder-avatar.jpg',
   fbUrl: 'https://www.facebook.com/profile.php?id=61592223457328',
@@ -267,7 +267,7 @@ export const AboutPage: React.FC = () => {
                   rel="noopener noreferrer"
                   className="font-bold text-accent hover:underline"
                 >
-                  Nguyễn Minh Đạt (Facebook ↗)
+                  NGUYEN DAT (Facebook ↗)
                 </a>
               </p>
               <p>

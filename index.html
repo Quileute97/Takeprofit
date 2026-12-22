@@ -13,6 +13,7 @@
     <meta name="application-name" content="TAKEPROFIT" />
     <meta name="apple-mobile-web-app-title" content="TAKEPROFIT" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
 
     <!-- Canonical & Multilingual Hreflang Cluster for https://takeprofit.cloud/ -->
     <link rel="canonical" href="https://takeprofit.cloud/" />
@@ -84,7 +85,7 @@
             "email": "contact@takeprofit.cloud",
             "founder": {
               "@type": "Person",
-              "name": "Nguyễn Minh Đạt",
+              "name": "NGUYEN DAT",
               "url": "https://www.facebook.com/profile.php?id=61592223457328",
               "image": "https://takeprofit.cloud/founder-avatar.jpg"
             },
@@ -136,6 +137,30 @@
         d.setAttribute('data-theme', t);
         var m = document.querySelectorAll('meta[name="theme-color"]');
         for (var i = 0; i < m.length; i++) m[i].setAttribute('content', C[t]);
+
+        // Recover automatically from stale cached HTML/chunk mismatch after new Cloudflare deploys
+        window.addEventListener(
+          'error',
+          function (ev) {
+            var tgt = ev && ev.target;
+            if (tgt && (tgt.tagName === 'SCRIPT' || tgt.tagName === 'LINK')) {
+              var src = tgt.src || tgt.href || '';
+              if (src.indexOf('/assets/') !== -1) {
+                try {
+                  var k = 'tp_asset_recover_ts';
+                  var prev = Number(sessionStorage.getItem(k) || '0');
+                  if (Date.now() - prev > 15000) {
+                    sessionStorage.setItem(k, String(Date.now()));
+                    var u = new URL(location.href);
+                    u.searchParams.set('_v', String(Date.now()));
+                    location.replace(u.toString());
+                  }
+                } catch (e) {}
+              }
+            }
+          },
+          true
+        );
       })();
     </script>
   </head>

@@ -492,6 +492,22 @@ export default {
       );
     }
 
+    // Prevent missing/stale hashed JS & CSS chunks under /assets/* from returning SPA index.html (which causes MIME black-screen errors)
+    if (url.pathname.startsWith('/assets/')) {
+      const assetRes = await env.ASSETS.fetch(request);
+      const contentType = (assetRes.headers.get('content-type') || '').toLowerCase();
+      if (contentType.includes('text/html')) {
+        return new Response('Asset Not Found', {
+          status: 404,
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'no-store, no-cache, must-revalidate',
+          },
+        });
+      }
+      return assetRes;
+    }
+
     return env.ASSETS.fetch(request);
   },
 };

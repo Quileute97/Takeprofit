@@ -7,7 +7,7 @@ export const SITE_DESCRIPTION =
 export const SITE_OG_IMAGE = `${SITE_ORIGIN}/og-cover.svg`;
 export const SITE_EMAIL = 'contact@takeprofit.cloud';
 export const SITE_FB_GROUP_URL = 'https://www.facebook.com/groups/1728973975626329';
-export const SITE_FOUNDER_NAME = 'Nguyễn Minh Đạt';
+export const SITE_FOUNDER_NAME = 'NGUYEN DAT';
 export const SITE_FOUNDER_FB_URL = 'https://www.facebook.com/profile.php?id=61592223457328';
 export const SITE_FOUNDER_AVATAR = '/founder-avatar.jpg';
 

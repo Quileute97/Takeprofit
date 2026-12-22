@@ -87,8 +87,23 @@ export const Layout: React.FC = () => {
     };
   }, [lp, navigate]);
 
-  // IntersectionObserver for [data-reveal] elements on every route
+  // IntersectionObserver for [data-reveal] elements on every route (with immediate above-fold reveal & fallback)
   useEffect(() => {
+    const revealImmediatelyIfVisible = (el: Element) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= (window.innerHeight || 900) * 1.05 && rect.bottom >= -50) {
+        el.classList.add('in');
+        return true;
+      }
+      return false;
+    };
+
+    const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (typeof IntersectionObserver === 'undefined') {
+      nodes.forEach((n) => n.classList.add('in'));
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -98,12 +113,27 @@ export const Layout: React.FC = () => {
           }
         }
       },
-      { rootMargin: '0px 0px -6% 0px' }
+      { rootMargin: '0px 0px 48px 0px', threshold: 0.01 }
     );
 
-    const nodes = document.querySelectorAll('[data-reveal]');
-    nodes.forEach((n) => observer.observe(n));
-    return () => observer.disconnect();
+    nodes.forEach((n) => {
+      if (!revealImmediatelyIfVisible(n)) {
+        observer.observe(n);
+      }
+    });
+
+    const raf = requestAnimationFrame(() => {
+      document.querySelectorAll('[data-reveal]:not(.in)').forEach((n) => {
+        if (revealImmediatelyIfVisible(n)) {
+          observer.unobserve(n);
+        }
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+    };
   }, [location.pathname, location.search]);
 
   const toggleTheme = () => {
@@ -629,7 +659,18 @@ export const Layout: React.FC = () => {
 
       {/* Main Content */}
       <main id="main" className="flex-1">
-        <Outlet />
+        <React.Suspense
+          fallback={
+            <div className="flex min-h-[60vh] items-center justify-center px-5 pt-28 text-center">
+              <div className="inline-flex items-center gap-3 rounded-full border border-tint/10 bg-tint/[0.04] px-5 py-2.5 text-sm font-medium text-soft">
+                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-accent shadow-[0_0_10px_#7cc8ff]" />
+                <span>Đang tải dữ liệu TAKEPROFIT...</span>
+              </div>
+            </div>
+          }
+        >
+          <Outlet />
+        </React.Suspense>
       </main>
 
       {/* TAKEPROFIT Multilingual Footer (takeprofit.cloud) */}
