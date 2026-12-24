@@ -1,17 +1,20 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BOOKS } from '../data/books';
 import { BookCoverArt } from '../components/Visuals';
+import { BOOKS } from '../data/books';
+import { useI18n } from '../i18n/I18nContext';
 
 export const BooksPage: React.FC = () => {
+  const { locale, lp } = useI18n();
+  const isVi = locale === 'vi';
   const [filter, setFilter] = useState<string>('all');
 
   const tabs = [
-    { id: 'all', label: 'Tất cả sách' },
-    { id: 'tam-ly', label: 'Tâm lý giao dịch' },
-    { id: 'ky-thuat', label: 'Hệ thống giao dịch' },
-    { id: 'chung-khoan', label: 'Đầu tư chứng khoán' },
-    { id: 'kinh-dien', label: 'Tiểu sử & Kinh điển' },
+    { id: 'all', label: isVi ? 'Tất cả sách' : 'All Books' },
+    { id: 'tam-ly', label: isVi ? 'Tâm lý giao dịch' : 'Trading Psychology' },
+    { id: 'ky-thuat', label: isVi ? 'Hệ thống giao dịch' : 'Trading Systems' },
+    { id: 'chung-khoan', label: isVi ? 'Đầu tư chứng khoán' : 'Equities & Momentum' },
+    { id: 'kinh-dien', label: isVi ? 'Tiểu sử & Kinh điển' : 'Market Classics' },
   ];
 
   const visibleBooks =
@@ -34,12 +37,12 @@ export const BooksPage: React.FC = () => {
         <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-14 pt-28 sm:px-8 sm:pb-16 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_470px]">
           <div>
             <nav className="flex items-center gap-1.5 text-[0.84rem] text-muted" aria-label="Breadcrumb" data-hero="">
-              <Link to="/" className="transition-colors hover:text-strong">
-                Trang chủ
+              <Link to={lp('/')} className="transition-colors hover:text-strong">
+                {isVi ? 'Trang chủ' : 'Home'}
               </Link>
               <span className="text-faint">›</span>
               <span className="rounded-full bg-brand/15 px-2.5 py-0.5 font-medium text-accent">
-                Review sách
+                {isVi ? 'Review sách' : 'Book Reviews'}
               </span>
             </nav>
 
@@ -48,9 +51,19 @@ export const BooksPage: React.FC = () => {
               data-hero=""
               style={{ '--d': '60ms' } as React.CSSProperties}
             >
-              Review sách
-              <br />
-              <span className="text-aurora accent-line">tài chính và trading.</span>
+              {isVi ? (
+                <>
+                  Review sách
+                  <br />
+                  <span className="text-aurora accent-line">tài chính và trading.</span>
+                </>
+              ) : (
+                <>
+                  Essential books on
+                  <br />
+                  <span className="text-aurora accent-line">trading &amp; macro markets.</span>
+                </>
+              )}
             </h1>
 
             <p
@@ -58,7 +71,9 @@ export const BooksPage: React.FC = () => {
               data-hero=""
               style={{ '--d': '120ms' } as React.CSSProperties}
             >
-              Những cuốn sách kinh điển về tâm lý giao dịch, hệ thống quản lý vốn và đầu tư chứng khoán. Mỗi cuốn có tóm tắt tư tưởng cốt lõi, điểm mạnh và đối tượng phù hợp.
+              {isVi
+                ? 'Những cuốn sách kinh điển về tâm lý giao dịch, hệ thống quản lý vốn và đầu tư chứng khoán kèm bài học cốt lõi.'
+                : 'Timeless classics on probabilistic mindset, systematic risk management, and Wall Street speculation — distilled into actionable trading takeaways.'}
             </p>
 
             <ul
@@ -67,13 +82,13 @@ export const BooksPage: React.FC = () => {
               style={{ '--d': '180ms' } as React.CSSProperties}
             >
               <li className="flex items-center gap-2">
-                <span className="text-star">★</span> Dẫn điểm Goodreads, không tự chấm điểm
+                <span className="text-star">★</span> Verified Goodreads ratings
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-accent">✓</span> Chỉ giới thiệu sách bản quyền
+                <span className="text-accent">✓</span> Core takeaways &amp; risk rules distilled
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-accent">🛍</span> Tra cứu bản in tại Tiki, Fahasa
+                <span className="text-accent">📚</span> Official editions on Amazon &amp; Goodreads
               </li>
             </ul>
           </div>
@@ -81,14 +96,14 @@ export const BooksPage: React.FC = () => {
           {/* 5-Book Fan Display (Desktop) */}
           <div className="relative hidden h-[300px] lg:block" data-hero="" style={{ '--d': '140ms' } as React.CSSProperties}>
             {fanBooks.map((book, idx) => {
-              const offset = idx - 2; // -2, -1, 0, 1, 2
+              const offset = idx - 2;
               return (
                 <a
                   key={book.id}
                   href={`#${book.id}`}
                   className="fan-item absolute bottom-2 left-1/2"
                   style={{ '--i': offset } as React.CSSProperties}
-                  aria-label={`Review sách ${book.title}`}
+                  aria-label={`Book review: ${book.title}`}
                 >
                   <div className="aspect-[2/3] w-full overflow-hidden rounded-xl border border-tint/15 bg-card-2 shadow-[0_24px_48px_-14px_rgba(0,0,0,0.9)]">
                     <BookCoverArt book={book} />
@@ -143,16 +158,16 @@ export const BooksPage: React.FC = () => {
                     <span className="inline-flex items-center gap-1 rounded-full border border-tint/10 bg-tint/[0.04] px-2.5 py-0.5 text-soft">
                       <span className="text-star">★</span>
                       <b className="num text-strong">{book.goodreadsScore}</b>
-                      <span className="text-muted">({book.goodreadsRatings} đánh giá Goodreads)</span>
+                      <span className="text-muted">({book.goodreadsRatings} Goodreads ratings)</span>
                     </span>
-                    <span className="num text-muted">· {book.pages} trang</span>
+                    <span className="num text-muted">· {book.pages} pages</span>
                   </div>
 
                   <h2 className="mt-3 font-display text-2xl font-bold text-strong sm:text-3xl">
                     {book.title}
                   </h2>
                   <p className="mt-1 text-sm text-muted">
-                    Tác giả: <strong className="text-soft">{book.author}</strong> · Tựa gốc:{' '}
+                    Author: <strong className="text-soft">{book.author}</strong> ·{' '}
                     <em>{book.originalTitle}</em>
                   </p>
 
@@ -163,7 +178,7 @@ export const BooksPage: React.FC = () => {
 
                   <div className="mt-5 rounded-2xl border border-line bg-tint/[0.025] p-4 sm:p-5">
                     <p className="font-display text-sm font-semibold text-strong">
-                      3 bài học đắt giá nhất từ cuốn sách:
+                      {isVi ? '3 bài học cốt lõi:' : '3 Key Trading Takeaways:'}
                     </p>
                     <ul className="mt-2.5 space-y-2 text-[0.93rem] text-soft">
                       {book.keyTakeaways.map((k) => (
@@ -177,24 +192,25 @@ export const BooksPage: React.FC = () => {
 
                   <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-sm text-muted">
-                      <strong className="text-soft">Ai nên đọc:</strong> {book.whoShouldRead}
+                      <strong className="text-soft">{isVi ? 'Ai nên đọc:' : 'Best For:'}</strong>{' '}
+                      {book.whoShouldRead}
                     </p>
                     <div className="flex shrink-0 flex-wrap gap-2.5">
                       <a
-                        href={`https://tiki.vn/search?q=${encodeURIComponent(book.title)}`}
+                        href={`https://www.amazon.com/s?k=${encodeURIComponent(`${book.title} ${book.author}`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-primary !px-4 !py-2 !text-sm"
                       >
-                        Tìm sách trên Tiki ↗
+                        Amazon ↗
                       </a>
                       <a
-                        href={`https://www.fahasa.com/catalogsearch/result/?q=${encodeURIComponent(book.title)}`}
+                        href={`https://www.goodreads.com/search?q=${encodeURIComponent(book.title)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-ghost !px-4 !py-2 !text-sm"
                       >
-                        Fahasa ↗
+                        Goodreads ↗
                       </a>
                     </div>
                   </div>

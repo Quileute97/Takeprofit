@@ -336,7 +336,7 @@ namespace cAlgo.Robots
 `;
 }
 
-export const CtraderLicensePage: React.FC = () => {
+export const CtraderLicensePage: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { lp } = useI18n();
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('licenses');
@@ -1095,7 +1095,7 @@ export const CtraderLicensePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen pb-16 pt-24 sm:pt-28">
+    <div className={embedded ? 'pb-6' : 'min-h-screen pb-16 pt-24 sm:pt-28'}>
       {/* Toast Notification */}
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 rounded-xl border border-[#00e5ff]/45 bg-[#121826] px-4 py-3 font-mono text-xs font-semibold text-cyan-100 shadow-2xl">
@@ -1103,7 +1103,7 @@ export const CtraderLicensePage: React.FC = () => {
         </div>
       )}
 
-      <div className="mx-auto max-w-[1360px] space-y-6 px-4 sm:px-7">
+      <div className={embedded ? 'space-y-6' : 'mx-auto max-w-[1360px] space-y-6 px-4 sm:px-7'}>
         {/* TOP HEADER BANNER */}
         <div className="glass relative overflow-hidden p-6 sm:p-8" style={{ borderRadius: 28 }}>
           <div

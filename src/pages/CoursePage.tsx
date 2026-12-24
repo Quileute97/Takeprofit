@@ -1,20 +1,23 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArticleVisual } from '../components/Visuals';
 import {
   FOREX_101_CHAPTERS,
   FOREX_101_FAQS,
   FOREX_101_OUTCOMES,
   FOREX_101_QUIZ,
 } from '../data/course';
-import { ArticleVisual } from '../components/Visuals';
+import { useI18n } from '../i18n/I18nContext';
 
 const STORAGE_KEY = 'sinvest-forex101-done';
 
 export const CoursePage: React.FC = () => {
+  const { lp } = useI18n();
   const [doneSlugs, setDoneSlugs] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -75,20 +78,20 @@ export const CoursePage: React.FC = () => {
 
       <div className="mx-auto max-w-[1240px] px-5 pt-24 sm:px-8 sm:pt-28">
         {/* Breadcrumb */}
-        <nav aria-label="Đường dẫn" className="text-[0.84rem] text-muted">
+        <nav aria-label="Breadcrumb" className="text-[0.84rem] text-muted">
           <ol className="flex items-center gap-1.5">
             <li>
-              <Link to="/" className="transition-colors hover:text-strong hover:underline">
-                Trang chủ
+              <Link to={lp('/')} className="transition-colors hover:text-strong hover:underline">
+                Home
               </Link>
             </li>
             <li className="opacity-60">›</li>
             <li>
               <Link
-                to="/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau"
+                to={lp('/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau')}
                 className="transition-colors hover:text-strong hover:underline"
               >
-                Khóa học
+                Academy
               </Link>
             </li>
             <li className="opacity-60">›</li>
@@ -101,26 +104,26 @@ export const CoursePage: React.FC = () => {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-center">
             <div>
               <p className="num flex flex-wrap items-center gap-2 text-[0.8125rem] text-muted">
-                <span className="font-semibold text-accent">Khóa học miễn phí</span>
+                <span className="font-semibold text-accent">100% Free Course</span>
                 <span>·</span>
-                <span>Cập nhật 07/12/2026</span>
+                <span>Updated Dec 2026</span>
               </p>
               <h1 className="mt-2.5 font-display text-3xl font-bold text-strong sm:text-5xl">
                 Forex 101
               </h1>
               <p className="mt-4 max-w-[38rem] text-[1.05rem] leading-relaxed text-soft">
-                Khóa nhập môn cho người chưa từng giao dịch forex. Bạn học cách tính pip, lot, ký quỹ và chi phí một lệnh, tập đặt lệnh có dừng lỗ trên tài khoản demo, tự kiểm giấy phép sàn, rồi mới tính tới tài khoản thật nhỏ.
+                A complete foundational curriculum for new traders. Master pips, lot sizing, margin collateral, and all-in execution costs; practice protected Stop Loss execution on Demo; audit Tier-1 broker licenses directly; and build a mechanical Trading Plan before risking live capital.
               </p>
               <p className="mt-3 max-w-[38rem] text-[0.92rem] text-muted">
-                <b className="font-semibold text-soft">Dành cho:</b> Người chưa từng giao dịch forex, hoặc đã thử tài khoản demo nhưng muốn học lại từ phần gốc có hệ thống.
+                <b className="font-semibold text-soft">Designed for:</b> Complete beginners or self-taught traders rebuilding their risk and execution foundation systematically.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-5">
-                <Link to={`/${nextLesson.slug}`} className="btn btn-primary max-sm:w-full">
+                <Link to={lp(`/${nextLesson.slug}`)} className="btn btn-primary max-sm:w-full">
                   <span>
                     {completedCount === 0
-                      ? 'Bắt đầu học Bài 1'
-                      : `Học tiếp Bài ${nextLesson.number}`}
+                      ? 'Start Lesson 1'
+                      : `Continue Lesson ${nextLesson.number}`}
                   </span>
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
@@ -130,7 +133,7 @@ export const CoursePage: React.FC = () => {
                 <div className="min-w-52 flex-1 sm:max-w-80">
                   <div className="flex items-center justify-between text-[0.8125rem]">
                     <span className="num text-muted">
-                      Đã hoàn thành <b className="text-strong">{completedCount}</b>/{allLessons.length} bài ({pct}%)
+                      Completed <b className="text-strong">{completedCount}</b>/{allLessons.length} lessons ({pct}%)
                     </span>
                     {completedCount > 0 && (
                       <button
@@ -138,7 +141,7 @@ export const CoursePage: React.FC = () => {
                         onClick={() => setDoneSlugs([])}
                         className="cursor-pointer text-xs text-faint hover:text-rose"
                       >
-                        Đặt lại
+                        Reset
                       </button>
                     )}
                   </div>
@@ -155,22 +158,22 @@ export const CoursePage: React.FC = () => {
             {/* Stats 2x2 */}
             <dl className="grid grid-cols-2 border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               <div className="border-b border-r border-line pb-4 pr-4">
-                <dt className="text-xs text-muted">Trình độ</dt>
-                <dd className="mt-1 font-display text-xl font-semibold text-strong">Nhập môn</dd>
+                <dt className="text-xs text-muted">Level</dt>
+                <dd className="mt-1 font-display text-xl font-semibold text-strong">Foundational</dd>
               </div>
               <div className="border-b border-line pb-4 pl-4">
-                <dt className="text-xs text-muted">Thời lượng ước tính</dt>
-                <dd className="num mt-1 font-display text-xl font-semibold text-strong">9 giờ 25 phút</dd>
+                <dt className="text-xs text-muted">Estimated Study Time</dt>
+                <dd className="num mt-1 font-display text-xl font-semibold text-strong">9 hrs 25 min</dd>
               </div>
               <div className="border-r border-line pr-4 pt-4">
-                <dt className="text-xs text-muted">Chương</dt>
+                <dt className="text-xs text-muted">Chapters</dt>
                 <dd className="num mt-1 font-display text-xl font-semibold text-strong">9</dd>
               </div>
               <div className="pl-4 pt-4">
-                <dt className="text-xs text-muted">Bài học</dt>
+                <dt className="text-xs text-muted">Lessons</dt>
                 <dd className="num mt-1 font-display text-xl font-semibold text-strong">
                   {allLessons.length}{' '}
-                  <span className="font-sans text-xs font-normal text-muted">(+1 sắp có)</span>
+                  <span className="font-sans text-xs font-normal text-muted">(+1 upcoming)</span>
                 </dd>
               </div>
             </dl>
@@ -179,7 +182,7 @@ export const CoursePage: React.FC = () => {
           {/* Learning Outcomes */}
           <div className="mt-7 border-t border-line pt-6">
             <h2 className="font-display text-[1.0625rem] font-semibold text-strong">
-              Học xong khóa này, bạn sẽ
+              What You Will Master
             </h2>
             <ul className="mt-3.5 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
               {FOREX_101_OUTCOMES.map((item) => (
@@ -200,18 +203,17 @@ export const CoursePage: React.FC = () => {
 
         {/* Main Curriculum + Sticky Chapter Rail */}
         <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
-          {/* Left: Chapters, Quiz, FAQ */}
           <div>
             <div className="flex items-center justify-between">
               <h2 id="giao-trinh" className="font-display text-2xl font-bold text-strong sm:text-3xl">
-                Giáo trình chi tiết
+                Course Syllabus
               </h2>
               <button
                 type="button"
                 onClick={toggleExpandAll}
                 className="cursor-pointer font-display text-sm font-semibold text-accent hover:underline"
               >
-                {allOpen ? 'Thu gọn tất cả' : 'Mở tất cả 9 chương'}
+                {allOpen ? 'Collapse all' : 'Expand all 9 chapters'}
               </button>
             </div>
 
@@ -233,9 +235,9 @@ export const CoursePage: React.FC = () => {
                     >
                       <span className="min-w-0 flex-1">
                         <span className="num block text-[0.8125rem] text-muted">
-                          <span className="font-semibold text-accent">Chương {ch.number}</span> ·{' '}
+                          <span className="font-semibold text-accent">Chapter {ch.number}</span> ·{' '}
                           <span className={isComplete ? 'font-semibold text-success' : ''}>
-                            {chDone}/{ch.lessons.length} bài
+                            {chDone}/{ch.lessons.length} lessons
                           </span>{' '}
                           · {ch.durationText}
                         </span>
@@ -273,12 +275,11 @@ export const CoursePage: React.FC = () => {
 
                           return (
                             <li key={lesson.number} className="flex items-center gap-3 sm:gap-4">
-                              {/* Number / Check Node */}
                               <button
                                 type="button"
                                 disabled={lesson.comingSoon}
                                 onClick={() => toggleLessonDone(lesson.slug)}
-                                title={isDone ? 'Bỏ đánh dấu đã học' : 'Đánh dấu đã học'}
+                                title={isDone ? 'Unmark completed' : 'Mark completed'}
                                 className={`hidden h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border font-display text-sm font-bold transition-all sm:inline-grid ${
                                   lesson.comingSoon
                                     ? 'border-dashed border-line-strong text-muted cursor-not-allowed'
@@ -292,14 +293,13 @@ export const CoursePage: React.FC = () => {
                                 {isDone ? '✓' : lesson.number}
                               </button>
 
-                              {/* Lesson Card */}
                               <div
                                 className={`glass glass-hover flex flex-1 items-center gap-3.5 !rounded-2xl p-3 sm:gap-4 ${
                                   isNext ? 'ring-1 ring-accent/50' : ''
                                 }`}
                               >
                                 <Link
-                                  to={lesson.comingSoon ? '#' : `/${lesson.slug}`}
+                                  to={lesson.comingSoon ? '#' : lp(`/${lesson.slug}`)}
                                   className="thumb relative aspect-[3/2] w-20 shrink-0 overflow-hidden rounded-xl border border-line bg-card-2 sm:w-32"
                                 >
                                   <ArticleVisual type={visualMap[lesson.visualTheme] ?? 'backtest'} />
@@ -308,22 +308,22 @@ export const CoursePage: React.FC = () => {
                                 <div className="min-w-0 flex-1">
                                   <div className="flex flex-wrap items-center gap-2 text-xs">
                                     <span className="num text-muted">
-                                      <b className="font-semibold text-accent">Bài {lesson.number}</b> ·{' '}
-                                      {lesson.readMinutes} phút đọc
+                                      <b className="font-semibold text-accent">Lesson {lesson.number}</b> ·{' '}
+                                      {lesson.readMinutes} min read
                                     </span>
                                     {isDone && (
                                       <span className="rounded-full bg-success/15 px-2 py-0.5 font-semibold text-success">
-                                        ✓ Đã học
+                                        ✓ Completed
                                       </span>
                                     )}
                                     {isNext && (
                                       <span className="rounded-full bg-brand/20 px-2 py-0.5 font-semibold text-accent">
-                                        Học tiếp
+                                        Up Next
                                       </span>
                                     )}
                                     {lesson.comingSoon && (
                                       <span className="rounded-full bg-tint/10 px-2 py-0.5 font-semibold text-muted">
-                                        Sắp có
+                                        Coming Soon
                                       </span>
                                     )}
                                   </div>
@@ -334,7 +334,7 @@ export const CoursePage: React.FC = () => {
                                     </p>
                                   ) : (
                                     <Link
-                                      to={`/${lesson.slug}`}
+                                      to={lp(`/${lesson.slug}`)}
                                       className="mt-1 block font-display text-[1rem] font-semibold leading-snug text-strong transition-colors hover:text-accent sm:text-[1.06rem]"
                                     >
                                       {lesson.title}
@@ -352,7 +352,7 @@ export const CoursePage: React.FC = () => {
                                         : 'border-tint/12 bg-tint/[0.04] text-muted hover:border-tint/30 hover:text-strong'
                                     }`}
                                   >
-                                    {isDone ? 'Đã xong' : 'Đánh dấu'}
+                                    {isDone ? 'Done' : 'Mark done'}
                                   </button>
                                 )}
                               </div>
@@ -370,14 +370,14 @@ export const CoursePage: React.FC = () => {
             <section id="trac-nghiem" className="glass mt-14 p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="tag">Tự kiểm tra nhanh</p>
+                  <p className="tag">Self-Assessment</p>
                   <h2 className="mt-1 font-display text-2xl font-bold text-strong">
-                    Trắc nghiệm nền tảng Forex 101
+                    Forex 101 Foundations Quiz
                   </h2>
                 </div>
                 {quizSubmitted && (
                   <span className="rounded-full bg-brand/20 px-3.5 py-1 font-display text-sm font-bold text-accent">
-                    Kết quả: {quizScore}/{FOREX_101_QUIZ.length} câu đúng
+                    Score: {quizScore}/{FOREX_101_QUIZ.length} correct
                   </span>
                 )}
               </div>
@@ -388,7 +388,7 @@ export const CoursePage: React.FC = () => {
                   return (
                     <div key={q.id} className="rounded-2xl border border-line bg-tint/[0.02] p-4 sm:p-5">
                       <p className="font-display text-[1.02rem] font-semibold text-strong">
-                        Câu {qIdx + 1}: {q.question}
+                        Q{qIdx + 1}: {q.question}
                       </p>
                       <div className="mt-3.5 space-y-2">
                         {q.options.map((opt, oIdx) => {
@@ -418,15 +418,15 @@ export const CoursePage: React.FC = () => {
                                 {String.fromCharCode(65 + oIdx)}
                               </span>
                               <span className="flex-1">{opt}</span>
-                              {isRight && <span className="text-xs font-bold text-success">Đúng</span>}
-                              {isWrong && <span className="text-xs font-bold text-rose">Sai</span>}
+                              {isRight && <span className="text-xs font-bold text-success">Correct</span>}
+                              {isWrong && <span className="text-xs font-bold text-rose">Incorrect</span>}
                             </button>
                           );
                         })}
                       </div>
                       {quizSubmitted && (
                         <p className="mt-3 rounded-xl bg-tint/[0.04] p-3 text-sm leading-relaxed text-soft">
-                          <strong className="text-accent">Giải thích:</strong> {q.explanation}
+                          <strong className="text-accent">Explanation:</strong> {q.explanation}
                         </p>
                       )}
                     </div>
@@ -441,7 +441,7 @@ export const CoursePage: React.FC = () => {
                     onClick={() => setQuizSubmitted(true)}
                     className="btn btn-primary"
                   >
-                    Chấm điểm bài làm
+                    Grade My Quiz
                   </button>
                 ) : (
                   <button
@@ -452,7 +452,7 @@ export const CoursePage: React.FC = () => {
                     }}
                     className="btn btn-ghost"
                   >
-                    Làm lại trắc nghiệm
+                    Retake Quiz
                   </button>
                 )}
               </div>
@@ -460,7 +460,7 @@ export const CoursePage: React.FC = () => {
 
             {/* FAQs */}
             <section className="mt-14">
-              <h2 className="font-display text-2xl font-bold text-strong">Câu hỏi thường gặp</h2>
+              <h2 className="font-display text-2xl font-bold text-strong">Frequently Asked Questions</h2>
               <div className="mt-4 divide-y divide-line border-y border-line">
                 {FOREX_101_FAQS.map((f) => (
                   <details key={f.q} className="group py-4">
@@ -477,22 +477,21 @@ export const CoursePage: React.FC = () => {
             {/* Risk Notice */}
             <section className="mt-10 rounded-2xl border border-accent/25 bg-card p-5 text-sm leading-relaxed text-soft">
               <p className="font-display font-semibold text-strong">
-                ⚠ Lưu ý rủi ro khi giao dịch Forex và CFD
+                ⚠ Leveraged FX &amp; CFD Risk Disclosure
               </p>
               <p className="mt-1.5 text-muted">
-                Giao dịch ký quỹ ngoại hối và CFD sử dụng đòn bẩy cao tiềm ẩn nguy cơ mất toàn bộ số vốn đầu tư. Chỉ giao dịch bằng khoản tiền nhàn rỗi mà bạn hoàn toàn chấp nhận được rủi ro.
+                Margin trading in foreign exchange and CFDs carries substantial risk and can result in the loss of your entire invested capital. Trade only with risk capital you can afford to lose.
               </p>
             </section>
           </div>
 
           {/* Right Sticky Progress Sidebar */}
           <aside className="glass sticky top-24 hidden p-5 lg:block">
-            <p className="font-display text-sm font-semibold text-strong">Tiến độ theo chương</p>
+            <p className="font-display text-sm font-semibold text-strong">Chapter Progress</p>
             <p className="num mt-1 text-xs text-muted">
-              {completedCount}/{allLessons.length} bài hoàn thành
+              {completedCount}/{allLessons.length} lessons completed
             </p>
 
-            {/* Segmented Bar */}
             <div className="mt-3 flex gap-1">
               {FOREX_101_CHAPTERS.map((ch) => {
                 const active = ch.lessons.filter((l) => !l.comingSoon);
@@ -538,7 +537,7 @@ export const CoursePage: React.FC = () => {
               href="#trac-nghiem"
               className="mt-4 block rounded-xl border border-tint/10 bg-tint/[0.03] px-3 py-2.5 text-center font-display text-xs font-semibold text-accent hover:border-accent/40"
             >
-              Làm trắc nghiệm kiểm tra →
+              Take Foundations Quiz →
             </a>
           </aside>
         </div>

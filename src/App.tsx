@@ -20,6 +20,12 @@ const MacroTerminalPage = lazy(() =>
 const CtraderLicensePage = lazy(() =>
   import('./pages/CtraderLicensePage').then((m) => ({ default: m.CtraderLicensePage }))
 );
+const AlgoBotsPage = lazy(() =>
+  import('./pages/AlgoBotsPage').then((m) => ({ default: m.AlgoBotsPage }))
+);
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
 
 const RouteLoadingFallback: React.FC = () => (
   <div className="flex min-h-[60vh] items-center justify-center px-5 pt-28 text-center">
@@ -48,9 +54,15 @@ function renderLocalizedChildRoutes(prefix = '') {
       )}
       <Route path={p('/macro-terminal')} element={<MacroTerminalPage />} />
       <Route path={p('/terminal')} element={<MacroTerminalPage />} />
+      <Route path={p('/algo-bots')} element={<AlgoBotsPage />} />
+      <Route path={p('/algo-trade')} element={<AlgoBotsPage />} />
+      <Route path={p('/bots')} element={<AlgoBotsPage />} />
+      <Route path={p('/chuyen-muc/algo-trade')} element={<AlgoBotsPage />} />
       <Route path={p('/ctrader-license')} element={<CtraderLicensePage />} />
       <Route path={p('/license')} element={<CtraderLicensePage />} />
       <Route path={p('/quan-ly-license')} element={<CtraderLicensePage />} />
+      <Route path={p('/admin')} element={<AdminPage />} />
+      <Route path={p('/admin/*')} element={<AdminPage />} />
       <Route path={p('/doi-tac-ib')} element={<IbPartnersPage />} />
       <Route path={p('/ib-partners')} element={<IbPartnersPage />} />
       <Route path={p('/ib')} element={<IbPartnersPage />} />

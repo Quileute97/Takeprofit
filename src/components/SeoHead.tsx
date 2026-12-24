@@ -10,8 +10,8 @@ import {
   SITE_ORIGIN,
   buildCanonicalUrl,
 } from '../config/site';
-import { CATEGORIES, findArticleBySlug } from '../data/articles';
-import { BROKERS } from '../data/brokers';
+import { CATEGORIES } from '../data/articles';
+import { findMergedArticleBySlug, getAllBrokers } from '../data/cmsStore';
 import { FOREX_101_CHAPTERS } from '../data/course';
 import {
   DEFAULT_LOCALE,
@@ -131,6 +131,33 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
       operatingSystem: 'Web',
       description,
     };
+  } else if (
+    basePath === '/algo-bots' ||
+    basePath === '/algo-trade' ||
+    basePath === '/bots' ||
+    basePath === '/chuyen-muc/algo-trade'
+  ) {
+    title = isVi
+      ? 'Chuyên Mục Algo Trade & Bot Trade cTrader — Tải Dùng Thử Google Drive | TAKEPROFIT'
+      : 'Algo Trade & Automated Trading Bots (cTrader cBots & Indicators) — Free Trial Downloads | TAKEPROFIT';
+    description = isVi
+      ? 'Khám phá hệ sinh thái cBot, Indicator vĩ mô lãi suất và công cụ quản trị rủi ro trên cTrader/MT5 kèm link tải dùng thử Google Drive chính thức.'
+      : 'Download free trial builds of institutional cTrader cBots, macro rate-spread indicators, and prop-firm risk tools via Google Drive on takeprofit.cloud.';
+    breadcrumbName = 'Algo & Bot Trade';
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'TAKEPROFIT Algo Trade & cTrader Bot Suite',
+      url: canonicalUrl,
+      inLanguage: locale,
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Windows, cTrader Desktop',
+      description,
+    };
+  } else if (basePath === '/admin' || basePath.startsWith('/admin/')) {
+    title = `Admin Management Console | ${SITE_NAME}`;
+    description = 'TAKEPROFIT Website Administration Console.';
+    breadcrumbName = 'Admin Console';
   } else if (
     basePath === '/ctrader-license' ||
     basePath === '/license' ||
@@ -253,7 +280,7 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
     breadcrumbName = TRANSLATIONS[locale].nav.search;
   } else if (basePath.startsWith('/chuyen-muc/')) {
     const catSlug = basePath.replace('/chuyen-muc/', '');
-    const brokerAlias = BROKERS.find((b) => b.id === catSlug);
+    const brokerAlias = getAllBrokers().find((b) => b.id === catSlug);
     if (brokerAlias) {
       title = isVi
         ? `${brokerAlias.name} (${brokerAlias.overallScore.toFixed(1)}/5.0) — Đánh giá chi tiết | ${SITE_NAME}`
@@ -278,7 +305,7 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
     }
   } else {
     const slug = basePath.slice(1);
-    const broker = BROKERS.find(
+    const broker = getAllBrokers().find(
       (b) => b.slug === slug || `danh-gia-san-${b.id}` === slug || b.id === slug
     );
     if (broker) {
@@ -301,7 +328,7 @@ function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
         publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
       };
     } else {
-      const article = findArticleBySlug(slug);
+      const article = findMergedArticleBySlug(slug);
       if (article) {
         title = `${article.title} | ${SITE_NAME}`;
         description = article.excerpt;

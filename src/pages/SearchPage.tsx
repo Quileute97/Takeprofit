@@ -1,27 +1,27 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ARTICLES } from '../data/articles';
-import { BOOKS } from '../data/books';
-import { BROKERS } from '../data/brokers';
-import { FOREX_101_CHAPTERS } from '../data/course';
 import { BrokerBadge } from '../components/Visuals';
+import { BOOKS } from '../data/books';
+import { useCmsAlgoBots, useCmsArticles, useCmsBrokers } from '../data/cmsStore';
+import { FOREX_101_CHAPTERS } from '../data/course';
+import { useI18n } from '../i18n/I18nContext';
 
 const HOT_KEYWORDS = [
   'Macro Terminal',
-  'Exness',
-  'Backtest',
+  'IC Markets',
+  'FxPro',
+  'Backtesting',
   'BOS CHoCH',
   'Spread',
-  'Đòn bẩy',
-  'Quản lý vốn',
-  'Vàng',
-  'IC Markets',
-  'MT5',
-  'Swap',
-  'Cổ phiếu',
+  'Leverage',
+  'Prop Firm',
+  'Gold XAU/USD',
+  'Liquidity Sweep',
+  'CPI',
+  'cTrader',
 ];
 
-const normalizeVi = (s: string) =>
+const normalizeStr = (s: string) =>
   s
     .toLowerCase()
     .normalize('NFD')
@@ -29,6 +29,11 @@ const normalizeVi = (s: string) =>
     .replace(/đ/g, 'd');
 
 export const SearchPage: React.FC = () => {
+  const { locale, lp } = useI18n();
+  const isVi = locale === 'vi';
+  const allArticles = useCmsArticles();
+  const allBrokers = useCmsBrokers();
+  const allBots = useCmsAlgoBots();
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
   const [catFilter, setCatFilter] = useState<string>('all');
@@ -43,70 +48,87 @@ export const SearchPage: React.FC = () => {
     }
   };
 
-  const qNorm = normalizeVi(query.trim());
+  const qNorm = normalizeStr(query.trim());
 
-  // Unified searchable index (Articles + Course Lessons + Books)
   const allItems = useMemo(() => {
-    const artItems = ARTICLES.map((a) => ({
-      slug: `/${a.slug}`,
+    const artItems = allArticles.map((a) => ({
+      slug: lp(`/${a.slug}`),
       title: a.title,
       excerpt: a.excerpt,
       category: a.categoryName,
-      meta: `${a.readMinutes} phút đọc`,
+      meta: `${a.readMinutes} min read`,
     }));
 
-    const existingSlugs = new Set(ARTICLES.map((a) => a.slug));
+    const existingSlugs = new Set(allArticles.map((a) => a.slug));
     const lessonItems = FOREX_101_CHAPTERS.flatMap((ch) =>
       ch.lessons
         .filter((l) => !l.comingSoon && !existingSlugs.has(l.slug))
         .map((l) => ({
-          slug: `/${l.slug}`,
-          title: `Bài ${l.number}: ${l.title}`,
-          excerpt: `Chương ${ch.number}: ${ch.title} — Khóa học Forex 101`,
-          category: 'Khóa học Forex 101',
-          meta: `${l.readMinutes} phút đọc`,
+          slug: lp(`/${l.slug}`),
+          title: `Lesson ${l.number}: ${l.title}`,
+          excerpt: `Chapter ${ch.number}: ${ch.title} — Forex 101 Course`,
+          category: 'Forex 101 Course',
+          meta: `${l.readMinutes} min read`,
         }))
     );
 
+    const botItems = allBots.map((bot) => ({
+      slug: lp('/algo-bots'),
+      title: `${bot.name} (${bot.category} · ${bot.version})`,
+      excerpt: bot.tagline,
+      category: 'Algo & Bot Trade',
+      meta: `${bot.trialDays}d Free Trial`,
+    }));
+
     const bookItems = BOOKS.map((b) => ({
-      slug: `/chuyen-muc/review-sach#${b.id}`,
-      title: `Review sách: ${b.title} (${b.author})`,
+      slug: `${lp('/chuyen-muc/review-sach')}#${b.id}`,
+      title: `Book Review: ${b.title} (${b.author})`,
       excerpt: b.summary,
-      category: 'Review sách',
+      category: 'Book Reviews',
       meta: `★ ${b.goodreadsScore} Goodreads`,
     }));
 
     const toolItems = [
       {
-        slug: '/macro-terminal',
+        slug: lp('/macro-terminal'),
         title: 'Multi-Asset Macro & Rate Spread Terminal (2020 – 2026)',
         excerpt:
-          'Bộ mô phỏng định giá Fair Value GBP/USD, EUR/USD, XAU/USD theo chênh lệch lợi suất trái phiếu UK2Y/DE2Y/US2Y, TIPS 10Y, DXY, kết nối Twelve Data Realtime & xuất CSV cTrader.',
-        category: 'Công cụ Vĩ mô',
+          'Institutional Fair Value & Mispricing Z-Score terminal for GBP/USD, EUR/USD & XAU/USD powered by 2Y sovereign bond yield spreads, US 10Y TIPS, DXY, and live Twelve Data.',
+        category: 'Macro Tools',
         meta: 'Live Terminal',
+      },
+      {
+        slug: lp('/ctrader-license'),
+        title: 'cTrader Algo & Tool Cryptographic License Manager (ECDSA P-256)',
+        excerpt:
+          'Issue ECDSA P-256 signed license keys, bind cTrader accounts & brokers, test live edge heartbeats, and generate C# (.NET 6) SDK integration snippets.',
+        category: 'cTrader Tools',
+        meta: 'Edge Server',
       },
     ];
 
-    return [...toolItems, ...artItems, ...lessonItems, ...bookItems];
-  }, []);
+    return [...toolItems, ...botItems, ...artItems, ...lessonItems, ...bookItems];
+  }, [allArticles, allBots, lp]);
 
   const matchedBrokers = useMemo(() => {
     if (!qNorm) return [];
-    return BROKERS.filter(
-      (b) =>
-        normalizeVi(b.name).includes(qNorm) ||
-        normalizeVi(b.licenses.join(' ')).includes(qNorm) ||
-        normalizeVi(b.summary).includes(qNorm)
-    ).slice(0, 4);
-  }, [qNorm]);
+    return allBrokers
+      .filter(
+        (b) =>
+          normalizeStr(b.name).includes(qNorm) ||
+          normalizeStr(b.licenses.join(' ')).includes(qNorm) ||
+          normalizeStr(b.summary).includes(qNorm)
+      )
+      .slice(0, 4);
+  }, [allBrokers, qNorm]);
 
   const matchedDocs = useMemo(() => {
     if (!qNorm) return [];
     return allItems.filter(
       (item) =>
-        normalizeVi(item.title).includes(qNorm) ||
-        normalizeVi(item.excerpt).includes(qNorm) ||
-        normalizeVi(item.category).includes(qNorm)
+        normalizeStr(item.title).includes(qNorm) ||
+        normalizeStr(item.excerpt).includes(qNorm) ||
+        normalizeStr(item.category).includes(qNorm)
     );
   }, [allItems, qNorm]);
 
@@ -135,10 +157,13 @@ export const SearchPage: React.FC = () => {
 
         <div className="relative mx-auto max-w-[860px] px-5 pb-8 pt-32 sm:px-8 sm:pt-36">
           <h1 className="font-display text-[1.9rem] font-bold text-strong sm:text-[2.4rem]">
-            Tìm kiếm
+            {isVi ? 'Tìm kiếm' : 'Search TAKEPROFIT'}
           </h1>
           <p className="mt-2 text-[0.95rem] text-muted">
-            <span className="num text-soft">704</span> bài viết về forex, chứng khoán, khóa học và đánh giá sàn (hỗ trợ gõ không dấu)
+            <span className="num text-soft">704+</span>{' '}
+            {isVi
+              ? 'bài viết về Forex, chứng khoán, khóa học, công cụ cTrader và đánh giá sàn'
+              : 'research articles, Forex 101 lessons, verified broker profiles & quantitative macro tools'}
           </p>
 
           <form
@@ -154,8 +179,12 @@ export const SearchPage: React.FC = () => {
               type="search"
               value={query}
               onChange={(e) => updateQuery(e.target.value)}
-              placeholder="Tìm bài viết, sàn, kiến thức... (vd: backtest, exness, don bay)"
-              aria-label="Từ khóa tìm kiếm"
+              placeholder={
+                isVi
+                  ? 'Tìm bài viết, sàn, kiến thức... (vd: backtest, ic markets, bos)'
+                  : 'Search articles, brokers, SMC, macro spreads... (e.g., backtesting, IC Markets, BOS)'
+              }
+              aria-label="Search query"
               autoComplete="off"
               autoFocus
               className="w-full bg-transparent py-4 text-[1.05rem] text-strong outline-none placeholder:text-faint sm:py-[1.15rem] sm:text-lg [&::-webkit-search-cancel-button]:hidden"
@@ -166,7 +195,7 @@ export const SearchPage: React.FC = () => {
                 onClick={() => updateQuery('')}
                 className="h-8 shrink-0 cursor-pointer rounded-full px-3 text-[0.82rem] text-muted transition-colors hover:bg-tint/[0.06] hover:text-strong"
               >
-                Xóa
+                {isVi ? 'Xóa' : 'Clear'}
               </button>
             )}
           </form>
@@ -177,7 +206,9 @@ export const SearchPage: React.FC = () => {
         {/* IDLE STATE */}
         {!qNorm && (
           <div>
-            <p className="text-[0.8rem] font-medium text-faint">Từ khóa hay tìm</p>
+            <p className="text-[0.8rem] font-medium text-faint">
+              {isVi ? 'Từ khóa phổ biến' : 'Popular Searches'}
+            </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {HOT_KEYWORDS.map((kw) => (
                 <button
@@ -192,15 +223,17 @@ export const SearchPage: React.FC = () => {
             </div>
 
             <div className="mt-10">
-              <p className="text-[0.8rem] font-medium text-faint">Hoặc xem theo chủ đề</p>
+              <p className="text-[0.8rem] font-medium text-faint">
+                {isVi ? 'Hoặc khám phá theo chủ đề' : 'Browse by Category'}
+              </p>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {[
-                  { to: '/chuyen-muc/kien-thuc-forex', name: 'Kiến thức Forex', count: '117 bài' },
-                  { to: '/khoa-hoc/forex-101', name: 'Khóa học Forex cho người mới', count: '43 bài' },
-                  { to: '/chuyen-muc/kien-thuc-chung-khoan', name: 'Kiến thức chứng khoán', count: '101 bài' },
-                  { to: '/san', name: 'Bảng xếp hạng sàn Forex', count: '49 sàn' },
-                  { to: '/chuyen-muc/danh-gia-chi-tiet-cac-san-forex', name: 'Đánh giá sàn Forex', count: '58 bài' },
-                  { to: '/chuyen-muc/review-sach', name: 'Review sách tài chính, trading', count: '20 cuốn' },
+                  { to: lp('/chuyen-muc/kien-thuc-forex'), name: 'Forex Trading Academy', count: '117 guides' },
+                  { to: lp('/khoa-hoc/forex-101'), name: 'Forex 101 Beginner Course', count: '39 lessons' },
+                  { to: lp('/chuyen-muc/kien-thuc-chung-khoan'), name: 'Equities & Stock Valuation', count: '101 guides' },
+                  { to: lp('/san'), name: 'Verified Broker Rankings', count: '49 brokers' },
+                  { to: lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex'), name: 'In-Depth Broker Reviews', count: '58 reviews' },
+                  { to: lp('/chuyen-muc/review-sach'), name: 'Trading & Investing Books', count: '20 classics' },
                 ].map((c) => (
                   <Link
                     key={c.to}
@@ -225,11 +258,10 @@ export const SearchPage: React.FC = () => {
         {qNorm && (matchedBrokers.length > 0 || matchedDocs.length > 0) && (
           <div>
             <p className="text-sm text-muted">
-              Tìm thấy <b className="num text-strong">{matchedBrokers.length + matchedDocs.length}</b> kết quả cho{' '}
+              Found <b className="num text-strong">{matchedBrokers.length + matchedDocs.length}</b> results for{' '}
               <b className="text-strong">"{query}"</b>
             </p>
 
-            {/* Category Filter Chips */}
             {categoriesInResults.length > 1 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
@@ -241,7 +273,7 @@ export const SearchPage: React.FC = () => {
                       : 'border-tint/10 bg-tint/[0.03] text-soft'
                   }`}
                 >
-                  Tất cả ({matchedDocs.length})
+                  All ({matchedDocs.length})
                 </button>
                 {categoriesInResults.map(([cat, count]) => (
                   <button
@@ -260,13 +292,12 @@ export const SearchPage: React.FC = () => {
               </div>
             )}
 
-            {/* Matched Brokers */}
             {matchedBrokers.length > 0 && (
               <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
                 {matchedBrokers.map((b) => (
                   <Link
                     key={b.id}
-                    to={`/${b.slug}`}
+                    to={lp(`/${b.slug}`)}
                     className="glass glass-hover flex items-center gap-3.5 !rounded-2xl p-3.5"
                   >
                     <BrokerBadge
@@ -279,10 +310,10 @@ export const SearchPage: React.FC = () => {
                     />
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-display font-semibold text-strong">
-                        Sàn {b.name}
+                        {b.name}
                       </p>
                       <p className="truncate text-xs text-muted">
-                        Điểm tổng hợp: <b className="num text-accent">{b.overallScore.toFixed(1)}/5</b> ·{' '}
+                        Overall Score: <b className="num text-accent">{b.overallScore.toFixed(1)}/5</b> ·{' '}
                         {b.licenses[0]}
                       </p>
                     </div>
@@ -292,7 +323,6 @@ export const SearchPage: React.FC = () => {
               </div>
             )}
 
-            {/* Matched Articles / Lessons / Books */}
             {filteredDocs.length > 0 && (
               <ol className="mt-5 divide-y divide-tint/[0.06] rounded-[20px] border border-tint/[0.08] bg-card/70 px-2">
                 {filteredDocs.map((doc) => (
@@ -321,10 +351,10 @@ export const SearchPage: React.FC = () => {
         {qNorm && matchedBrokers.length === 0 && matchedDocs.length === 0 && (
           <div className="py-10 text-center">
             <p className="font-display text-lg font-semibold text-strong">
-              Không tìm thấy kết quả cho "{query}"
+              No results found for "{query}"
             </p>
             <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-              Thử từ khóa ngắn hơn hoặc chọn một chủ đề phổ biến bên dưới.
+              Try a shorter keyword or pick one of the popular topics below.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               {HOT_KEYWORDS.slice(0, 6).map((kw) => (

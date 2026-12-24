@@ -1,9 +1,14 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ARTICLES, CATEGORIES } from '../data/articles';
 import { ArticleVisual } from '../components/Visuals';
+import { CATEGORIES } from '../data/articles';
+import { useCmsArticles } from '../data/cmsStore';
+import { useI18n } from '../i18n/I18nContext';
 
 export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false }) => {
+  const { locale, lp } = useI18n();
+  const isVi = locale === 'vi';
+  const allArticles = useCmsArticles();
   const { slug } = useParams<{ slug: string }>();
   const trackRef = useRef<HTMLOListElement | null>(null);
   const [page, setPage] = useState(1);
@@ -13,20 +18,23 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
   const meta = allBlog
     ? {
         slug: 'blog',
-        name: 'Tất cả bài viết',
-        shortDesc: 'Kho lưu trữ bài học thực chiến trên TAKEPROFIT (takeprofit.cloud).',
-        longDesc:
-          'Tổng hợp toàn bộ bài viết chuyên sâu về kiến thức Forex, Smart Money Concepts, đầu tư chứng khoán, tâm lý giao dịch và đánh giá sàn minh bạch.',
-        badgeCount: `704 bài`,
-        tagLabel: 'Kho bài viết',
+        name: isVi ? 'Tất cả bài viết' : 'All Research & Guides',
+        shortDesc: isVi
+          ? 'Kho lưu trữ bài học thực chiến trên TAKEPROFIT (takeprofit.cloud).'
+          : 'Complete research archive on TAKEPROFIT (takeprofit.cloud).',
+        longDesc: isVi
+          ? 'Tổng hợp toàn bộ bài viết chuyên sâu về kiến thức Forex, Smart Money Concepts, đầu tư chứng khoán, tâm lý giao dịch và đánh giá sàn minh bạch.'
+          : 'Explore our full library of quantitative Forex research, Smart Money Concepts (SMC), sovereign rate-spread fundamentals, equity valuation, trading psychology, and verified broker reviews.',
+        badgeCount: isVi ? '704 bài' : '704 articles',
+        tagLabel: isVi ? 'Kho bài viết' : 'Research Library',
       }
     : CATEGORIES[currentSlug] ?? CATEGORIES['kien-thuc-forex'];
 
   const filteredArticles = useMemo(() => {
-    if (allBlog) return ARTICLES;
-    const exact = ARTICLES.filter((a) => a.categorySlug === currentSlug);
-    return exact.length > 0 ? exact : ARTICLES;
-  }, [allBlog, currentSlug]);
+    if (allBlog) return allArticles;
+    const exact = allArticles.filter((a) => a.categorySlug === currentSlug);
+    return exact.length > 0 ? exact : allArticles;
+  }, [allArticles, allBlog, currentSlug]);
 
   const starterArticles = useMemo(() => {
     const withOrder = filteredArticles
@@ -41,18 +49,20 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
   const pagedArticles = gridArticles.slice((page - 1) * pageSize, page * pageSize);
 
   const navPills = [
-    { slug: 'kien-thuc-forex', label: 'Kiến thức Forex', to: '/chuyen-muc/kien-thuc-forex' },
-    { slug: 'kien-thuc-chung-khoan', label: 'Kiến thức chứng khoán', to: '/chuyen-muc/kien-thuc-chung-khoan' },
-    { slug: 'khoa-hoc', label: 'Khóa học cho người mới', to: '/khoa-hoc/forex-101' },
-    { slug: 'danh-gia-chi-tiet-cac-san-forex', label: 'Đánh giá sàn Forex', to: '/chuyen-muc/danh-gia-chi-tiet-cac-san-forex' },
-    { slug: 'ngoi-den-huyen-thoai', label: 'Ngôi đền huyền thoại', to: '/chuyen-muc/ngoi-den-huyen-thoai' },
-    { slug: 'bai-viet', label: 'Chuyện Trading', to: '/chuyen-muc/bai-viet' },
+    { slug: 'kien-thuc-forex', label: isVi ? 'Kiến thức Forex' : 'Forex Academy', to: lp('/chuyen-muc/kien-thuc-forex') },
+    { slug: 'kien-thuc-chung-khoan', label: isVi ? 'Kiến thức chứng khoán' : 'Equities & Investing', to: lp('/chuyen-muc/kien-thuc-chung-khoan') },
+    { slug: 'khoa-hoc', label: isVi ? 'Khóa học cho người mới' : 'Forex 101 Course', to: lp('/khoa-hoc/forex-101') },
+    { slug: 'danh-gia-chi-tiet-cac-san-forex', label: isVi ? 'Đánh giá sàn Forex' : 'Broker Reviews', to: lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex') },
+    { slug: 'ngoi-den-huyen-thoai', label: isVi ? 'Ngôi đền huyền thoại' : 'Market Legends', to: lp('/chuyen-muc/ngoi-den-huyen-thoai') },
+    { slug: 'bai-viet', label: isVi ? 'Chuyện Trading' : 'Trading Insights', to: lp('/chuyen-muc/bai-viet') },
   ];
 
   const scrollTrack = (dir: -1 | 1) => {
     if (!trackRef.current) return;
     trackRef.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
   };
+
+  const readUnit = isVi ? 'phút đọc' : 'min read';
 
   return (
     <>
@@ -74,7 +84,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
             <b className="rounded-full bg-brand/15 px-2.5 py-0.5 text-[0.75rem] font-semibold text-accent">
               {meta.badgeCount}
             </b>
-            {allBlog ? 'Blog TAKEPROFIT' : 'Chuyên mục'}
+            {allBlog ? 'TAKEPROFIT Research' : isVi ? 'Chuyên mục' : 'Category'}
           </span>
 
           <h1
@@ -96,7 +106,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
           {/* Category Switcher Chips */}
           <nav
             className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2 sm:mt-10"
-            aria-label="Chuyên mục liên quan"
+            aria-label="Related categories"
             data-hero=""
             style={{ '--d': '220ms' } as React.CSSProperties}
           >
@@ -121,18 +131,18 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
         </div>
       </section>
 
-      {/* "Nên đọc trước" Starter Carousel */}
+      {/* "Start Here" Starter Carousel */}
       {starterArticles.length > 0 && (
         <section className="mx-auto mb-20 max-w-[1240px] px-5 sm:px-8" aria-labelledby="nen-doc">
           <div className="mb-6 flex items-end justify-between gap-4">
             <h2 id="nen-doc" className="text-grad tight text-[1.75rem] font-bold leading-tight sm:text-[2.1rem]">
-              Nên đọc trước
+              {isVi ? 'Nên đọc trước' : 'Essential Starting Guides'}
             </h2>
             <div className="hidden shrink-0 gap-2 sm:flex">
               <button
                 type="button"
                 onClick={() => scrollTrack(-1)}
-                aria-label="Bài trước"
+                aria-label="Previous article"
                 className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-tint/12 bg-tint/[0.03] text-strong transition-colors hover:border-tint/30 hover:bg-tint/[0.07]"
               >
                 ←
@@ -140,7 +150,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
               <button
                 type="button"
                 onClick={() => scrollTrack(1)}
-                aria-label="Bài tiếp"
+                aria-label="Next article"
                 className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-tint/12 bg-tint/[0.03] text-strong transition-colors hover:border-tint/30 hover:bg-tint/[0.07]"
               >
                 →
@@ -158,7 +168,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
                 className="shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]"
               >
                 <Link
-                  to={`/${art.slug}`}
+                  to={lp(`/${art.slug}`)}
                   className="glass glass-hover spot group flex h-full items-center gap-3.5 overflow-hidden p-3 sm:flex-col sm:items-stretch sm:gap-0 sm:p-0"
                 >
                   <div className="thumb relative aspect-[3/2] w-[112px] shrink-0 overflow-hidden rounded-xl border border-tint/[0.07] bg-card-2 sm:aspect-[16/10] sm:w-auto sm:rounded-none sm:border-x-0 sm:border-t-0">
@@ -172,7 +182,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
                       {art.title}
                     </h3>
                     <p className="num mt-1.5 text-[0.78rem] text-faint sm:mt-auto sm:pt-4">
-                      {art.readMinutes} phút đọc
+                      {art.readMinutes} {readUnit}
                     </p>
                   </div>
                 </Link>
@@ -185,14 +195,14 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
       {/* Latest Articles in Category */}
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <h2 className="text-grad tight mb-6 text-[1.75rem] font-bold leading-tight sm:text-[2.1rem]">
-          Bài viết mới nhất
+          {isVi ? 'Bài viết mới nhất' : 'Latest Articles'}
         </h2>
 
         {/* Featured Horizontal Lead Card */}
         {leadArticle && (
           <div className="mb-6">
             <Link
-              to={`/${leadArticle.slug}`}
+              to={lp(`/${leadArticle.slug}`)}
               className="glass glass-hover spot group grid items-center overflow-hidden lg:grid-cols-[1fr_1.15fr]"
             >
               <div className="thumb relative aspect-[16/10] overflow-hidden bg-card-2 lg:aspect-[3/2]">
@@ -208,7 +218,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
                 </p>
                 <div className="mt-6 flex items-center justify-between gap-4">
                   <p className="num text-[0.8rem] text-faint">
-                    {leadArticle.date} · {leadArticle.readMinutes} phút đọc
+                    {leadArticle.date} · {leadArticle.readMinutes} {readUnit}
                   </p>
                   <span className="flex h-10 w-10 items-center justify-center rounded-full border border-tint/10 text-strong transition-all duration-300 group-hover:border-transparent group-hover:bg-inverse group-hover:text-on-inverse">
                     →
@@ -224,7 +234,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
           {pagedArticles.map((art) => (
             <Link
               key={art.slug}
-              to={`/${art.slug}`}
+              to={lp(`/${art.slug}`)}
               className="glass glass-hover spot group flex h-full flex-col overflow-hidden"
             >
               <div className="thumb relative aspect-[16/10] overflow-hidden border-b border-tint/[0.07] bg-card-2">
@@ -237,7 +247,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
                 </h3>
                 <p className="mt-2 line-clamp-2 text-sm text-muted">{art.excerpt}</p>
                 <p className="num mt-auto pt-5 text-[0.8rem] text-faint">
-                  {art.date} · {art.readMinutes} phút đọc
+                  {art.date} · {art.readMinutes} {readUnit}
                 </p>
               </div>
             </Link>
@@ -246,7 +256,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <nav className="mt-14 flex items-center justify-center gap-2" aria-label="Phân trang">
+          <nav className="mt-14 flex items-center justify-center gap-2" aria-label="Pagination">
             <div className="flex items-center gap-1 rounded-full border border-tint/[0.08] bg-tint/[0.03] p-1 backdrop-blur">
               {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((p) => (
                 <button
@@ -274,7 +284,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
       <section className="mx-auto mt-20 max-w-[1240px] px-5 sm:px-8">
         <div className="grid gap-5 border-t border-tint/[0.08] pt-10 lg:grid-cols-[300px_1fr] lg:gap-12">
           <h2 className="font-display text-lg font-semibold leading-snug text-strong">
-            Về {meta.name}
+            {isVi ? `Về ${meta.name}` : `About ${meta.name}`}
           </h2>
           <p className="max-w-[760px] text-[0.95rem] leading-relaxed text-muted">{meta.longDesc}</p>
         </div>

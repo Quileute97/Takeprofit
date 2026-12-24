@@ -1,18 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BROKERS, type Broker } from '../data/brokers';
+import { type Broker } from '../data/brokers';
+import { useCmsBrokers } from '../data/cmsStore';
 import { BrokerBadge } from '../components/Visuals';
 import { useI18n } from '../i18n/I18nContext';
 
 export const BrokersPage: React.FC = () => {
   const { t, lp } = useI18n();
+  const allBrokers = useCmsBrokers();
   const [sortBy, setSortBy] = useState<'all' | 'tp' | 'fpa'>('all');
   const [query, setQuery] = useState('');
   const [scoreInfoOpen, setScoreInfoOpen] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const icPartner = BROKERS.find((b) => b.id === 'icmarkets')!;
-  const fxproPartner = BROKERS.find((b) => b.id === 'fxpro')!;
+  const icPartner = allBrokers.find((b) => b.id === 'icmarkets') ?? allBrokers[0];
+  const fxproPartner = allBrokers.find((b) => b.id === 'fxpro') ?? allBrokers[1];
 
   const normalize = (str: string) =>
     str
@@ -22,7 +24,8 @@ export const BrokersPage: React.FC = () => {
 
   const activeBrokers = useMemo(() => {
     const q = normalize(query.trim());
-    return BROKERS.filter((b) => b.status === 'active')
+    return allBrokers
+      .filter((b) => b.status === 'active')
       .filter((b) => {
         if (!q) return true;
         return (
@@ -36,10 +39,10 @@ export const BrokersPage: React.FC = () => {
         if (sortBy === 'fpa') return (b.fpaScore ?? 0) - (a.fpaScore ?? 0);
         return b.overallScore - a.overallScore;
       });
-  }, [query, sortBy]);
+  }, [allBrokers, query, sortBy]);
 
-  const warningBrokers = BROKERS.filter((b) => b.status === 'warning');
-  const inactiveBrokers = BROKERS.filter((b) => b.status === 'inactive');
+  const warningBrokers = allBrokers.filter((b) => b.status === 'warning');
+  const inactiveBrokers = allBrokers.filter((b) => b.status === 'inactive');
 
   const getDisplayScore = (b: Broker) => {
     if (sortBy === 'tp') return b.tpScore ?? 0;

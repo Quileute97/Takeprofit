@@ -1,19 +1,22 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ARTICLES } from '../data/articles';
-import { BOOKS } from '../data/books';
-import { BROKERS, MARQUEE_BROKERS } from '../data/brokers';
 import { ArticleVisual, BookCoverArt, BrokerBadge } from '../components/Visuals';
+import { BOOKS } from '../data/books';
+import { MARQUEE_BROKERS } from '../data/brokers';
+import { useCmsAlgoBots, useCmsArticles, useCmsBrokers } from '../data/cmsStore';
 import { useI18n } from '../i18n/I18nContext';
 
 export const HomePage: React.FC = () => {
   const { locale, t, lp } = useI18n();
   const isVi = locale === 'vi';
-  const icPartner = BROKERS.find((b) => b.id === 'icmarkets')!;
-  const fxproPartner = BROKERS.find((b) => b.id === 'fxpro')!;
-  const heroArticle = ARTICLES.find((a) => a.slug === 'backtest-la-gi')!;
-  const sponsorArticle = ARTICLES.find((a) => a.slug === 'xm-nen-tang-giao-dich-da-tai-san')!;
-  const smcArticle = ARTICLES.find((a) => a.slug === 'bos-choch-la-gi')!;
+  const allArticles = useCmsArticles();
+  const allBrokers = useCmsBrokers();
+  const algoBots = useCmsAlgoBots();
+  const icPartner = allBrokers.find((b) => b.id === 'icmarkets') ?? allBrokers[0];
+  const fxproPartner = allBrokers.find((b) => b.id === 'fxpro') ?? allBrokers[1];
+  const heroArticle = allArticles.find((a) => a.slug === 'backtest-la-gi') ?? allArticles[0];
+  const sponsorArticle = allArticles.find((a) => a.slug === 'xm-nen-tang-giao-dich-da-tai-san') ?? allArticles[1];
+  const smcArticle = allArticles.find((a) => a.slug === 'bos-choch-la-gi') ?? allArticles[2];
 
   const latestSlugs = [
     'breakout-la-gi',
@@ -23,16 +26,17 @@ export const HomePage: React.FC = () => {
     'nhat-ky-giao-dich',
     'phan-ky-la-gi',
   ];
-  const latestArticles = latestSlugs
-    .map((s) => ARTICLES.find((a) => a.slug === s)!)
-    .filter(Boolean);
+  const latestArticles = [
+    ...allArticles.filter((a) => !latestSlugs.includes(a.slug) && a.slug !== heroArticle.slug && a.slug !== sponsorArticle.slug && a.slug !== smcArticle.slug).slice(0, 2),
+    ...latestSlugs.map((s) => allArticles.find((a) => a.slug === s)!).filter(Boolean),
+  ].slice(0, 6);
 
   const quadrantBlocks = [
     {
       tag: isVi ? 'Nền tảng' : 'Core Strategy',
       title: isVi ? 'Kiến thức Forex' : 'Forex Academy',
       to: lp('/chuyen-muc/kien-thuc-forex'),
-      items: ARTICLES.filter((a) =>
+      items: allArticles.filter((a) =>
         ['quan-ly-von-khi-thi-quy', 'quet-thanh-khoan-la-gi', 'tai-khoan-demo-la-gi', 'vung-cung-cau-la-gi'].includes(
           a.slug
         )
@@ -42,25 +46,25 @@ export const HomePage: React.FC = () => {
       tag: isVi ? 'Góc nhìn' : 'Mindset & Risk',
       title: isVi ? 'Chuyện Trading' : 'Trading Insights',
       to: lp('/chuyen-muc/bai-viet'),
-      items: ARTICLES.filter((a) => a.categorySlug === 'bai-viet').slice(0, 4),
+      items: allArticles.filter((a) => a.categorySlug === 'bai-viet').slice(0, 4),
     },
     {
       tag: isVi ? 'Chọn sàn' : 'Due Diligence',
       title: isVi ? 'Đánh giá sàn Forex' : 'Verified Broker Reviews',
       to: lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex'),
-      items: ARTICLES.filter((a) => a.categorySlug === 'danh-gia-chi-tiet-cac-san-forex').slice(0, 4),
+      items: allArticles.filter((a) => a.categorySlug === 'danh-gia-chi-tiet-cac-san-forex').slice(0, 4),
     },
     {
       tag: isVi ? 'Cho người mới' : 'Structured Path',
       title: isVi ? 'Khóa học Forex cho người mới' : 'Forex 101 Beginner Course',
       to: lp('/khoa-hoc/forex-101'),
-      items: ARTICLES.filter((a) =>
+      items: allArticles.filter((a) =>
         ['lich-kinh-te-la-gi', 'webtrader-la-gi', 'cap-tien-te-trong-forex-la-gi', 'cpi-la-gi'].includes(a.slug)
       ),
     },
   ];
 
-  const topBrokers = BROKERS.filter((b) => b.status === 'active').slice(0, 6);
+  const topBrokers = allBrokers.filter((b) => b.status === 'active').slice(0, 6);
 
   return (
     <>
@@ -131,6 +135,9 @@ export const HomePage: React.FC = () => {
             <Link to={lp('/san')} className="btn btn-ghost">
               {t.home.ctaBrokerRank}
             </Link>
+            <Link to={lp('/algo-bots')} className="btn btn-ghost !border-[#00e5ff]/40 !text-[#00e5ff]">
+              🤖 Algo &amp; Bots ({algoBots.length})
+            </Link>
             <Link to={lp('/macro-terminal')} className="btn btn-ghost !border-accent/35 !text-accent">
               Macro Terminal (2020–2026)
             </Link>
@@ -160,7 +167,7 @@ export const HomePage: React.FC = () => {
                     {heroArticle.excerpt}
                   </p>
                   <p className="num mt-auto pt-5 text-[0.8rem] text-faint">
-                    {heroArticle.date} · {heroArticle.readMinutes} phút đọc
+                    {heroArticle.date} · {heroArticle.readMinutes} {isVi ? 'phút đọc' : 'min read'}
                   </p>
                 </div>
               </Link>
@@ -497,7 +504,7 @@ export const HomePage: React.FC = () => {
                     {art.title}
                   </h3>
                   <p className="num mt-auto pt-5 text-[0.8rem] text-faint">
-                    {art.date} · {art.readMinutes} phút đọc
+                    {art.date} · {art.readMinutes} {isVi ? 'phút đọc' : 'min read'}
                   </p>
                 </div>
               </Link>

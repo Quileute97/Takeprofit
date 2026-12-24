@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BrokerBadge } from '../components/Visuals';
 import { SITE_FB_GROUP_URL } from '../config/site';
-import { BROKERS } from '../data/brokers';
+import { useCmsBrokers } from '../data/cmsStore';
 import { useI18n } from '../i18n/I18nContext';
 
 type IbFilterTab = 'all' | 'trader' | 'ib';
@@ -13,9 +13,8 @@ export const IbPartnersPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<IbFilterTab>('all');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const icBroker = BROKERS.find((b) => b.id === 'icmarkets')!;
-  const fxproBroker = BROKERS.find((b) => b.id === 'fxpro')!;
-  const featuredBrokers = [icBroker, fxproBroker];
+  const allBrokers = useCmsBrokers();
+  const featuredBrokers = allBrokers.filter((b) => Boolean(b.traderRefUrl || b.ibRefUrl));
 
   const handleCopy = async (key: string, url: string) => {
     try {

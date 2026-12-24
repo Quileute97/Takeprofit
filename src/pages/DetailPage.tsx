@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ARTICLES, findArticleBySlug, type Article } from '../data/articles';
-import { BROKERS, type Broker } from '../data/brokers';
+import { type Article } from '../data/articles';
+import { type Broker } from '../data/brokers';
+import { useCmsArticles, useCmsBrokers } from '../data/cmsStore';
 import { FOREX_101_CHAPTERS } from '../data/course';
 import { ArticleVisual, BrokerBadge, DaoTraderCard } from '../components/Visuals';
 import { buildCanonicalUrl } from '../config/site';
@@ -11,6 +12,8 @@ const COURSE_STORAGE_KEY = 'sinvest-forex101-done';
 
 export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId }) => {
   const { t, lp } = useI18n();
+  const allArticles = useCmsArticles();
+  const allBrokers = useCmsBrokers();
   const { slug = '' } = useParams<{ slug: string }>();
   const cleanSlug = slug.replace(/\/+$/, '');
 
@@ -30,12 +33,12 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
   // Check if route matches a Broker
   const broker: Broker | undefined = useMemo(() => {
     if (brokerAliasId) {
-      return BROKERS.find((b) => b.id === brokerAliasId);
+      return allBrokers.find((b) => b.id === brokerAliasId);
     }
-    return BROKERS.find(
+    return allBrokers.find(
       (b) => b.slug === cleanSlug || `danh-gia-san-${b.id}` === cleanSlug || b.id === cleanSlug
     );
-  }, [brokerAliasId, cleanSlug]);
+  }, [allBrokers, brokerAliasId, cleanSlug]);
 
   // Check if route belongs to Forex 101 Course
   const courseLessonInfo = useMemo(() => {
@@ -54,56 +57,56 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
   // Resolve Article (or synthesize rich course lesson article if slug is a course lesson)
   const article: Article | undefined = useMemo(() => {
     if (broker) return undefined;
-    const found = findArticleBySlug(cleanSlug);
+    const found = allArticles.find((a) => a.slug === cleanSlug);
     if (found) return found;
 
     if (courseLessonInfo) {
       const { chapter, lesson } = courseLessonInfo.current;
       return {
         slug: lesson.slug,
-        title: `${lesson.title} — Bài ${lesson.number} (Forex 101)`,
-        excerpt: `Bài học số ${lesson.number} thuộc Chương ${chapter.number}: "${chapter.title}" trong lộ trình nhập môn Forex 101 miễn phí trên TAKEPROFIT (takeprofit.cloud).`,
+        title: `${lesson.title} — Lesson ${lesson.number} (Forex 101)`,
+        excerpt: `Lesson ${lesson.number} of Chapter ${chapter.number}: "${chapter.title}" in the free Forex 101 foundational curriculum on TAKEPROFIT (takeprofit.cloud).`,
         categorySlug: 'khoa-hoc-forex-cho-nguoi-moi-bat-dau',
-        categoryName: 'Khóa học Forex 101',
-        date: '7 tháng 12, 2026',
+        categoryName: 'Forex 101 Course',
+        date: 'Dec 7, 2026',
         readMinutes: lesson.readMinutes,
         author: 'TAKEPROFIT',
-        authorRole: 'Giáo trình Forex 101',
+        authorRole: 'Forex 101 Curriculum',
         sourcesCount: 4,
         visualType: 'backtest',
         sections: [
           {
             id: '1-khai-niem-cot-loi',
             number: '01',
-            heading: `1. Bản chất của "${lesson.title}" trong giao dịch thực tế`,
+            heading: `1. What "${lesson.title}" Really Means in Live Trading`,
             paragraphs: [
-              `Trong Chương ${chapter.number} (${chapter.title}), mục tiêu quan trọng nhất của bạn không phải là học thuộc lòng định nghĩa sách vở, mà là tính nhẩm và kiểm soát được tác động trực tiếp của khái niệm này lên số dư tài khoản trước khi bấm nút đặt lệnh.`,
-              `Rất nhiều người mới bỏ qua phần kiến thức nền tảng ở giai đoạn đầu để nhảy thẳng vào tìm chỉ báo mua bán, dẫn đến đặt sai khối lượng lot, hiểu nhầm mức ký quỹ hoặc bị giãn spread quét dừng lỗ đáng tiếc.`,
+              `In Chapter ${chapter.number} (${chapter.title}), the goal is not memorizing textbook definitions — it is being able to calculate and control the direct impact of this concept on your account equity before you ever click Buy or Sell.`,
+              'Many beginners skip these foundations and jump straight to hunting indicator signals, which leads to oversized lots, misunderstood margin requirements, and Stop Losses triggered by spread widening.',
             ],
           },
           {
             id: '2-vi-du-con-so-cu-the',
             number: '02',
-            heading: '2. Ví dụ minh họa bằng con số cụ thể trên tài khoản 1.000 USD',
+            heading: '2. Worked Example on a $1,000 Account',
             paragraphs: [
-              'Giả sử bạn đang thực hành trên tài khoản Demo hoặc Standard có số dư 1.000 USD và tuân thủ chặt chẽ hạn mức rủi ro 1% (= 10 USD) cho mỗi ý tưởng giao dịch:',
+              'Assume you are practicing on a Demo or Standard account with a $1,000 balance and strictly cap risk at 1% (= $10) per trade idea:',
             ],
             bullets: [
-              'Luôn xác định điểm dừng lỗ (Stop Loss) theo cấu trúc kỹ thuật trên biểu đồ trước, đo khoảng cách bao nhiêu pip.',
-              'Lấy số tiền chấp nhận mất (10 USD) chia cho số pip dừng lỗ để ra khối lượng Lot cần vào.',
-              'Kiểm tra tổng chi phí thực tế của lệnh = Spread + Commission + Swap (nếu giữ lệnh qua thời điểm chuyển phiên rạng sáng).',
+              'Always define your structural Stop Loss on the chart first and measure the distance in pips.',
+              'Divide your fixed dollar risk ($10) by the Stop Loss distance in pips to derive the correct lot size.',
+              'Calculate the all-in cost of the trade = Spread + Commission + Swap (if held through the daily rollover).',
             ],
           },
           {
             id: '3-bai-tap-thuc-hanh',
             number: '03',
-            heading: '3. Checklist thực hành trước khi sang bài kế tiếp',
+            heading: '3. Practice Checklist Before the Next Lesson',
             paragraphs: [
-              'Mở phần mềm MT5 hoặc WebTrader trên tài khoản Demo, tự tay thao tác và ghi lại kết quả vào sổ tay giao dịch của bạn. Sau khi hoàn tất, hãy nhấn nút "Đánh dấu đã học" bên dưới để lưu tiến độ vào khóa Forex 101.',
+              'Open MT5, cTrader, or WebTrader on a Demo account, execute the concept yourself, and log the result in your trading journal. Once finished, click "Mark as completed" below to save your Forex 101 progress.',
             ],
             callout: {
-              title: 'Nguyên tắc an toàn vốn từ TAKEPROFIT',
-              text: 'Không bao giờ thay đổi khối lượng lệnh dựa trên cảm giác "lệnh này chắc thắng". Mọi lệnh đều có xác suất thua như nhau nên rủi ro % phải giữ cố định.',
+              title: 'TAKEPROFIT Capital Preservation Rule',
+              text: 'Never increase position size because a trade "feels like a sure win". Every trade carries the same probability of loss, so your percentage risk must stay fixed.',
             },
           },
         ],
@@ -111,7 +114,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
     }
 
     return undefined;
-  }, [broker, cleanSlug, courseLessonInfo]);
+  }, [allArticles, broker, cleanSlug, courseLessonInfo]);
 
   // Reading scroll progress & TOC scroll-spy
   useEffect(() => {
@@ -166,15 +169,16 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
   // ==================== CASE A: BROKER REVIEW DETAIL ====================
   if (broker) {
     const brokerRank =
-      BROKERS.filter((b) => b.status === 'active')
+      allBrokers
+        .filter((b) => b.status === 'active')
         .sort((a, b) => b.overallScore - a.overallScore)
         .findIndex((b) => b.id === broker.id) + 1;
 
     const tocItems = [
-      { id: '1-tong-quan', num: '01', label: `Tổng quan về sàn ${broker.name}` },
-      { id: '2-giay-phep', num: '02', label: `${broker.name} có uy tín không? Giấy phép` },
-      { id: '3-uu-nhuoc-diem', num: '03', label: 'Ưu điểm & Hạn chế thực tế' },
-      { id: '4-loai-tai-khoan', num: '04', label: 'Các loại tài khoản & Chi phí' },
+      { id: '1-tong-quan', num: '01', label: `${broker.name} Overview` },
+      { id: '2-giay-phep', num: '02', label: `Is ${broker.name} Safe? Regulation` },
+      { id: '3-uu-nhuoc-diem', num: '03', label: 'Real-World Pros & Cons' },
+      { id: '4-loai-tai-khoan', num: '04', label: 'Account Types & Costs' },
     ];
 
     return (
@@ -191,21 +195,21 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
           <div className="grid gap-10 lg:grid-cols-[minmax(0,46rem)_minmax(18rem,1fr)] lg:items-start">
             <div>
               {/* Breadcrumb */}
-              <nav aria-label="Đường dẫn" className="text-[0.84rem] text-muted">
+              <nav aria-label="Breadcrumb" className="text-[0.84rem] text-muted">
                 <ol className="flex flex-wrap items-center gap-1.5">
                   <li>
                     <Link to="/" className="hover:text-strong hover:underline">
-                      Trang chủ
+                      Home
                     </Link>
                   </li>
                   <li className="opacity-60">›</li>
                   <li>
                     <Link to="/san" className="hover:text-strong hover:underline">
-                      Bảng xếp hạng sàn
+                      Broker Rankings
                     </Link>
                   </li>
                   <li className="opacity-60">›</li>
-                  <li className="text-soft">Đánh giá sàn {broker.name}</li>
+                  <li className="text-soft">{broker.name} Review</li>
                 </ol>
               </nav>
 
@@ -223,22 +227,22 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                   <div className="flex flex-wrap items-center gap-2">
                     {brokerRank > 0 && (
                       <span className="num rounded-full bg-brand/20 px-2.5 py-0.5 text-xs font-bold text-accent">
-                        Hạng #{brokerRank} trên TAKEPROFIT
+                        Ranked #{brokerRank} on TAKEPROFIT
                       </span>
                     )}
                     {broker.status === 'warning' && (
                       <span className="rounded-full bg-star/20 px-2.5 py-0.5 text-xs font-semibold text-star">
-                        Có cảnh báo đánh giá
+                        Review Integrity Warning
                       </span>
                     )}
                     {broker.status === 'inactive' && (
                       <span className="rounded-full bg-rose/20 px-2.5 py-0.5 text-xs font-semibold text-rose">
-                        Đã ngừng hoạt động
+                        No Longer Operating
                       </span>
                     )}
                   </div>
                   <h1 className="mt-1.5 font-display text-2xl font-bold text-strong sm:text-4xl">
-                    {broker.name} là gì? Đánh giá sàn {broker.name} chi tiết nhất
+                    {broker.name} Review 2026: Regulation, Spreads, Accounts & Verified Trader Ratings
                   </h1>
                 </div>
               </div>
@@ -246,12 +250,12 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
               {/* Score Summary Glass Box */}
               <div className="glass mt-7 grid gap-4 p-5 sm:grid-cols-3">
                 <div className="rounded-2xl border border-line bg-tint/[0.02] p-4">
-                  <p className="text-xs text-muted">Điểm tổng hợp TAKEPROFIT</p>
+                  <p className="text-xs text-muted">TAKEPROFIT Overall Score</p>
                   <p className="num mt-1 font-display text-3xl font-bold text-accent">
                     {broker.overallScore.toFixed(1)}
                     <span className="text-sm font-normal text-faint"> / 5.0</span>
                   </p>
-                  <p className="mt-1 text-xs text-faint">Trung bình cộng 2 nguồn độc lập</p>
+                  <p className="mt-1 text-xs text-faint">Average of 2 independent sources</p>
                 </div>
 
                 <a
@@ -265,7 +269,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                     {broker.tpScore?.toFixed(1) ?? '—'}
                   </p>
                   <p className="num mt-1 text-xs text-faint">
-                    {broker.tpReviews.toLocaleString('vi-VN')} đánh giá
+                    {broker.tpReviews.toLocaleString('en-US')} reviews
                   </p>
                 </a>
 
@@ -280,7 +284,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                     {broker.fpaScore?.toFixed(1) ?? '—'}
                   </p>
                   <p className="num mt-1 text-xs text-faint">
-                    {broker.fpaReviews.toLocaleString('vi-VN')} đánh giá
+                    {broker.fpaReviews.toLocaleString('en-US')} reviews
                   </p>
                 </a>
               </div>
@@ -336,60 +340,60 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
               <div id="article-body" className="rp-prose mt-8">
                 <p>{broker.summary}</p>
 
-                <h2 id="1-tong-quan">1. Tổng quan thông số sàn {broker.name}</h2>
+                <h2 id="1-tong-quan">1. {broker.name} Key Specifications</h2>
                 <table>
                   <thead>
                     <tr>
-                      <th>Tiêu chí</th>
-                      <th>Thông tin chi tiết</th>
+                      <th>Criteria</th>
+                      <th>Details</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td>Năm thành lập</td>
+                      <td>Founded</td>
                       <td>{broker.founded}</td>
                     </tr>
                     <tr>
-                      <td>Trụ sở chính</td>
+                      <td>Headquarters</td>
                       <td>{broker.headquarters}</td>
                     </tr>
                     <tr>
-                      <td>Giấy phép quản lý</td>
+                      <td>Regulation</td>
                       <td>{broker.licenses.join(' · ')}</td>
                     </tr>
                     <tr>
-                      <td>Tiền nạp tối thiểu</td>
+                      <td>Minimum Deposit</td>
                       <td>{broker.minDeposit}</td>
                     </tr>
                     <tr>
-                      <td>Đòn bẩy tối đa</td>
+                      <td>Maximum Leverage</td>
                       <td>{broker.maxLeverage}</td>
                     </tr>
                     <tr>
-                      <td>Spread thấp nhất</td>
+                      <td>Spreads From</td>
                       <td>{broker.spreadFrom}</td>
                     </tr>
                     <tr>
-                      <td>Nền tảng hỗ trợ</td>
+                      <td>Platforms</td>
                       <td>{broker.platforms.join(', ')}</td>
                     </tr>
                   </tbody>
                 </table>
 
-                <h2 id="2-giay-phep">2. Sàn {broker.name} có uy tín không? Giấy phép hoạt động</h2>
+                <h2 id="2-giay-phep">2. Is {broker.name} Safe? Regulatory Licenses</h2>
                 <p>
-                  Khi đánh giá bất kỳ sàn môi giới nào, tiêu chí đầu tiên TAKEPROFIT kiểm tra là hệ thống giấy phép pháp lý và cơ chế tách biệt tiền gửi khách hàng (Segregated Accounts). Hiện tại, <strong>{broker.name}</strong> hoạt động từ năm <strong>{broker.founded}</strong> với các giấy phép đăng ký gồm: <strong>{broker.licenses.join(', ')}</strong>.
+                  When auditing any brokerage, TAKEPROFIT verifies Tier-1 regulatory authorization and segregated client fund custody first. Founded in <strong>{broker.founded}</strong>, <strong>{broker.name}</strong> currently operates under: <strong>{broker.licenses.join(', ')}</strong>.
                 </p>
                 {broker.warningNote && (
                   <blockquote>
-                    <strong>Lưu ý quan trọng:</strong> {broker.warningNote}
+                    <strong>Important Notice:</strong> {broker.warningNote}
                   </blockquote>
                 )}
 
-                <h2 id="3-uu-nhuoc-diem">3. Ưu điểm và Hạn chế thực tế</h2>
+                <h2 id="3-uu-nhuoc-diem">3. Real-World Pros & Cons</h2>
                 <div className="not-prose my-6 grid gap-4 sm:grid-cols-2">
                   <div className="rounded-2xl border border-success/25 bg-success/[0.04] p-5">
-                    <p className="font-display font-semibold text-success">✓ Điểm mạnh nổi bật</p>
+                    <p className="font-display font-semibold text-success">✓ Key Strengths</p>
                     <ul className="mt-3 space-y-2 text-sm text-soft">
                       {broker.pros.map((p) => (
                         <li key={p} className="flex gap-2">
@@ -400,7 +404,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                     </ul>
                   </div>
                   <div className="rounded-2xl border border-rose/25 bg-rose/[0.04] p-5">
-                    <p className="font-display font-semibold text-rose">✕ Hạn chế cần lưu ý</p>
+                    <p className="font-display font-semibold text-rose">✕ Limitations to Consider</p>
                     <ul className="mt-3 space-y-2 text-sm text-soft">
                       {broker.cons.map((c) => (
                         <li key={c} className="flex gap-2">
@@ -414,15 +418,15 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
 
                 {broker.accountTypes.length > 0 && (
                   <>
-                    <h2 id="4-loai-tai-khoan">4. Các loại tài khoản giao dịch sàn {broker.name}</h2>
+                    <h2 id="4-loai-tai-khoan">4. {broker.name} Trading Account Types</h2>
                     <table>
                       <thead>
                         <tr>
-                          <th>Tài khoản</th>
-                          <th>Nạp tối thiểu</th>
+                          <th>Account</th>
+                          <th>Min. Deposit</th>
                           <th>Spread</th>
-                          <th>Phí Commission</th>
-                          <th>Phù hợp nhất</th>
+                          <th>Commission</th>
+                          <th>Best For</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -445,16 +449,16 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
 
               <div className="mt-10 flex flex-wrap gap-3 border-t border-line pt-7">
                 <Link to="/san" className="btn btn-ghost !py-2.5 !text-sm">
-                  ← Quay lại Bảng xếp hạng 49 sàn
+                  ← Back to Broker Rankings
                 </Link>
               </div>
             </div>
 
             {/* Right Sticky Sidebar */}
             <aside className="sticky top-24 hidden space-y-5 lg:block">
-              <nav className="glass p-5" aria-label="Mục lục">
+              <nav className="glass p-5" aria-label="Contents">
                 <div className="flex items-baseline justify-between">
-                  <p className="font-display text-sm font-semibold text-strong">Mục lục</p>
+                  <p className="font-display text-sm font-semibold text-strong">Contents</p>
                   <span className="num text-xs text-muted">{Math.round(progress * 100)}%</span>
                 </div>
                 <div className="mt-2.5 h-[3px] overflow-hidden rounded-full bg-line">
@@ -526,17 +530,17 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
       <div className="mx-auto max-w-xl px-5 pb-20 pt-40 text-center">
         <p className="text-num font-display text-7xl font-bold">404</p>
         <h1 className="mt-4 font-display text-2xl font-bold text-strong">
-          Không tìm thấy trang bạn yêu cầu
+          Page Not Found
         </h1>
         <p className="mt-2 text-muted">
-          Bài viết có thể đã được chuyển sang chuyên mục mới hoặc đường dẫn chưa chính xác.
+          This article may have moved to a new category or the URL is incorrect.
         </p>
         <div className="mt-8 flex justify-center gap-3">
           <Link to="/" className="btn btn-primary">
-            Về trang chủ
+            Back to Home
           </Link>
           <Link to="/tim-kiem" className="btn btn-ghost">
-            Tìm kiếm bài viết
+            Search Articles
           </Link>
         </div>
       </div>
@@ -545,7 +549,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
 
   // ==================== CASE C: ARTICLE / COURSE LESSON DETAIL ====================
   const isLessonDone = doneSlugs.includes(article.slug);
-  const relatedArticles = ARTICLES.filter(
+  const relatedArticles = allArticles.filter(
     (a) => a.slug !== article.slug && (a.categorySlug === article.categorySlug || a.visualType === article.visualType)
   ).slice(0, 3);
 
@@ -571,11 +575,11 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
           {/* Main Column */}
           <div className="min-w-0">
             {/* Breadcrumb */}
-            <nav aria-label="Đường dẫn" className="text-[0.84rem] text-muted">
+            <nav aria-label="Breadcrumb" className="text-[0.84rem] text-muted">
               <ol className="flex flex-wrap items-center gap-1.5">
                 <li>
                   <Link to="/" className="transition-colors hover:text-strong hover:underline">
-                    Trang chủ
+                    Home
                   </Link>
                 </li>
                 <li className="opacity-60">›</li>
@@ -588,7 +592,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                     }
                     className="transition-colors hover:text-strong hover:underline"
                   >
-                    {courseLessonInfo ? 'Khóa học Forex 101' : article.categoryName}
+                    {courseLessonInfo ? 'Forex 101 Course' : article.categoryName}
                   </Link>
                 </li>
                 <li className="opacity-60">›</li>
@@ -601,12 +605,12 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/25 bg-brand/10 px-4 py-2.5 text-xs">
                 <span className="text-soft">
                   <b className="text-accent">
-                    Forex 101 · Chương {courseLessonInfo.current.chapter.number}
+                    Forex 101 · Chapter {courseLessonInfo.current.chapter.number}
                   </b>{' '}
-                  — Bài {courseLessonInfo.current.lesson.number}/39
+                  — Lesson {courseLessonInfo.current.lesson.number}/39
                 </span>
                 <Link to="/khoa-hoc/forex-101" className="font-semibold text-accent hover:underline">
-                  Xem toàn bộ giáo trình →
+                  View full syllabus →
                 </Link>
               </div>
             )}
@@ -640,10 +644,10 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                   <p className="num mt-0.5 flex flex-wrap items-center gap-1.5 text-[0.8125rem] text-muted">
                     <span>{article.date}</span>
                     <span>·</span>
-                    <span>{article.readMinutes} phút đọc</span>
+                    <span>{article.readMinutes} min read</span>
                     <span>·</span>
                     <span className="inline-flex items-center gap-1 text-soft">
-                      <span className="text-success">✓</span> {article.sourcesCount} nguồn
+                      <span className="text-success">✓</span> {article.sourcesCount} sources
                     </span>
                   </p>
                 </div>
@@ -663,7 +667,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                       d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5.25 12v6.75A2.25 2.25 0 0 0 7.5 21h9a2.25 2.25 0 0 0 2.25-2.25V12"
                     />
                   </svg>
-                  <span className="max-sm:hidden">Chia sẻ</span>
+                  <span className="max-sm:hidden">Share</span>
                 </button>
 
                 {shareOpen && (
@@ -673,7 +677,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                       onClick={handleCopyLink}
                       className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-left font-display text-sm font-medium text-strong hover:bg-hover"
                     >
-                      <span>{copied ? '✓ Đã chép liên kết!' : '🔗 Chép liên kết'}</span>
+                      <span>{copied ? '✓ Link copied!' : '🔗 Copy link'}</span>
                     </button>
                     <a
                       href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
@@ -684,7 +688,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                       onClick={() => setShareOpen(false)}
                       className="flex items-center rounded-xl px-3 py-2.5 font-display text-sm font-medium text-strong hover:bg-hover"
                     >
-                      📘 Chia sẻ Facebook
+                      📘 Share on Facebook
                     </a>
                     <a
                       href={`https://t.me/share/url?url=${encodeURIComponent(
@@ -695,7 +699,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                       onClick={() => setShareOpen(false)}
                       className="flex items-center rounded-xl px-3 py-2.5 font-display text-sm font-medium text-strong hover:bg-hover"
                     >
-                      ✈️ Chia sẻ Telegram
+                      ✈️ Share on Telegram
                     </a>
                   </div>
                 )}
@@ -705,7 +709,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
             {/* Mobile Inline TOC */}
             <details className="glass my-6 p-4 lg:hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between font-display font-semibold text-strong">
-                <span>☰ Mục lục ({article.sections.length} phần)</span>
+                <span>☰ Contents ({article.sections.length} sections)</span>
                 <span className="text-muted">⌄</span>
               </summary>
               <ol className="mt-3 space-y-1 border-t border-line pt-3 text-sm">
@@ -731,7 +735,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
             {/* Lead Summary */}
             <div id="article-body" className="rp-prose">
               <p className="text-[1.1rem] text-ink">
-                <strong>Tóm tắt nhanh:</strong> {article.excerpt}
+                <strong>Key Summary:</strong> {article.excerpt}
               </p>
 
               {article.sections.map((sec) => (
@@ -780,7 +784,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
               {/* Article FAQs */}
               {article.faqs && article.faqs.length > 0 && (
                 <section>
-                  <h2 id="cau-hoi-thuong-gap">Câu hỏi thường gặp</h2>
+                  <h2 id="cau-hoi-thuong-gap">Frequently Asked Questions</h2>
                   <div className="not-prose mt-4 divide-y divide-line rounded-2xl border border-line bg-card px-5">
                     {article.faqs.map((faq) => (
                       <details key={faq.q} className="group py-4">
@@ -798,7 +802,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
               {/* Verified Sources */}
               {article.sources && article.sources.length > 0 && (
                 <section id="nguon">
-                  <h2>Nguồn tham khảo ({article.sources.length})</h2>
+                  <h2>References ({article.sources.length})</h2>
                   <ul>
                     {article.sources.map((src) => (
                       <li key={src.title}>
@@ -818,10 +822,10 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
               <div className="glass mt-10 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="font-display text-lg font-bold text-strong">
-                    {isLessonDone ? '✓ Bạn đã hoàn thành bài học này' : 'Hoàn thành bài học này?'}
+                    {isLessonDone ? '✓ You have completed this lesson' : 'Finished this lesson?'}
                   </p>
                   <p className="text-sm text-muted">
-                    Đánh dấu để cập nhật thanh tiến độ khóa học Forex 101 trên trình duyệt.
+                    Mark it complete to update your Forex 101 progress bar in this browser.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2.5">
@@ -830,14 +834,14 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                     onClick={() => toggleCourseDone(article.slug)}
                     className={isLessonDone ? 'btn btn-ghost !py-2.5 !text-sm' : 'btn btn-primary !py-2.5 !text-sm'}
                   >
-                    {isLessonDone ? 'Bỏ đánh dấu' : '✓ Đánh dấu đã học'}
+                    {isLessonDone ? 'Unmark' : '✓ Mark as completed'}
                   </button>
                   {courseLessonInfo.next && (
                     <Link
                       to={`/${courseLessonInfo.next.slug}`}
                       className="btn btn-ghost !py-2.5 !text-sm"
                     >
-                      Bài {courseLessonInfo.next.number} tiếp theo →
+                      Next: Lesson {courseLessonInfo.next.number} →
                     </Link>
                   )}
                 </div>
@@ -847,7 +851,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
             {/* Related Articles */}
             {relatedArticles.length > 0 && (
               <section className="mt-16 border-t border-line pt-10">
-                <h2 className="font-display text-2xl font-bold text-strong">Bài viết liên quan</h2>
+                <h2 className="font-display text-2xl font-bold text-strong">Related Articles</h2>
                 <div className="mt-6 grid gap-5 sm:grid-cols-3">
                   {relatedArticles.map((rel) => (
                     <Link
@@ -864,7 +868,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                           {rel.title}
                         </h3>
                         <p className="num mt-auto pt-3 text-xs text-faint">
-                          {rel.readMinutes} phút đọc
+                          {rel.readMinutes} min read
                         </p>
                       </div>
                     </Link>
@@ -876,13 +880,13 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
 
           {/* Desktop Right Sticky TOC Rail */}
           <aside className="sticky top-24 hidden space-y-5 lg:block">
-            <nav className="glass p-5" aria-label="Mục lục">
+            <nav className="glass p-5" aria-label="Contents">
               <div className="flex items-baseline justify-between gap-3">
-                <p className="font-display text-sm font-semibold text-strong">Mục lục</p>
+                <p className="font-display text-sm font-semibold text-strong">Contents</p>
                 <span className="num text-xs text-muted">
                   {progress > 0.02
                     ? `${Math.round(progress * 100)}%`
-                    : `${article.sections.length} phần`}
+                    : `${article.sections.length} sections`}
                 </span>
               </div>
               <div className="mt-2.5 h-[3px] overflow-hidden rounded-full bg-line">
