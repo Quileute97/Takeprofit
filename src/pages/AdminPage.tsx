@@ -250,7 +250,7 @@ export const AdminPage: React.FC = () => {
     reader.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const maxDim = 256;
+        const maxDim = 600;
         const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
         const w = Math.max(1, Math.round(img.width * scale));
         const h = Math.max(1, Math.round(img.height * scale));
@@ -1854,7 +1854,8 @@ export const AdminPage: React.FC = () => {
                           name={bot.name}
                           category={bot.category}
                           logoUrl={bot.logoUrl}
-                          size={52}
+                          portrait
+                          size={56}
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1943,7 +1944,8 @@ export const AdminPage: React.FC = () => {
                     name={editingBot.name || 'Bot Logo'}
                     category={editingBot.category}
                     logoUrl={editingBot.logoUrl}
-                    size={76}
+                    portrait
+                    size={96}
                     className="mx-auto sm:mx-0"
                   />
                   <div className="min-w-0 flex-1 space-y-2.5">

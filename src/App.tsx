@@ -24,6 +24,9 @@ const CtraderLicensePage = lazy(() =>
 const AlgoBotsPage = lazy(() =>
   import('./pages/AlgoBotsPage').then((m) => ({ default: m.AlgoBotsPage }))
 );
+const AlgoBotDetailPage = lazy(() =>
+  import('./pages/AlgoBotDetailPage').then((m) => ({ default: m.AlgoBotDetailPage }))
+);
 const AdminPage = lazy(() =>
   import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
 );
@@ -59,8 +62,11 @@ function renderLocalizedChildRoutes(prefix = '') {
       <Route path={p('/macro-terminal')} element={<MacroTerminalPage />} />
       <Route path={p('/terminal')} element={<MacroTerminalPage />} />
       <Route path={p('/algo-bots')} element={<AlgoBotsPage />} />
+      <Route path={p('/algo-bots/:slug')} element={<AlgoBotDetailPage />} />
       <Route path={p('/algo-trade')} element={<AlgoBotsPage />} />
+      <Route path={p('/algo-trade/:slug')} element={<AlgoBotDetailPage />} />
       <Route path={p('/bots')} element={<AlgoBotsPage />} />
+      <Route path={p('/bots/:slug')} element={<AlgoBotDetailPage />} />
       <Route path={p('/chuyen-muc/algo-trade')} element={<AlgoBotsPage />} />
       <Route path={p('/ctrader-license')} element={<CtraderLicensePage />} />
       <Route path={p('/license')} element={<CtraderLicensePage />} />

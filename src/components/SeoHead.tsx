@@ -11,7 +11,7 @@ import {
   buildCanonicalUrl,
 } from '../config/site';
 import { CATEGORIES } from '../data/articles';
-import { findMergedArticleBySlug, getAllBrokers } from '../data/cmsStore';
+import { findMergedArticleBySlug, getAllAlgoBots, getAllBrokers } from '../data/cmsStore';
 import { FOREX_101_CHAPTERS } from '../data/course';
 import {
   DEFAULT_LOCALE,
@@ -147,6 +147,33 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
       operatingSystem: 'Web',
       description,
     };
+  } else if (
+    basePath.startsWith('/algo-bots/') ||
+    basePath.startsWith('/bots/') ||
+    basePath.startsWith('/algo-trade/')
+  ) {
+    const botSlug = basePath.split('/').pop() || '';
+    const bot = getAllAlgoBots().find((b) => b.slug === botSlug || b.id === botSlug);
+    if (bot) {
+      title = `${bot.name} (${bot.platform} ${bot.version}) — Free ${bot.trialDays}D Trial | ${SITE_NAME}`;
+      description = `${bot.tagline} ${bot.description}`.slice(0, 165);
+      ogType = 'article';
+      breadcrumbName = bot.name;
+      extraSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: bot.name,
+        softwareVersion: bot.version,
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: bot.platform,
+        url: canonicalUrl,
+        inLanguage: locale,
+        description: bot.description,
+      };
+    } else {
+      title = `Algo & Bot Product | ${SITE_NAME}`;
+      breadcrumbName = 'Algo & Bots';
+    }
   } else if (
     basePath === '/algo-bots' ||
     basePath === '/algo-trade' ||

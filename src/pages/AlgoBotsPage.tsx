@@ -208,22 +208,41 @@ export const AlgoBotsPage: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Logo + Title & Tagline */}
-                  <div className="flex items-start gap-4">
-                    <AlgoBotLogo
-                      name={bot.name}
-                      category={bot.category}
-                      logoUrl={bot.logoUrl}
-                      size={68}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <h2 className="font-display text-xl font-extrabold leading-snug text-strong sm:text-2xl">
-                        {bot.name}
-                      </h2>
-                      <p className="mt-1.5 text-sm font-medium text-ink">{bot.tagline}</p>
+                  {/* Large 4x6 Portrait Logo + Title & Tagline (Clickable to Product Page) */}
+                  <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-start">
+                    <Link
+                      to={lp(`/algo-bots/${bot.slug}`)}
+                      className="group/logo shrink-0"
+                      aria-label={`View ${bot.name} product page`}
+                    >
+                      <AlgoBotLogo
+                        name={bot.name}
+                        category={bot.category}
+                        logoUrl={bot.logoUrl}
+                        portrait
+                        size={140}
+                        className="ring-1 ring-white/10 transition-transform duration-300 group-hover/logo:scale-[1.03]"
+                      />
+                    </Link>
+                    <div className="min-w-0 flex-1 text-center sm:text-left">
+                      <Link
+                        to={lp(`/algo-bots/${bot.slug}`)}
+                        className="group/title inline-block"
+                      >
+                        <h2 className="font-display text-xl font-extrabold leading-snug text-strong transition-colors group-hover/title:text-accent sm:text-2xl">
+                          {bot.name}
+                        </h2>
+                      </Link>
+                      <p className="mt-2 text-sm font-medium leading-relaxed text-ink">{bot.tagline}</p>
+                      <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted">{bot.description}</p>
+                      <Link
+                        to={lp(`/algo-bots/${bot.slug}`)}
+                        className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-accent transition hover:underline"
+                      >
+                        <span>{isVi ? 'Xem trang sản phẩm chi tiết →' : 'View Full Product Page →'}</span>
+                      </Link>
                     </div>
                   </div>
-                  <p className="text-sm leading-relaxed text-muted">{bot.description}</p>
 
                   {/* Market & TF Metadata */}
                   <div className="flex flex-wrap gap-2 text-xs">
@@ -287,7 +306,7 @@ export const AlgoBotsPage: React.FC = () => {
                     </button>
                   </div>
 
-                  <div className="grid gap-2.5 sm:grid-cols-[1.4fr_1fr]">
+                  <div className="grid gap-2.5 sm:grid-cols-[1.35fr_1fr]">
                     <a
                       href={bot.googleDriveUrl}
                       target="_blank"
@@ -298,10 +317,10 @@ export const AlgoBotsPage: React.FC = () => {
                       <span>↗</span>
                     </a>
                     <Link
-                      to={lp('/ctrader-license')}
+                      to={lp(`/algo-bots/${bot.slug}`)}
                       className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#00e676]/45 bg-[#00e676]/15 px-4 py-3 font-display text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
                     >
-                      <span>🔑 {isVi ? 'Kích hoạt License' : 'Activate License'}</span>
+                      <span>{isVi ? 'Xem Chi Tiết Sản Phẩm →' : 'View Product Details →'}</span>
                     </Link>
                   </div>
                 </div>

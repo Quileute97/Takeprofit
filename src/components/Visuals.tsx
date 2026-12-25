@@ -385,38 +385,24 @@ export const BookCoverArt: React.FC<{ book: BookReview; className?: string }> = 
   );
 };
 
-/** Official Algo / Bot Trade Emblem Badge (supports custom SVG/PNG/DataURL logo with vector fallback) */
+/** Official Algo / Bot Trade Emblem Badge (supports 4x6 portrait cover or square badge with vector fallback) */
 export const AlgoBotLogo: React.FC<{
   name: string;
   category: string;
   logoUrl?: string;
   size?: number;
+  portrait?: boolean;
   className?: string;
-}> = ({ name, category, logoUrl, size = 60, className = '' }) => {
+}> = ({ name, category, logoUrl, size = 60, portrait = false, className = '' }) => {
   const [failed, setFailed] = React.useState(false);
 
   React.useEffect(() => {
     setFailed(false);
   }, [logoUrl]);
 
-  if (logoUrl && !failed) {
-    return (
-      <span
-        className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-tint/15 bg-[#0b0e14] shadow-lg select-none ${className}`}
-        style={{ width: size, height: size }}
-        title={name}
-      >
-        <img
-          src={logoUrl}
-          alt={name}
-          width={size}
-          height={size}
-          onError={() => setFailed(true)}
-          className="h-full w-full object-cover"
-        />
-      </span>
-    );
-  }
+  const width = size;
+  const height = portrait ? Math.round(size * 1.5) : size;
+  const isSvgPreset = Boolean(logoUrl && /\.svg(\?|$)/i.test(logoUrl));
 
   const accent =
     category === 'cBot'
@@ -427,15 +413,45 @@ export const AlgoBotLogo: React.FC<{
       ? '#8ba6ff'
       : '#f5b82e';
 
+  if (logoUrl && !failed) {
+    return (
+      <span
+        className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-tint/15 bg-[#0b0e14] shadow-lg select-none ${className}`}
+        style={{
+          width,
+          height,
+          background: isSvgPreset
+            ? `radial-gradient(85% 70% at 50% 25%, ${accent}22, #0b0e14 82%)`
+            : '#0b0e14',
+        }}
+        title={name}
+      >
+        <img
+          src={logoUrl}
+          alt={name}
+          width={width}
+          height={height}
+          onError={() => setFailed(true)}
+          className={
+            isSvgPreset && portrait
+              ? 'h-full w-full object-contain p-3.5'
+              : 'h-full w-full object-cover'
+          }
+        />
+      </span>
+    );
+  }
+
   return (
     <span
       className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border bg-[#0b0e14] font-mono font-extrabold shadow-lg select-none ${className}`}
       style={{
-        width: size,
-        height: size,
+        width,
+        height,
         borderColor: `${accent}55`,
         color: accent,
-        fontSize: Math.round(size * 0.28),
+        fontSize: Math.round(width * 0.24),
+        background: `radial-gradient(85% 70% at 50% 25%, ${accent}22, #0b0e14 82%)`,
       }}
       title={name}
     >
