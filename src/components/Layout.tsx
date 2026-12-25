@@ -921,13 +921,6 @@ export const Layout: React.FC = () => {
                       cTrader Algo / Tool License Manager
                     </Link>
                   </li>
-                  {isAdmin && (
-                    <li>
-                      <Link to={lp('/admin')} className="text-sm font-medium text-amber-300 transition-colors hover:underline">
-                        Website Admin Console (/admin)
-                      </Link>
-                    </li>
-                  )}
                   <li>
                     <a
                       href={SITE_FB_GROUP_URL}
