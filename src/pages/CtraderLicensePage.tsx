@@ -210,21 +210,25 @@ async function verifyTokenLocally(
 
 function buildCSharpSdkSnippet(productId: string, publicKeySpki: string): string {
   return `// ============================================================================
-// TAKEPROFIT.CLOUD — cTrader Automate (.NET 6) Official License Guard SDK
+// TAKEPROFIT.CLOUD — cTrader Automate (.NET 6) Official License Guard SDK v2
 // Product ID : ${productId}
 // Endpoint   : ${SITE_ORIGIN}/api/v1/license/validate
+// Security   : AccessRights.None + Local ECDSA P-256 Verify + Async Heartbeat
 // Safety Rule: Blocks NEW entries on expiry; NEVER force-closes open positions!
+// Packaging  : Export .algo with "Hide Source Code" enabled before distribution
 // ============================================================================
 
 using System;
-using System.Net.Http;
+using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Tasks;
+using System.Text.Json;
 using cAlgo.API;
 
 namespace cAlgo.Robots
 {
-    [Robot(TimeZone = TimeZones.UTC, AccessRights = AccessRights.FullAccess)]
+    // AccessRights.None: No scary "Full Access" warning & 100% cTrader Cloud compatible
+    [Robot(TimeZone = TimeZones.UTC, AccessRights = AccessRights.None)]
     public class TakeProfitProtectedBot : Robot
     {
         [Parameter("TAKEPROFIT License Key", Group = "1. License Protection", DefaultValue = "PASTE_YOUR_TPLK1_KEY_HERE")]
@@ -234,7 +238,6 @@ namespace cAlgo.Robots
         private const string ProductCode = "${productId}";
         private const string IssuerPublicKey = "${publicKeySpki}";
 
-        private HttpClient _http;
         private bool _isLicenseAuthorized = false;
         private DateTime _graceValidUntilUtc = DateTime.MinValue;
         private readonly string _instanceId = Guid.NewGuid().ToString("N");
@@ -244,23 +247,20 @@ namespace cAlgo.Robots
 
         protected override void OnStart()
         {
-            _http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-            _http.DefaultRequestHeaders.Add("X-TP-Public-Key", IssuerPublicKey);
-
-            // Initial synchronous check on cBot startup
+            // 1. Fast synchronous check on startup (local ECDSA P-256 + online Edge API)
             var ok = ValidateLicenseSync(isHeartbeat: false);
             if (!ok)
             {
                 Print("[TAKEPROFIT LICENSE] Chưa kích hoạt hoặc đã hết hạn. Bot dừng mở lệnh mới nhưng vẫn bảo vệ các lệnh đang chạy.");
             }
 
-            // Periodic 15-minute heartbeat check
+            // 2. Non-blocking periodic 15-minute heartbeat (never freezes OnTick/OnBar)
             Timer.Start(TimeSpan.FromMinutes(15));
         }
 
         protected override void OnTimer()
         {
-            ValidateLicenseSync(isHeartbeat: true);
+            ValidateLicenseAsync(isHeartbeat: true);
         }
 
         protected override void OnBar()
@@ -280,57 +280,220 @@ namespace cAlgo.Robots
             // Existing positions keep their SL/TP & risk management active even if license expires
         }
 
+        private HttpRequest BuildValidationRequest(bool isHeartbeat)
+        {
+            var endpoint = isHeartbeat ? "/license/heartbeat" : "/license/validate";
+            var payloadObj = new
+            {
+                product_id = ProductCode,
+                license_key = (LicenseKey ?? "").Trim(),
+                account_number = Account.Number.ToString(),
+                broker = Account.BrokerName ?? "Unknown",
+                environment = Account.IsLive ? "live" : "demo",
+                instance_id = _instanceId,
+                public_key = IssuerPublicKey
+            };
+
+            string payloadJson = JsonSerializer.Serialize(payloadObj);
+            var request = new HttpRequest(new Uri(ApiBaseUrl + endpoint))
+            {
+                Method = HttpMethod.Post,
+                Body = payloadJson
+            };
+            request.Headers.Add("Content-Type", "application/json");
+            request.Headers.Add("X-TP-Public-Key", IssuerPublicKey);
+            return request;
+        }
+
         private bool ValidateLicenseSync(bool isHeartbeat)
         {
+            if (!VerifySignedTokenLocally((LicenseKey ?? "").Trim(), out string localErr))
+            {
+                MarkInactive(localErr, revokeGrace: true);
+                return false;
+            }
+
             try
             {
-                var envMode = Account.IsLive ? "live" : "demo";
-                var endpoint = isHeartbeat ? "/license/heartbeat" : "/license/validate";
-                var payload = "{"
-                    + "\\"product_id\\":\\"" + ProductCode + "\\","
-                    + "\\"license_key\\":\\"" + (LicenseKey ?? "").Trim() + "\\","
-                    + "\\"account_number\\":\\"" + Account.Number + "\\","
-                    + "\\"broker\\":\\"" + (Account.BrokerName ?? "Unknown") + "\\","
-                    + "\\"environment\\":\\"" + envMode + "\\","
-                    + "\\"instance_id\\":\\"" + _instanceId + "\\","
-                    + "\\"public_key\\":\\"" + IssuerPublicKey + "\\""
-                    + "}";
-
-                var content = new StringContent(payload, Encoding.UTF8, "application/json");
-                var response = _http.PostAsync(ApiBaseUrl + endpoint, content).GetAwaiter().GetResult();
-                var json = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
-
-                if (response.IsSuccessStatusCode && json.Contains("\\"valid\\":true"))
-                {
-                    _isLicenseAuthorized = true;
-                    _graceValidUntilUtc = DateTime.UtcNow.AddHours(24); // 24h offline grace cache
-                    Chart.DrawStaticText("TP_LIC_HUD", "✓ TAKEPROFIT LICENSE ACTIVE (" + ProductCode + ")",
-                        VerticalAlignment.Top, HorizontalAlignment.Right, Color.LightGreen);
-                    return true;
-                }
-
-                if (json.Contains("LICENSE_REVOKED"))
-                {
-                    _graceValidUntilUtc = DateTime.MinValue;
-                }
-
-                _isLicenseAuthorized = false;
-                Chart.DrawStaticText("TP_LIC_HUD", "⚠ LICENSE INACTIVE / EXPIRED — NEW ORDERS PAUSED",
-                    VerticalAlignment.Top, HorizontalAlignment.Right, Color.Coral);
-                Print("[TAKEPROFIT LICENSE] Server response: " + json);
-                return false;
+                var response = Http.Send(BuildValidationRequest(isHeartbeat));
+                return ProcessValidationResponse(response);
             }
             catch (Exception ex)
             {
                 // Network outage: honor 24h signed grace window if previously authorized
-                Print("[TAKEPROFIT LICENSE] Network warning (Grace active=" + CanOpenNewPositions + "): " + ex.Message);
+                Print($"[TAKEPROFIT LICENSE] Network warning (Grace active={CanOpenNewPositions}): {ex.Message}");
                 return CanOpenNewPositions;
             }
         }
 
-        protected override void OnStop()
+        private void ValidateLicenseAsync(bool isHeartbeat)
         {
-            _http?.Dispose();
+            if (!VerifySignedTokenLocally((LicenseKey ?? "").Trim(), out string localErr))
+            {
+                MarkInactive(localErr, revokeGrace: true);
+                return;
+            }
+
+            try
+            {
+                Http.SendAsync(BuildValidationRequest(isHeartbeat), response =>
+                {
+                    BeginInvokeOnMainThread(() => ProcessValidationResponse(response));
+                });
+            }
+            catch (Exception ex)
+            {
+                Print($"[TAKEPROFIT LICENSE] Async heartbeat warning (Grace active={CanOpenNewPositions}): {ex.Message}");
+            }
+        }
+
+        private bool ProcessValidationResponse(HttpResponse response)
+        {
+            if (response == null)
+                return CanOpenNewPositions;
+
+            string json = response.Body ?? "";
+            try
+            {
+                if (response.StatusCode == 200 && !string.IsNullOrWhiteSpace(json))
+                {
+                    using var doc = JsonDocument.Parse(json);
+                    if (doc.RootElement.TryGetProperty("valid", out var validProp) && validProp.GetBoolean())
+                    {
+                        _isLicenseAuthorized = true;
+                        _graceValidUntilUtc = DateTime.UtcNow.AddHours(24); // 24h offline grace cache
+                        Chart.DrawStaticText("TP_LIC_HUD", $"✓ TAKEPROFIT LICENSE ACTIVE ({ProductCode})",
+                            VerticalAlignment.Top, HorizontalAlignment.Right, Color.LightGreen);
+                        return true;
+                    }
+                }
+
+                bool revoked = false;
+                if (!string.IsNullOrWhiteSpace(json))
+                {
+                    using var errDoc = JsonDocument.Parse(json);
+                    if (errDoc.RootElement.TryGetProperty("code", out var codeProp))
+                    {
+                        revoked = string.Equals(codeProp.GetString(), "LICENSE_REVOKED", StringComparison.OrdinalIgnoreCase);
+                    }
+                }
+
+                MarkInactive($"HTTP {response.StatusCode}: {json}", revokeGrace: revoked);
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Print($"[TAKEPROFIT LICENSE] Response parse warning (Grace active={CanOpenNewPositions}): {ex.Message}");
+                return CanOpenNewPositions;
+            }
+        }
+
+        private void MarkInactive(string reason, bool revokeGrace)
+        {
+            if (revokeGrace)
+                _graceValidUntilUtc = DateTime.MinValue;
+
+            _isLicenseAuthorized = false;
+            Chart.DrawStaticText("TP_LIC_HUD", "⚠ LICENSE INACTIVE / EXPIRED — NEW ORDERS PAUSED",
+                VerticalAlignment.Top, HorizontalAlignment.Right, Color.Coral);
+            Print($"[TAKEPROFIT LICENSE] {reason}");
+        }
+
+        // Anti-bypass: Locally verify ECDSA P-256 signature & claims before trusting any HTTP response
+        private bool VerifySignedTokenLocally(string token, out string error)
+        {
+            error = "";
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                error = "MISSING_LICENSE_KEY";
+                return false;
+            }
+
+            // Allow official sandbox demo key for online testing
+            if (token.StartsWith("ALG-DEMO", StringComparison.OrdinalIgnoreCase) && token.Length >= 10)
+                return true;
+
+            var parts = token.Split('.');
+            if (parts.Length != 3 || parts[0] != "TPLK1")
+            {
+                error = "BAD_TOKEN_FORMAT (Expected TPLK1.<payload>.<sig>)";
+                return false;
+            }
+
+            try
+            {
+                byte[] pubKeyBytes = Base64UrlDecode(IssuerPublicKey);
+                byte[] signedBytes = Encoding.UTF8.GetBytes($"{parts[0]}.{parts[1]}");
+                byte[] sigBytes = Base64UrlDecode(parts[2]);
+
+                using var ecdsa = ECDsa.Create();
+                ecdsa.ImportSubjectPublicKeyInfo(pubKeyBytes, out _);
+
+                bool sigValid = ecdsa.VerifyData(
+                    signedBytes,
+                    sigBytes,
+                    HashAlgorithmName.SHA256,
+                    DSASignatureFormat.IeeeP1363FixedFieldConcatenation);
+
+                if (!sigValid)
+                {
+                    error = "ECDSA_SIGNATURE_INVALID (Local cryptographic verification failed)";
+                    return false;
+                }
+
+                string payloadJson = Encoding.UTF8.GetString(Base64UrlDecode(parts[1]));
+                using var doc = JsonDocument.Parse(payloadJson);
+                var root = doc.RootElement;
+
+                string pid = root.TryGetProperty("pid", out var pEl) ? (pEl.GetString() ?? "") : "";
+                if (pid != "*" && !string.Equals(pid, ProductCode, StringComparison.OrdinalIgnoreCase))
+                {
+                    error = $"PRODUCT_MISMATCH (Key is for {pid}, bot is {ProductCode})";
+                    return false;
+                }
+
+                string acc = root.TryGetProperty("acc", out var aEl) ? (aEl.GetString() ?? "") : "";
+                if (acc != "*")
+                {
+                    var allowed = acc.Split(',').Select(s => s.Trim()).Where(s => s.Length > 0);
+                    if (!allowed.Contains(Account.Number.ToString()))
+                    {
+                        error = $"ACCOUNT_MISMATCH (Account {Account.Number} not authorized)";
+                        return false;
+                    }
+                }
+
+                string env = root.TryGetProperty("env", out var eEl) ? (eEl.GetString() ?? "both") : "both";
+                string actualEnv = Account.IsLive ? "live" : "demo";
+                if (!string.Equals(env, "both", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(env, actualEnv, StringComparison.OrdinalIgnoreCase))
+                {
+                    error = $"ENVIRONMENT_RESTRICTED (Requires {env.ToUpperInvariant()})";
+                    return false;
+                }
+
+                long exp = root.TryGetProperty("exp", out var expEl) ? expEl.GetInt64() : 0;
+                if (exp > 0 && DateTimeOffset.UtcNow.ToUnixTimeSeconds() > exp)
+                {
+                    error = "LICENSE_EXPIRED (Local expiry check)";
+                    return false;
+                }
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                error = $"LOCAL_ECDSA_ERROR: {ex.Message}";
+                return false;
+            }
+        }
+
+        private static byte[] Base64UrlDecode(string input)
+        {
+            string s = input.Trim().Replace('-', '+').Replace('_', '/');
+            int pad = (4 - (s.Length % 4)) % 4;
+            if (pad > 0) s += new string('=', pad);
+            return Convert.FromBase64String(s);
         }
     }
 }
