@@ -598,14 +598,16 @@ export const Layout: React.FC = () => {
                       <p className="truncate font-mono text-[11px] text-muted">{user.email}</p>
                     </div>
                     <div className="mt-1.5 space-y-1">
-                      <Link
-                        to={lp('/admin')}
-                        onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-soft hover:bg-tint/[0.06] hover:text-strong"
-                      >
-                        <span>⚙️ Admin Console</span>
-                        {isAdmin && <span className="text-[#00e676]">●</span>}
-                      </Link>
+                      {isAdmin && (
+                        <Link
+                          to={lp('/admin')}
+                          onClick={() => setUserMenuOpen(false)}
+                          className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#00e676] hover:bg-[#00e676]/10"
+                        >
+                          <span>⚙️ Admin Console</span>
+                          <span>●</span>
+                        </Link>
+                      )}
                       <Link
                         to={lp('/ctrader-license')}
                         onClick={() => setUserMenuOpen(false)}
@@ -731,7 +733,7 @@ export const Layout: React.FC = () => {
                   { to: lp('/ctrader-license'), label: 'cTrader License Key', green: false },
                   { to: lp('/macro-terminal'), label: t.nav.macroTerminal, green: false },
                   { to: lp('/san'), label: t.nav.brokers, green: false },
-                  { to: lp('/admin'), label: 'Admin CMS', green: false },
+                  ...(isAdmin ? [{ to: lp('/admin'), label: 'Admin CMS', green: true }] : []),
                 ].map((q) => (
                   <Link
                     key={q.to}
@@ -905,11 +907,13 @@ export const Layout: React.FC = () => {
                       cTrader Algo / Tool License Manager
                     </Link>
                   </li>
-                  <li>
-                    <Link to={lp('/admin')} className="text-sm font-medium text-amber-300 transition-colors hover:underline">
-                      Website Admin Console (/admin)
-                    </Link>
-                  </li>
+                  {isAdmin && (
+                    <li>
+                      <Link to={lp('/admin')} className="text-sm font-medium text-amber-300 transition-colors hover:underline">
+                        Website Admin Console (/admin)
+                      </Link>
+                    </li>
+                  )}
                   <li>
                     <a
                       href={SITE_FB_GROUP_URL}

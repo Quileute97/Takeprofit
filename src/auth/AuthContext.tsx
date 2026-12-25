@@ -2,6 +2,8 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 
+export const ADMIN_EMAIL = 'drminhdat.work@gmail.com';
+
 export interface UserProfile {
   id: string;
   email: string;
@@ -64,12 +66,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     const meta = (authUser.user_metadata || {}) as Record<string, string | undefined>;
+    const normalizedEmail = (authUser.email || '').trim().toLowerCase();
     setProfile({
       id: authUser.id,
       email: authUser.email || '',
       full_name: meta.full_name || meta.name || authUser.email?.split('@')[0] || 'Trader',
       avatar_url: meta.avatar_url || meta.picture || null,
-      role: 'member',
+      role: normalizedEmail === ADMIN_EMAIL ? 'admin' : 'member',
     });
   }, []);
 
@@ -188,13 +191,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await loadProfile(user);
   }, [loadProfile, user]);
 
+  const isAdmin = Boolean(
+    user &&
+      (profile?.role === 'admin' ||
+        (user.email || '').trim().toLowerCase() === ADMIN_EMAIL)
+  );
+
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
       session,
       profile,
       loading,
-      isAdmin: profile?.role === 'admin',
+      isAdmin,
       signInWithGoogle,
       signInWithEmail,
       signUpWithEmail,
@@ -203,6 +212,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       refreshProfile,
     }),
     [
+      isAdmin,
       loading,
       profile,
       refreshProfile,

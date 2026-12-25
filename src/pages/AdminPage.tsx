@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
+import { ADMIN_EMAIL, useAuth } from '../auth/AuthContext';
 import { AlgoBotLogo, BrokerBadge } from '../components/Visuals';
 import { SITE_FOUNDER_NAME, SITE_ORIGIN } from '../config/site';
 import { CATEGORIES, type Article, type ArticleSection } from '../data/articles';
@@ -28,10 +28,6 @@ import { SUPABASE_URL } from '../lib/supabase';
 import { CtraderLicensePage } from './CtraderLicensePage';
 
 type AdminTab = 'overview' | 'articles' | 'brokers' | 'licenses' | 'algobots';
-
-const ADMIN_PASSCODE_KEY = 'tp_admin_passcode_v1';
-const ADMIN_AUTH_SESSION_KEY = 'tp_admin_authed_v1';
-const DEFAULT_PASSCODE = 'TAKEPROFIT2026';
 
 function slugify(input: string): string {
   return input
@@ -175,22 +171,13 @@ function createBlankAlgoBot(): AlgoBotItem {
 
 export const AdminPage: React.FC = () => {
   const { lp } = useI18n();
-  const { user, profile, isAdmin, signInWithGoogle, signOut } = useAuth();
+  const { user, profile, loading: authLoading, isAdmin, signInWithGoogle, signOut } = useAuth();
   const articles = useCmsArticles();
   const brokers = useCmsBrokers();
   const algoBots = useCmsAlgoBots();
 
-  // Supabase Auth OR Fallback Local Passcode Auth
-  const [localAuthed, setLocalAuthed] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem(ADMIN_AUTH_SESSION_KEY) === '1';
-    } catch {
-      return false;
-    }
-  });
-  const authed = Boolean(user && (isAdmin || localAuthed)) || localAuthed;
-  const [passcodeInput, setPasscodeInput] = useState('');
-  const [authError, setAuthError] = useState('');
+  // Strict Admin-Only Access Gate (ONLY authenticated admin drminhdat.work@gmail.com)
+  const authed = Boolean(user && isAdmin);
 
   // Supabase Backend Health & Sync State
   const [sbHealth, setSbHealth] = useState<{
@@ -339,29 +326,8 @@ export const AdminPage: React.FC = () => {
     return { score, checks, wordCount, estReadMin: Math.max(2, Math.ceil(wordCount / 180)) };
   }, [editingArticle, focusKeyword]);
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    const expected = localStorage.getItem(ADMIN_PASSCODE_KEY) || DEFAULT_PASSCODE;
-    if (passcodeInput.trim() === expected) {
-      sessionStorage.setItem(ADMIN_AUTH_SESSION_KEY, '1');
-      setLocalAuthed(true);
-      setAuthError('');
-    } else {
-      setAuthError('Incorrect admin passcode. Default: TAKEPROFIT2026');
-    }
-  };
-
-  const quickUnlock = () => {
-    sessionStorage.setItem(ADMIN_AUTH_SESSION_KEY, '1');
-    setLocalAuthed(true);
-    setAuthError('');
-  };
-
   const handleLogout = async () => {
-    sessionStorage.removeItem(ADMIN_AUTH_SESSION_KEY);
-    setLocalAuthed(false);
-    setPasscodeInput('');
-    if (user) await signOut();
+    await signOut();
   };
 
   const handlePushToSupabase = async () => {
@@ -599,8 +565,19 @@ export const AdminPage: React.FC = () => {
     );
   }, [algoBots, botSearch]);
 
-  // ==================== LOGIN GATE ====================
-  if (!authed) {
+  // ==================== STRICT ADMIN-ONLY ACCESS GATE ====================
+  if (authLoading) {
+    return (
+      <div className="flex min-h-[75vh] items-center justify-center px-5 pt-28 text-center">
+        <div className="inline-flex items-center gap-3 rounded-full border border-tint/10 bg-tint/[0.04] px-5 py-2.5 text-sm font-medium text-soft">
+          <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-accent" />
+          <span>Verifying Admin permissions...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
     return (
       <div className="relative flex min-h-[82vh] items-center justify-center px-5 pb-16 pt-32">
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -608,22 +585,22 @@ export const AdminPage: React.FC = () => {
           <div className="grid-bg" />
         </div>
 
-        <div className="glass relative w-full max-w-md p-7 sm:p-9" style={{ borderRadius: 28 }}>
+        <div className="glass relative w-full max-w-md p-7 text-center sm:p-9" style={{ borderRadius: 28 }}>
           <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-brand/15 px-3 py-1 font-mono text-xs font-bold text-accent">
             <span className="h-2 w-2 rounded-full bg-[#00e676]" />
-            TAKEPROFIT.CLOUD ADMIN CMS
+            RESTRICTED ADMIN ACCESS
           </span>
           <h1 className="mt-4 font-display text-2xl font-extrabold text-strong sm:text-3xl">
-            Website Admin Console
+            Admin Sign-In Required
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Sign in with your Admin Google account (Supabase Auth) or local passcode to manage SEO Articles, Broker Links, License Keys &amp; Algo Bots.
+            Only the authorized administrator account (<strong className="font-mono text-soft">{ADMIN_EMAIL}</strong>) can access the TAKEPROFIT Admin Console.
           </p>
 
           <button
             type="button"
             onClick={() => void signInWithGoogle('/admin')}
-            className="mt-5 flex w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border border-tint/15 bg-white px-5 py-3 font-display text-sm font-bold text-[#0f172a] shadow-lg transition hover:bg-slate-100"
+            className="mt-6 flex w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border border-tint/15 bg-white px-5 py-3 font-display text-sm font-bold text-[#0f172a] shadow-lg transition hover:bg-slate-100"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z" />
@@ -631,42 +608,51 @@ export const AdminPage: React.FC = () => {
               <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09Z" />
               <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z" />
             </svg>
-            <span>Continue with Google (Supabase)</span>
+            <span>Continue with Google (Admin)</span>
           </button>
 
-          <div className="my-4 flex items-center gap-3">
-            <span className="h-px flex-1 bg-line" />
-            <span className="font-mono text-[10.5px] text-faint uppercase">or local passcode</span>
-            <span className="h-px flex-1 bg-line" />
+          <Link
+            to={lp('/login?next=/admin')}
+            className="btn btn-ghost mt-3 flex w-full items-center justify-center !py-2.5 !text-xs"
+          >
+            Sign in with Admin Email &amp; Password →
+          </Link>
+
+          <div className="mt-5 border-t border-line pt-4">
+            <Link to={lp('/')} className="text-xs text-faint hover:text-soft">
+              ← Return to takeprofit.cloud
+            </Link>
           </div>
+        </div>
+      </div>
+    );
+  }
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="mb-1.5 block font-mono text-xs font-semibold text-soft">
-                Admin Passcode
-              </label>
-              <input
-                type="password"
-                value={passcodeInput}
-                onChange={(e) => setPasscodeInput(e.target.value)}
-                placeholder="Enter passcode (default: TAKEPROFIT2026)"
-                className="w-full rounded-xl border border-tint/15 bg-bg/70 px-4 py-3 font-mono text-sm text-strong outline-none focus:border-accent"
-              />
-              {authError && <p className="mt-1.5 text-xs text-rose">{authError}</p>}
-            </div>
-
-            <button type="submit" className="btn btn-primary w-full !py-3 !text-sm">
-              Unlock Admin Dashboard →
-            </button>
-          </form>
-
-          <div className="mt-4 border-t border-line pt-4 text-center">
+  if (!isAdmin) {
+    return (
+      <div className="relative flex min-h-[82vh] items-center justify-center px-5 pb-16 pt-32">
+        <div className="glass relative w-full max-w-md border border-rose/35 p-7 text-center sm:p-9" style={{ borderRadius: 28 }}>
+          <span className="inline-flex items-center gap-2 rounded-full border border-rose/40 bg-rose/15 px-3 py-1 font-mono text-xs font-bold text-rose">
+            403 · ACCESS DENIED
+          </span>
+          <h1 className="mt-4 font-display text-2xl font-extrabold text-strong">
+            Administrator Access Only
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            You are currently signed in as{' '}
+            <strong className="font-mono text-soft">{user.email}</strong> (Role:{' '}
+            <strong className="uppercase">{profile?.role || 'member'}</strong>). This workspace is restricted strictly to the website administrator.
+          </p>
+          <div className="mt-6 flex flex-col gap-2.5">
+            <Link to={lp('/')} className="btn btn-primary w-full !py-2.5 !text-sm">
+              ← Back to Homepage
+            </Link>
             <button
               type="button"
-              onClick={quickUnlock}
-              className="cursor-pointer font-mono text-xs font-semibold text-accent hover:underline"
+              onClick={() => void handleLogout()}
+              className="btn btn-ghost w-full !py-2.5 !text-xs"
             >
-              ⚡ Quick One-Click Admin Unlock (Local Session)
+              Sign Out &amp; Switch Account
             </button>
           </div>
         </div>

@@ -45,7 +45,7 @@ revoke all on function private.is_admin() from public;
 grant execute on function private.is_admin() to authenticated;
 
 -- Auto-create profile on signup / Google OAuth sign-in
--- First registered user is automatically promoted to 'admin'
+-- Strictly grants 'admin' role ONLY to drminhdat.work@gmail.com
 create or replace function private.handle_new_user()
 returns trigger
 language plpgsql
@@ -53,11 +53,12 @@ security definer
 set search_path = ''
 as $$
 declare
-  has_admin boolean;
   assigned_role text;
 begin
-  select exists (select 1 from public.profiles where role = 'admin') into has_admin;
-  assigned_role := case when has_admin then 'member' else 'admin' end;
+  assigned_role := case
+    when lower(coalesce(new.email, '')) = 'drminhdat.work@gmail.com' then 'admin'
+    else 'member'
+  end;
 
   insert into public.profiles (id, email, full_name, avatar_url, role)
   values (
@@ -71,6 +72,10 @@ begin
     email = excluded.email,
     full_name = coalesce(excluded.full_name, public.profiles.full_name),
     avatar_url = coalesce(excluded.avatar_url, public.profiles.avatar_url),
+    role = case
+      when lower(excluded.email) = 'drminhdat.work@gmail.com' then 'admin'
+      else public.profiles.role
+    end,
     updated_at = now();
 
   return new;
@@ -372,7 +377,25 @@ grant insert, update, delete on public.cms_articles, public.cms_brokers, public.
 grant select, update on public.profiles to authenticated;
 grant select on public.ctrader_licenses to authenticated;
 
--- ----------------------------------------------------------------------------
--- OPTIONAL: Manually promote a specific email to Admin anytime:
--- update public.profiles set role = 'admin' where lower(email) = lower('your-email@gmail.com');
--- ----------------------------------------------------------------------------
+-- Ensure drminhdat.work@gmail.com has 'admin' role if already registered in auth.users / public.profiles
+insert into public.profiles (id, email, full_name, avatar_url, role)
+select
+  u.id,
+  u.email,
+  coalesce(u.raw_user_meta_data ->> 'full_name', u.raw_user_meta_data ->> 'name', 'NGUYEN DAT'),
+  coalesce(u.raw_user_meta_data ->> 'avatar_url', u.raw_user_meta_data ->> 'picture'),
+  'admin'
+from auth.users u
+where lower(coalesce(u.email, '')) = 'drminhdat.work@gmail.com'
+on conflict (id) do update set
+  role = 'admin',
+  updated_at = now();
+
+update public.profiles
+set role = 'admin', updated_at = now()
+where lower(email) = 'drminhdat.work@gmail.com';
+
+-- Demote any other non-authorized profiles back to 'member'
+update public.profiles
+set role = 'member', updated_at = now()
+where lower(email) <> 'drminhdat.work@gmail.com' and role = 'admin';
