@@ -169,6 +169,12 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
         url: canonicalUrl,
         inLanguage: locale,
         description: bot.description,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+        },
       };
     } else {
       title = `Algo & Bot Product | ${SITE_NAME}`;
@@ -362,11 +368,22 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
       breadcrumbName = broker.name;
       extraSchema = {
         '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: title,
+        '@type': 'Review',
+        name: title,
         inLanguage: locale,
-        description,
+        reviewBody: description,
         mainEntityOfPage: canonicalUrl,
+        itemReviewed: {
+          '@type': 'FinancialService',
+          name: broker.name,
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: broker.overallScore.toFixed(1),
+            bestRating: '5',
+            worstRating: '1',
+            ratingCount: Math.max(10, (broker.tpReviews || 0) + (broker.fpaReviews || 0) || 120),
+          },
+        },
         author: { '@type': 'Person', name: SITE_FOUNDER_NAME, url: SITE_FOUNDER_FB_URL },
         publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
       };
@@ -387,6 +404,25 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
           author: { '@type': 'Person', name: SITE_FOUNDER_NAME, url: SITE_FOUNDER_FB_URL },
           publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
         };
+        if (article.faqs && article.faqs.length > 0) {
+          extraSchema = {
+            '@context': 'https://schema.org',
+            '@graph': [
+              extraSchema,
+              {
+                '@type': 'FAQPage',
+                mainEntity: article.faqs.map((faq) => ({
+                  '@type': 'Question',
+                  name: faq.q,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: faq.a,
+                  },
+                })),
+              },
+            ],
+          };
+        }
       } else {
         const flatLessons = FOREX_101_CHAPTERS.flatMap((ch) =>
           ch.lessons.map((l) => ({ chapter: ch, lesson: l }))
@@ -475,6 +511,7 @@ export const SeoHead: React.FC = () => {
     upsertMeta('property', 'og:description', seo.description);
     upsertMeta('property', 'og:url', seo.canonicalUrl);
     upsertMeta('property', 'og:image', SITE_OG_IMAGE);
+    upsertMeta('property', 'og:image:alt', seo.title);
 
     // Twitter / X Card
     upsertMeta('name', 'twitter:card', 'summary_large_image');

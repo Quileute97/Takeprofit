@@ -462,6 +462,268 @@ async function evaluateLicenseValidation(
   };
 }
 
+const SITE_ORIGIN = 'https://takeprofit.cloud';
+
+const EDGE_LOCALES = [
+  { code: 'en', prefix: '', htmlLang: 'en', hreflang: 'en', ogLocale: 'en_US' },
+  { code: 'vi', prefix: '/vi', htmlLang: 'vi', hreflang: 'vi-VN', ogLocale: 'vi_VN' },
+  { code: 'zh', prefix: '/zh', htmlLang: 'zh-CN', hreflang: 'zh-CN', ogLocale: 'zh_CN' },
+  { code: 'ja', prefix: '/ja', htmlLang: 'ja', hreflang: 'ja-JP', ogLocale: 'ja_JP' },
+  { code: 'ko', prefix: '/ko', htmlLang: 'ko', hreflang: 'ko-KR', ogLocale: 'ko_KR' },
+  { code: 'th', prefix: '/th', htmlLang: 'th', hreflang: 'th-TH', ogLocale: 'th_TH' },
+] as const;
+
+const EDGE_ROUTE_META: Record<string, { enTitle: string; enDesc: string; viTitle?: string; viDesc?: string }> = {
+  '/': {
+    enTitle: 'TAKEPROFIT (takeprofit.cloud) — Forex Academy, Broker Rankings, IB Hub & Macro Terminal',
+    enDesc:
+      'Global Forex & macro trading platform featuring 56 data-ranked brokers via Trustpilot & FPA, official IC Markets & FxPro IB portals, cTrader Algo bots, and live Multi-Asset Macro Rate Spread Terminal.',
+    viTitle: 'TAKEPROFIT — Học viện Forex, Xếp hạng 56 Sàn, Đối tác IB & Macro Rate Spread Terminal',
+    viDesc:
+      'Nền tảng giao dịch vĩ mô & Forex chuyên sâu: xếp hạng 56 sàn minh bạch từ Trustpilot & FPA, cổng Đối tác IB IC Markets & FxPro, Bot cTrader Algo và Macro Rate Spread Terminal.',
+  },
+  '/macro-terminal': {
+    enTitle: 'Multi-Asset Macro & Rate Spread Terminal (GBP/USD, EUR/USD, XAU/USD) | TAKEPROFIT',
+    enDesc:
+      'Live sovereign bond yield spread valuation terminal: UK2Y-US2Y (GBP/USD), DE2Y-US2Y (EUR/USD), US10Y TIPS Real Yields (XAU/USD), OLS Fair Value & Mispricing Z-Score.',
+    viTitle: 'Biểu Đồ Vĩ Mô & Chênh Lệch Lãi Suất Trái Phiếu (GBP/USD, EUR/USD, XAU/USD) | TAKEPROFIT',
+    viDesc:
+      'Theo dõi trực tiếp chênh lệch lợi suất trái phiếu chính phủ 2Y/10Y TIPS, định giá Fair Value OLS và Z-Score lệch pha cho GBP/USD, EUR/USD và Vàng XAU/USD.',
+  },
+  '/algo-bots': {
+    enTitle: 'Algo Trade & Automated Trading Bots (cTrader cBots & Indicators) — Free Trials | TAKEPROFIT',
+    enDesc:
+      'Download free 14-day trial builds of institutional cTrader cBots, macro rate-spread indicators, and prop-firm risk shields via Google Drive on takeprofit.cloud.',
+    viTitle: 'Chuyên Mục Algo Trade & Bot Trade cTrader — Tải Dùng Thử Miễn Phí | TAKEPROFIT',
+    viDesc:
+      'Khám phá hệ sinh thái cBot, Indicator vĩ mô lãi suất và công cụ quản trị rủi ro trên cTrader/MT5 kèm link tải dùng thử Google Drive chính thức.',
+  },
+  '/brokers': {
+    enTitle: '56 Verified Forex Broker Rankings (Trustpilot & FPA Data) | TAKEPROFIT',
+    enDesc:
+      'Independent data-driven Forex broker rankings cross-verified from 290,000+ Trustpilot & FPA trader reviews, Tier-1 FCA/ASIC/CySEC licenses, and raw ECN spreads.',
+    viTitle: 'Bảng Xếp Hạng 56 Sàn Forex Uy Tín (Dữ Liệu Trustpilot & FPA) | TAKEPROFIT',
+    viDesc:
+      'So sánh minh bạch 56 sàn Forex quốc tế dựa trên giấy phép FCA/ASIC/CySEC, spread Raw ECN và hơn 290.000 đánh giá thực tế từ Trustpilot & FPA.',
+  },
+  '/ib-partners': {
+    enTitle: 'Official Forex IB Partner Hub — IC Markets & FxPro Rebates & VIP Tools | TAKEPROFIT',
+    enDesc:
+      'Partner directly with TAKEPROFIT IB on IC Markets & FxPro for competitive raw ECN trading conditions, IB network support, and complimentary VIP cTrader Algo licenses.',
+    viTitle: 'Cổng Đối Tác IB Chính Thức IC Markets & FxPro — Hoàn Phí & Tặng Bot VIP | TAKEPROFIT',
+    viDesc:
+      'Đăng ký giao dịch hoặc hợp tác IB cùng TAKEPROFIT tại IC Markets & FxPro để nhận điều kiện Raw ECN tối ưu và bản quyền VIP hệ sinh thái cTrader Algo.',
+  },
+  '/course': {
+    enTitle: 'Free Forex 101 Course for Beginners (9 Chapters · 39 Lessons) | TAKEPROFIT',
+    enDesc:
+      'Complete structured Forex curriculum from zero: pips, lot sizing, margin, technical analysis, Smart Money Concepts, and institutional risk management.',
+    viTitle: 'Khóa Học Forex 101 Miễn Phí Cho Người Mới (9 Chương · 39 Bài) | TAKEPROFIT',
+    viDesc:
+      'Lộ trình học Forex bài bản từ con số 0: pip, lot, đòn bẩy, quản trị vốn, Price Action, SMC và tâm lý giao dịch thực chiến.',
+  },
+  '/books': {
+    enTitle: 'Best Trading, Macro & Investing Book Reviews | TAKEPROFIT',
+    enDesc:
+      'Curated reviews and key takeaways from timeless trading psychology, technical analysis, and macro investing classics.',
+    viTitle: 'Review Sách Trading, Vĩ Mô & Đầu Tư Kinh Điển | TAKEPROFIT',
+    viDesc:
+      'Tổng hợp review và bài học cốt lõi từ những cuốn sách kinh điển nhất về tâm lý giao dịch, phân tích kỹ thuật và đầu tư tài chính.',
+  },
+  '/about': {
+    enTitle: 'About TAKEPROFIT & Founder NGUYEN DAT — Quantitative Forex & Macro Platform',
+    enDesc:
+      'Meet Founder NGUYEN DAT and explore TAKEPROFIT: Sovereign Yield Spreads (2Y/10Y TIPS), independent broker rankings, and ECDSA P-256 cTrader Automate systems.',
+    viTitle: 'Về TAKEPROFIT & Nhà Sáng Lập NGUYEN DAT | TAKEPROFIT',
+    viDesc:
+      'Tìm hiểu sứ mệnh, 6 giá trị cốt lõi và thông tin Nhà sáng lập NGUYEN DAT của nền tảng TAKEPROFIT (takeprofit.cloud).',
+  },
+  '/ctrader-license': {
+    enTitle: 'cTrader Algo & Tool Cryptographic License Manager (ECDSA P-256) | TAKEPROFIT',
+    enDesc:
+      'ECDSA P-256 license issuance, cTrader account & broker binding, live edge heartbeat validation API, and C# SDK generator for cBots & Indicators.',
+    viTitle: 'Quản Lý Bản Quyền License Key cTrader Algo (ECDSA P-256) | TAKEPROFIT',
+    viDesc:
+      'Hệ thống ký số ECDSA P-256, xác thực bản quyền trực tuyến qua Edge API và sinh mã C# tích hợp cho cBot & Indicator cTrader.',
+  },
+  '/blog': {
+    enTitle: 'Forex Trading Research, Smart Money Concepts & Macro Blog | TAKEPROFIT',
+    enDesc:
+      'Explore research articles on Price Action, Smart Money Concepts (SMC), prop-firm risk management, sovereign yield spreads, and broker reviews.',
+  },
+  '/search': {
+    enTitle: 'Search Forex Guides, Broker Reviews & Macro Tools | TAKEPROFIT',
+    enDesc:
+      'Instant search across Forex tutorials, 56 verified broker profiles, Forex 101 lessons, and quantitative macro tools on takeprofit.cloud.',
+  },
+};
+
+function buildLocalizedEdgeUrl(basePath: string, prefix: string): string {
+  if (basePath === '/' || !basePath) {
+    return prefix ? `${SITE_ORIGIN}${prefix}` : `${SITE_ORIGIN}/`;
+  }
+  return `${SITE_ORIGIN}${prefix}${basePath}`;
+}
+
+function resolveEdgeSeoContext(pathname: string) {
+  const trimmed = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  let activeLocale: (typeof EDGE_LOCALES)[number] = EDGE_LOCALES[0];
+  let basePath = trimmed || '/';
+
+  const segMatch = trimmed.match(/^\/([a-z]{2})(\/.*|$)/i);
+  if (segMatch) {
+    const found = EDGE_LOCALES.find((l) => l.code === segMatch[1].toLowerCase() && l.code !== 'en');
+    if (found) {
+      activeLocale = found;
+      basePath = segMatch[2] || '/';
+    }
+  }
+
+  const lowerBase = basePath.toLowerCase();
+  const isPrivate =
+    lowerBase === '/admin' ||
+    lowerBase.startsWith('/admin/') ||
+    lowerBase === '/login' ||
+    lowerBase === '/signup' ||
+    lowerBase === '/auth' ||
+    lowerBase === '/auth/callback';
+
+  const exactMeta = EDGE_ROUTE_META[lowerBase];
+  let title = exactMeta
+    ? activeLocale.code === 'vi' && exactMeta.viTitle
+      ? exactMeta.viTitle
+      : exactMeta.enTitle
+    : null;
+  let description = exactMeta
+    ? activeLocale.code === 'vi' && exactMeta.viDesc
+      ? exactMeta.viDesc
+      : exactMeta.enDesc
+    : null;
+
+  if (!title && lowerBase.startsWith('/algo-bots/')) {
+    const slugPart = basePath.slice('/algo-bots/'.length);
+    const pretty = slugPart
+      .split('-')
+      .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+      .join(' ');
+    title = `${pretty} — cTrader Algo / Bot Free Trial | TAKEPROFIT`;
+    description = `Download free trial build of ${pretty} via Google Drive, inspect live backtest metrics & technical specifications on takeprofit.cloud.`;
+  } else if (!title && lowerBase !== '/') {
+    const slugPart = basePath.split('/').filter(Boolean).pop() || '';
+    const pretty = slugPart
+      .split('-')
+      .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+      .join(' ');
+    title = `${pretty} | TAKEPROFIT (takeprofit.cloud)`;
+    description = `Read ${pretty} on TAKEPROFIT (takeprofit.cloud) — Quantitative Forex Academy, 56 Verified Brokers & Macro Rate Spread Terminal.`;
+  }
+
+  const canonicalUrl = buildLocalizedEdgeUrl(basePath, activeLocale.prefix);
+  return {
+    activeLocale,
+    basePath,
+    canonicalUrl,
+    title: title || EDGE_ROUTE_META['/'].enTitle,
+    description: description || EDGE_ROUTE_META['/'].enDesc,
+    isPrivate,
+  };
+}
+
+function injectEdgeSeoHtml(response: Response, pathname: string): Response {
+  const ctx = resolveEdgeSeoContext(pathname);
+  const robotsValue = ctx.isPrivate
+    ? 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+  const rewriter = new HTMLRewriter()
+    .on('html', {
+      element(el) {
+        el.setAttribute('lang', ctx.activeLocale.htmlLang);
+      },
+    })
+    .on('title', {
+      element(el) {
+        el.setInnerContent(ctx.title);
+      },
+    })
+    .on('meta[name="description"]', {
+      element(el) {
+        el.setAttribute('content', ctx.description);
+      },
+    })
+    .on('meta[name="robots"]', {
+      element(el) {
+        el.setAttribute('content', robotsValue);
+      },
+    })
+    .on('link[rel="canonical"]', {
+      element(el) {
+        el.setAttribute('href', ctx.canonicalUrl);
+      },
+    })
+    .on('link[rel="alternate"][hreflang]', {
+      element(el) {
+        const hl = el.getAttribute('hreflang');
+        if (!hl) return;
+        if (hl === 'x-default') {
+          el.setAttribute('href', buildLocalizedEdgeUrl(ctx.basePath, ''));
+          return;
+        }
+        const match = EDGE_LOCALES.find((l) => l.hreflang === hl);
+        if (match) {
+          el.setAttribute('href', buildLocalizedEdgeUrl(ctx.basePath, match.prefix));
+        }
+      },
+    })
+    .on('meta[property="og:locale"]', {
+      element(el) {
+        el.setAttribute('content', ctx.activeLocale.ogLocale);
+      },
+    })
+    .on('meta[property="og:title"]', {
+      element(el) {
+        el.setAttribute('content', ctx.title);
+      },
+    })
+    .on('meta[property="og:description"]', {
+      element(el) {
+        el.setAttribute('content', ctx.description);
+      },
+    })
+    .on('meta[property="og:url"]', {
+      element(el) {
+        el.setAttribute('content', ctx.canonicalUrl);
+      },
+    })
+    .on('meta[name="twitter:title"]', {
+      element(el) {
+        el.setAttribute('content', ctx.title);
+      },
+    })
+    .on('meta[name="twitter:description"]', {
+      element(el) {
+        el.setAttribute('content', ctx.description);
+      },
+    })
+    .on('meta[name="twitter:url"]', {
+      element(el) {
+        el.setAttribute('content', ctx.canonicalUrl);
+      },
+    });
+
+  const rewritten = rewriter.transform(response);
+  if (ctx.isPrivate) {
+    const headers = new Headers(rewritten.headers);
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return new Response(rewritten.body, {
+      status: rewritten.status,
+      statusText: rewritten.statusText,
+      headers,
+    });
+  }
+  return rewritten;
+}
+
 export default {
   async fetch(request: Request, env: WorkerEnv): Promise<Response> {
     const url = new URL(request.url);
@@ -601,6 +863,14 @@ export default {
       return assetRes;
     }
 
-    return env.ASSETS.fetch(request);
+    const assetResponse = await env.ASSETS.fetch(request);
+    const contentType = (assetResponse.headers.get('content-type') || '').toLowerCase();
+    if (
+      (request.method === 'GET' || request.method === 'HEAD') &&
+      contentType.includes('text/html')
+    ) {
+      return injectEdgeSeoHtml(assetResponse, url.pathname);
+    }
+    return assetResponse;
   },
 };

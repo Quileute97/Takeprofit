@@ -13,6 +13,17 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/assets/*", "/go/*"]
+    "run_worker_first": [
+      "/*",
+      "!/brokers/*",
+      "!/bots/*",
+      "!/brand-logo.jpg",
+      "!/founder-avatar.jpg",
+      "!/og-cover.svg",
+      "!/site.webmanifest",
+      "!/robots.txt",
+      "!/sitemap.xml",
+      "!/ads.txt"
+    ]
   }
 }
