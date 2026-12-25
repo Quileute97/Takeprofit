@@ -81,7 +81,7 @@ export const SearchPage: React.FC = () => {
     }));
 
     const bookItems = BOOKS.map((b) => ({
-      slug: `${lp('/chuyen-muc/review-sach')}#${b.id}`,
+      slug: `${lp('/books')}#${b.id}`,
       title: `Book Review: ${b.title} (${b.author})`,
       excerpt: b.summary,
       category: 'Book Reviews',
@@ -229,11 +229,11 @@ export const SearchPage: React.FC = () => {
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {[
                   { to: lp('/chuyen-muc/kien-thuc-forex'), name: 'Forex Trading Academy', count: '117 guides' },
-                  { to: lp('/khoa-hoc/forex-101'), name: 'Forex 101 Beginner Course', count: '39 lessons' },
+                  { to: lp('/course'), name: 'Forex 101 Beginner Course', count: '39 lessons' },
                   { to: lp('/chuyen-muc/kien-thuc-chung-khoan'), name: 'Equities & Stock Valuation', count: '101 guides' },
-                  { to: lp('/san'), name: 'Verified Broker Rankings', count: '49 brokers' },
+                  { to: lp('/brokers'), name: 'Verified Broker Rankings', count: '49 brokers' },
                   { to: lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex'), name: 'In-Depth Broker Reviews', count: '58 reviews' },
-                  { to: lp('/chuyen-muc/review-sach'), name: 'Trading & Investing Books', count: '20 classics' },
+                  { to: lp('/books'), name: 'Trading & Investing Books', count: '20 classics' },
                 ].map((c) => (
                   <Link
                     key={c.to}

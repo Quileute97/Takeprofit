@@ -80,10 +80,10 @@ export const Layout: React.FC = () => {
       ) {
         e.preventDefault();
         const searchInput = document.getElementById('q') as HTMLInputElement | null;
-        if (searchInput && window.location.pathname.includes('/tim-kiem')) {
+        if (searchInput && (window.location.pathname.includes('/search') || window.location.pathname.includes('/tim-kiem'))) {
           searchInput.focus();
         } else {
-          navigate(lp('/tim-kiem'));
+          navigate(lp('/search'));
         }
       }
     };
@@ -241,7 +241,7 @@ export const Layout: React.FC = () => {
                         icon: 'M2.25 18 9 11.25l4.3 4.3a11.95 11.95 0 0 1 5.81-5.52l2.74-1.22m0 0-5.94-2.28m5.94 2.28-2.28 5.94',
                       },
                       {
-                        to: lp('/khoa-hoc/forex-101'),
+                        to: lp('/course'),
                         title: 'Forex 101 Course',
                         desc: isVi ? '9 chương · 39 bài từ con số 0' : '9 chapters · 39 structured lessons from zero',
                         icon: 'M4.26 10.15A50.6 50.6 0 0 0 2.66 15.6 60.4 60.4 0 0 1 12 20.9a60.4 60.4 0 0 1 9.34-5.3 50.6 50.6 0 0 0-1.6-5.45m-15.48 0A50.7 50.7 0 0 1 12 6.1a50.7 50.7 0 0 1 7.74 4.05M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.68A55.4 55.4 0 0 1 12 8.44',
@@ -298,7 +298,7 @@ export const Layout: React.FC = () => {
             {/* 2. Sàn forex Mega Menu (with Official Logos + IB Hub) */}
             <div className="group relative">
               <Link
-                to={lp('/san')}
+                to={lp('/brokers')}
                 className="flex items-center gap-1 rounded-full px-3 py-2 font-display text-[0.86rem] font-medium text-soft transition-colors hover:text-strong xl:px-3.5"
               >
                 {t.nav.brokers}
@@ -317,7 +317,7 @@ export const Layout: React.FC = () => {
                 <div className="menu-panel w-[620px] translate-y-2 overflow-hidden transition-transform duration-500 group-hover:translate-y-0">
                   <div className="grid grid-cols-2 gap-1 p-2.5">
                     <Link
-                      to={lp('/san')}
+                      to={lp('/brokers')}
                       className="group/item flex items-center gap-3.5 rounded-[14px] p-2.5 transition-colors hover:bg-tint/[0.06]"
                     >
                       <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[11px] border border-tint/10 bg-gradient-to-br from-brand/15 to-royal/20 text-accent transition-colors group-hover/item:border-accent/40">
@@ -332,7 +332,7 @@ export const Layout: React.FC = () => {
                     </Link>
 
                     <Link
-                      to={lp('/doi-tac-ib')}
+                      to={lp('/ib-partners')}
                       className="group/item flex items-center gap-3.5 rounded-[14px] border border-[#00e676]/25 bg-[#00e676]/[0.05] p-2.5 transition-colors hover:bg-[#00e676]/[0.1]"
                     >
                       <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[11px] border border-[#00e676]/30 bg-[#00e676]/15 text-[#00e676]">
@@ -393,7 +393,7 @@ export const Layout: React.FC = () => {
                     </Link>
                   </div>
                   <Link
-                    to={lp('/san')}
+                    to={lp('/brokers')}
                     className="flex items-center justify-between border-t border-tint/[0.07] bg-tint/[0.02] px-5 py-3.5 text-[0.84rem] text-soft transition-colors hover:text-strong"
                   >
                     {t.nav.viewFullRanking}
@@ -407,7 +407,7 @@ export const Layout: React.FC = () => {
 
             {/* 3. Dedicated IB Partners Nav Pill */}
             <Link
-              to={lp('/doi-tac-ib')}
+              to={lp('/ib-partners')}
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-display text-[0.86rem] font-semibold text-[#00e676] transition-colors hover:bg-[#00e676]/10 xl:px-3.5"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#00e676] shadow-[0_0_8px_#00e676]" />
@@ -432,7 +432,7 @@ export const Layout: React.FC = () => {
 
             {/* 5. Review sách */}
             <Link
-              to={lp('/chuyen-muc/review-sach')}
+              to={lp('/books')}
               className="rounded-full px-3 py-2 font-display text-[0.86rem] font-medium text-soft transition-colors hover:text-strong xl:px-3.5"
             >
               {t.nav.books}
@@ -440,7 +440,7 @@ export const Layout: React.FC = () => {
 
             {/* 6. Giới thiệu */}
             <Link
-              to={lp('/gioi-thieu')}
+              to={lp('/about')}
               className="rounded-full px-3 py-2 font-display text-[0.86rem] font-medium text-soft transition-colors hover:text-strong xl:px-3.5"
             >
               {t.nav.about}
@@ -504,7 +504,7 @@ export const Layout: React.FC = () => {
             </div>
 
             <Link
-              to={lp('/tim-kiem')}
+              to={lp('/search')}
               className="hdr-search hidden h-10 items-center gap-2 rounded-full border border-tint/[0.08] bg-tint/[0.03] px-3.5 text-sm text-soft transition-colors hover:border-tint/20 hover:text-strong sm:flex"
               aria-label={t.nav.search}
               title={`${t.nav.search} (/)`}
@@ -677,7 +677,7 @@ export const Layout: React.FC = () => {
             <nav className="relative px-5 pb-12 pt-3 sm:px-8" aria-label="Mobile menu">
               <div className="flex items-stretch gap-2">
                 <Link
-                  to={lp('/tim-kiem')}
+                  to={lp('/search')}
                   className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-tint/10 bg-tint/[0.04] px-4 py-3 text-[0.92rem] text-faint"
                 >
                   <svg className="h-[18px] w-[18px] text-soft" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
@@ -743,10 +743,10 @@ export const Layout: React.FC = () => {
 
               <div className="mt-3 grid grid-cols-2 gap-2.5">
                 {[
-                  { to: lp('/doi-tac-ib'), label: t.nav.ibPartners, green: true },
+                  { to: lp('/ib-partners'), label: t.nav.ibPartners, green: true },
                   { to: lp('/algo-bots'), label: 'Algo & Bot Trade', green: true },
                   { to: lp('/macro-terminal'), label: t.nav.macroTerminal, green: false },
-                  { to: lp('/san'), label: t.nav.brokers, green: false },
+                  { to: lp('/brokers'), label: t.nav.brokers, green: false },
                   ...(isAdmin ? [{ to: lp('/admin'), label: 'Admin CMS', green: true }] : []),
                 ].map((q) => (
                   <Link
@@ -763,9 +763,9 @@ export const Layout: React.FC = () => {
               <div className="mt-5 space-y-1 border-t border-tint/[0.08] pt-4">
                 {[
                   { to: lp('/chuyen-muc/kien-thuc-forex'), title: t.nav.knowledge, sub: 'Price Action, SMC, Risk Management' },
-                  { to: lp('/chuyen-muc/review-sach'), title: t.nav.books, sub: 'Classic Trading & Investing Books' },
+                  { to: lp('/books'), title: t.nav.books, sub: 'Classic Trading & Investing Books' },
                   { to: lp('/chuyen-muc/tong-hop-khuyen-mai-forex'), title: t.nav.promos, sub: 'Broker Bonuses & Contests' },
-                  { to: lp('/gioi-thieu'), title: t.nav.about, sub: 'takeprofit.cloud' },
+                  { to: lp('/about'), title: t.nav.about, sub: 'takeprofit.cloud' },
                 ].map((m) => (
                   <Link
                     key={m.to}
@@ -865,12 +865,12 @@ export const Layout: React.FC = () => {
                     </Link>
                   </li>
                   <li>
-                    <Link to={lp('/khoa-hoc/forex-101')} className="text-sm text-muted transition-colors hover:text-accent">
+                    <Link to={lp('/course')} className="text-sm text-muted transition-colors hover:text-accent">
                       Forex 101 Course
                     </Link>
                   </li>
                   <li>
-                    <Link to={lp('/chuyen-muc/review-sach')} className="text-sm text-muted transition-colors hover:text-accent">
+                    <Link to={lp('/books')} className="text-sm text-muted transition-colors hover:text-accent">
                       {t.nav.books}
                     </Link>
                   </li>
@@ -881,12 +881,12 @@ export const Layout: React.FC = () => {
                 <p className="font-display text-sm font-semibold text-strong">{t.footer.brokersCol}</p>
                 <ul className="mt-5 space-y-3.5 leading-snug">
                   <li>
-                    <Link to={lp('/doi-tac-ib')} className="text-sm font-semibold text-[#00e676] transition-colors hover:underline">
+                    <Link to={lp('/ib-partners')} className="text-sm font-semibold text-[#00e676] transition-colors hover:underline">
                       {t.nav.ibPartners} (IC Markets &amp; FxPro)
                     </Link>
                   </li>
                   <li>
-                    <Link to={lp('/san')} className="text-sm text-muted transition-colors hover:text-accent">
+                    <Link to={lp('/brokers')} className="text-sm text-muted transition-colors hover:text-accent">
                       {t.nav.brokerRankingTitle}
                     </Link>
                   </li>
@@ -932,7 +932,7 @@ export const Layout: React.FC = () => {
                     </a>
                   </li>
                   <li>
-                    <Link to={lp('/gioi-thieu')} className="text-sm text-muted transition-colors hover:text-accent">
+                    <Link to={lp('/about')} className="text-sm text-muted transition-colors hover:text-accent">
                       {t.nav.about}
                     </Link>
                   </li>
@@ -942,7 +942,7 @@ export const Layout: React.FC = () => {
                     </Link>
                   </li>
                   <li>
-                    <Link to={lp('/tim-kiem')} className="text-sm text-muted transition-colors hover:text-accent">
+                    <Link to={lp('/search')} className="text-sm text-muted transition-colors hover:text-accent">
                       {t.nav.search}
                     </Link>
                   </li>

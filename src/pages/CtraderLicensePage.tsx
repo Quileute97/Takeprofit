@@ -2122,7 +2122,7 @@ export const CtraderLicensePage: React.FC<{ embedded?: boolean }> = ({ embedded 
               Group Facebook Hỗ Trợ ↗
             </a>
             <Link
-              to={lp('/doi-tac-ib')}
+              to={lp('/ib-partners')}
               className="btn btn-primary shrink-0 !px-5 !py-2.5 !text-xs"
             >
               Xem Cổng Đăng Ký IB →

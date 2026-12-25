@@ -102,7 +102,23 @@ function upsertLink(rel: string, href: string, hreflang?: string) {
   el.setAttribute('href', href);
 }
 
-function resolveMultilingualSeo(locale: LocaleCode, basePath: string) {
+const CANONICAL_BASE_PATH_MAP: Record<string, string> = {
+  '/gioi-thieu': '/about',
+  '/tim-kiem': '/search',
+  '/san': '/brokers',
+  '/doi-tac-ib': '/ib-partners',
+  '/khoa-hoc': '/course',
+  '/khoa-hoc/forex-101': '/course',
+  '/chuyen-muc/review-sach': '/books',
+};
+
+function normalizeCanonicalBasePath(path: string): string {
+  const lower = path.toLowerCase();
+  return CANONICAL_BASE_PATH_MAP[lower] || path;
+}
+
+function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
+  const basePath = normalizeCanonicalBasePath(rawBasePath);
   const dict = TRANSLATIONS[locale].seo;
   const isVi = locale === 'vi';
   const localizedPath = buildLocalizedPath(basePath, locale);
@@ -382,14 +398,30 @@ export const SeoHead: React.FC = () => {
       return;
     }
 
-    const { locale, basePath } = parsePathnameLocale(location.pathname);
+    const { locale, basePath: rawBasePath } = parsePathnameLocale(location.pathname);
+    const basePath = normalizeCanonicalBasePath(rawBasePath);
     const activeLocaleMeta =
       SUPPORTED_LOCALES.find((l) => l.code === locale) ?? SUPPORTED_LOCALES[0];
     const seo = resolveMultilingualSeo(locale, basePath);
 
+    const isPrivateRoute =
+      basePath === '/admin' ||
+      basePath.startsWith('/admin/') ||
+      basePath === '/login' ||
+      basePath === '/signup' ||
+      basePath === '/auth' ||
+      basePath === '/auth/callback';
+
     document.documentElement.setAttribute('lang', activeLocaleMeta.htmlLang);
     document.title = seo.title;
     upsertMeta('name', 'description', seo.description);
+    upsertMeta(
+      'name',
+      'robots',
+      isPrivateRoute
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
     upsertMeta('name', 'application-name', SITE_NAME);
     upsertMeta('name', 'apple-mobile-web-app-title', SITE_NAME);
 

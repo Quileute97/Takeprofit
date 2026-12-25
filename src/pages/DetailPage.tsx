@@ -302,7 +302,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                       </p>
                     </div>
                     <Link
-                      to={lp('/doi-tac-ib')}
+                      to={lp('/ib-partners')}
                       className="text-xs font-semibold text-accent hover:underline"
                     >
                       {t.home.viewIbHubBtn} →
@@ -587,7 +587,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                   <Link
                     to={
                       courseLessonInfo
-                        ? '/khoa-hoc/forex-101'
+                        ? '/course'
                         : `/chuyen-muc/${article.categorySlug}`
                     }
                     className="transition-colors hover:text-strong hover:underline"
@@ -623,7 +623,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
             <div className="mt-6 flex items-center justify-between gap-3 text-[0.875rem]">
               <div className="flex min-w-0 items-center gap-3">
                 <Link
-                  to={lp('/gioi-thieu')}
+                  to={lp('/about')}
                   className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-accent/40"
                 >
                   <img
@@ -636,7 +636,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                 </Link>
                 <div className="min-w-0 leading-snug">
                   <Link
-                    to={lp('/gioi-thieu')}
+                    to={lp('/about')}
                     className="block font-medium text-strong transition-colors hover:text-accent"
                   >
                     {article.author}

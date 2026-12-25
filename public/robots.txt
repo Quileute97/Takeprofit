@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /signup
+Disallow: /auth/
 
 Host: takeprofit.cloud
 Sitemap: https://takeprofit.cloud/sitemap.xml

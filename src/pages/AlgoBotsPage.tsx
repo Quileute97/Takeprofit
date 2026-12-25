@@ -104,7 +104,7 @@ export const AlgoBotsPage: React.FC = () => {
             <Link to={lp('/ctrader-license')} className="btn btn-primary !py-2.5 !text-sm">
               🔑 {isVi ? 'Quản lý License Key cTrader' : 'cTrader License Manager'}
             </Link>
-            <Link to={lp('/doi-tac-ib')} className="btn btn-ghost !border-[#00e676]/40 !py-2.5 !text-sm !text-[#00e676]">
+            <Link to={lp('/ib-partners')} className="btn btn-ghost !border-[#00e676]/40 !py-2.5 !text-sm !text-[#00e676]">
               🤝 {isVi ? 'Nhận License VIP miễn phí qua IB' : 'Free VIP License for IB Clients'}
             </Link>
             <Link to={lp('/macro-terminal')} className="btn btn-ghost !py-2.5 !text-sm">
@@ -351,7 +351,7 @@ export const AlgoBotsPage: React.FC = () => {
                 >
                   Join Official Facebook Group ↗
                 </a>
-                <Link to={lp('/doi-tac-ib')} className="btn btn-ghost !py-2.5 !text-xs">
+                <Link to={lp('/ib-partners')} className="btn btn-ghost !py-2.5 !text-xs">
                   IB Registration Hub →
                 </Link>
               </div>

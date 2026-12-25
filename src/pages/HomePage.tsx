@@ -57,7 +57,7 @@ export const HomePage: React.FC = () => {
     {
       tag: isVi ? 'Cho người mới' : 'Structured Path',
       title: isVi ? 'Khóa học Forex cho người mới' : 'Forex 101 Beginner Course',
-      to: lp('/khoa-hoc/forex-101'),
+      to: lp('/course'),
       items: allArticles.filter((a) =>
         ['lich-kinh-te-la-gi', 'webtrader-la-gi', 'cap-tien-te-trong-forex-la-gi', 'cpi-la-gi'].includes(a.slug)
       ),
@@ -122,17 +122,17 @@ export const HomePage: React.FC = () => {
             data-hero=""
             style={{ '--d': '240ms' } as React.CSSProperties}
           >
-            <Link to={lp('/khoa-hoc/forex-101')} className="btn btn-primary">
+            <Link to={lp('/course')} className="btn btn-primary">
               {t.home.ctaStartCourse}
               <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7">
                 <path d="M3 8h10m-4-4 4 4-4 4" />
               </svg>
             </Link>
-            <Link to={lp('/doi-tac-ib')} className="btn btn-ghost !border-[#00e676]/40 !text-[#00e676]">
+            <Link to={lp('/ib-partners')} className="btn btn-ghost !border-[#00e676]/40 !text-[#00e676]">
               <span className="h-2 w-2 rounded-full bg-[#00e676] shadow-[0_0_8px_#00e676]" />
               {t.home.ctaIbPartner}
             </Link>
-            <Link to={lp('/san')} className="btn btn-ghost">
+            <Link to={lp('/brokers')} className="btn btn-ghost">
               {t.home.ctaBrokerRank}
             </Link>
             <Link to={lp('/algo-bots')} className="btn btn-ghost !border-[#00e5ff]/40 !text-[#00e5ff]">
@@ -216,7 +216,7 @@ export const HomePage: React.FC = () => {
 
             {/* 49 Ranked Brokers Stat Card */}
             <Link
-              to={lp('/san')}
+              to={lp('/brokers')}
               className="glass glass-hover spot group relative overflow-hidden p-6"
               data-reveal=""
               style={{ '--d': '140ms' } as React.CSSProperties}
@@ -329,7 +329,7 @@ export const HomePage: React.FC = () => {
               </h2>
               <p className="mt-1.5 max-w-2xl text-sm text-muted">{t.home.partnerSectionDesc}</p>
             </div>
-            <Link to={lp('/doi-tac-ib')} className="btn btn-ghost shrink-0 self-start !py-2.5 !text-sm lg:self-auto">
+            <Link to={lp('/ib-partners')} className="btn btn-ghost shrink-0 self-start !py-2.5 !text-sm lg:self-auto">
               {t.home.viewIbHubBtn} →
             </Link>
           </div>
@@ -546,7 +546,7 @@ export const HomePage: React.FC = () => {
                 icon: 'M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25a8.97 8.97 0 0 1 6-2.29c1.05 0 2.06.18 3 .51v14.25A8.99 8.99 0 0 0 18 18a8.97 8.97 0 0 0-6 2.29m0-14.25v14.25',
               },
               {
-                to: lp('/khoa-hoc/forex-101'),
+                to: lp('/course'),
                 count: isVi ? '43 bài · 9 chương' : '39 lessons · 9 chapters',
                 title: isVi ? 'Khóa học Forex cho người mới' : 'Forex 101 Beginner Course',
                 desc: isVi
@@ -582,7 +582,7 @@ export const HomePage: React.FC = () => {
                 icon: 'M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z',
               },
               {
-                to: lp('/chuyen-muc/review-sach'),
+                to: lp('/books'),
                 count: isVi ? '20 cuốn' : '20 classics',
                 title: isVi ? 'Review sách tài chính, trading' : 'Trading & Investing Books',
                 desc: isVi
@@ -688,7 +688,7 @@ export const HomePage: React.FC = () => {
             <p className="mt-5 max-w-md leading-relaxed text-muted">
               {t.home.rankingSectionDesc}
             </p>
-            <Link to={lp('/san')} className="btn btn-primary mt-8">
+            <Link to={lp('/brokers')} className="btn btn-primary mt-8">
               {t.nav.viewFullRanking}
             </Link>
           </div>
@@ -750,7 +750,7 @@ export const HomePage: React.FC = () => {
             </h2>
           </div>
           <Link
-            to={lp('/chuyen-muc/review-sach')}
+            to={lp('/books')}
             className="btn btn-ghost shrink-0 self-start !py-2.5 !text-sm sm:self-auto"
           >
             {isVi ? 'Xem tủ sách' : 'Browse book reviews'}
@@ -819,7 +819,7 @@ export const HomePage: React.FC = () => {
               >
                 {isVi ? 'Tham gia Group Facebook TAKEPROFIT ↗' : 'Join Official TAKEPROFIT Facebook Group ↗'}
               </a>
-              <Link to={lp('/gioi-thieu')} className="btn btn-ghost">
+              <Link to={lp('/about')} className="btn btn-ghost">
                 {isVi ? 'Về TAKEPROFIT' : 'About TAKEPROFIT'}
               </Link>
             </div>

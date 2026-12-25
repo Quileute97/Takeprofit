@@ -829,8 +829,8 @@ export const AdminPage: React.FC = () => {
                 <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
                   {[
                     { to: lp('/blog'), label: 'Research & Articles (/blog)' },
-                    { to: lp('/san'), label: 'Broker Rankings (/san)' },
-                    { to: lp('/doi-tac-ib'), label: 'IB Partner Hub (/doi-tac-ib)' },
+                    { to: lp('/brokers'), label: 'Broker Rankings (/san)' },
+                    { to: lp('/ib-partners'), label: 'IB Partner Hub (/doi-tac-ib)' },
                     { to: lp('/algo-bots'), label: 'Algo & Bot Trade (/algo-bots)' },
                     { to: lp('/ctrader-license'), label: 'cTrader License (/ctrader-license)' },
                     { to: lp('/macro-terminal'), label: 'Macro Terminal (/macro-terminal)' },

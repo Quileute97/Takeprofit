@@ -123,6 +123,59 @@ const OFFICIAL_BROKER_REDIRECTS: Record<string, string> = {
   '/go/fxpro-ib': 'https://direct.promo.investments/vi/register/sub-ib/256f5243B?platform=web',
 };
 
+const NON_DEFAULT_LOCALE_PREFIXES = new Set(['vi', 'zh', 'ja', 'ko', 'th']);
+
+/** Maps legacy Vietnamese slugs to clean international canonical slugs (single-hop 301) */
+const CANONICAL_SLUG_MAP: Record<string, string> = {
+  '/gioi-thieu': '/about',
+  '/tim-kiem': '/search',
+  '/san': '/brokers',
+  '/doi-tac-ib': '/ib-partners',
+  '/khoa-hoc': '/course',
+  '/khoa-hoc/forex-101': '/course',
+  '/chuyen-muc/review-sach': '/books',
+};
+
+function resolveCanonicalSeoRedirect(url: URL): string | null {
+  const hostLower = url.hostname.toLowerCase();
+  const isWww = hostLower === 'www.takeprofit.cloud';
+  const rawPath = url.pathname;
+  const trimmedPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
+
+  let localePrefix = '';
+  let restPath = trimmedPath;
+  let changed = isWww;
+
+  // 1. Canonicalize legacy /en and /en/* to root English URLs
+  if (/^\/en(\/|$)/i.test(restPath)) {
+    restPath = restPath.replace(/^\/en(?=\/|$)/i, '') || '/';
+    changed = true;
+  } else {
+    const segMatch = restPath.match(/^\/([a-z]{2})(\/.*|$)/i);
+    if (segMatch && NON_DEFAULT_LOCALE_PREFIXES.has(segMatch[1].toLowerCase())) {
+      localePrefix = `/${segMatch[1].toLowerCase()}`;
+      restPath = segMatch[2] || '/';
+    }
+  }
+
+  // 2. Canonicalize legacy Vietnamese core slugs to clean international slugs
+  const lowerRest = restPath.toLowerCase();
+  if (CANONICAL_SLUG_MAP[lowerRest]) {
+    restPath = CANONICAL_SLUG_MAP[lowerRest];
+    changed = true;
+  }
+
+  if (!changed) return null;
+
+  const finalPath = localePrefix
+    ? restPath === '/'
+      ? localePrefix
+      : `${localePrefix}${restPath}`
+    : restPath;
+  const targetOrigin = isWww ? 'https://takeprofit.cloud' : url.origin;
+  return `${targetOrigin}${finalPath}${url.search}`;
+}
+
 const DEFAULT_CATALOG = [
   {
     id: 'MACRO_SPREAD_OVERLAY',
@@ -414,6 +467,20 @@ export default {
     const url = new URL(request.url);
     const cleanPath = url.pathname.replace(/\/+$/, '').toLowerCase();
 
+    // Single-hop HTTP 301 Permanent Redirects for www, legacy /en/*, and Vietnamese core slugs -> international slugs
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const canonicalRedirect = resolveCanonicalSeoRedirect(url);
+      if (canonicalRedirect) {
+        return new Response(null, {
+          status: 301,
+          headers: {
+            Location: canonicalRedirect,
+            'Cache-Control': 'public, max-age=3600',
+          },
+        });
+      }
+    }
+
     // Clean branded broker & IB redirects so camp/partner parameters are never exposed in embedded UI URLs
     if (cleanPath.startsWith('/go/')) {
       const targetUrl = OFFICIAL_BROKER_REDIRECTS[cleanPath];
@@ -427,7 +494,7 @@ export default {
           },
         });
       }
-      return Response.redirect(`${url.origin}/doi-tac-ib`, 302);
+      return Response.redirect(`${url.origin}/ib-partners`, 302);
     }
 
     if (url.pathname.startsWith('/api/')) {

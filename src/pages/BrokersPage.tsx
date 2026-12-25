@@ -113,7 +113,7 @@ export const BrokersPage: React.FC = () => {
                   {t.brokersPage.partnerSpotlightTitle}
                 </h2>
               </div>
-              <Link to={lp('/doi-tac-ib')} className="text-sm font-semibold text-accent hover:underline">
+              <Link to={lp('/ib-partners')} className="text-sm font-semibold text-accent hover:underline">
                 {t.home.viewIbHubBtn} →
               </Link>
             </div>
