@@ -1,25 +1,30 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
 import { BrokerBadge } from '../components/Visuals';
 import { SITE_FOUNDER_NAME, SITE_ORIGIN } from '../config/site';
 import { CATEGORIES, type Article, type ArticleSection } from '../data/articles';
 import type { Broker } from '../data/brokers';
 import {
+  checkSupabaseSchemaHealth,
   deleteCmsAlgoBot,
   deleteCmsArticle,
   deleteCmsBroker,
   exportCmsBundle,
   importCmsBundle,
+  pushAllLocalToSupabase,
   resetAllCmsData,
   saveCmsAlgoBot,
   saveCmsArticle,
   saveCmsBroker,
+  syncCmsFromSupabase,
   useCmsAlgoBots,
   useCmsArticles,
   useCmsBrokers,
   type AlgoBotItem,
 } from '../data/cmsStore';
 import { useI18n } from '../i18n/I18nContext';
+import { SUPABASE_URL } from '../lib/supabase';
 import { CtraderLicensePage } from './CtraderLicensePage';
 
 type AdminTab = 'overview' | 'articles' | 'brokers' | 'licenses' | 'algobots';
@@ -169,20 +174,37 @@ function createBlankAlgoBot(): AlgoBotItem {
 
 export const AdminPage: React.FC = () => {
   const { lp } = useI18n();
+  const { user, profile, isAdmin, signInWithGoogle, signOut } = useAuth();
   const articles = useCmsArticles();
   const brokers = useCmsBrokers();
   const algoBots = useCmsAlgoBots();
 
-  // Passcode Auth
-  const [authed, setAuthed] = useState<boolean>(() => {
+  // Supabase Auth OR Fallback Local Passcode Auth
+  const [localAuthed, setLocalAuthed] = useState<boolean>(() => {
     try {
       return sessionStorage.getItem(ADMIN_AUTH_SESSION_KEY) === '1';
     } catch {
       return false;
     }
   });
+  const authed = Boolean(user && (isAdmin || localAuthed)) || localAuthed;
   const [passcodeInput, setPasscodeInput] = useState('');
   const [authError, setAuthError] = useState('');
+
+  // Supabase Backend Health & Sync State
+  const [sbHealth, setSbHealth] = useState<{
+    checked: boolean;
+    tablesReady: boolean;
+    details: Record<string, boolean>;
+  }>({ checked: false, tablesReady: false, details: {} });
+  const [sbSyncing, setSbSyncing] = useState(false);
+
+  useEffect(() => {
+    if (!authed) return;
+    void checkSupabaseSchemaHealth().then((res) =>
+      setSbHealth({ checked: true, tablesReady: res.tablesReady, details: res.details })
+    );
+  }, [authed]);
 
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [toast, setToast] = useState<string | null>(null);
@@ -273,7 +295,7 @@ export const AdminPage: React.FC = () => {
     const expected = localStorage.getItem(ADMIN_PASSCODE_KEY) || DEFAULT_PASSCODE;
     if (passcodeInput.trim() === expected) {
       sessionStorage.setItem(ADMIN_AUTH_SESSION_KEY, '1');
-      setAuthed(true);
+      setLocalAuthed(true);
       setAuthError('');
     } else {
       setAuthError('Incorrect admin passcode. Default: TAKEPROFIT2026');
@@ -282,14 +304,35 @@ export const AdminPage: React.FC = () => {
 
   const quickUnlock = () => {
     sessionStorage.setItem(ADMIN_AUTH_SESSION_KEY, '1');
-    setAuthed(true);
+    setLocalAuthed(true);
     setAuthError('');
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     sessionStorage.removeItem(ADMIN_AUTH_SESSION_KEY);
-    setAuthed(false);
+    setLocalAuthed(false);
     setPasscodeInput('');
+    if (user) await signOut();
+  };
+
+  const handlePushToSupabase = async () => {
+    setSbSyncing(true);
+    const res = await pushAllLocalToSupabase();
+    showToast(res.message);
+    const health = await checkSupabaseSchemaHealth();
+    setSbHealth({ checked: true, tablesReady: health.tablesReady, details: health.details });
+    setSbSyncing(false);
+  };
+
+  const handlePullFromSupabase = async () => {
+    setSbSyncing(true);
+    const res = await syncCmsFromSupabase();
+    showToast(
+      res.connected
+        ? `Pulled from Supabase (${res.articlesCount} articles, ${res.brokersCount} brokers, ${res.botsCount} bots).`
+        : 'Supabase tables not initialized yet — run SQL migration first.'
+    );
+    setSbSyncing(false);
   };
 
   // ==================== ARTICLE HANDLERS ====================
@@ -525,10 +568,30 @@ export const AdminPage: React.FC = () => {
             Website Admin Console
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Manage SEO Articles, Broker Referral Links (Trader &amp; IB), cTrader License Keys, and Algo/Bot Trade Google Drive trials.
+            Sign in with your Admin Google account (Supabase Auth) or local passcode to manage SEO Articles, Broker Links, License Keys &amp; Algo Bots.
           </p>
 
-          <form onSubmit={handleLogin} className="mt-6 space-y-4">
+          <button
+            type="button"
+            onClick={() => void signInWithGoogle('/admin')}
+            className="mt-5 flex w-full cursor-pointer items-center justify-center gap-3 rounded-2xl border border-tint/15 bg-white px-5 py-3 font-display text-sm font-bold text-[#0f172a] shadow-lg transition hover:bg-slate-100"
+          >
+            <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z" />
+              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24Z" />
+              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09Z" />
+              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z" />
+            </svg>
+            <span>Continue with Google (Supabase)</span>
+          </button>
+
+          <div className="my-4 flex items-center gap-3">
+            <span className="h-px flex-1 bg-line" />
+            <span className="font-mono text-[10.5px] text-faint uppercase">or local passcode</span>
+            <span className="h-px flex-1 bg-line" />
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label className="mb-1.5 block font-mono text-xs font-semibold text-soft">
                 Admin Passcode
@@ -751,30 +814,72 @@ export const AdminPage: React.FC = () => {
 
               <div className="flex flex-col justify-between rounded-2xl border border-line bg-bg/50 p-5">
                 <div>
-                  <h3 className="font-display text-base font-bold text-strong">CMS Data Portability</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                    Use <strong>Export JSON</strong> to download a full snapshot of your custom articles, brokers, referral links, and Algo/Bot catalog, or restore default factory data anytime.
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-display text-base font-bold text-strong">
+                      Supabase Cloud Backend
+                    </h3>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-bold ${
+                        sbHealth.tablesReady
+                          ? 'border border-[#00e676]/40 bg-[#00e676]/15 text-[#00e676]'
+                          : 'border border-amber-400/40 bg-amber-400/15 text-amber-300'
+                      }`}
+                    >
+                      {sbHealth.tablesReady ? '● CONNECTED & READY' : '⚠ RUN SQL MIGRATION'}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 truncate font-mono text-[11px] text-accent">{SUPABASE_URL}</p>
+                  <p className="mt-1 text-xs text-muted">
+                    Signed in as:{' '}
+                    <strong className="text-strong">
+                      {user ? `${profile?.full_name || user.email} (${profile?.role || 'member'})` : 'Local Passcode Session'}
+                    </strong>
                   </p>
+                  {sbHealth.checked && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {Object.entries(sbHealth.details).map(([tbl, ok]) => (
+                        <span
+                          key={tbl}
+                          className={`rounded-md border px-2 py-0.5 font-mono text-[10px] ${
+                            ok
+                              ? 'border-[#00e676]/35 bg-[#00e676]/10 text-[#00e676]'
+                              : 'border-rose/35 bg-rose/10 text-rose'
+                          }`}
+                        >
+                          {ok ? '✓' : '✕'} {tbl}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <div className="mt-5 flex flex-wrap gap-2.5">
+                <div className="mt-5 flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={handleDownloadBackup}
-                    className="btn btn-primary !px-4 !py-2 !text-xs"
+                    disabled={sbSyncing}
+                    onClick={handlePushToSupabase}
+                    className="btn btn-primary !px-3.5 !py-2 !text-xs disabled:opacity-50"
                   >
-                    ↓ Download CMS Backup
+                    {sbSyncing ? 'Syncing...' : '↑ Sync All Data → Supabase'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={sbSyncing}
+                    onClick={handlePullFromSupabase}
+                    className="cursor-pointer rounded-full border border-accent/35 bg-brand/10 px-3.5 py-2 font-mono text-xs font-semibold text-accent hover:bg-brand/20"
+                  >
+                    ↓ Pull from Supabase
                   </button>
                   <button
                     type="button"
                     onClick={() => {
-                      if (window.confirm('Reset all custom CMS edits back to factory defaults?')) {
+                      if (window.confirm('Reset all custom local CMS edits back to factory defaults?')) {
                         resetAllCmsData();
-                        showToast('Reset CMS data to factory defaults.');
+                        showToast('Reset local CMS data to factory defaults.');
                       }
                     }}
-                    className="cursor-pointer rounded-full border border-rose/35 bg-rose/10 px-4 py-2 font-mono text-xs font-semibold text-rose hover:bg-rose/20"
+                    className="cursor-pointer rounded-full border border-rose/35 bg-rose/10 px-3.5 py-2 font-mono text-xs font-semibold text-rose hover:bg-rose/20"
                   >
-                    Reset Defaults
+                    Reset Local
                   </button>
                 </div>
               </div>

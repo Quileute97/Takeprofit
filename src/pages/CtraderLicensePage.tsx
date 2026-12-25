@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_ORIGIN } from '../config/site';
 import { useI18n } from '../i18n/I18nContext';
+import { supabase } from '../lib/supabase';
 
 type AlgoCategory = 'cBot' | 'Indicator' | 'Tool';
 type LicenseStatus = 'active' | 'suspended' | 'revoked';
@@ -441,12 +442,37 @@ export const CtraderLicensePage: React.FC<{ embedded?: boolean }> = ({ embedded 
     []
   );
 
-  // Persist products & licenses
+  // Persist products & licenses (localStorage + Supabase ctrader_licenses cloud sync)
   const saveLicenses = useCallback((next: ManagedLicenseRecord[]) => {
     setLicenses(next);
     try {
       localStorage.setItem(STORAGE_LICENSES, JSON.stringify(next));
     } catch {}
+    if (next.length > 0) {
+      const rows = next.map((l) => ({
+        id: l.id,
+        token: l.token,
+        product_id: l.productId,
+        customer_name: l.customerName,
+        customer_email: l.customerEmail,
+        account_numbers: l.accountNumbers,
+        broker_constraint: l.brokerConstraint,
+        environment: l.environment,
+        plan_label: l.planLabel,
+        max_devices: l.maxDevices,
+        bound_hwid: l.boundHwid,
+        status: l.status,
+        issued_at: l.issuedAt,
+        expires_at_epoch_sec: l.expiresAtEpochSec,
+        last_check_at: l.lastCheckAt,
+        notes: l.notes,
+        updated_at: new Date().toISOString(),
+      }));
+      void supabase
+        .from('ctrader_licenses')
+        .upsert(rows, { onConflict: 'id' })
+        .then(() => {});
+    }
   }, []);
 
   const saveProducts = useCallback((next: AlgoProduct[]) => {

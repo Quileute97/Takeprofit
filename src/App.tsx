@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { AuthProvider } from './auth/AuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
 import { I18nProvider } from './i18n/I18nContext';
@@ -25,6 +26,9 @@ const AlgoBotsPage = lazy(() =>
 );
 const AdminPage = lazy(() =>
   import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
+const AuthPage = lazy(() =>
+  import('./pages/AuthPage').then((m) => ({ default: m.AuthPage }))
 );
 
 const RouteLoadingFallback: React.FC = () => (
@@ -63,6 +67,10 @@ function renderLocalizedChildRoutes(prefix = '') {
       <Route path={p('/quan-ly-license')} element={<CtraderLicensePage />} />
       <Route path={p('/admin')} element={<AdminPage />} />
       <Route path={p('/admin/*')} element={<AdminPage />} />
+      <Route path={p('/login')} element={<AuthPage initialMode="signin" />} />
+      <Route path={p('/signup')} element={<AuthPage initialMode="signup" />} />
+      <Route path={p('/auth')} element={<AuthPage initialMode="signin" />} />
+      <Route path={p('/auth/callback')} element={<AuthPage isCallback />} />
       <Route path={p('/doi-tac-ib')} element={<IbPartnersPage />} />
       <Route path={p('/ib-partners')} element={<IbPartnersPage />} />
       <Route path={p('/ib')} element={<IbPartnersPage />} />
@@ -104,29 +112,31 @@ export const App: React.FC = () => {
   return (
     <ErrorBoundary>
       <BrowserRouter>
-        <I18nProvider>
-          <Suspense fallback={<RouteLoadingFallback />}>
-            <Routes>
-              {/* Canonicalize legacy /en & /en/* URLs to root English URLs */}
-              <Route path="/en" element={<LegacyEnRedirect />} />
-              <Route path="/en/*" element={<LegacyEnRedirect />} />
+        <AuthProvider>
+          <I18nProvider>
+            <Suspense fallback={<RouteLoadingFallback />}>
+              <Routes>
+                {/* Canonicalize legacy /en & /en/* URLs to root English URLs */}
+                <Route path="/en" element={<LegacyEnRedirect />} />
+                <Route path="/en/*" element={<LegacyEnRedirect />} />
 
-              <Route element={<Layout />}>
-                {/* Official Primary English (en) routes at / */}
-                {renderLocalizedChildRoutes('')}
+                <Route element={<Layout />}>
+                  {/* Official Primary English (en) routes at / */}
+                  {renderLocalizedChildRoutes('')}
 
-                {/* Localized SEO subpaths (/vi/*, /zh/*, /ja/*, /ko/*, /th/*) */}
-                {NON_DEFAULT_LOCALE_CODES.map((code) => (
-                  <React.Fragment key={code}>
-                    {renderLocalizedChildRoutes(`/${code}`)}
-                  </React.Fragment>
-                ))}
+                  {/* Localized SEO subpaths (/vi/*, /zh/*, /ja/*, /ko/*, /th/*) */}
+                  {NON_DEFAULT_LOCALE_CODES.map((code) => (
+                    <React.Fragment key={code}>
+                      {renderLocalizedChildRoutes(`/${code}`)}
+                    </React.Fragment>
+                  ))}
 
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Route>
-            </Routes>
-          </Suspense>
-        </I18nProvider>
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Route>
+              </Routes>
+            </Suspense>
+          </I18nProvider>
+        </AuthProvider>
       </BrowserRouter>
     </ErrorBoundary>
   );

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { supabase } from '../lib/supabase';
 import { ARTICLES, type Article } from './articles';
 import { BROKERS, type Broker } from './brokers';
 
@@ -171,6 +172,8 @@ const KEY_DELETED_BROKERS = 'tp_cms_deleted_brokers_v1';
 const KEY_ALGOBOTS = 'tp_cms_algobots_v1';
 const CMS_EVENT = 'tp-cms-updated';
 
+let cloudSyncedOnce = false;
+
 function readJson<T>(key: string, fallback: T): T {
   if (typeof window === 'undefined') return fallback;
   try {
@@ -190,6 +193,304 @@ function writeJson(key: string, value: unknown) {
   } catch {}
 }
 
+// ==================== SUPABASE ROW MAPPERS ====================
+function articleToRow(a: Article) {
+  return {
+    slug: a.slug,
+    title: a.title,
+    excerpt: a.excerpt,
+    category_slug: a.categorySlug,
+    category_name: a.categoryName,
+    date: a.date,
+    read_minutes: a.readMinutes,
+    author: a.author,
+    author_role: a.authorRole,
+    sources_count: a.sourcesCount,
+    sponsored: Boolean(a.sponsored),
+    starter_order: a.starterOrder ?? null,
+    visual_type: a.visualType,
+    sections: a.sections,
+    faqs: a.faqs ?? [],
+    sources: a.sources ?? [],
+    is_deleted: false,
+    updated_at: new Date().toISOString(),
+  };
+}
+
+function rowToArticle(r: Record<string, unknown>): Article {
+  return {
+    slug: String(r.slug),
+    title: String(r.title),
+    excerpt: String(r.excerpt || ''),
+    categorySlug: String(r.category_slug || 'kien-thuc-forex'),
+    categoryName: String(r.category_name || 'Forex Trading Academy'),
+    date: String(r.date || ''),
+    readMinutes: Number(r.read_minutes || 6),
+    author: String(r.author || 'NGUYEN DAT'),
+    authorRole: String(r.author_role || 'Founder — TAKEPROFIT'),
+    sourcesCount: Number(r.sources_count || 3),
+    sponsored: Boolean(r.sponsored),
+    starterOrder: typeof r.starter_order === 'number' ? r.starter_order : undefined,
+    visualType: (r.visual_type as Article['visualType']) || 'macro',
+    sections: Array.isArray(r.sections) ? (r.sections as Article['sections']) : [],
+    faqs: Array.isArray(r.faqs) ? (r.faqs as Article['faqs']) : [],
+    sources: Array.isArray(r.sources) ? (r.sources as Article['sources']) : [],
+  };
+}
+
+function brokerToRow(b: Broker) {
+  return {
+    id: b.id,
+    slug: b.slug,
+    name: b.name,
+    short_code: b.shortCode,
+    brand_bg: b.brandBg,
+    brand_fg: b.brandFg,
+    brand_accent: b.brandAccent ?? null,
+    logo_url: b.logoUrl ?? null,
+    trader_ref_url: b.traderRefUrl ?? null,
+    ib_ref_url: b.ibRefUrl ?? null,
+    ib_badge: b.ibBadge ?? null,
+    ib_highlights: b.ibHighlights ?? [],
+    tp_score: b.tpScore,
+    tp_reviews: b.tpReviews,
+    tp_url: b.tpUrl,
+    fpa_score: b.fpaScore,
+    fpa_reviews: b.fpaReviews,
+    fpa_url: b.fpaUrl,
+    overall_score: b.overallScore,
+    founded: b.founded,
+    headquarters: b.headquarters,
+    licenses: b.licenses,
+    min_deposit: b.minDeposit,
+    max_leverage: b.maxLeverage,
+    spread_from: b.spreadFrom,
+    platforms: b.platforms,
+    status: b.status,
+    warning_note: b.warningNote ?? null,
+    featured: Boolean(b.featured),
+    summary: b.summary,
+    pros: b.pros,
+    cons: b.cons,
+    account_types: b.accountTypes,
+    is_deleted: false,
+    updated_at: new Date().toISOString(),
+  };
+}
+
+function rowToBroker(r: Record<string, unknown>): Broker {
+  return {
+    id: String(r.id),
+    slug: String(r.slug),
+    name: String(r.name),
+    shortCode: String(r.short_code || 'BRK'),
+    brandBg: String(r.brand_bg || '#0b0e14'),
+    brandFg: String(r.brand_fg || '#00e676'),
+    brandAccent: r.brand_accent ? String(r.brand_accent) : undefined,
+    logoUrl: r.logo_url ? String(r.logo_url) : undefined,
+    traderRefUrl: r.trader_ref_url ? String(r.trader_ref_url) : undefined,
+    ibRefUrl: r.ib_ref_url ? String(r.ib_ref_url) : undefined,
+    ibBadge: r.ib_badge ? String(r.ib_badge) : undefined,
+    ibHighlights: Array.isArray(r.ib_highlights) ? (r.ib_highlights as string[]) : undefined,
+    tpScore: r.tp_score !== null && r.tp_score !== undefined ? Number(r.tp_score) : null,
+    tpReviews: Number(r.tp_reviews || 0),
+    tpUrl: String(r.tp_url || ''),
+    fpaScore: r.fpa_score !== null && r.fpa_score !== undefined ? Number(r.fpa_score) : null,
+    fpaReviews: Number(r.fpa_reviews || 0),
+    fpaUrl: String(r.fpa_url || ''),
+    overallScore: Number(r.overall_score || 4.0),
+    founded: Number(r.founded || 2010),
+    headquarters: String(r.headquarters || ''),
+    licenses: Array.isArray(r.licenses) ? (r.licenses as string[]) : [],
+    minDeposit: String(r.min_deposit || '100 USD'),
+    maxLeverage: String(r.max_leverage || '1:500'),
+    spreadFrom: String(r.spread_from || '0.0 pip'),
+    platforms: Array.isArray(r.platforms) ? (r.platforms as string[]) : [],
+    status: (r.status as Broker['status']) || 'active',
+    warningNote: r.warning_note ? String(r.warning_note) : undefined,
+    featured: Boolean(r.featured),
+    summary: String(r.summary || ''),
+    pros: Array.isArray(r.pros) ? (r.pros as string[]) : [],
+    cons: Array.isArray(r.cons) ? (r.cons as string[]) : [],
+    accountTypes: Array.isArray(r.account_types)
+      ? (r.account_types as Broker['accountTypes'])
+      : [],
+  };
+}
+
+function botToRow(bot: AlgoBotItem) {
+  return {
+    id: bot.id,
+    slug: bot.slug,
+    name: bot.name,
+    category: bot.category,
+    platform: bot.platform,
+    version: bot.version,
+    timeframe: bot.timeframe,
+    markets: bot.markets,
+    tagline: bot.tagline,
+    description: bot.description,
+    features: bot.features,
+    metrics: bot.metrics,
+    google_drive_url: bot.googleDriveUrl,
+    trial_days: bot.trialDays,
+    file_name: bot.fileName,
+    file_size: bot.fileSize,
+    license_product_id: bot.licenseProductId ?? null,
+    featured: Boolean(bot.featured),
+    updated_at: new Date().toISOString(),
+  };
+}
+
+function rowToBot(r: Record<string, unknown>): AlgoBotItem {
+  const m = (r.metrics || {}) as Record<string, string>;
+  return {
+    id: String(r.id),
+    slug: String(r.slug),
+    name: String(r.name),
+    category: (r.category as AlgoBotItem['category']) || 'cBot',
+    platform: (r.platform as AlgoBotItem['platform']) || 'cTrader (.NET 6)',
+    version: String(r.version || 'v1.0.0'),
+    timeframe: String(r.timeframe || 'H1 – H4'),
+    markets: String(r.markets || ''),
+    tagline: String(r.tagline || ''),
+    description: String(r.description || ''),
+    features: Array.isArray(r.features) ? (r.features as string[]) : [],
+    metrics: {
+      winRate: m.winRate || '60%',
+      profitFactor: m.profitFactor || '2.0',
+      maxDrawdown: m.maxDrawdown || '5%',
+      avgRR: m.avgRR || '1 : 2.5',
+    },
+    googleDriveUrl: String(r.google_drive_url || ''),
+    trialDays: Number(r.trial_days || 14),
+    fileName: String(r.file_name || ''),
+    fileSize: String(r.file_size || ''),
+    licenseProductId: r.license_product_id ? String(r.license_product_id) : undefined,
+    featured: Boolean(r.featured),
+    updatedAt: r.updated_at
+      ? new Date(String(r.updated_at)).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+      : 'Dec 2026',
+  };
+}
+
+// ==================== SUPABASE CLOUD SYNC ====================
+export async function syncCmsFromSupabase(): Promise<{
+  connected: boolean;
+  articlesCount: number;
+  brokersCount: number;
+  botsCount: number;
+}> {
+  let connected = false;
+  let articlesCount = 0;
+  let brokersCount = 0;
+  let botsCount = 0;
+
+  try {
+    const [artRes, brkRes, botRes] = await Promise.all([
+      supabase.from('cms_articles').select('*').order('updated_at', { ascending: false }),
+      supabase.from('cms_brokers').select('*').order('updated_at', { ascending: false }),
+      supabase.from('cms_algo_bots').select('*').order('updated_at', { ascending: false }),
+    ]);
+
+    if (!artRes.error && Array.isArray(artRes.data)) {
+      connected = true;
+      const activeRows = artRes.data.filter((r) => !r.is_deleted).map(rowToArticle);
+      const deletedSlugs = artRes.data.filter((r) => r.is_deleted).map((r) => String(r.slug));
+      articlesCount = activeRows.length;
+      if (activeRows.length > 0 || deletedSlugs.length > 0) {
+        writeJson(KEY_ARTICLES, activeRows);
+        writeJson(KEY_DELETED_ARTICLES, deletedSlugs);
+      }
+    }
+
+    if (!brkRes.error && Array.isArray(brkRes.data)) {
+      connected = true;
+      const activeRows = brkRes.data.filter((r) => !r.is_deleted).map(rowToBroker);
+      const deletedIds = brkRes.data.filter((r) => r.is_deleted).map((r) => String(r.id));
+      brokersCount = activeRows.length;
+      if (activeRows.length > 0 || deletedIds.length > 0) {
+        writeJson(KEY_BROKERS, activeRows);
+        writeJson(KEY_DELETED_BROKERS, deletedIds);
+      }
+    }
+
+    if (!botRes.error && Array.isArray(botRes.data)) {
+      connected = true;
+      botsCount = botRes.data.length;
+      if (botRes.data.length > 0) {
+        writeJson(KEY_ALGOBOTS, botRes.data.map(rowToBot));
+      }
+    }
+  } catch {
+    // Graceful offline / pre-migration fallback
+  }
+
+  return { connected, articlesCount, brokersCount, botsCount };
+}
+
+export async function pushAllLocalToSupabase(): Promise<{ ok: boolean; message: string }> {
+  try {
+    const allArts = getAllArticles().map(articleToRow);
+    const allBrks = getAllBrokers().map(brokerToRow);
+    const allBots = getAllAlgoBots().map(botToRow);
+
+    const [aRes, bRes, botRes] = await Promise.all([
+      supabase.from('cms_articles').upsert(allArts, { onConflict: 'slug' }),
+      supabase.from('cms_brokers').upsert(allBrks, { onConflict: 'id' }),
+      supabase.from('cms_algo_bots').upsert(allBots, { onConflict: 'id' }),
+    ]);
+
+    const firstErr = aRes.error || bRes.error || botRes.error;
+    if (firstErr) {
+      return { ok: false, message: firstErr.message };
+    }
+    return {
+      ok: true,
+      message: `Synced ${allArts.length} articles, ${allBrks.length} brokers & ${allBots.length} algo bots to Supabase!`,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      message: err instanceof Error ? err.message : 'Supabase sync failed.',
+    };
+  }
+}
+
+export async function checkSupabaseSchemaHealth(): Promise<{
+  tablesReady: boolean;
+  details: Record<string, boolean>;
+}> {
+  const details: Record<string, boolean> = {
+    profiles: false,
+    cms_articles: false,
+    cms_brokers: false,
+    cms_algo_bots: false,
+    ctrader_licenses: false,
+  };
+
+  await Promise.all(
+    Object.keys(details).map(async (table) => {
+      try {
+        const { error } = await supabase.from(table).select('*', { head: true, count: 'exact' });
+        details[table] = !error;
+      } catch {
+        details[table] = false;
+      }
+    })
+  );
+
+  const tablesReady =
+    details.cms_articles && details.cms_brokers && details.cms_algo_bots;
+  return { tablesReady, details };
+}
+
+function ensureInitialCloudSync() {
+  if (typeof window === 'undefined' || cloudSyncedOnce) return;
+  cloudSyncedOnce = true;
+  void syncCmsFromSupabase();
+}
+
 // ==================== ARTICLES CMS ====================
 export function getAllArticles(): Article[] {
   const custom = readJson<Article[]>(KEY_ARTICLES, []);
@@ -197,7 +498,6 @@ export function getAllArticles(): Article[] {
   const customMap = new Map(custom.map((a) => [a.slug, a]));
 
   const merged: Article[] = [];
-  // Newest custom articles that are not overrides come first
   const builtinSlugs = new Set(ARTICLES.map((a) => a.slug));
   for (const a of custom) {
     if (!builtinSlugs.has(a.slug) && !deleted.has(a.slug)) {
@@ -226,6 +526,11 @@ export function saveCmsArticle(article: Article) {
   }
   writeJson(KEY_DELETED_ARTICLES, deleted);
   writeJson(KEY_ARTICLES, custom);
+
+  void supabase
+    .from('cms_articles')
+    .upsert(articleToRow(article), { onConflict: 'slug' })
+    .then(() => {});
 }
 
 export function deleteCmsArticle(slug: string) {
@@ -233,6 +538,14 @@ export function deleteCmsArticle(slug: string) {
   const deleted = Array.from(new Set([...readJson<string[]>(KEY_DELETED_ARTICLES, []), slug]));
   writeJson(KEY_ARTICLES, custom);
   writeJson(KEY_DELETED_ARTICLES, deleted);
+
+  void supabase
+    .from('cms_articles')
+    .upsert(
+      { slug, title: slug, is_deleted: true, updated_at: new Date().toISOString() },
+      { onConflict: 'slug' }
+    )
+    .then(() => {});
 }
 
 // ==================== BROKERS CMS ====================
@@ -266,13 +579,33 @@ export function saveCmsBroker(broker: Broker) {
   }
   writeJson(KEY_DELETED_BROKERS, deleted);
   writeJson(KEY_BROKERS, custom);
+
+  void supabase
+    .from('cms_brokers')
+    .upsert(brokerToRow(broker), { onConflict: 'id' })
+    .then(() => {});
 }
 
 export function deleteCmsBroker(id: string) {
+  const existing = getAllBrokers().find((b) => b.id === id);
   const custom = readJson<Broker[]>(KEY_BROKERS, []).filter((b) => b.id !== id);
   const deleted = Array.from(new Set([...readJson<string[]>(KEY_DELETED_BROKERS, []), id]));
   writeJson(KEY_BROKERS, custom);
   writeJson(KEY_DELETED_BROKERS, deleted);
+
+  void supabase
+    .from('cms_brokers')
+    .upsert(
+      {
+        id,
+        slug: existing?.slug || `deleted-${id}`,
+        name: existing?.name || id,
+        is_deleted: true,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'id' }
+    )
+    .then(() => {});
 }
 
 // ==================== ALGO / BOT TRADE CMS ====================
@@ -293,11 +626,22 @@ export function saveCmsAlgoBot(bot: AlgoBotItem) {
     current.unshift(bot);
   }
   writeJson(KEY_ALGOBOTS, current);
+
+  void supabase
+    .from('cms_algo_bots')
+    .upsert(botToRow(bot), { onConflict: 'id' })
+    .then(() => {});
 }
 
 export function deleteCmsAlgoBot(id: string) {
   const next = getAllAlgoBots().filter((b) => b.id !== id);
   writeJson(KEY_ALGOBOTS, next);
+
+  void supabase
+    .from('cms_algo_bots')
+    .delete()
+    .eq('id', id)
+    .then(() => {});
 }
 
 export function resetAllCmsData() {
@@ -350,6 +694,7 @@ export function importCmsBundle(rawJson: string): { ok: boolean; message: string
 export function useCmsArticles(): Article[] {
   const [items, setItems] = useState<Article[]>(() => getAllArticles());
   useEffect(() => {
+    ensureInitialCloudSync();
     const refresh = () => setItems(getAllArticles());
     window.addEventListener(CMS_EVENT, refresh);
     window.addEventListener('storage', refresh);
@@ -364,6 +709,7 @@ export function useCmsArticles(): Article[] {
 export function useCmsBrokers(): Broker[] {
   const [items, setItems] = useState<Broker[]>(() => getAllBrokers());
   useEffect(() => {
+    ensureInitialCloudSync();
     const refresh = () => setItems(getAllBrokers());
     window.addEventListener(CMS_EVENT, refresh);
     window.addEventListener('storage', refresh);
@@ -378,6 +724,7 @@ export function useCmsBrokers(): Broker[] {
 export function useCmsAlgoBots(): AlgoBotItem[] {
   const [items, setItems] = useState<AlgoBotItem[]>(() => getAllAlgoBots());
   useEffect(() => {
+    ensureInitialCloudSync();
     const refresh = () => setItems(getAllAlgoBots());
     window.addEventListener(CMS_EVENT, refresh);
     window.addEventListener('storage', refresh);

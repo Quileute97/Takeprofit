@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
 import { SITE_FB_GROUP_URL } from '../config/site';
 import { BROKERS } from '../data/brokers';
 import { useI18n } from '../i18n/I18nContext';
@@ -11,12 +12,15 @@ export const Layout: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { locale, localeMeta, basePath, t, lp, switchLocale } = useI18n();
+  const { user, profile, isAdmin, signOut } = useAuth();
   const isVi = locale === 'vi';
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const langMenuRef = useRef<HTMLDivElement | null>(null);
+  const userMenuRef = useRef<HTMLDivElement | null>(null);
 
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof document !== 'undefined') {
@@ -30,14 +34,18 @@ export const Layout: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     setMobileOpen(false);
     setLangMenuOpen(false);
+    setUserMenuOpen(false);
     document.body.style.overflow = '';
   }, [location.pathname, location.search]);
 
-  // Close language menu on outside click
+  // Close language & user menus on outside click
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
       if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
         setLangMenuOpen(false);
+      }
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setUserMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', onDocClick);
@@ -552,12 +560,81 @@ export const Layout: React.FC = () => {
               </svg>
             </a>
 
-            <Link
-              to={lp('/doi-tac-ib')}
-              className="btn btn-primary hidden !px-4 !py-2 !text-sm sm:inline-flex"
-            >
-              {t.nav.joinCommunity}
-            </Link>
+            {/* User Account / Google Sign-In Button */}
+            {user ? (
+              <div ref={userMenuRef} className="relative hidden sm:block">
+                <button
+                  type="button"
+                  onClick={() => setUserMenuOpen((v) => !v)}
+                  className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-tint/15 bg-tint/[0.05] pl-1.5 pr-3 text-xs font-semibold text-strong transition hover:border-accent/40"
+                >
+                  {profile?.avatar_url ? (
+                    <img
+                      src={profile.avatar_url}
+                      alt={profile.full_name || 'User'}
+                      className="h-7 w-7 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span className="grid h-7 w-7 place-items-center rounded-full bg-brand/25 font-mono text-xs font-bold text-accent">
+                      {(profile?.full_name || user.email || 'U')[0].toUpperCase()}
+                    </span>
+                  )}
+                  <span className="max-w-[92px] truncate">
+                    {profile?.full_name || user.email?.split('@')[0]}
+                  </span>
+                  {isAdmin && (
+                    <span className="rounded bg-[#00e676]/20 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#00e676]">
+                      ADMIN
+                    </span>
+                  )}
+                </button>
+
+                {userMenuOpen && (
+                  <div className="menu-panel absolute right-0 top-full z-50 mt-2 w-56 p-2">
+                    <div className="border-b border-line px-3 py-2">
+                      <p className="truncate text-xs font-bold text-strong">
+                        {profile?.full_name || 'Trader'}
+                      </p>
+                      <p className="truncate font-mono text-[11px] text-muted">{user.email}</p>
+                    </div>
+                    <div className="mt-1.5 space-y-1">
+                      <Link
+                        to={lp('/admin')}
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-soft hover:bg-tint/[0.06] hover:text-strong"
+                      >
+                        <span>⚙️ Admin Console</span>
+                        {isAdmin && <span className="text-[#00e676]">●</span>}
+                      </Link>
+                      <Link
+                        to={lp('/ctrader-license')}
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-soft hover:bg-tint/[0.06] hover:text-strong"
+                      >
+                        <span>🔑 cTrader Licenses</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          setUserMenuOpen(false);
+                          await signOut();
+                        }}
+                        className="flex w-full cursor-pointer items-center rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose hover:bg-rose/10"
+                      >
+                        Sign Out
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                to={lp('/login')}
+                className="btn btn-primary hidden !px-4 !py-2 !text-sm sm:inline-flex"
+              >
+                {isVi ? 'Đăng nhập' : 'Sign In'}
+              </Link>
+            )}
 
             <button
               type="button"
@@ -599,6 +676,34 @@ export const Layout: React.FC = () => {
                 >
                   {theme === 'dark' ? '🌙' : '☀️'}
                 </button>
+              </div>
+
+              {/* Mobile Auth Bar */}
+              <div className="mt-3">
+                {user ? (
+                  <div className="flex items-center justify-between gap-2 rounded-2xl border border-tint/10 bg-tint/[0.04] px-3.5 py-2.5">
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-bold text-strong">
+                        {profile?.full_name || user.email}
+                      </p>
+                      <p className="truncate font-mono text-[10.5px] text-muted">{user.email}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void signOut()}
+                      className="shrink-0 cursor-pointer rounded-xl border border-rose/35 bg-rose/10 px-3 py-1.5 text-xs font-semibold text-rose"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                ) : (
+                  <Link
+                    to={lp('/login')}
+                    className="btn btn-primary flex w-full items-center justify-center !py-2.5 !text-sm"
+                  >
+                    {isVi ? 'Đăng nhập / Đăng nhập Google' : 'Sign In / Continue with Google'}
+                  </Link>
+                )}
               </div>
 
               {/* Mobile 6-Language Switcher Bar */}
