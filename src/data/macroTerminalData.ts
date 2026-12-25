@@ -566,7 +566,7 @@ export const ASSET_CONFIGS: Record<AssetId, AssetConfig> = {
     tdSymbol: 'XAU/USD',
     csvFilename: 'xauusd_macro',
     csvHeader: 'Date,Open,High,Low,Close,US10Y_NOMINAL,BREAKEVEN_10Y,REAL_YIELD_TIPS,DXY,FairValue,GapUSD',
-    accentColor: '#00e676',
+    accentColor: '#f5b82e',
     decimals: 2,
     threshold: 45,
     unitLabel: 'USD',

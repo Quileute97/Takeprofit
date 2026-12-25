@@ -89,6 +89,70 @@ function roundRectPath(
   ctx.closePath();
 }
 
+const ASSET_TAB_THEMES: Record<
+  AssetId,
+  {
+    accent: string;
+    softBg: string;
+    border: string;
+    headerTint: string;
+    glow: string;
+    tdSymbol: TdSymbol;
+    driverTag: string;
+    driverLabel: string;
+    formulas: { title: string; code: string }[];
+  }
+> = {
+  gbpusd: {
+    accent: '#00e5ff',
+    softBg: 'rgba(0, 229, 255, 0.14)',
+    border: 'rgba(0, 229, 255, 0.45)',
+    headerTint: 'radial-gradient(65% 130% at 0% 0%, rgba(0, 229, 255, 0.14), transparent 72%)',
+    glow: '0 0 28px -6px rgba(0, 229, 255, 0.45)',
+    tdSymbol: 'GBP/USD',
+    driverTag: 'UK2Y - US2Y',
+    driverLabel: '2Y Spread: ',
+    formulas: [
+      { title: 'GBP/USD 2Y Yield Spread', code: 'TVC:GB02Y - TVC:US02Y' },
+      { title: 'SONIA vs SOFR Futures', code: 'CME:SR31! - ICE:SO31!' },
+      { title: 'UK 2Y Gilt Yield', code: 'TVC:GB02Y' },
+      { title: 'US 2Y Treasury Yield', code: 'TVC:US02Y' },
+    ],
+  },
+  eurusd: {
+    accent: '#b388ff',
+    softBg: 'rgba(179, 136, 255, 0.16)',
+    border: 'rgba(179, 136, 255, 0.48)',
+    headerTint: 'radial-gradient(65% 130% at 0% 0%, rgba(179, 136, 255, 0.16), transparent 72%)',
+    glow: '0 0 28px -6px rgba(179, 136, 255, 0.48)',
+    tdSymbol: 'EUR/USD',
+    driverTag: 'DE2Y - US2Y',
+    driverLabel: '2Y Spread: ',
+    formulas: [
+      { title: 'EUR/USD 2Y Yield Spread', code: 'TVC:DE02Y - TVC:US02Y' },
+      { title: 'Euribor vs SOFR Futures', code: 'CME:SR31! - ICE:ER1!' },
+      { title: 'Germany 2Y Bund Yield', code: 'TVC:DE02Y' },
+      { title: 'US 2Y Treasury Yield', code: 'TVC:US02Y' },
+    ],
+  },
+  xauusd: {
+    accent: '#f5b82e',
+    softBg: 'rgba(245, 184, 46, 0.16)',
+    border: 'rgba(245, 184, 46, 0.5)',
+    headerTint: 'radial-gradient(65% 130% at 0% 0%, rgba(245, 184, 46, 0.16), transparent 72%)',
+    glow: '0 0 28px -6px rgba(245, 184, 46, 0.45)',
+    tdSymbol: 'XAU/USD',
+    driverTag: 'US10Y TIPS & DXY',
+    driverLabel: 'Real Yield TIPS: ',
+    formulas: [
+      { title: 'US 10Y Real Yield (TIPS)', code: 'FRED:DFII10' },
+      { title: 'US Dollar Index (DXY)', code: 'TVC:DXY' },
+      { title: 'Spot Gold (XAU/USD)', code: 'OANDA:XAUUSD' },
+      { title: 'US 10Y Nominal Treasury', code: 'TVC:US10Y' },
+    ],
+  },
+};
+
 export const MacroTerminalPage: React.FC = () => {
   // Per-asset simulator states
   const [assetStates, setAssetStates] = useState<Record<AssetId, AssetDriverState>>(() => ({
@@ -2060,28 +2124,50 @@ export const MacroTerminalPage: React.FC = () => {
       : `Q1 (${chartDataSlice.length}/${enrichedFullSeries.length} QUÝ • 2020–2026)`;
 
   const activeFlash = tickFlash[activeAssetId];
+  const activeTheme = ASSET_TAB_THEMES[activeAssetId];
+  const activeSignalBadge = getSignalBadge(currentComputed.deviation, cfg.threshold);
+  const activePill = symbolPills[activeTheme.tdSymbol];
 
   return (
     <div className="macro-terminal-scope min-h-screen bg-[#0b0e14] pt-[72px] text-[#e2e8f0] antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
       {/* Toast Notification */}
       {toastMsg && (
         <div className="fixed bottom-5 right-5 z-50 transition-all duration-300">
-          <div className="flex items-center gap-2.5 rounded-xl border border-[#00e5ff]/50 bg-[#181d2b] px-4 py-3 text-cyan-100 shadow-2xl">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#00e5ff]" />
+          <div
+            className="flex items-center gap-2.5 rounded-xl border bg-[#181d2b] px-4 py-3 text-white shadow-2xl"
+            style={{ borderColor: activeTheme.border }}
+          >
+            <span
+              className="h-2 w-2 shrink-0 rounded-full"
+              style={{ backgroundColor: activeTheme.accent }}
+            />
             <span className="font-mono text-xs font-medium sm:text-sm">{toastMsg}</span>
           </div>
         </div>
       )}
 
-      {/* TOP TERMINAL HEADER BAR */}
-      <div className="border-b border-[#2a2e39] bg-[#131722]">
+      {/* TOP TERMINAL HEADER BAR (Per-Asset Signature Theme) */}
+      <div
+        className="border-b bg-[#131722] transition-colors duration-300"
+        style={{
+          borderColor: activeTheme.border,
+          backgroundImage: activeTheme.headerTint,
+        }}
+      >
         <div className="mx-auto max-w-[1440px] space-y-4 px-4 py-4 sm:px-6">
-          {/* Row 1: Title + Asset Switcher Tabs */}
+          {/* Row 1: Active Asset Title + Distinct Colored Asset Tabs */}
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00e5ff]/30 bg-[#00e5ff]/10">
+              <div
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors"
+                style={{
+                  borderColor: activeTheme.border,
+                  backgroundColor: activeTheme.softBg,
+                  color: activeTheme.accent,
+                }}
+              >
                 <svg
-                  className="h-5 w-5 text-[#00e5ff]"
+                  className="h-5 w-5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -2097,22 +2183,30 @@ export const MacroTerminalPage: React.FC = () => {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="truncate text-sm font-bold tracking-wide text-white uppercase sm:text-base lg:text-lg">
-                    MULTI-ASSET MACRO &amp; RATE SPREAD TERMINAL (2020 – 2026)
+                    <span style={{ color: activeTheme.accent }}>{cfg.name}</span> — MACRO &amp; RATE SPREAD TERMINAL
                   </h1>
-                  <span className="shrink-0 rounded border border-[#b388ff]/30 bg-[#b388ff]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#b388ff]">
-                    5 KHUNG H4–Q1 • OHLC + FAIR VALUE BAND + Z-SCORE
+                  <span
+                    className="shrink-0 rounded border px-2 py-0.5 font-mono text-[11px] font-bold"
+                    style={{
+                      borderColor: activeTheme.border,
+                      backgroundColor: activeTheme.softBg,
+                      color: activeTheme.accent,
+                    }}
+                  >
+                    {activeTheme.driverTag} • 5 TF H4–Q1
                   </span>
                 </div>
                 <p className="mt-0.5 truncate text-xs text-slate-400">
-                  Phân tích đa tầng Nến Nhật OHLC, Dải Cân bằng Fair Value, Bollinger Lợi suất, Z-Score &amp; Tương quan Trượt + Twelve Data Live
+                  Dedicated {cfg.name} workspace ({cfg.subTag}): OHLC Candlesticks, Fair Value Band, Z-Score &amp; Live Twelve Data
                 </p>
               </div>
             </div>
 
-            {/* Asset Switcher Tabs */}
-            <div className="grid w-full shrink-0 grid-cols-3 gap-1.5 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-1.5 lg:w-auto">
+            {/* Distinct Color-Coded Asset Switcher Tabs */}
+            <div className="grid w-full shrink-0 grid-cols-3 gap-2 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-1.5 lg:w-auto">
               {(['gbpusd', 'eurusd', 'xauusd'] as AssetId[]).map((id) => {
                 const c = ASSET_CONFIGS[id];
+                const tTheme = ASSET_TAB_THEMES[id];
                 const isAct = id === activeAssetId;
                 return (
                   <button
@@ -2122,18 +2216,26 @@ export const MacroTerminalPage: React.FC = () => {
                     style={
                       isAct
                         ? {
-                            backgroundColor: `${c.accentColor}22`,
-                            color: c.accentColor,
-                            borderColor: `${c.accentColor}66`,
+                            backgroundColor: tTheme.softBg,
+                            color: tTheme.accent,
+                            borderColor: tTheme.border,
+                            boxShadow: tTheme.glow,
                           }
                         : {
-                            backgroundColor: 'transparent',
+                            backgroundColor: 'rgba(255,255,255,0.02)',
                             color: '#94a3b8',
-                            borderColor: 'transparent',
+                            borderColor: `${tTheme.accent}28`,
                           }
                     }
                     className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border px-3 py-2 text-xs font-bold transition sm:flex-row sm:gap-2 sm:px-5 sm:text-sm"
                   >
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{
+                        backgroundColor: tTheme.accent,
+                        boxShadow: isAct ? `0 0 8px ${tTheme.accent}` : 'none',
+                      }}
+                    />
                     <span className="font-mono">{c.name}</span>
                     <span className="text-[10px] font-normal opacity-80">{c.subTag}</span>
                   </button>
@@ -2142,7 +2244,7 @@ export const MacroTerminalPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Row 2: Hardcoded Twelve Data Realtime Feed Status Bar */}
+          {/* Row 2: Active-Asset-Only Twelve Data Realtime Feed Status Bar */}
           <div className="flex flex-col justify-between gap-3 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-3 xl:flex-row xl:items-center">
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
               <div className="flex shrink-0 items-center gap-2">
@@ -2156,33 +2258,35 @@ export const MacroTerminalPage: React.FC = () => {
                   }`}
                 />
                 <span className="font-mono text-xs font-bold text-slate-200">
-                  TWELVE DATA LIVE:
+                  TWELVE DATA ({cfg.name}):
                 </span>
               </div>
-
-              <span className="rounded-lg border border-[#00e5ff]/25 bg-[#131722] px-2.5 py-1 font-mono text-[11px] text-cyan-200">
-                API Tích hợp sẵn • Spot + OHLC
-              </span>
 
               <button
                 type="button"
                 onClick={manualRefreshNow}
-                className="shrink-0 cursor-pointer rounded-lg border border-[#2a2e39] bg-[#131722] px-3 py-1.5 font-mono text-xs font-semibold text-slate-300 transition hover:border-[#00e5ff]/40 hover:text-[#00e5ff]"
+                className="shrink-0 cursor-pointer rounded-lg border border-[#2a2e39] bg-[#131722] px-3 py-1.5 font-mono text-xs font-semibold text-slate-300 transition hover:text-white"
+                style={{ borderColor: activeTheme.border }}
               >
-                Làm mới Spot
+                Refresh {cfg.name} Spot
               </button>
 
               <button
                 type="button"
                 disabled={ohlcSyncLoading || activeTimeframe === 'Q1'}
                 onClick={() => syncLiveTwelveDataOhlc(activeAssetId, activeTimeframe, false)}
-                className="shrink-0 cursor-pointer rounded-lg border border-[#00e676]/40 bg-[#00e676]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25 disabled:cursor-not-allowed disabled:opacity-45"
+                style={{
+                  borderColor: activeTheme.border,
+                  backgroundColor: activeTheme.softBg,
+                  color: activeTheme.accent,
+                }}
+                className="shrink-0 cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-xs font-bold transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {ohlcSyncLoading
-                  ? 'Đang tải nến OHLC...'
+                  ? `Loading ${cfg.name} OHLC...`
                   : activeOhlcSyncCount
-                  ? `✓ Đã nạp ${activeOhlcSyncCount} nến ${activeTimeframe} thực`
-                  : `Đồng bộ Nến ${activeTimeframe} Thực`}
+                  ? `✓ ${activeOhlcSyncCount} live ${activeTimeframe} bars (${cfg.name})`
+                  : `Sync Live ${cfg.name} ${activeTimeframe}`}
               </button>
 
               <button
@@ -2191,30 +2295,25 @@ export const MacroTerminalPage: React.FC = () => {
                 className={`shrink-0 cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-xs font-bold transition ${
                   connStatus.type !== 'offline'
                     ? 'border-[#ff5252]/40 bg-[#ff5252]/15 text-[#ff5252] hover:bg-[#ff5252]/25'
-                    : 'border-[#00e5ff]/40 bg-[#00e5ff]/20 text-[#00e5ff] hover:bg-[#00e5ff]/30'
+                    : 'border-[#00e676]/40 bg-[#00e676]/20 text-[#00e676] hover:bg-[#00e676]/30'
                 }`}
               >
-                {connStatus.type !== 'offline' ? 'Tạm dừng' : 'Kết nối lại'}
+                {connStatus.type !== 'offline' ? 'Pause Feed' : 'Reconnect'}
               </button>
             </div>
 
             <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 font-mono text-[11px] xl:justify-end">
-              <div className="flex items-center gap-1.5">
-                {(['GBP/USD', 'EUR/USD', 'XAU/USD'] as TdSymbol[]).map((sym) => {
-                  const pill = symbolPills[sym];
-                  const cls =
-                    pill.state === 'ok'
-                      ? 'border-[#00e676]/40 bg-[#00e676]/15 text-[#00e676]'
-                      : pill.state === 'warn'
-                      ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-                      : 'border-slate-700/80 bg-slate-800/80 text-slate-400';
-                  return (
-                    <span key={sym} className={`rounded border px-2 py-0.5 ${cls}`}>
-                      {pill.text}
-                    </span>
-                  );
-                })}
-              </div>
+              {/* ONLY the currently selected asset's feed status pill */}
+              <span
+                className="rounded border px-2.5 py-0.5 font-bold"
+                style={{
+                  borderColor: activeTheme.border,
+                  backgroundColor: activeTheme.softBg,
+                  color: activeTheme.accent,
+                }}
+              >
+                {activePill.text}
+              </span>
 
               <span
                 className={`rounded-md border px-2.5 py-1 font-semibold ${
@@ -2234,106 +2333,77 @@ export const MacroTerminalPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Row 3: 3 Cross-Asset Radar Cards */}
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            {(
-              [
-                {
-                  id: 'gbpusd' as AssetId,
-                  tag: 'UK2Y - US2Y',
-                  driverLabel: 'Spread: ',
-                },
-                {
-                  id: 'eurusd' as AssetId,
-                  tag: 'DE2Y - US2Y',
-                  driverLabel: 'Spread: ',
-                },
-                {
-                  id: 'xauusd' as AssetId,
-                  tag: 'US10Y TIPS',
-                  driverLabel: 'TIPS: ',
-                },
-              ] as const
-            ).map((r) => {
-              const rCfg = ASSET_CONFIGS[r.id];
-              const rSt = assetStates[r.id];
-              const rRes = rCfg.compute(rSt);
-              const rBadge = getSignalBadge(rRes.deviation, rCfg.threshold);
-              const isSelected = r.id === activeAssetId;
-              const sign = rRes.deviation >= 0 ? '+' : '';
-              const devStr =
-                r.id === 'xauusd'
-                  ? `(${sign}$${rRes.deviation.toFixed(1)})`
-                  : `(${sign}${Math.round(rRes.deviation)} pips)`;
-              const fl = tickFlash[r.id];
-
-              return (
-                <div
-                  key={r.id}
-                  onClick={() => setActiveAssetId(r.id)}
+          {/* Row 3: Active-Asset-Only Focused Executive Strip (ONLY selected tab info) */}
+          <div
+            className="grid grid-cols-2 items-center gap-3 rounded-xl border-2 bg-[#0b0e14] p-4 sm:grid-cols-4"
+            style={{ borderColor: activeTheme.border }}
+          >
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-base font-extrabold text-white">{cfg.name}</span>
+                <span
+                  className="rounded px-2 py-0.5 font-mono text-[10px] font-bold"
                   style={{
-                    borderColor: isSelected ? `${rCfg.accentColor}99` : '#2a2e39',
-                    borderWidth: isSelected ? 2 : 1,
+                    backgroundColor: activeTheme.softBg,
+                    color: activeTheme.accent,
                   }}
-                  className="cursor-pointer rounded-xl bg-[#0b0e14] p-3.5 transition"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-sm font-bold text-white">
-                        {rCfg.name}
-                      </span>
-                      <span
-                        className="rounded px-1.5 py-0.5 font-mono text-[10px]"
-                        style={{
-                          backgroundColor: `${rCfg.accentColor}1a`,
-                          color: rCfg.accentColor,
-                        }}
-                      >
-                        {r.tag}
-                      </span>
-                    </div>
-                    <span
-                      className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold ${rBadge.cls}`}
-                    >
-                      {rBadge.text}
-                    </span>
-                  </div>
+                  {activeTheme.driverTag}
+                </span>
+              </div>
+              <div className="mt-1 flex items-baseline gap-2">
+                <span
+                  key={activeFlash ? `${activeAssetId}-${activeFlash.seq}` : activeAssetId}
+                  className={`num rounded px-1 font-mono text-xl font-extrabold text-white ${
+                    activeFlash ? (activeFlash.dir === 'up' ? 'tick-up' : 'tick-down') : ''
+                  }`}
+                >
+                  {formatSpot(activeAssetId, currentSt.spot)}
+                </span>
+              </div>
+            </div>
 
-                  <div className="mt-2 flex items-baseline justify-between gap-2">
-                    <div className="flex items-baseline gap-1.5">
-                      <span
-                        key={fl ? `${r.id}-${fl.seq}` : r.id}
-                        className={`num rounded px-1 font-mono text-lg font-bold text-white ${
-                          fl ? (fl.dir === 'up' ? 'tick-up' : 'tick-down') : ''
-                        }`}
-                      >
-                        {formatSpot(r.id, rSt.spot)}
-                      </span>
-                      <span
-                        className={`num font-mono text-xs ${
-                          rRes.deviation >= rCfg.threshold
-                            ? 'text-[#00e676]'
-                            : rRes.deviation <= -rCfg.threshold
-                            ? 'text-[#ff5252]'
-                            : 'text-slate-400'
-                        }`}
-                      >
-                        {devStr}
-                      </span>
-                    </div>
-                    <div className="truncate text-right font-mono text-xs">
-                      <span className="text-slate-400">{r.driverLabel}</span>
-                      <span
-                        className="num font-bold"
-                        style={{ color: rCfg.accentColor }}
-                      >
-                        {rRes.radarDriver}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            <div>
+              <span className="block font-mono text-[11px] text-slate-400">Model Fair Value</span>
+              <strong
+                className="num mt-0.5 block font-mono text-lg font-extrabold"
+                style={{ color: activeTheme.accent }}
+              >
+                {formatSpot(activeAssetId, currentComputed.fairValue)}
+              </strong>
+            </div>
+
+            <div>
+              <span className="block font-mono text-[11px] text-slate-400">
+                {activeTheme.driverLabel}
+              </span>
+              <strong
+                className="num mt-0.5 block font-mono text-lg font-extrabold"
+                style={{ color: activeTheme.accent }}
+              >
+                {currentComputed.radarDriver}
+              </strong>
+            </div>
+
+            <div className="flex flex-col items-start sm:items-end">
+              <span className="block font-mono text-[11px] text-slate-400">Mispricing Signal</span>
+              <div className="mt-1 flex items-center gap-2">
+                <span
+                  className={`num font-mono text-sm font-bold ${
+                    currentComputed.deviation >= cfg.threshold
+                      ? 'text-[#00e676]'
+                      : currentComputed.deviation <= -cfg.threshold
+                      ? 'text-[#ff5252]'
+                      : 'text-slate-300'
+                  }`}
+                >
+                  {activeGapText}
+                </span>
+                <span className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold ${activeSignalBadge.cls}`}>
+                  {activeSignalBadge.text}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -3333,42 +3403,17 @@ export const MacroTerminalPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                title: 'GBP/USD Spread 2Y',
-                code: 'TVC:GB02Y - TVC:US02Y',
-                titleCls: 'text-[#00e5ff]',
-                btnCls:
-                  'border-[#00e5ff]/30 bg-[#00e5ff]/15 text-[#00e5ff] hover:bg-[#00e5ff]/25',
-              },
-              {
-                title: 'EUR/USD Spread 2Y',
-                code: 'TVC:DE02Y - TVC:US02Y',
-                titleCls: 'text-[#b388ff]',
-                btnCls:
-                  'border-[#b388ff]/30 bg-[#b388ff]/15 text-[#b388ff] hover:bg-[#b388ff]/25',
-              },
-              {
-                title: 'XAU/USD Real Yield (Invert)',
-                code: 'FRED:DFII10',
-                titleCls: 'text-[#00e676]',
-                btnCls:
-                  'border-[#00e676]/30 bg-[#00e676]/15 text-[#00e676] hover:bg-[#00e676]/25',
-              },
-              {
-                title: 'SONIA vs SOFR Futures',
-                code: 'CME:SR31! - ICE:SO31!',
-                titleCls: 'text-amber-400',
-                btnCls:
-                  'border-amber-400/30 bg-amber-400/15 text-amber-300 hover:bg-amber-400/25',
-              },
-            ].map((f) => (
+            {activeTheme.formulas.map((f) => (
               <div
                 key={f.code}
-                className="flex items-center justify-between gap-2 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-3"
+                className="flex items-center justify-between gap-2 rounded-xl border bg-[#0b0e14] p-3 transition-colors"
+                style={{ borderColor: `${activeTheme.accent}33` }}
               >
                 <div className="min-w-0">
-                  <span className={`block truncate text-[11px] font-semibold ${f.titleCls}`}>
+                  <span
+                    className="block truncate text-[11px] font-semibold"
+                    style={{ color: activeTheme.accent }}
+                  >
                     {f.title}
                   </span>
                   <code className="block truncate font-mono text-xs font-bold text-white">
@@ -3378,7 +3423,12 @@ export const MacroTerminalPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => copyFormula(f.code)}
-                  className={`shrink-0 cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition ${f.btnCls}`}
+                  style={{
+                    borderColor: activeTheme.border,
+                    backgroundColor: activeTheme.softBg,
+                    color: activeTheme.accent,
+                  }}
+                  className="shrink-0 cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition hover:opacity-85"
                 >
                   Copy
                 </button>
