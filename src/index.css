@@ -342,15 +342,16 @@ h1, h2, h3, h4, h5, h6 {
     linear-gradient(160deg, var(--edge-hover)) border-box;
 }
 
-.menu-panel {
-  background:
-    radial-gradient(120% 60% at 50% -20%, var(--menu-glow), transparent 60%) padding-box,
-    linear-gradient(var(--c-card), var(--c-card)) padding-box,
-    linear-gradient(160deg, var(--edge-menu)) border-box;
-  box-shadow: var(--shadow-pop);
-  border: 1px solid transparent;
-  border-radius: 22px;
-  position: relative;
+@layer components {
+  .menu-panel {
+    background:
+      radial-gradient(120% 60% at 50% -20%, var(--menu-glow), transparent 60%) padding-box,
+      linear-gradient(var(--c-card), var(--c-card)) padding-box,
+      linear-gradient(160deg, var(--edge-menu)) border-box;
+    box-shadow: var(--shadow-pop);
+    border: 1px solid transparent;
+    border-radius: 22px;
+  }
 }
 
 :root[data-theme="light"] .nav-pill,

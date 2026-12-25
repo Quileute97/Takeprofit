@@ -195,7 +195,7 @@ export const Layout: React.FC = () => {
           style={{ background: 'rgb(var(--bg-rgb) / 0.78)' }}
         />
 
-        <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-7">
+        <div className="mx-auto flex h-[72px] max-w-[1360px] items-center justify-between gap-2 px-4 sm:px-6">
           <Link to={lp('/')} className="flex shrink-0 items-center" aria-label="TAKEPROFIT, home">
             <SinvestLogo height={34} />
           </Link>
@@ -430,14 +430,6 @@ export const Layout: React.FC = () => {
               🤖 Algo &amp; Bots
             </Link>
 
-            {/* 4B. cTrader Algo License Manager */}
-            <Link
-              to={lp('/ctrader-license')}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-display text-[0.86rem] font-medium text-soft transition-colors hover:bg-tint/[0.06] hover:text-strong xl:px-3.5"
-            >
-              🔑 License
-            </Link>
-
             {/* 5. Review sách */}
             <Link
               to={lp('/chuyen-muc/review-sach')}
@@ -456,7 +448,7 @@ export const Layout: React.FC = () => {
           </nav>
 
           {/* Right Actions: Language Switcher + Search + Theme + CTA */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {/* Multilingual Switcher Dropdown */}
             <div ref={langMenuRef} className="relative">
               <button
@@ -480,31 +472,33 @@ export const Layout: React.FC = () => {
               </button>
 
               {langMenuOpen && (
-                <div className="menu-panel absolute right-0 top-full z-50 mt-2 w-44 p-1.5">
-                  {SUPPORTED_LOCALES.map((loc) => {
-                    const active = loc.code === locale;
-                    return (
-                      <button
-                        key={loc.code}
-                        type="button"
-                        onClick={() => {
-                          switchLocale(loc.code);
-                          setLangMenuOpen(false);
-                        }}
-                        className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium transition ${
-                          active
-                            ? 'bg-brand/15 font-bold text-accent'
-                            : 'text-soft hover:bg-tint/[0.06] hover:text-strong'
-                        }`}
-                      >
-                        <span className="flex items-center gap-2">
-                          <span className="text-sm">{loc.flag}</span>
-                          <span>{loc.label}</span>
-                        </span>
-                        {active && <span>✓</span>}
-                      </button>
-                    );
-                  })}
+                <div className="absolute right-0 top-full z-[80] mt-2 w-44">
+                  <div className="menu-panel p-1.5">
+                    {SUPPORTED_LOCALES.map((loc) => {
+                      const active = loc.code === locale;
+                      return (
+                        <button
+                          key={loc.code}
+                          type="button"
+                          onClick={() => {
+                            switchLocale(loc.code);
+                            setLangMenuOpen(false);
+                          }}
+                          className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium transition ${
+                            active
+                              ? 'bg-brand/15 font-bold text-accent'
+                              : 'text-soft hover:bg-tint/[0.06] hover:text-strong'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <span className="text-sm">{loc.flag}</span>
+                            <span>{loc.label}</span>
+                          </span>
+                          {active && <span>✓</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </div>
@@ -562,69 +556,90 @@ export const Layout: React.FC = () => {
 
             {/* User Account / Google Sign-In Button */}
             {user ? (
-              <div ref={userMenuRef} className="relative hidden sm:block">
+              <div ref={userMenuRef} className="relative shrink-0">
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen((v) => !v)}
-                  className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-tint/15 bg-tint/[0.05] pl-1.5 pr-3 text-xs font-semibold text-strong transition hover:border-accent/40"
+                  aria-expanded={userMenuOpen}
+                  aria-label="Account profile menu"
+                  className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-tint/15 bg-tint/[0.05] pl-1.5 pr-2.5 text-xs font-semibold text-strong transition hover:border-accent/40 sm:pr-3"
                 >
                   {profile?.avatar_url ? (
                     <img
                       src={profile.avatar_url}
                       alt={profile.full_name || 'User'}
-                      className="h-7 w-7 rounded-full object-cover"
+                      className="h-7 w-7 shrink-0 rounded-full object-cover"
                     />
                   ) : (
-                    <span className="grid h-7 w-7 place-items-center rounded-full bg-brand/25 font-mono text-xs font-bold text-accent">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand/25 font-mono text-xs font-bold text-accent">
                       {(profile?.full_name || user.email || 'U')[0].toUpperCase()}
                     </span>
                   )}
-                  <span className="max-w-[92px] truncate">
+                  <span className="hidden max-w-[96px] truncate sm:inline">
                     {profile?.full_name || user.email?.split('@')[0]}
                   </span>
                   {isAdmin && (
-                    <span className="rounded bg-[#00e676]/20 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#00e676]">
+                    <span className="hidden rounded bg-[#00e676]/20 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#00e676] sm:inline">
                       ADMIN
                     </span>
                   )}
+                  <svg
+                    className={`h-3 w-3 shrink-0 opacity-60 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`}
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    aria-hidden="true"
+                  >
+                    <path d="m3 4.5 3 3 3-3" />
+                  </svg>
                 </button>
 
                 {userMenuOpen && (
-                  <div className="menu-panel absolute right-0 top-full z-50 mt-2 w-56 p-2">
-                    <div className="border-b border-line px-3 py-2">
-                      <p className="truncate text-xs font-bold text-strong">
-                        {profile?.full_name || 'Trader'}
-                      </p>
-                      <p className="truncate font-mono text-[11px] text-muted">{user.email}</p>
-                    </div>
-                    <div className="mt-1.5 space-y-1">
-                      {isAdmin && (
+                  <div className="absolute right-0 top-full z-[80] mt-2 w-60 max-w-[calc(100vw-2rem)]">
+                    <div className="menu-panel overflow-hidden p-2">
+                      <div className="border-b border-line px-3 py-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="truncate text-xs font-bold text-strong">
+                            {profile?.full_name || 'Trader'}
+                          </p>
+                          {isAdmin && (
+                            <span className="shrink-0 rounded bg-[#00e676]/20 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#00e676]">
+                              ADMIN
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-0.5 truncate font-mono text-[11px] text-muted">{user.email}</p>
+                      </div>
+                      <div className="mt-1.5 space-y-1">
+                        {isAdmin && (
+                          <Link
+                            to={lp('/admin')}
+                            onClick={() => setUserMenuOpen(false)}
+                            className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#00e676] hover:bg-[#00e676]/10"
+                          >
+                            <span>⚙️ Admin Console</span>
+                            <span>●</span>
+                          </Link>
+                        )}
                         <Link
-                          to={lp('/admin')}
+                          to={lp('/ctrader-license')}
                           onClick={() => setUserMenuOpen(false)}
-                          className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#00e676] hover:bg-[#00e676]/10"
+                          className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-soft hover:bg-tint/[0.06] hover:text-strong"
                         >
-                          <span>⚙️ Admin Console</span>
-                          <span>●</span>
+                          <span>🔑 cTrader Licenses</span>
                         </Link>
-                      )}
-                      <Link
-                        to={lp('/ctrader-license')}
-                        onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-soft hover:bg-tint/[0.06] hover:text-strong"
-                      >
-                        <span>🔑 cTrader Licenses</span>
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          setUserMenuOpen(false);
-                          await signOut();
-                        }}
-                        className="flex w-full cursor-pointer items-center rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose hover:bg-rose/10"
-                      >
-                        Sign Out
-                      </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            setUserMenuOpen(false);
+                            await signOut();
+                          }}
+                          className="flex w-full cursor-pointer items-center rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose hover:bg-rose/10"
+                        >
+                          Sign Out
+                        </button>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -632,7 +647,7 @@ export const Layout: React.FC = () => {
             ) : (
               <Link
                 to={lp('/login')}
-                className="btn btn-primary hidden !px-4 !py-2 !text-sm sm:inline-flex"
+                className="btn btn-primary hidden shrink-0 !px-4 !py-2 !text-sm sm:inline-flex"
               >
                 {isVi ? 'Đăng nhập' : 'Sign In'}
               </Link>
@@ -730,7 +745,6 @@ export const Layout: React.FC = () => {
                 {[
                   { to: lp('/doi-tac-ib'), label: t.nav.ibPartners, green: true },
                   { to: lp('/algo-bots'), label: 'Algo & Bot Trade', green: true },
-                  { to: lp('/ctrader-license'), label: 'cTrader License Key', green: false },
                   { to: lp('/macro-terminal'), label: t.nav.macroTerminal, green: false },
                   { to: lp('/san'), label: t.nav.brokers, green: false },
                   ...(isAdmin ? [{ to: lp('/admin'), label: 'Admin CMS', green: true }] : []),
