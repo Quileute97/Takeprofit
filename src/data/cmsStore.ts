@@ -7,6 +7,7 @@ export interface AlgoBotItem {
   id: string;
   slug: string;
   name: string;
+  logoUrl?: string;
   category: 'cBot' | 'Indicator' | 'Tool' | 'EA';
   platform: 'cTrader (.NET 6)' | 'MT5' | 'MT4' | 'TradingView';
   version: string;
@@ -35,6 +36,7 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     id: 'algo-macro-spread-overlay',
     slug: 'macro-rate-spread-overlay-ctrader',
     name: 'Multi-Asset Macro & Rate Spread Overlay',
+    logoUrl: '/bots/macro-spread-overlay.svg',
     category: 'Indicator',
     platform: 'cTrader (.NET 6)',
     version: 'v2.4.0',
@@ -68,6 +70,7 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     id: 'algo-gbpusd-alchemist',
     slug: 'gbpusd-yield-spread-swing-alchemist',
     name: 'GBP/USD Yield Spread Swing Alchemist',
+    logoUrl: '/bots/gbpusd-alchemist.svg',
     category: 'cBot',
     platform: 'cTrader (.NET 6)',
     version: 'v3.1.2',
@@ -101,6 +104,7 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     id: 'algo-xauusd-tips-sniper',
     slug: 'xauusd-real-yield-session-sniper',
     name: 'XAU/USD Real-Yield & Session Sniper',
+    logoUrl: '/bots/xauusd-tips-sniper.svg',
     category: 'cBot',
     platform: 'cTrader (.NET 6)',
     version: 'v2.8.0',
@@ -134,6 +138,7 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     id: 'algo-prop-risk-guard',
     slug: 'prop-firm-daily-drawdown-equity-guard',
     name: 'Prop-Firm Daily Drawdown & Equity Guard',
+    logoUrl: '/bots/prop-risk-guard.svg',
     category: 'Tool',
     platform: 'cTrader (.NET 6)',
     version: 'v1.9.5',
@@ -323,6 +328,7 @@ function botToRow(bot: AlgoBotItem) {
     id: bot.id,
     slug: bot.slug,
     name: bot.name,
+    logo_url: bot.logoUrl ?? null,
     category: bot.category,
     platform: bot.platform,
     version: bot.version,
@@ -348,6 +354,7 @@ function rowToBot(r: Record<string, unknown>): AlgoBotItem {
     id: String(r.id),
     slug: String(r.slug),
     name: String(r.name),
+    logoUrl: r.logo_url ? String(r.logo_url) : undefined,
     category: (r.category as AlgoBotItem['category']) || 'cBot',
     platform: (r.platform as AlgoBotItem['platform']) || 'cTrader (.NET 6)',
     version: String(r.version || 'v1.0.0'),
@@ -612,7 +619,11 @@ export function deleteCmsBroker(id: string) {
 export function getAllAlgoBots(): AlgoBotItem[] {
   const stored = readJson<AlgoBotItem[] | null>(KEY_ALGOBOTS, null);
   if (stored && Array.isArray(stored) && stored.length > 0) {
-    return stored;
+    const defaultLogoById = new Map(DEFAULT_ALGO_BOTS.map((b) => [b.id, b.logoUrl]));
+    return stored.map((b) => ({
+      ...b,
+      logoUrl: b.logoUrl || defaultLogoById.get(b.id),
+    }));
   }
   return DEFAULT_ALGO_BOTS;
 }

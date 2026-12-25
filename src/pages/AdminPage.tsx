@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
-import { BrokerBadge } from '../components/Visuals';
+import { AlgoBotLogo, BrokerBadge } from '../components/Visuals';
 import { SITE_FOUNDER_NAME, SITE_ORIGIN } from '../config/site';
 import { CATEGORIES, type Article, type ArticleSection } from '../data/articles';
 import type { Broker } from '../data/brokers';
@@ -145,6 +145,7 @@ function createBlankAlgoBot(): AlgoBotItem {
     id: `algo-${Date.now()}`,
     slug: '',
     name: '',
+    logoUrl: '/bots/macro-spread-overlay.svg',
     category: 'cBot',
     platform: 'cTrader (.NET 6)',
     version: 'v1.0.0',
@@ -234,6 +235,54 @@ export const AdminPage: React.FC = () => {
   const [botSearch, setBotSearch] = useState('');
   const [editingBot, setEditingBot] = useState<AlgoBotItem | null>(null);
   const [botFeaturesText, setBotFeaturesText] = useState('');
+  const botLogoFileRef = useRef<HTMLInputElement | null>(null);
+
+  const PRESET_BOT_LOGOS = [
+    { label: 'Macro Spread', url: '/bots/macro-spread-overlay.svg' },
+    { label: 'GBP Alchemist', url: '/bots/gbpusd-alchemist.svg' },
+    { label: 'XAU Sniper', url: '/bots/xauusd-tips-sniper.svg' },
+    { label: 'Risk Guard', url: '/bots/prop-risk-guard.svg' },
+  ];
+
+  const handleUploadBotLogo = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !editingBot) return;
+
+    if (file.type === 'image/svg+xml') {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setEditingBot((prev) => (prev ? { ...prev, logoUrl: String(reader.result || '') } : prev));
+        showToast('Uploaded custom SVG bot logo!');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 256;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/png', 0.9);
+          setEditingBot((prev) => (prev ? { ...prev, logoUrl: dataUrl } : prev));
+          showToast('Uploaded & optimized bot logo!');
+        }
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
 
   // Live SEO Score Calculator for Article Editor
   const seoAudit = useMemo(() => {
@@ -1814,25 +1863,33 @@ export const AdminPage: React.FC = () => {
                       key={bot.id}
                       className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-bg/55 p-5"
                     >
-                      <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className="rounded-full border border-[#00e676]/40 bg-[#00e676]/15 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#00e676]">
-                              {bot.category}
-                            </span>
-                            <span className="font-mono text-xs text-muted">
-                              {bot.platform} · {bot.version}
+                      <div className="flex items-start gap-3.5">
+                        <AlgoBotLogo
+                          name={bot.name}
+                          category={bot.category}
+                          logoUrl={bot.logoUrl}
+                          size={52}
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <span className="rounded-full border border-[#00e676]/40 bg-[#00e676]/15 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#00e676]">
+                                {bot.category}
+                              </span>
+                              <span className="font-mono text-xs text-muted">
+                                {bot.platform} · {bot.version}
+                              </span>
+                            </div>
+                            <span className="font-mono text-[11px] font-bold text-amber-300">
+                              {bot.trialDays}d Trial
                             </span>
                           </div>
-                          <span className="font-mono text-[11px] font-bold text-amber-300">
-                            {bot.trialDays}d Trial
-                          </span>
+                          <h3 className="mt-2 font-display text-lg font-bold text-strong">{bot.name}</h3>
+                          <p className="mt-1 text-xs text-muted">{bot.tagline}</p>
+                          <p className="mt-2 truncate rounded-lg border border-line bg-card px-2.5 py-1.5 font-mono text-[11px] text-[#00e5ff]">
+                            Drive: {bot.googleDriveUrl}
+                          </p>
                         </div>
-                        <h3 className="mt-2 font-display text-lg font-bold text-strong">{bot.name}</h3>
-                        <p className="mt-1 text-xs text-muted">{bot.tagline}</p>
-                        <p className="mt-2 truncate rounded-lg border border-line bg-card px-2.5 py-1.5 font-mono text-[11px] text-[#00e5ff]">
-                          Drive: {bot.googleDriveUrl}
-                        </p>
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
@@ -1892,6 +1949,63 @@ export const AdminPage: React.FC = () => {
                   >
                     Cancel
                   </button>
+                </div>
+
+                {/* Bot Logo Uploader & Preset Picker */}
+                <div className="flex flex-col gap-4 rounded-2xl border border-accent/30 bg-brand/[0.05] p-4 sm:flex-row sm:items-center">
+                  <AlgoBotLogo
+                    name={editingBot.name || 'Bot Logo'}
+                    category={editingBot.category}
+                    logoUrl={editingBot.logoUrl}
+                    size={76}
+                    className="mx-auto sm:mx-0"
+                  />
+                  <div className="min-w-0 flex-1 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-mono text-xs font-bold text-accent uppercase">
+                        🎨 Bot Logo Emblem (Upload Image, Paste URL, or Pick Preset)
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => botLogoFileRef.current?.click()}
+                        className="cursor-pointer rounded-xl border border-[#00e676]/45 bg-[#00e676]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
+                      >
+                        ↑ Upload Logo (PNG/JPG/SVG)
+                      </button>
+                      <input
+                        ref={botLogoFileRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handleUploadBotLogo}
+                        className="hidden"
+                      />
+                    </div>
+                    <input
+                      type="text"
+                      value={editingBot.logoUrl || ''}
+                      onChange={(e) => setEditingBot({ ...editingBot, logoUrl: e.target.value })}
+                      placeholder="/bots/xauusd-tips-sniper.svg or https://..."
+                      className="w-full rounded-xl border border-line bg-bg/80 px-3.5 py-2 font-mono text-xs text-strong outline-none focus:border-accent"
+                    />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-[10.5px] text-muted">Presets:</span>
+                      {PRESET_BOT_LOGOS.map((preset) => (
+                        <button
+                          key={preset.url}
+                          type="button"
+                          onClick={() => setEditingBot({ ...editingBot, logoUrl: preset.url })}
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2 py-1 font-mono text-[10.5px] transition ${
+                            editingBot.logoUrl === preset.url
+                              ? 'border-accent bg-brand/20 font-bold text-accent'
+                              : 'border-line bg-bg/60 text-soft hover:text-strong'
+                          }`}
+                        >
+                          <img src={preset.url} alt={preset.label} className="h-4 w-4 rounded" />
+                          <span>{preset.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 {/* Google Drive Trial Box */}

@@ -14,6 +14,10 @@
   ! Cache-Control
   Cache-Control: public, max-age=2592000
 
+/bots/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
 /brand-logo.jpg
   ! Cache-Control
   Cache-Control: public, max-age=2592000

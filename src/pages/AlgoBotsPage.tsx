@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AlgoBotLogo } from '../components/Visuals';
 import { SITE_FB_GROUP_URL } from '../config/site';
 import { useCmsAlgoBots, type AlgoBotItem } from '../data/cmsStore';
 import { useI18n } from '../i18n/I18nContext';
@@ -207,14 +208,22 @@ export const AlgoBotsPage: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Title & Tagline */}
-                  <div>
-                    <h2 className="font-display text-2xl font-extrabold leading-snug text-strong">
-                      {bot.name}
-                    </h2>
-                    <p className="mt-2 text-sm font-medium text-ink">{bot.tagline}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{bot.description}</p>
+                  {/* Logo + Title & Tagline */}
+                  <div className="flex items-start gap-4">
+                    <AlgoBotLogo
+                      name={bot.name}
+                      category={bot.category}
+                      logoUrl={bot.logoUrl}
+                      size={68}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <h2 className="font-display text-xl font-extrabold leading-snug text-strong sm:text-2xl">
+                        {bot.name}
+                      </h2>
+                      <p className="mt-1.5 text-sm font-medium text-ink">{bot.tagline}</p>
+                    </div>
                   </div>
+                  <p className="text-sm leading-relaxed text-muted">{bot.description}</p>
 
                   {/* Market & TF Metadata */}
                   <div className="flex flex-wrap gap-2 text-xs">

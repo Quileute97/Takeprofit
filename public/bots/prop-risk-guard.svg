@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09291d"/>
+      <stop offset="100%" stop-color="#060d0b"/>
+    </linearGradient>
+    <linearGradient id="shield4" x1="30" y1="18" x2="98" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00e676"/>
+      <stop offset="100%" stop-color="#00e5ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg4)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="#00e676" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M64 18 L98 31 V60 C98 83 83 99 64 108 C45 99 30 83 30 60 V31 L64 18 Z" fill="#00e676" fill-opacity="0.12" stroke="url(#shield4)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M48 61 L59 72 L82 47" stroke="#00e676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64" y="118" text-anchor="middle" fill="#4ade80" font-family="Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">RISK GUARD</text>
+</svg>

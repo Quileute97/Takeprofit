@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171236"/>
+      <stop offset="100%" stop-color="#070a14"/>
+    </linearGradient>
+    <linearGradient id="gbp2" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="55%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#00e676"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg2)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="#b388ff" stroke-opacity="0.4" stroke-width="2"/>
+  <polygon points="64,18 104,41 104,87 64,110 24,87 24,41" fill="#0f1526" stroke="url(#gbp2)" stroke-width="3.5"/>
+  <text x="64" y="72" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="800">£</text>
+  <path d="M34 86 L50 74 L64 80 L94 46" stroke="#00e676" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="46" r="4.5" fill="#00e676"/>
+  <text x="64" y="102" text-anchor="middle" fill="#b388ff" font-family="Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1">GBP ALCHEMIST</text>
+</svg>

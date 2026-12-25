@@ -248,6 +248,7 @@ create table if not exists public.cms_algo_bots (
   id text primary key,
   slug text not null unique,
   name text not null,
+  logo_url text,
   category text not null default 'cBot' check (category in ('cBot', 'Indicator', 'Tool', 'EA')),
   platform text not null default 'cTrader (.NET 6)',
   version text not null default 'v1.0.0',
@@ -358,6 +359,9 @@ create policy "Admins delete licenses"
   for delete
   to authenticated
   using ((select private.is_admin()));
+
+-- Idempotent column addition if table already existed before logo_url was added
+alter table public.cms_algo_bots add column if not exists logo_url text;
 
 -- ----------------------------------------------------------------------------
 -- 6. EXPLICIT DATA API GRANTS

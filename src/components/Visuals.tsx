@@ -385,6 +385,65 @@ export const BookCoverArt: React.FC<{ book: BookReview; className?: string }> = 
   );
 };
 
+/** Official Algo / Bot Trade Emblem Badge (supports custom SVG/PNG/DataURL logo with vector fallback) */
+export const AlgoBotLogo: React.FC<{
+  name: string;
+  category: string;
+  logoUrl?: string;
+  size?: number;
+  className?: string;
+}> = ({ name, category, logoUrl, size = 60, className = '' }) => {
+  const [failed, setFailed] = React.useState(false);
+
+  React.useEffect(() => {
+    setFailed(false);
+  }, [logoUrl]);
+
+  if (logoUrl && !failed) {
+    return (
+      <span
+        className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-tint/15 bg-[#0b0e14] shadow-lg select-none ${className}`}
+        style={{ width: size, height: size }}
+        title={name}
+      >
+        <img
+          src={logoUrl}
+          alt={name}
+          width={size}
+          height={size}
+          onError={() => setFailed(true)}
+          className="h-full w-full object-cover"
+        />
+      </span>
+    );
+  }
+
+  const accent =
+    category === 'cBot'
+      ? '#00e676'
+      : category === 'Indicator'
+      ? '#00e5ff'
+      : category === 'Tool'
+      ? '#8ba6ff'
+      : '#f5b82e';
+
+  return (
+    <span
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border bg-[#0b0e14] font-mono font-extrabold shadow-lg select-none ${className}`}
+      style={{
+        width: size,
+        height: size,
+        borderColor: `${accent}55`,
+        color: accent,
+        fontSize: Math.round(size * 0.28),
+      }}
+      title={name}
+    >
+      {category.slice(0, 4).toUpperCase()}
+    </span>
+  );
+};
+
 /** Official TAKEPROFIT Facebook Group Community Card (Mobile Drawer & Article/Broker Sidebars) */
 export const DaoTraderCard: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   const { locale } = useI18n();
