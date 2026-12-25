@@ -268,9 +268,18 @@ create table if not exists public.cms_algo_bots (
   file_name text not null default '',
   file_size text not null default '',
   license_product_id text,
+  documents jsonb not null default '[]'::jsonb,
+  rating numeric(3,1) not null default 4.9,
+  downloads integer not null default 320,
+  price_label text not null default 'Free Trial · VIP via IB',
   featured boolean not null default false,
   updated_at timestamptz not null default now()
 );
+
+alter table public.cms_algo_bots add column if not exists documents jsonb not null default '[]'::jsonb;
+alter table public.cms_algo_bots add column if not exists rating numeric(3,1) not null default 4.9;
+alter table public.cms_algo_bots add column if not exists downloads integer not null default 320;
+alter table public.cms_algo_bots add column if not exists price_label text not null default 'Free Trial · VIP via IB';
 
 create index if not exists idx_cms_algo_bots_category on public.cms_algo_bots (category);
 

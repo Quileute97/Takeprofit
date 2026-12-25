@@ -3,6 +3,45 @@ import { supabase } from '../lib/supabase';
 import { ARTICLES, type Article } from './articles';
 import { BROKERS, type Broker } from './brokers';
 
+export interface AlgoBotDocument {
+  id: string;
+  title: string;
+  type: 'Backtest' | 'User Guide' | 'Setfile Guide' | 'Risk Report' | 'Other';
+  googleDriveUrl: string;
+  description?: string;
+}
+
+/** Converts any Google Drive share URL or direct PDF URL into an embeddable preview URL for <iframe> */
+export function toGoogleDrivePdfEmbedUrl(rawUrl: string): string {
+  const url = (rawUrl || '').trim();
+  if (!url) return '';
+
+  // Match /file/d/{FILE_ID}
+  const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+  if (fileMatch) {
+    return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+  }
+
+  // Match ?id={FILE_ID} (open?id=... or uc?id=...)
+  const idMatch = url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i);
+  if (idMatch) {
+    return `https://drive.google.com/file/d/${idMatch[1]}/preview`;
+  }
+
+  // Google Docs / Slides / Sheets share links
+  const docsMatch = url.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([a-zA-Z0-9_-]+)/i);
+  if (docsMatch) {
+    return `https://docs.google.com/${docsMatch[1]}/d/${docsMatch[2]}/preview`;
+  }
+
+  // Direct external .pdf URL -> Google Docs embedded viewer
+  if (/\.pdf(\?.*)?$/i.test(url)) {
+    return `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(url)}`;
+  }
+
+  return url;
+}
+
 export interface AlgoBotItem {
   id: string;
   slug: string;
@@ -27,6 +66,11 @@ export interface AlgoBotItem {
   fileName: string;
   fileSize: string;
   licenseProductId?: string;
+  documents?: AlgoBotDocument[];
+  rating?: number;
+  downloads?: number;
+  priceLabel?: string;
+  author?: string;
   featured?: boolean;
   updatedAt: string;
 }
@@ -63,6 +107,26 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     fileName: 'TP_MacroSpreadOverlay_v2.4.0.algo',
     fileSize: '428 KB',
     licenseProductId: 'MACRO_SPREAD_OVERLAY',
+    rating: 4.9,
+    downloads: 1480,
+    priceLabel: 'Free 14D Trial · VIP via IB',
+    author: 'NGUYEN DAT',
+    documents: [
+      {
+        id: 'doc-macro-guide',
+        title: 'User Manual & CSV Yield Feed Setup (PDF)',
+        type: 'User Guide',
+        googleDriveUrl: '',
+        description: 'Step-by-step installation guide, chart template setup, and Z-Score alert parameters for cTrader.',
+      },
+      {
+        id: 'doc-macro-backtest',
+        title: 'Historical Fair-Value Deviation Study 2024–2026 (PDF)',
+        type: 'Backtest',
+        googleDriveUrl: '',
+        description: 'Statistical evaluation of ±1.5σ sovereign yield spread mispricing signals on GBP/USD, EUR/USD, and XAU/USD.',
+      },
+    ],
     featured: true,
     updatedAt: 'Dec 2026',
   },
@@ -97,6 +161,26 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     fileName: 'TP_GBPUSD_Alchemist_v3.1.2.algo',
     fileSize: '612 KB',
     licenseProductId: 'GBPUSD_ALCHEMIST',
+    rating: 4.8,
+    downloads: 1120,
+    priceLabel: 'Free 14D Trial · VIP via IB',
+    author: 'NGUYEN DAT',
+    documents: [
+      {
+        id: 'doc-gbp-backtest',
+        title: 'GBP/USD Tick-Data Backtest Report 2023–2026 (PDF)',
+        type: 'Backtest',
+        googleDriveUrl: '',
+        description: 'cTrader 99.9% tick-data backtest with IC Markets Raw ECN spread simulation and fixed 0.5% risk per trade.',
+      },
+      {
+        id: 'doc-gbp-guide',
+        title: 'Setup Guide & Recommended Setfiles (PDF)',
+        type: 'User Guide',
+        googleDriveUrl: '',
+        description: 'Installation steps, session filter settings, and prop-firm risk parameters.',
+      },
+    ],
     featured: true,
     updatedAt: 'Dec 2026',
   },
@@ -131,6 +215,26 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     fileName: 'TP_XAUUSD_TipsSniper_v2.8.0.algo',
     fileSize: '584 KB',
     licenseProductId: 'XAUUSD_TIPS_SNIPER',
+    rating: 4.9,
+    downloads: 1890,
+    priceLabel: 'Free 14D Trial · VIP via IB',
+    author: 'NGUYEN DAT',
+    documents: [
+      {
+        id: 'doc-xau-backtest',
+        title: 'XAU/USD Spot Gold Backtest & Equity Curve (PDF)',
+        type: 'Backtest',
+        googleDriveUrl: '',
+        description: 'Multi-year London–NY killzone backtest report with dynamic ATR trailing stop and rollover spread guard.',
+      },
+      {
+        id: 'doc-xau-guide',
+        title: 'Gold Sniper User Manual & Prop-Firm Guide (PDF)',
+        type: 'User Guide',
+        googleDriveUrl: '',
+        description: 'Complete parameter reference, news pause configuration, and ECDSA P-256 license activation walkthrough.',
+      },
+    ],
     featured: true,
     updatedAt: 'Dec 2026',
   },
@@ -165,6 +269,19 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     fileName: 'TP_PropRiskGuard_v1.9.5.algo',
     fileSize: '340 KB',
     licenseProductId: 'PROP_RISK_GUARD',
+    rating: 5.0,
+    downloads: 2340,
+    priceLabel: 'Free 30D Trial · VIP via IB',
+    author: 'NGUYEN DAT',
+    documents: [
+      {
+        id: 'doc-risk-guide',
+        title: 'Prop-Firm Drawdown Shield User Manual (PDF)',
+        type: 'User Guide',
+        googleDriveUrl: '',
+        description: 'How to configure daily loss lockouts, equity trailing protection, and instant lot-size calculation.',
+      },
+    ],
     featured: false,
     updatedAt: 'Dec 2026',
   },
@@ -343,6 +460,10 @@ function botToRow(bot: AlgoBotItem) {
     file_name: bot.fileName,
     file_size: bot.fileSize,
     license_product_id: bot.licenseProductId ?? null,
+    documents: bot.documents ?? [],
+    rating: bot.rating ?? 4.9,
+    downloads: bot.downloads ?? 320,
+    price_label: bot.priceLabel ?? `Free ${bot.trialDays}D Trial · VIP via IB`,
     featured: Boolean(bot.featured),
     updated_at: new Date().toISOString(),
   };
@@ -374,6 +495,11 @@ function rowToBot(r: Record<string, unknown>): AlgoBotItem {
     fileName: String(r.file_name || ''),
     fileSize: String(r.file_size || ''),
     licenseProductId: r.license_product_id ? String(r.license_product_id) : undefined,
+    documents: Array.isArray(r.documents) ? (r.documents as AlgoBotDocument[]) : [],
+    rating: r.rating !== null && r.rating !== undefined ? Number(r.rating) : 4.9,
+    downloads: r.downloads !== null && r.downloads !== undefined ? Number(r.downloads) : 320,
+    priceLabel: r.price_label ? String(r.price_label) : undefined,
+    author: 'NGUYEN DAT',
     featured: Boolean(r.featured),
     updatedAt: r.updated_at
       ? new Date(String(r.updated_at)).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })

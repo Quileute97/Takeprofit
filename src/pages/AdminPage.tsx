@@ -21,6 +21,7 @@ import {
   useCmsAlgoBots,
   useCmsArticles,
   useCmsBrokers,
+  type AlgoBotDocument,
   type AlgoBotItem,
 } from '../data/cmsStore';
 import { useI18n } from '../i18n/I18nContext';
@@ -2239,6 +2240,161 @@ export const AdminPage: React.FC = () => {
                       className="w-full rounded-xl border border-line bg-bg/70 px-3.5 py-2 text-xs text-strong outline-none"
                     />
                   </div>
+
+                  {/* Store Metadata (Rating, Downloads, Price Label) */}
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-soft">Store Rating (1–5)</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      min={1}
+                      max={5}
+                      value={editingBot.rating ?? 4.9}
+                      onChange={(e) =>
+                        setEditingBot({ ...editingBot, rating: Number(e.target.value) || 4.9 })
+                      }
+                      className="w-full rounded-xl border border-line bg-bg/70 px-3 py-2 font-mono text-xs text-star outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-soft">Downloads Count</label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={editingBot.downloads ?? 320}
+                      onChange={(e) =>
+                        setEditingBot({ ...editingBot, downloads: Number(e.target.value) || 0 })
+                      }
+                      className="w-full rounded-xl border border-line bg-bg/70 px-3 py-2 font-mono text-xs text-strong outline-none"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="mb-1 block text-xs font-semibold text-soft">Store Price / Trial Badge</label>
+                    <input
+                      type="text"
+                      value={editingBot.priceLabel || ''}
+                      onChange={(e) => setEditingBot({ ...editingBot, priceLabel: e.target.value })}
+                      placeholder="Free 14D Trial · VIP via IB"
+                      className="w-full rounded-xl border border-line bg-bg/70 px-3.5 py-2 text-xs text-[#00e676] outline-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Embedded Google Drive PDF Documents Manager (Backtest, User Manual, Setfiles) */}
+                <div className="space-y-3 rounded-2xl border border-accent/35 bg-brand/[0.05] p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="font-mono text-xs font-bold text-accent uppercase">
+                        📄 Embedded Google Drive PDF Documents (Backtest, User Guide, etc.)
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-muted">
+                        Paste any Google Drive PDF share link (&quot;Anyone with the link can view&quot;). It automatically embeds inline on the bot&apos;s product page.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const newDoc: AlgoBotDocument = {
+                          id: `doc-${Date.now().toString(36)}`,
+                          title: 'Backtest Report (PDF)',
+                          type: 'Backtest',
+                          googleDriveUrl: '',
+                          description: '',
+                        };
+                        setEditingBot({
+                          ...editingBot,
+                          documents: [...(editingBot.documents || []), newDoc],
+                        });
+                      }}
+                      className="cursor-pointer rounded-xl border border-[#00e676]/45 bg-[#00e676]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
+                    >
+                      + Add PDF Document
+                    </button>
+                  </div>
+
+                  {(editingBot.documents || []).length === 0 ? (
+                    <p className="rounded-xl border border-line bg-bg/50 px-3.5 py-3 text-xs text-muted">
+                      No PDF documents attached yet. Click &quot;+ Add PDF Document&quot; to embed a Backtest Report or User Guide from Google Drive.
+                    </p>
+                  ) : (
+                    <div className="space-y-2.5">
+                      {(editingBot.documents || []).map((doc, idx) => (
+                        <div
+                          key={doc.id}
+                          className="grid gap-2.5 rounded-xl border border-line bg-bg/65 p-3 sm:grid-cols-12"
+                        >
+                          <div className="sm:col-span-4">
+                            <label className="mb-1 block text-[10.5px] font-semibold text-muted">
+                              Document Title
+                            </label>
+                            <input
+                              type="text"
+                              value={doc.title}
+                              onChange={(e) => {
+                                const nextDocs = [...(editingBot.documents || [])];
+                                nextDocs[idx] = { ...doc, title: e.target.value };
+                                setEditingBot({ ...editingBot, documents: nextDocs });
+                              }}
+                              placeholder="Backtest Report 2024–2026 (PDF)"
+                              className="w-full rounded-lg border border-line bg-bg px-2.5 py-1.5 text-xs text-strong outline-none focus:border-accent"
+                            />
+                          </div>
+                          <div className="sm:col-span-2">
+                            <label className="mb-1 block text-[10.5px] font-semibold text-muted">
+                              Category
+                            </label>
+                            <select
+                              value={doc.type}
+                              onChange={(e) => {
+                                const nextDocs = [...(editingBot.documents || [])];
+                                nextDocs[idx] = {
+                                  ...doc,
+                                  type: e.target.value as AlgoBotDocument['type'],
+                                };
+                                setEditingBot({ ...editingBot, documents: nextDocs });
+                              }}
+                              className="w-full rounded-lg border border-line bg-bg px-2 py-1.5 text-xs text-strong outline-none focus:border-accent"
+                            >
+                              <option value="Backtest">Backtest</option>
+                              <option value="User Guide">User Guide</option>
+                              <option value="Setfile Guide">Setfile Guide</option>
+                              <option value="Risk Report">Risk Report</option>
+                              <option value="Other">Other</option>
+                            </select>
+                          </div>
+                          <div className="sm:col-span-5">
+                            <label className="mb-1 block text-[10.5px] font-semibold text-muted">
+                              Google Drive PDF Link
+                            </label>
+                            <input
+                              type="url"
+                              value={doc.googleDriveUrl}
+                              onChange={(e) => {
+                                const nextDocs = [...(editingBot.documents || [])];
+                                nextDocs[idx] = { ...doc, googleDriveUrl: e.target.value };
+                                setEditingBot({ ...editingBot, documents: nextDocs });
+                              }}
+                              placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+                              className="w-full rounded-lg border border-line bg-bg px-2.5 py-1.5 font-mono text-[11px] text-accent outline-none focus:border-accent"
+                            />
+                          </div>
+                          <div className="flex items-end justify-end sm:col-span-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nextDocs = (editingBot.documents || []).filter((_, i) => i !== idx);
+                                setEditingBot({ ...editingBot, documents: nextDocs });
+                              }}
+                              title="Remove PDF"
+                              className="cursor-pointer rounded-lg border border-rose/35 bg-rose/10 px-2.5 py-1.5 text-xs font-bold text-rose hover:bg-rose/20"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex justify-end gap-3 border-t border-line pt-4">
