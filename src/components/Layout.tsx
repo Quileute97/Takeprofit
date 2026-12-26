@@ -954,36 +954,6 @@ export const Layout: React.FC = () => {
                     </Link>
                   </li>
                   <li>
-                    <a
-                      href={SITE_FB_GROUP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-medium text-[#60a5fa] transition-colors hover:underline"
-                    >
-                      {isVi ? 'Group Facebook Cộng đồng ↗' : 'Official Facebook Group ↗'}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={SITE_TG_GROUP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-medium text-[#38bdf8] transition-colors hover:underline"
-                    >
-                      {isVi ? 'Group Telegram Cộng đồng ↗' : 'Official Telegram Group ↗'}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={SITE_TG_CHANNEL_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-medium text-[#00e676] transition-colors hover:underline"
-                    >
-                      {isVi ? 'Channel Telegram Tín hiệu ↗' : 'Official Telegram Channel ↗'}
-                    </a>
-                  </li>
-                  <li>
                     <Link to={lp('/about')} className="text-sm text-muted transition-colors hover:text-accent">
                       {t.nav.about}
                     </Link>
