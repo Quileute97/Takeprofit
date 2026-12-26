@@ -336,9 +336,9 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       homeTitle: 'TAKEPROFIT (takeprofit.cloud) — Học Forex, Xếp hạng Sàn, Đối tác IB & Macro Terminal',
       homeDesc:
         'Nền tảng kiến thức Forex, xếp hạng 20 sàn minh bạch từ Trustpilot & FPA, chương trình Đối tác IB IC Markets & FxPro và Macro Rate Spread Terminal.',
-      macroTitle: 'Multi-Asset Macro & Rate Spread Terminal (2020–2026) | TAKEPROFIT',
+      macroTitle: 'Tín Hiệu Vĩ Mô Tinh Gọn (GBP/USD, EUR/USD, XAU/USD) — Chênh Lệch Lãi Suất 2Y | TAKEPROFIT',
       macroDesc:
-        'Trạm phân tích vĩ mô & chênh lệch lãi suất 5 khung H4–Q1 cho GBP/USD, EUR/USD, XAU/USD: Nến OHLC, Fair Value Band, Z-Score & Twelve Data Live.',
+        'Bảng tín hiệu vĩ mô tinh gọn cho GBP/USD, EUR/USD và XAU/USD: chênh lệch lợi suất trái phiếu 2Y, bộ lọc nhiễu ±10 bps, tương quan Pearson r, vùng Entry/SL/TP và điều kiện hủy tín hiệu.',
       brokersTitle: 'Bảng Xếp Hạng 56 Sàn Forex Uy Tín Từ Dữ Liệu Trustpilot & FPA | TAKEPROFIT',
       brokersDesc:
         'Xếp hạng minh bạch 20 sàn Forex dựa trên 290.705 đánh giá thật từ Trustpilot & FPA kèm logo chuẩn và cổng đăng ký IC Markets, FxPro.',
@@ -487,9 +487,9 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       homeTitle: 'TAKEPROFIT (takeprofit.cloud) — Forex Academy, Broker Rankings, IB Hub & Macro Terminal',
       homeDesc:
         'Global Forex education, 20 data-ranked brokers via Trustpilot & FPA, official IC Markets & FxPro IB portals, and live Multi-Asset Macro Rate Spread Terminal.',
-      macroTitle: 'Multi-Asset Macro & Rate Spread Terminal (2020–2026) | TAKEPROFIT',
+      macroTitle: 'Simple Macro Signals (GBP/USD, EUR/USD, XAU/USD) — 2Y Yield Spread & ±10 bps Filter | TAKEPROFIT',
       macroDesc:
-        'Institutional H4–Q1 macro yield spread & OHLC terminal for GBP/USD, EUR/USD & XAU/USD with Fair Value bands, Z-Score & live Twelve Data feed.',
+        'Actionable macro rate-spread signals for GBP/USD, EUR/USD & XAU/USD with ±10 bps noise filter, Pearson r correlation, Entry/SL/TP plans, invalidation rules & live Twelve Data feed.',
       brokersTitle: 'Top 56 Regulated Forex Brokers Ranked by Trustpilot & FPA Data | TAKEPROFIT',
       brokersDesc:
         'Compare 56 Forex brokers across 290,705 verified trader reviews, Tier-1 licenses (FCA, ASIC, CySEC), spreads, and official IC Markets & FxPro portals.',

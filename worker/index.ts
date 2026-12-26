@@ -496,12 +496,12 @@ const EDGE_ROUTE_META: Record<string, { enTitle: string; enDesc: string; viTitle
       'Nền tảng giao dịch vĩ mô & Forex chuyên sâu: xếp hạng 20 sàn minh bạch từ Trustpilot & FPA, cổng Đối tác IB IC Markets & FxPro, Bot cTrader Algo và Macro Rate Spread Terminal.',
   },
   '/macro-terminal': {
-    enTitle: 'Multi-Asset Macro & Rate Spread Terminal (GBP/USD, EUR/USD, XAU/USD) | TAKEPROFIT',
+    enTitle: 'Simple Macro Signals (GBP/USD, EUR/USD, XAU/USD) — 2Y Yield Spread & ±10 bps Filter | TAKEPROFIT',
     enDesc:
-      'Live sovereign bond yield spread valuation terminal: UK2Y-US2Y (GBP/USD), DE2Y-US2Y (EUR/USD), US10Y TIPS Real Yields (XAU/USD), OLS Fair Value & Mispricing Z-Score.',
-    viTitle: 'Biểu Đồ Vĩ Mô & Chênh Lệch Lãi Suất Trái Phiếu (GBP/USD, EUR/USD, XAU/USD) | TAKEPROFIT',
+      'Actionable macro rate-spread signals for GBP/USD, EUR/USD & XAU/USD with ±10 bps noise filter, Pearson r correlation, Entry/SL/TP plans, invalidation rules & live Twelve Data feed.',
+    viTitle: 'Tín Hiệu Vĩ Mô Tinh Gọn (GBP/USD, EUR/USD, XAU/USD) — Chênh Lệch Lãi Suất 2Y | TAKEPROFIT',
     viDesc:
-      'Theo dõi trực tiếp chênh lệch lợi suất trái phiếu chính phủ 2Y/10Y TIPS, định giá Fair Value OLS và Z-Score lệch pha cho GBP/USD, EUR/USD và Vàng XAU/USD.',
+      'Bảng tín hiệu vĩ mô tinh gọn cho GBP/USD, EUR/USD và XAU/USD: chênh lệch lợi suất trái phiếu 2Y, bộ lọc nhiễu ±10 bps, tương quan Pearson r, vùng Entry/SL/TP và điều kiện hủy tín hiệu.',
   },
   '/algo-bots': {
     enTitle: 'Algo Trade & Automated Trading Bots (cTrader cBots & Indicators) — Free Trials | TAKEPROFIT',

@@ -138,16 +138,62 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
   } else if (basePath === '/macro-terminal' || basePath === '/terminal') {
     title = dict.macroTitle;
     description = dict.macroDesc;
-    breadcrumbName = 'Macro & Rate Spread Terminal';
+    breadcrumbName = isVi ? 'Tín Hiệu Vĩ Mô Tinh Gọn' : 'Simple Macro Signals';
     extraSchema = {
       '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: 'TAKEPROFIT Multi-Asset Macro & Rate Spread Terminal',
-      url: canonicalUrl,
-      inLanguage: locale,
-      applicationCategory: 'FinanceApplication',
-      operatingSystem: 'Web',
-      description,
+      '@graph': [
+        {
+          '@type': 'SoftwareApplication',
+          name: isVi ? 'TAKEPROFIT Tín Hiệu Vĩ Mô Tinh Gọn' : 'TAKEPROFIT Simple Macro Signals',
+          url: canonicalUrl,
+          inLanguage: locale,
+          applicationCategory: 'FinanceApplication',
+          operatingSystem: 'Web',
+          description,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: isVi
+                ? 'Khi nào hệ thống báo WAIT / NO SIGNAL thay vì Buy hoặc Sell?'
+                : 'When does Simple Macro Signals show WAIT / NO SIGNAL?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: isVi
+                  ? 'Với cặp FX (GBP/USD, EUR/USD), khi chênh lệch lợi suất trái phiếu 2Y nằm trong vùng nhiễu nhỏ hơn ±5 bps (ví dụ -1 bp), hệ thống tự động khóa trạng thái WAIT / NO SIGNAL cho đến khi spread vượt ngưỡng ±10 bps.'
+                  : 'For FX pairs (GBP/USD, EUR/USD), whenever the 2Y sovereign yield spread is inside the <5 bps noise zone (such as -1 bp), the signal engine outputs WAIT / NO SIGNAL until the spread breaks ±10 bps.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: isVi
+                ? 'Điều kiện nào làm vô hiệu hóa (invalidate) một kế hoạch lệnh?'
+                : 'What invalidates an active macro signal plan?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: isVi
+                  ? 'Tín hiệu bị hủy ngay nếu nến H4 đóng cửa vượt quá mốc Stop Loss, chênh lệch lãi suất 2Y đảo chiều vượt ngưỡng ±10 bps ngược hướng, hoặc có tin kinh tế đỏ (CPI, FOMC, BoE, ECB) sắp công bố.'
+                  : 'A signal is invalidated immediately if an H4 candle closes beyond Stop Loss, the 2Y sovereign yield spread flips by more than 10 bps against the bias, or high-impact macro news (CPI, FOMC, BoE, ECB) is imminent.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: isVi
+                ? 'Cuối tuần khi thị trường đóng cửa thì dữ liệu hiển thị là gì?'
+                : 'What data is shown on weekends when the FX market is closed?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: isVi
+                  ? 'Khi thị trường FX đóng cửa cuối tuần, bảng tín hiệu chuyển sang hiển thị Giá đóng cửa (Last Close) và Kế hoạch phiên kế tiếp (Next-Session Plan theo UTC+7) thay vì báo giá live.'
+                  : 'When FX markets are closed on weekends, the dashboard switches to Last Close pricing and labels all setups as Next-Session Plans (UTC+7) rather than live executable quotes.',
+              },
+            },
+          ],
+        },
+      ],
     };
   } else if (
     basePath.startsWith('/algo-bots/') ||
