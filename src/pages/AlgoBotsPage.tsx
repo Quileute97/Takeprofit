@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlgoBotLogo } from '../components/Visuals';
-import { SITE_FB_GROUP_URL } from '../config/site';
+import { SITE_FB_GROUP_URL, SITE_TG_CHANNEL_URL, SITE_TG_GROUP_URL } from '../config/site';
 import { useCmsAlgoBots, type AlgoBotItem } from '../data/cmsStore';
 import { useI18n } from '../i18n/I18nContext';
 
@@ -372,12 +372,28 @@ export const AlgoBotsPage: React.FC = () => {
 
             <div className="flex flex-wrap gap-2.5 lg:justify-end">
               <a
+                href={SITE_TG_GROUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#26A5E4] px-4 py-2.5 font-display text-xs font-bold text-white transition hover:bg-[#1f96d1]"
+              >
+                Telegram Group ↗
+              </a>
+              <a
+                href={SITE_TG_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#00e676]/45 bg-[#00e676]/15 px-4 py-2.5 font-display text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
+              >
+                Telegram Channel ↗
+              </a>
+              <a
                 href={SITE_FB_GROUP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1877F2] px-5 py-2.5 font-display text-xs font-bold text-white transition hover:bg-[#166fe5]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1877F2] px-4 py-2.5 font-display text-xs font-bold text-white transition hover:bg-[#166fe5]"
               >
-                Join Facebook Group ↗
+                Facebook Group ↗
               </a>
               <Link to={lp('/ib-partners')} className="btn btn-ghost !py-2.5 !text-xs">
                 🤝 IC Markets / FxPro IB →

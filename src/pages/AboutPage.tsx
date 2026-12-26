@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import {
   SITE_EMAIL,
   SITE_FB_GROUP_URL,
+  SITE_TG_CHANNEL_URL,
+  SITE_TG_GROUP_URL,
   SITE_FOUNDER_AVATAR,
   SITE_FOUNDER_FB_URL,
   SITE_FOUNDER_NAME,
@@ -186,14 +188,32 @@ export const AboutPage: React.FC = () => {
                 ? 'Dù bạn là người mới bắt đầu với Forex 101, nhà giao dịch định lượng trên cTrader hay Đối tác IB phát triển cộng đồng, TAKEPROFIT luôn đồng hành cùng bạn bằng dữ liệu minh bạch.'
                 : 'Whether you are mastering fundamentals in Forex 101, running automated cBots on Raw ECN liquidity, or scaling a global IB network, TAKEPROFIT equips you with verified data at every step.'}
             </p>
-            <a
-              href={SITE_FB_GROUP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary !mt-6"
-            >
-              {isVi ? 'Tham gia Group Facebook TAKEPROFIT ↗' : 'Join Official TAKEPROFIT Facebook Group ↗'}
-            </a>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <a
+                href={SITE_FB_GROUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary !py-2.5 !text-sm"
+              >
+                {isVi ? 'Group Facebook TAKEPROFIT ↗' : 'Official Facebook Group ↗'}
+              </a>
+              <a
+                href={SITE_TG_GROUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#26A5E4]/45 bg-[#26A5E4]/15 px-4 py-2.5 font-display text-sm font-bold text-[#38bdf8] transition hover:bg-[#26A5E4]/25"
+              >
+                Telegram Group ↗
+              </a>
+              <a
+                href={SITE_TG_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#00e676]/45 bg-[#00e676]/15 px-4 py-2.5 font-display text-sm font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
+              >
+                Telegram Channel ↗
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -356,6 +376,24 @@ export const AboutPage: React.FC = () => {
                   className="font-bold text-accent hover:underline"
                 >
                   {isVi ? 'Group Facebook TAKEPROFIT Chính Thức ↗' : 'Official TAKEPROFIT Facebook Group ↗'}
+                </a>
+                {' · '}
+                <a
+                  href={SITE_TG_GROUP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[#38bdf8] hover:underline"
+                >
+                  Telegram Group ↗
+                </a>
+                {' · '}
+                <a
+                  href={SITE_TG_CHANNEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[#00e676] hover:underline"
+                >
+                  Telegram Channel ↗
                 </a>
               </p>
             </div>

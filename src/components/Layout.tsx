@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
-import { SITE_FB_GROUP_URL } from '../config/site';
+import { SITE_FB_GROUP_URL, SITE_TG_CHANNEL_URL, SITE_TG_GROUP_URL } from '../config/site';
 import { BROKERS } from '../data/brokers';
 import { useI18n } from '../i18n/I18nContext';
 import { SUPPORTED_LOCALES, buildLocalizedPath } from '../i18n/translations';
@@ -554,6 +554,19 @@ export const Layout: React.FC = () => {
               </svg>
             </a>
 
+            <a
+              href={SITE_TG_CHANNEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TAKEPROFIT Telegram Channel"
+              title="Telegram Channel TAKEPROFIT"
+              className="hdr-icon hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#26A5E4]/35 bg-[#26A5E4]/15 text-[#38bdf8] transition-colors hover:bg-[#26A5E4]/25 sm:flex"
+            >
+              <svg className="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+              </svg>
+            </a>
+
             {/* User Account / Google Sign-In Button */}
             {user ? (
               <div ref={userMenuRef} className="relative shrink-0">
@@ -816,18 +829,37 @@ export const Layout: React.FC = () => {
               </Link>
               <p className="mt-6 max-w-sm leading-relaxed text-muted">{t.footer.tagline}</p>
 
-              {/* Official Facebook Group CTA */}
-              <div className="mt-5">
+              {/* Official Community CTAs: Facebook Group + Telegram Group & Channel */}
+              <div className="mt-5 flex flex-wrap gap-2">
                 <a
                   href={SITE_FB_GROUP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-[#1877F2]/40 bg-[#1877F2]/15 px-4 py-2 font-display text-xs font-bold text-[#93c5fd] transition hover:bg-[#1877F2]/25 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#1877F2]/40 bg-[#1877F2]/15 px-3.5 py-2 font-display text-xs font-bold text-[#93c5fd] transition hover:bg-[#1877F2]/25 hover:text-white"
                 >
-                  <svg className="h-4 w-4 text-[#1877F2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <svg className="h-3.5 w-3.5 text-[#1877F2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" />
                   </svg>
-                  <span>{isVi ? 'Tham gia Group Facebook TAKEPROFIT ↗' : 'Join Official TAKEPROFIT Facebook Group ↗'}</span>
+                  <span>Facebook Group ↗</span>
+                </a>
+                <a
+                  href={SITE_TG_GROUP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#26A5E4]/40 bg-[#26A5E4]/15 px-3.5 py-2 font-display text-xs font-bold text-[#38bdf8] transition hover:bg-[#26A5E4]/25 hover:text-white"
+                >
+                  <svg className="h-3.5 w-3.5 text-[#26A5E4]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                  </svg>
+                  <span>Telegram Group ↗</span>
+                </a>
+                <a
+                  href={SITE_TG_CHANNEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#00e676]/40 bg-[#00e676]/12 px-3.5 py-2 font-display text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/22 hover:text-white"
+                >
+                  <span>📣 Telegram Channel ↗</span>
                 </a>
               </div>
 
@@ -929,6 +961,26 @@ export const Layout: React.FC = () => {
                       className="text-sm font-medium text-[#60a5fa] transition-colors hover:underline"
                     >
                       {isVi ? 'Group Facebook Cộng đồng ↗' : 'Official Facebook Group ↗'}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={SITE_TG_GROUP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-[#38bdf8] transition-colors hover:underline"
+                    >
+                      {isVi ? 'Group Telegram Cộng đồng ↗' : 'Official Telegram Group ↗'}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={SITE_TG_CHANNEL_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-[#00e676] transition-colors hover:underline"
+                    >
+                      {isVi ? 'Channel Telegram Tín hiệu ↗' : 'Official Telegram Channel ↗'}
                     </a>
                   </li>
                   <li>
