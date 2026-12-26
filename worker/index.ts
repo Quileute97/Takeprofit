@@ -884,16 +884,26 @@ function injectEdgeSeoHtml(response: Response, pathname: string): Response {
     });
 
   const rewritten = rewriter.transform(response);
+  const headers = new Headers(rewritten.headers);
+  // Enforce HSTS, CSP & core security headers on all Worker-served HTML responses
+  headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('X-Frame-Options', 'SAMEORIGIN');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  headers.set(
+    'Content-Security-Policy',
+    "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.twelvedata.com wss://ws.twelvedata.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://fundingchoicesmessages.google.com; frame-src 'self' https://drive.google.com https://docs.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+  );
+  headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
   if (noIndex || ctx.isNotFound) {
-    const headers = new Headers(rewritten.headers);
     headers.set('X-Robots-Tag', 'noindex, nofollow');
-    return new Response(rewritten.body, {
-      status: ctx.isNotFound ? 404 : rewritten.status,
-      statusText: ctx.isNotFound ? 'Not Found' : rewritten.statusText,
-      headers,
-    });
   }
-  return rewritten;
+  return new Response(rewritten.body, {
+    status: ctx.isNotFound ? 404 : rewritten.status,
+    statusText: ctx.isNotFound ? 'Not Found' : rewritten.statusText,
+    headers,
+  });
 }
 
 export default {

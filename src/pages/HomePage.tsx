@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArticleVisual, BookCoverArt, BrokerBadge } from '../components/Visuals';
 import { BOOKS } from '../data/books';
@@ -6,9 +6,44 @@ import { MARQUEE_BROKERS } from '../data/brokers';
 import { useCmsAlgoBots, useCmsArticles, useCmsBrokers } from '../data/cmsStore';
 import { useI18n } from '../i18n/I18nContext';
 
+const TWELVEDATA_KEY = '5049b6a29a4d492b8517a4c8f3d13a5c';
+
 export const HomePage: React.FC = () => {
   const { locale, t, lp } = useI18n();
   const isVi = locale === 'vi';
+  const [macroQuotes, setMacroQuotes] = useState({
+    gbp: '1.2935',
+    eur: '1.07855',
+    xau: '$3,720.5',
+    asOf: 'Last close',
+  });
+
+  useEffect(() => {
+    let active = true;
+    fetch(
+      `https://api.twelvedata.com/price?symbol=GBP/USD,EUR/USD,XAU/USD&apikey=${TWELVEDATA_KEY}`
+    )
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: Record<string, { price?: string }> | null) => {
+        if (!active || !data) return;
+        const gbp = parseFloat(data['GBP/USD']?.price || '');
+        const eur = parseFloat(data['EUR/USD']?.price || '');
+        const xau = parseFloat(data['XAU/USD']?.price || '');
+        if (!Number.isNaN(gbp) && !Number.isNaN(eur) && !Number.isNaN(xau)) {
+          const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          setMacroQuotes({
+            gbp: gbp.toFixed(4),
+            eur: eur.toFixed(5),
+            xau: `$${xau.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`,
+            asOf: `As of ${ts}`,
+          });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const allArticles = useCmsArticles();
   const allBrokers = useCmsBrokers();
   const algoBots = useCmsAlgoBots();
@@ -440,22 +475,27 @@ export const HomePage: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5 rounded-2xl border border-tint/10 bg-bg/60 p-3.5 font-mono text-xs">
-              <div className="rounded-xl border border-tint/10 bg-card p-3">
-                <span className="block text-[10px] text-accent">GBP/USD</span>
-                <span className="num mt-1 block text-base font-bold text-strong">1.2935</span>
-                <span className="num mt-0.5 block text-[10px] text-muted">-3 bps (UK-US)</span>
+            <div className="space-y-2 rounded-2xl border border-tint/10 bg-bg/60 p-3.5 font-mono text-xs">
+              <div className="grid grid-cols-3 gap-2.5">
+                <div className="rounded-xl border border-tint/10 bg-card p-3">
+                  <span className="block text-[10px] text-[#00e5ff]">GBP/USD</span>
+                  <span className="num mt-1 block text-base font-bold text-strong">{macroQuotes.gbp}</span>
+                  <span className="num mt-0.5 block text-[10px] text-amber-300">-1 bp · WAIT</span>
+                </div>
+                <div className="rounded-xl border border-tint/10 bg-card p-3">
+                  <span className="block text-[10px] text-[#b388ff]">EUR/USD</span>
+                  <span className="num mt-1 block text-base font-bold text-strong">{macroQuotes.eur}</span>
+                  <span className="num mt-0.5 block text-[10px] text-rose-300">-172 bps · SHORT</span>
+                </div>
+                <div className="rounded-xl border border-tint/10 bg-card p-3">
+                  <span className="block text-[10px] text-[#f5b82e]">XAU/USD</span>
+                  <span className="num mt-1 block text-base font-bold text-strong">{macroQuotes.xau}</span>
+                  <span className="num mt-0.5 block text-[10px] text-emerald-400">TIPS +2.30%</span>
+                </div>
               </div>
-              <div className="rounded-xl border border-tint/10 bg-card p-3">
-                <span className="block text-[10px] text-cobalt">EUR/USD</span>
-                <span className="num mt-1 block text-base font-bold text-strong">1.07855</span>
-                <span className="num mt-0.5 block text-[10px] text-muted">-174 bps (DE-US)</span>
-              </div>
-              <div className="rounded-xl border border-tint/10 bg-card p-3">
-                <span className="block text-[10px] text-success">XAU/USD</span>
-                <span className="num mt-1 block text-base font-bold text-strong">$3,721</span>
-                <span className="num mt-0.5 block text-[10px] text-muted">TIPS +2.78%</span>
-              </div>
+              <p className="text-right text-[10px] text-faint">
+                Twelve Data · {macroQuotes.asOf}
+              </p>
             </div>
           </div>
         </Link>
