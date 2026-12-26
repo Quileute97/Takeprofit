@@ -339,7 +339,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       macroTitle: 'Tín Hiệu Vĩ Mô Tinh Gọn (GBP/USD, EUR/USD, XAU/USD) — Chênh Lệch Lãi Suất 2Y | TAKEPROFIT',
       macroDesc:
         'Bảng tín hiệu vĩ mô tinh gọn cho GBP/USD, EUR/USD và XAU/USD: chênh lệch lợi suất trái phiếu 2Y, bộ lọc nhiễu ±10 bps, tương quan Pearson r, vùng Entry/SL/TP và điều kiện hủy tín hiệu.',
-      brokersTitle: 'Bảng Xếp Hạng 56 Sàn Forex Uy Tín Từ Dữ Liệu Trustpilot & FPA | TAKEPROFIT',
+      brokersTitle: 'Bảng Xếp Hạng 20 Sàn Forex Uy Tín Từ Dữ Liệu Trustpilot & FPA | TAKEPROFIT',
       brokersDesc:
         'Xếp hạng minh bạch 20 sàn Forex dựa trên 290.705 đánh giá thật từ Trustpilot & FPA kèm logo chuẩn và cổng đăng ký IC Markets, FxPro.',
       ibTitle: 'Đăng Ký Đối Tác IB & Mở Tài Khoản IC Markets, FxPro | TAKEPROFIT',
@@ -490,7 +490,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       macroTitle: 'Simple Macro Signals (GBP/USD, EUR/USD, XAU/USD) — 2Y Yield Spread & ±10 bps Filter | TAKEPROFIT',
       macroDesc:
         'Actionable macro rate-spread signals for GBP/USD, EUR/USD & XAU/USD with ±10 bps noise filter, Pearson r correlation, Entry/SL/TP plans, invalidation rules & live Twelve Data feed.',
-      brokersTitle: 'Top 56 Regulated Forex Brokers Ranked by Trustpilot & FPA Data | TAKEPROFIT',
+      brokersTitle: 'Top 20 Regulated Forex Brokers Ranked by Trustpilot & FPA Data | TAKEPROFIT',
       brokersDesc:
         'Compare 56 Forex brokers across 290,705 verified trader reviews, Tier-1 licenses (FCA, ASIC, CySEC), spreads, and official IC Markets & FxPro portals.',
       ibTitle: 'Official IB Program & Trader Registration (IC Markets & FxPro) | TAKEPROFIT',
@@ -641,7 +641,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       macroTitle: '多资产宏观与国债利差量化终端 (2020–2026) | TAKEPROFIT',
       macroDesc:
         '覆盖 GBP/USD、EUR/USD、XAU/USD 五大周期 (H4–Q1) K线、公允价值通道、Z-Score 与 Twelve Data 实时行情。',
-      brokersTitle: '2026 全球 56 家受监管外汇经纪商权威排行榜 | TAKEPROFIT',
+      brokersTitle: '2026 全球 20 家受监管外汇经纪商权威排行榜 | TAKEPROFIT',
       brokersDesc:
         '基于 29 万+ Trustpilot 与 FPA 真实交易者评价对比全球外汇平台监管牌照、点差与出入金体验。',
       ibTitle: 'IC Markets 与 FxPro 官方开户及 IB 合作专区 | TAKEPROFIT',
@@ -790,7 +790,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       macroTitle: 'マルチアセット・マクロ金利差ターミナル (2020–2026) | TAKEPROFIT',
       macroDesc:
         'GBP/USD・EUR/USD・XAU/USDの5時間軸OHLCローソク足、理論値バンド、Zスコア、Twelve Dataリアルタイム配信。',
-      brokersTitle: '海外FXブローカー56社客観ランキング (Trustpilot & FPA集計) | TAKEPROFIT',
+      brokersTitle: '海外FXブローカー20社客観ランキング (Trustpilot & FPA集計) | TAKEPROFIT',
       brokersDesc:
         '29万件以上の実レビューからFX56社の信頼性・金融ライセンス・スプレッドを徹底比較。',
       ibTitle: 'IC Markets & FxPro 公式口座開設・IB登録 | TAKEPROFIT',
@@ -939,7 +939,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       macroTitle: '멀티에셋 매크로 & 금리 스프레드 터미널 (2020–2026) | TAKEPROFIT',
       macroDesc:
         'GBP/USD, EUR/USD, XAU/USD 5개 타임프레임 OHLC 캔들, 적정가치 밴드, Z-Score 및 Twelve Data 실시간 시세.',
-      brokersTitle: '신뢰할 수 있는 56개 글로벌 외환 브로커 데이터 순위 | TAKEPROFIT',
+      brokersTitle: '신뢰할 수 있는 20개 글로벌 외환 브로커 데이터 순위 | TAKEPROFIT',
       brokersDesc:
         '29만 건 이상의 실제 트레이더 리뷰와 FCA·ASIC·CySEC 라이선스 비교 분석.',
       ibTitle: 'IC Markets & FxPro 공식 계좌 개설 및 IB 센터 | TAKEPROFIT',
@@ -1088,7 +1088,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       macroTitle: 'Multi-Asset Macro & Rate Spread Terminal (2020–2026) | TAKEPROFIT',
       macroDesc:
         'เทอร์มินัลวิเคราะห์กราฟแท่งเทียน OHLC 5 ไทม์เฟรม Fair Value Band, Z-Score และราคาเรียลไทม์ Twelve Data สำหรับ GBP/USD, EUR/USD, XAU/USD',
-      brokersTitle: 'จัดอันดับ 56 โบรกเกอร์ Forex ชั้นนำจากข้อมูล Trustpilot & FPA | TAKEPROFIT',
+      brokersTitle: 'จัดอันดับ 20 โบรกเกอร์ Forex ชั้นนำจากข้อมูล Trustpilot & FPA | TAKEPROFIT',
       brokersDesc:
         'เปรียบเทียบโบรกเกอร์ Forex 56 แห่งจากรีวิวจริงกว่า 290,705 รายการ พร้อมตรวจสอบใบอนุญาต FCA, ASIC, CySEC',
       ibTitle: 'สมัคร IB & เปิดบัญชีเทรด IC Markets, FxPro อย่างเป็นทางการ | TAKEPROFIT',

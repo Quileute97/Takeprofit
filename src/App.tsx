@@ -14,11 +14,9 @@ import { DetailPage } from './pages/DetailPage';
 import { HomePage } from './pages/HomePage';
 import { IbPartnersPage } from './pages/IbPartnersPage';
 import { LegalPage } from './pages/LegalPage';
+import { MacroTerminalPage } from './pages/MacroTerminalPage';
 import { SearchPage } from './pages/SearchPage';
 
-const MacroTerminalPage = lazy(() =>
-  import('./pages/MacroTerminalPage').then((m) => ({ default: m.MacroTerminalPage }))
-);
 const CtraderLicensePage = lazy(() =>
   import('./pages/CtraderLicensePage').then((m) => ({ default: m.CtraderLicensePage }))
 );

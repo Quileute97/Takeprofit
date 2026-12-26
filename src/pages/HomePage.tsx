@@ -173,14 +173,14 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
 
-            {/* 704 Articles Stat Card */}
+            {/* Verified Articles Stat Card */}
             <div
               className="glass spot relative overflow-hidden p-6"
               data-reveal=""
               style={{ '--d': '80ms' } as React.CSSProperties}
             >
               <p className="text-sm text-muted">{t.home.articlesStatLabel}</p>
-              <p className="text-num font-display mt-2 text-6xl font-bold">72+</p>
+              <p className="text-num font-display mt-2 text-6xl font-bold">{allArticles.length}</p>
               <svg
                 className="absolute bottom-0 right-0 h-20 w-[75%]"
                 viewBox="0 0 200 60"
@@ -210,11 +210,13 @@ export const HomePage: React.FC = () => {
                 />
               </svg>
               <p className="relative mt-10 text-xs text-faint">
-                {isVi ? 'Tích lũy từ 2018 đến nay' : 'Published since 2018'}
+                {isVi
+                  ? `${allArticles.length} bài nghiên cứu · +39 bài Forex 101`
+                  : `${allArticles.length} research guides · +39 Forex 101 lessons`}
               </p>
             </div>
 
-            {/* 49 Ranked Brokers Stat Card */}
+            {/* Verified Brokers Stat Card */}
             <Link
               to={lp('/brokers')}
               className="glass glass-hover spot group relative overflow-hidden p-6"
@@ -222,7 +224,7 @@ export const HomePage: React.FC = () => {
               style={{ '--d': '140ms' } as React.CSSProperties}
             >
               <p className="text-sm text-muted">{t.home.brokersStatLabel}</p>
-              <p className="text-num font-display mt-2 text-6xl font-bold">49</p>
+              <p className="text-num font-display mt-2 text-6xl font-bold">{allBrokers.length}</p>
               <div className="mt-6 flex -space-x-2.5">
                 {topBrokers.slice(0, 5).map((b) => (
                   <span
@@ -240,7 +242,7 @@ export const HomePage: React.FC = () => {
                   </span>
                 ))}
                 <span className="grid h-10 w-10 place-items-center rounded-full border-[3px] border-card bg-card-2 text-[0.72rem] font-semibold text-soft">
-                  +44
+                  +{Math.max(0, allBrokers.length - 5)}
                 </span>
               </div>
             </Link>

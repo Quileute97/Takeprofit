@@ -1,4 +1,9 @@
-import { KNOWN_BOT_SLUGS, KNOWN_CATEGORY_SLUGS, KNOWN_CONTENT_SLUGS } from './known-routes';
+import {
+  KNOWN_BOT_SLUGS,
+  KNOWN_CATEGORY_SLUGS,
+  KNOWN_CONTENT_SLUGS,
+  KNOWN_ENGLISH_ONLY_SLUGS,
+} from './known-routes';
 
 export interface WorkerEnv {
   ASSETS: {
@@ -171,11 +176,20 @@ function resolveCanonicalSeoRedirect(url: URL): string | null {
     }
   }
 
-  // 2. Canonicalize legacy Vietnamese core slugs to clean international slugs
+  // 2. Canonicalize legacy Vietnamese & duplicate legal slugs
   const lowerRest = restPath.toLowerCase();
   if (CANONICAL_SLUG_MAP[lowerRest]) {
     restPath = CANONICAL_SLUG_MAP[lowerRest];
     changed = true;
+  }
+
+  // 3. Canonicalize localized prefixes on English-only articles/lessons -> root English URL (prevents lang=vi on English content)
+  if (localePrefix && restPath.startsWith('/')) {
+    const slugOnly = restPath.slice(1).toLowerCase();
+    if (!slugOnly.includes('/') && KNOWN_ENGLISH_ONLY_SLUGS.has(slugOnly)) {
+      localePrefix = '';
+      changed = true;
+    }
   }
 
   if (!changed) return null;

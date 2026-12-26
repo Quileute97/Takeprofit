@@ -184,7 +184,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
                 className="shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]"
               >
                 <Link
-                  to={lp(`/${art.slug}`)}
+                  to={`/${art.slug}`}
                   className="glass glass-hover spot group flex h-full items-center gap-3.5 overflow-hidden p-3 sm:flex-col sm:items-stretch sm:gap-0 sm:p-0"
                 >
                   <div className="thumb relative aspect-[3/2] w-[112px] shrink-0 overflow-hidden rounded-xl border border-tint/[0.07] bg-card-2 sm:aspect-[16/10] sm:w-auto sm:rounded-none sm:border-x-0 sm:border-t-0">
@@ -239,14 +239,21 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
         {leadArticle && (
           <div className="mb-6">
             <Link
-              to={lp(`/${leadArticle.slug}`)}
+              to={`/${leadArticle.slug}`}
               className="glass glass-hover spot group grid items-center overflow-hidden lg:grid-cols-[1fr_1.15fr]"
             >
               <div className="thumb relative aspect-[16/10] overflow-hidden bg-card-2 lg:aspect-[3/2]">
                 <ArticleVisual type={leadArticle.visualType} />
               </div>
               <div className="flex flex-col justify-center p-6 sm:p-8">
-                <p className="tag">{leadArticle.categoryName}</p>
+                <p className="tag flex items-center gap-2">
+                  <span>{leadArticle.categoryName}</span>
+                  {locale !== 'en' && (
+                    <span className="rounded bg-tint/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-soft">
+                      EN · Read in English
+                    </span>
+                  )}
+                </p>
                 <h3 className="mt-2.5 line-clamp-3 text-[1.55rem] font-semibold leading-[1.18] text-strong sm:text-[1.95rem]">
                   {leadArticle.title}
                 </h3>
@@ -271,14 +278,21 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
           {pagedArticles.map((art) => (
             <Link
               key={art.slug}
-              to={lp(`/${art.slug}`)}
+              to={`/${art.slug}`}
               className="glass glass-hover spot group flex h-full flex-col overflow-hidden"
             >
               <div className="thumb relative aspect-[16/10] overflow-hidden border-b border-tint/[0.07] bg-card-2">
                 <ArticleVisual type={art.visualType} />
               </div>
               <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <p className="tag">{art.categoryName}</p>
+                <p className="tag flex items-center justify-between gap-2">
+                  <span>{art.categoryName}</span>
+                  {locale !== 'en' && (
+                    <span className="rounded bg-tint/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-soft">
+                      EN
+                    </span>
+                  )}
+                </p>
                 <h3 className="mt-2.5 line-clamp-3 text-[1.14rem] font-semibold leading-[1.4] text-strong group-hover:text-accent transition-colors">
                   {art.title}
                 </h3>
