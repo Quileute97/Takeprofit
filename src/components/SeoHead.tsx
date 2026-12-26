@@ -129,6 +129,8 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
   let ogType: 'website' | 'article' = 'website';
   let breadcrumbName = 'Home';
   let extraSchema: Record<string, unknown> | null = null;
+  let isNotFound = false;
+  let englishOnlyContent = false;
 
   if (basePath === '/') {
     title = dict.homeTitle;
@@ -255,6 +257,73 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
     title = dict.brokersTitle;
     description = dict.brokersDesc;
     breadcrumbName = TRANSLATIONS[locale].nav.brokers;
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: title,
+      url: canonicalUrl,
+      inLanguage: locale,
+      description,
+      about: {
+        '@type': 'Dataset',
+        name: 'TAKEPROFIT Independent Forex Broker Ratings Dataset',
+        description:
+          'Publicly cross-verified Forex broker scoring compiled from Trustpilot and Forex Peace Army (FPA) trader reviews and Tier-1 regulatory registries.',
+        url: canonicalUrl,
+        dateModified: '2026-12-26',
+        creator: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
+      },
+    };
+  } else if (
+    basePath === '/privacy' ||
+    basePath === '/terms' ||
+    basePath === '/affiliate-disclosure' ||
+    basePath === '/cookie-policy' ||
+    basePath === '/disclaimer' ||
+    basePath === '/gdpr'
+  ) {
+    const legalTitles: Record<string, { en: string; vi: string; descEn: string; descVi: string }> = {
+      '/privacy': {
+        en: `Privacy Policy | ${SITE_NAME}`,
+        vi: `Chính sách Bảo mật (Privacy Policy) | ${SITE_NAME}`,
+        descEn: `Privacy Policy for ${SITE_DOMAIN}: how we protect Supabase account data, Google AdSense cookies, and user privacy rights.`,
+        descVi: `Chính sách bảo mật tại ${SITE_DOMAIN}: cách bảo vệ dữ liệu tài khoản, cookie Google AdSense và quyền riêng tư người dùng.`,
+      },
+      '/terms': {
+        en: `Terms of Service | ${SITE_NAME}`,
+        vi: `Điều khoản Sử dụng (Terms of Service) | ${SITE_NAME}`,
+        descEn: `Terms of Service governing educational content, Macro Terminal tools, and cTrader Algo licensing on ${SITE_DOMAIN}.`,
+        descVi: `Điều khoản sử dụng nội dung giáo dục, công cụ Macro Terminal và bản quyền phần mềm cTrader Algo trên ${SITE_DOMAIN}.`,
+      },
+      '/affiliate-disclosure': {
+        en: `Affiliate & IB Partner Disclosure | ${SITE_NAME}`,
+        vi: `Công bố Liên kết Affiliate & Đối tác IB | ${SITE_NAME}`,
+        descEn: `Transparent disclosure of IC Markets & FxPro Affiliate/IB partnerships and editorial independence on ${SITE_DOMAIN}.`,
+        descVi: `Công bố minh bạch về liên kết đối tác Affiliate / IB tại IC Markets & FxPro và nguyên tắc độc lập xếp hạng sàn.`,
+      },
+      '/cookie-policy': {
+        en: `Cookie Policy | ${SITE_NAME}`,
+        vi: `Chính sách Cookie (Cookie Policy) | ${SITE_NAME}`,
+        descEn: `Information on essential cookies, localStorage preferences, and Google AdSense consent controls on ${SITE_DOMAIN}.`,
+        descVi: `Thông tin về cookie thiết yếu, tùy chọn trình duyệt và quản lý đồng ý quảng cáo Google AdSense trên ${SITE_DOMAIN}.`,
+      },
+      '/disclaimer': {
+        en: `Risk Disclaimer & Non-Advice Notice | ${SITE_NAME}`,
+        vi: `Cảnh báo Rủi ro & Miễn trừ Trách nhiệm | ${SITE_NAME}`,
+        descEn: `High-risk Forex & CFD leverage warning, non-investment advice disclaimer, and backtest limitations on ${SITE_DOMAIN}.`,
+        descVi: `Cảnh báo rủi ro đòn bẩy Forex/CFD, tuyên bố không phải lời khuyên đầu tư và giới hạn kết quả backtest.`,
+      },
+      '/gdpr': {
+        en: `GDPR Compliance & Data Rights | ${SITE_NAME}`,
+        vi: `Tuân thủ GDPR & Quyền Dữ liệu | ${SITE_NAME}`,
+        descEn: `EU/UK GDPR data subject rights, account deletion requests, and Data Controller contact for ${SITE_DOMAIN}.`,
+        descVi: `Quyền dữ liệu người dùng theo chuẩn GDPR, yêu cầu xóa tài khoản và đầu mối bảo vệ dữ liệu tại ${SITE_DOMAIN}.`,
+      },
+    };
+    const item = legalTitles[basePath];
+    title = isVi ? item.vi : item.en;
+    description = isVi ? item.descVi : item.descEn;
+    breadcrumbName = title.split(' | ')[0];
   } else if (
     basePath === '/khoa-hoc' ||
     basePath === '/course' ||
@@ -316,16 +385,16 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
       ? `Tất Cả Bài Viết Phân Tích Forex, SMC & Vĩ Mô | ${SITE_NAME}`
       : `Forex Trading Research, Smart Money Concepts & Macro Blog | ${SITE_NAME}`;
     description = isVi
-      ? 'Kho lưu trữ 704 bài nghiên cứu chuyên sâu về Price Action, SMC, quản trị vốn thi quỹ và đánh giá sàn Forex trên takeprofit.cloud.'
-      : 'Explore 704+ research articles on Price Action, Smart Money Concepts (SMC), prop-firm risk management, macro rate spreads, and regulated broker reviews.';
+      ? 'Kho lưu trữ 70+ bài nghiên cứu & bài học chuyên sâu về Price Action, SMC, quản trị vốn thi quỹ và đánh giá sàn Forex trên takeprofit.cloud.'
+      : 'Explore 33+ research articles & 39 Forex 101 lessons on Price Action, Smart Money Concepts (SMC), prop-firm risk management, macro rate spreads, and regulated broker reviews.';
     breadcrumbName = 'Research Blog';
   } else if (basePath === '/tim-kiem' || basePath === '/search') {
     title = isVi
       ? `Tìm Kiếm Bài Viết, Sàn Forex & Công Cụ Vĩ Mô | ${SITE_NAME}`
-      : `Search 700+ Forex Guides, Broker Reviews & Macro Tools | ${SITE_NAME}`;
+      : `Search Forex Guides, Broker Reviews & Macro Tools | ${SITE_NAME}`;
     description = isVi
-      ? 'Tra cứu nhanh kiến thức giao dịch Forex, bảng xếp hạng 56 sàn và thuật ngữ tài chính trên TAKEPROFIT.'
-      : 'Instant search across 704 Forex tutorials, 56 verified broker profiles, Forex 101 lessons, and quantitative macro tools on takeprofit.cloud.';
+      ? 'Tra cứu nhanh kiến thức giao dịch Forex, bảng xếp hạng 20 sàn và thuật ngữ tài chính trên TAKEPROFIT.'
+      : 'Instant search across 70+ Forex guides & lessons, 20 verified broker profiles, Forex 101 lessons, and quantitative macro tools on takeprofit.cloud.';
     breadcrumbName = TRANSLATIONS[locale].nav.search;
   } else if (basePath.startsWith('/chuyen-muc/')) {
     const catSlug = basePath.replace('/chuyen-muc/', '');
@@ -360,7 +429,7 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
     if (broker) {
       title = isVi
         ? `${broker.name} (${broker.overallScore.toFixed(1)}/5.0) — Đánh giá từ Trustpilot & FPA | ${SITE_NAME}`
-        : `${broker.name} Broker Review (${broker.overallScore.toFixed(1)}/5.0) — Spreads, Regulation & Trustpilot Score | ${SITE_NAME}`;
+        : `${broker.name} Broker Review (${broker.overallScore.toFixed(1)}/5.0) — Spreads, Regulation & Trustpilot Data | ${SITE_NAME}`;
       description = isVi
         ? `${broker.summary} (${broker.licenses.join(', ')}) — ${SITE_DOMAIN}.`
         : `${broker.name} data-driven review on ${SITE_DOMAIN}: overall score ${broker.overallScore.toFixed(1)}/5.0, regulated under ${broker.licenses.join(', ')}, spreads from ${broker.spreadFrom}, platforms ${broker.platforms.join(', ')}.`;
@@ -368,24 +437,25 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
       breadcrumbName = broker.name;
       extraSchema = {
         '@context': 'https://schema.org',
-        '@type': 'Review',
-        name: title,
+        '@type': 'Article',
+        headline: title,
         inLanguage: locale,
-        reviewBody: description,
+        description,
+        image: SITE_OG_IMAGE,
+        datePublished: '2026-10-01',
+        dateModified: '2026-12-26',
         mainEntityOfPage: canonicalUrl,
-        itemReviewed: {
+        about: {
           '@type': 'FinancialService',
           name: broker.name,
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: broker.overallScore.toFixed(1),
-            bestRating: '5',
-            worstRating: '1',
-            ratingCount: Math.max(10, (broker.tpReviews || 0) + (broker.fpaReviews || 0) || 120),
-          },
         },
         author: { '@type': 'Person', name: SITE_FOUNDER_NAME, url: SITE_FOUNDER_FB_URL },
-        publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: SITE_ORIGIN,
+          logo: { '@type': 'ImageObject', url: SITE_OG_IMAGE },
+        },
       };
     } else {
       const article = findMergedArticleBySlug(slug);
@@ -394,35 +464,45 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
         description = article.excerpt;
         ogType = 'article';
         breadcrumbName = article.title;
-        extraSchema = {
+        englishOnlyContent = true;
+        const baseArticleSchema: Record<string, unknown> = {
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: article.title,
-          inLanguage: locale,
+          inLanguage: 'en',
           description: article.excerpt,
-          mainEntityOfPage: canonicalUrl,
+          image: SITE_OG_IMAGE,
+          datePublished: '2026-10-16',
+          dateModified: '2026-12-26',
+          mainEntityOfPage: buildCanonicalUrl(`/${article.slug}`),
           author: { '@type': 'Person', name: SITE_FOUNDER_NAME, url: SITE_FOUNDER_FB_URL },
-          publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
+          publisher: {
+            '@type': 'Organization',
+            name: SITE_NAME,
+            url: SITE_ORIGIN,
+            logo: { '@type': 'ImageObject', url: SITE_OG_IMAGE },
+          },
         };
-        if (article.faqs && article.faqs.length > 0) {
-          extraSchema = {
-            '@context': 'https://schema.org',
-            '@graph': [
-              extraSchema,
-              {
-                '@type': 'FAQPage',
-                mainEntity: article.faqs.map((faq) => ({
-                  '@type': 'Question',
-                  name: faq.q,
-                  acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: faq.a,
+        extraSchema =
+          article.faqs && article.faqs.length > 0
+            ? {
+                '@context': 'https://schema.org',
+                '@graph': [
+                  baseArticleSchema,
+                  {
+                    '@type': 'FAQPage',
+                    mainEntity: article.faqs.map((faq) => ({
+                      '@type': 'Question',
+                      name: faq.q,
+                      acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: faq.a,
+                      },
+                    })),
                   },
-                })),
-              },
-            ],
-          };
-        }
+                ],
+              }
+            : baseArticleSchema;
       } else {
         const flatLessons = FOREX_101_CHAPTERS.flatMap((ch) =>
           ch.lessons.map((l) => ({ chapter: ch, lesson: l }))
@@ -433,18 +513,35 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
           description = `${foundLesson.lesson.title} — Chapter ${foundLesson.chapter.number}: ${foundLesson.chapter.title} (${SITE_DOMAIN}).`;
           ogType = 'article';
           breadcrumbName = foundLesson.lesson.title;
+          englishOnlyContent = true;
+        } else if (
+          basePath !== '/login' &&
+          basePath !== '/signup' &&
+          basePath !== '/auth' &&
+          basePath !== '/auth/callback'
+        ) {
+          isNotFound = true;
+          title = `404 — Page Not Found | ${SITE_NAME}`;
+          description = 'The requested page could not be found on takeprofit.cloud.';
+          breadcrumbName = '404 Not Found';
         }
       }
     }
   }
 
+  const finalCanonicalUrl = englishOnlyContent
+    ? buildCanonicalUrl(basePath)
+    : canonicalUrl;
+
   return {
-    canonicalUrl,
+    canonicalUrl: finalCanonicalUrl,
     title,
     description,
     ogType,
     breadcrumbName,
     extraSchema,
+    isNotFound,
+    englishOnlyContent,
   };
 }
 
@@ -468,6 +565,7 @@ export const SeoHead: React.FC = () => {
     const seo = resolveMultilingualSeo(locale, basePath);
 
     const isPrivateRoute =
+      seo.isNotFound ||
       basePath === '/admin' ||
       basePath.startsWith('/admin/') ||
       basePath === '/login' ||
@@ -475,7 +573,10 @@ export const SeoHead: React.FC = () => {
       basePath === '/auth' ||
       basePath === '/auth/callback';
 
-    document.documentElement.setAttribute('lang', activeLocaleMeta.htmlLang);
+    document.documentElement.setAttribute(
+      'lang',
+      seo.englishOnlyContent ? 'en' : activeLocaleMeta.htmlLang
+    );
     document.title = seo.title;
     upsertMeta('name', 'description', seo.description);
     upsertMeta(

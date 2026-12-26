@@ -190,7 +190,7 @@ export const IbPartnersPage: React.FC = () => {
                       <a
                         href={traderUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="sponsored nofollow noopener noreferrer"
                         className="btn btn-primary flex w-full items-center justify-center gap-2 !py-3 !text-sm"
                       >
                         <span>{t.ib.openTraderCta} ({broker.name})</span>
@@ -220,7 +220,7 @@ export const IbPartnersPage: React.FC = () => {
                       <a
                         href={ibUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="sponsored nofollow noopener noreferrer"
                         className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#00e676]/50 bg-[#00e676]/20 px-5 py-3 font-display text-sm font-bold text-[#00e676] transition hover:bg-[#00e676]/30"
                       >
                         <span>{t.ib.registerIbCta} ({broker.name})</span>

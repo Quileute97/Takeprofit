@@ -951,9 +951,36 @@ export const Layout: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-xs leading-relaxed text-faint sm:flex-row sm:items-start sm:justify-between">
-            <p>{t.footer.copyright}</p>
-            <p className="max-w-xl sm:text-right">{t.footer.disclaimer}</p>
+          <div className="mt-16 border-t border-line pt-8">
+            {/* Legal & Compliance Navigation Row (AdSense / GDPR / Affiliate Disclosure) */}
+            <nav
+              aria-label="Legal and compliance"
+              className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-muted"
+            >
+              <Link to={lp('/privacy')} className="transition-colors hover:text-accent">
+                {isVi ? 'Chính sách bảo mật' : 'Privacy Policy'}
+              </Link>
+              <Link to={lp('/terms')} className="transition-colors hover:text-accent">
+                {isVi ? 'Điều khoản sử dụng' : 'Terms of Service'}
+              </Link>
+              <Link to={lp('/affiliate-disclosure')} className="transition-colors hover:text-accent">
+                {isVi ? 'Công bố Affiliate & IB' : 'Affiliate & IB Disclosure'}
+              </Link>
+              <Link to={lp('/cookie-policy')} className="transition-colors hover:text-accent">
+                {isVi ? 'Chính sách Cookie' : 'Cookie Policy'}
+              </Link>
+              <Link to={lp('/disclaimer')} className="transition-colors hover:text-accent">
+                {isVi ? 'Cảnh báo rủi ro' : 'Risk Disclaimer'}
+              </Link>
+              <Link to={lp('/gdpr')} className="transition-colors hover:text-accent">
+                GDPR
+              </Link>
+            </nav>
+
+            <div className="flex flex-col gap-4 text-xs leading-relaxed text-faint sm:flex-row sm:items-start sm:justify-between">
+              <p>{t.footer.copyright}</p>
+              <p className="max-w-xl sm:text-right">{t.footer.disclaimer}</p>
+            </div>
           </div>
         </div>
       </footer>

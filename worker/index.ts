@@ -1,3 +1,5 @@
+import { KNOWN_BOT_SLUGS, KNOWN_CATEGORY_SLUGS, KNOWN_CONTENT_SLUGS } from './known-routes';
+
 export interface WorkerEnv {
   ASSETS: {
     fetch(request: Request): Promise<Response>;
@@ -125,7 +127,7 @@ const OFFICIAL_BROKER_REDIRECTS: Record<string, string> = {
 
 const NON_DEFAULT_LOCALE_PREFIXES = new Set(['vi', 'zh', 'ja', 'ko', 'th']);
 
-/** Maps legacy Vietnamese slugs to clean international canonical slugs (single-hop 301) */
+/** Maps legacy Vietnamese & duplicate legal slugs to clean international canonical slugs (single-hop 301) */
 const CANONICAL_SLUG_MAP: Record<string, string> = {
   '/gioi-thieu': '/about',
   '/tim-kiem': '/search',
@@ -134,6 +136,17 @@ const CANONICAL_SLUG_MAP: Record<string, string> = {
   '/khoa-hoc': '/course',
   '/khoa-hoc/forex-101': '/course',
   '/chuyen-muc/review-sach': '/books',
+  '/privacy-policy': '/privacy',
+  '/privacy-policy.html': '/privacy',
+  '/terms-of-service': '/terms',
+  '/terms.html': '/terms',
+  '/cookie-policy.html': '/cookie-policy',
+  '/cookies': '/cookie-policy',
+  '/disclaimer.html': '/disclaimer',
+  '/risk-disclaimer': '/disclaimer',
+  '/affiliate-disclosure.html': '/affiliate-disclosure',
+  '/disclosure': '/affiliate-disclosure',
+  '/gdpr.html': '/gdpr',
 };
 
 function resolveCanonicalSeoRedirect(url: URL): string | null {
@@ -477,10 +490,10 @@ const EDGE_ROUTE_META: Record<string, { enTitle: string; enDesc: string; viTitle
   '/': {
     enTitle: 'TAKEPROFIT (takeprofit.cloud) — Forex Academy, Broker Rankings, IB Hub & Macro Terminal',
     enDesc:
-      'Global Forex & macro trading platform featuring 56 data-ranked brokers via Trustpilot & FPA, official IC Markets & FxPro IB portals, cTrader Algo bots, and live Multi-Asset Macro Rate Spread Terminal.',
+      'Global Forex & macro trading platform featuring 20 data-ranked brokers via Trustpilot & FPA, official IC Markets & FxPro IB portals, cTrader Algo bots, and live Multi-Asset Macro Rate Spread Terminal.',
     viTitle: 'TAKEPROFIT — Học viện Forex, Xếp hạng 56 Sàn, Đối tác IB & Macro Rate Spread Terminal',
     viDesc:
-      'Nền tảng giao dịch vĩ mô & Forex chuyên sâu: xếp hạng 56 sàn minh bạch từ Trustpilot & FPA, cổng Đối tác IB IC Markets & FxPro, Bot cTrader Algo và Macro Rate Spread Terminal.',
+      'Nền tảng giao dịch vĩ mô & Forex chuyên sâu: xếp hạng 20 sàn minh bạch từ Trustpilot & FPA, cổng Đối tác IB IC Markets & FxPro, Bot cTrader Algo và Macro Rate Spread Terminal.',
   },
   '/macro-terminal': {
     enTitle: 'Multi-Asset Macro & Rate Spread Terminal (GBP/USD, EUR/USD, XAU/USD) | TAKEPROFIT',
@@ -499,12 +512,12 @@ const EDGE_ROUTE_META: Record<string, { enTitle: string; enDesc: string; viTitle
       'Khám phá hệ sinh thái cBot, Indicator vĩ mô lãi suất và công cụ quản trị rủi ro trên cTrader/MT5 kèm link tải dùng thử Google Drive chính thức.',
   },
   '/brokers': {
-    enTitle: '56 Verified Forex Broker Rankings (Trustpilot & FPA Data) | TAKEPROFIT',
+    enTitle: '20 Verified Forex Broker Rankings (Trustpilot & FPA Data) | TAKEPROFIT',
     enDesc:
       'Independent data-driven Forex broker rankings cross-verified from 290,000+ Trustpilot & FPA trader reviews, Tier-1 FCA/ASIC/CySEC licenses, and raw ECN spreads.',
     viTitle: 'Bảng Xếp Hạng 56 Sàn Forex Uy Tín (Dữ Liệu Trustpilot & FPA) | TAKEPROFIT',
     viDesc:
-      'So sánh minh bạch 56 sàn Forex quốc tế dựa trên giấy phép FCA/ASIC/CySEC, spread Raw ECN và hơn 290.000 đánh giá thực tế từ Trustpilot & FPA.',
+      'So sánh minh bạch 20 sàn Forex quốc tế dựa trên giấy phép FCA/ASIC/CySEC, spread Raw ECN và hơn 290.000 đánh giá thực tế từ Trustpilot & FPA.',
   },
   '/ib-partners': {
     enTitle: 'Official Forex IB Partner Hub — IC Markets & FxPro Rebates & VIP Tools | TAKEPROFIT',
@@ -554,9 +567,118 @@ const EDGE_ROUTE_META: Record<string, { enTitle: string; enDesc: string; viTitle
   '/search': {
     enTitle: 'Search Forex Guides, Broker Reviews & Macro Tools | TAKEPROFIT',
     enDesc:
-      'Instant search across Forex tutorials, 56 verified broker profiles, Forex 101 lessons, and quantitative macro tools on takeprofit.cloud.',
+      'Instant search across Forex tutorials, 20 verified broker profiles, Forex 101 lessons, and quantitative macro tools on takeprofit.cloud.',
+  },
+  '/privacy': {
+    enTitle: 'Privacy Policy | TAKEPROFIT (takeprofit.cloud)',
+    enDesc:
+      'Privacy Policy for takeprofit.cloud: how we protect Supabase account data, Google AdSense cookies, cTrader license validation data, and user privacy rights.',
+    viTitle: 'Chính sách Bảo mật (Privacy Policy) | TAKEPROFIT',
+    viDesc:
+      'Chính sách bảo mật tại takeprofit.cloud: cách bảo vệ dữ liệu tài khoản Supabase, cookie Google AdSense và quyền riêng tư của người dùng.',
+  },
+  '/terms': {
+    enTitle: 'Terms of Service | TAKEPROFIT (takeprofit.cloud)',
+    enDesc:
+      'Terms of Service governing educational Forex content, Macro Rate Spread Terminal tools, and cTrader Algo software licensing on takeprofit.cloud.',
+    viTitle: 'Điều khoản Sử dụng (Terms of Service) | TAKEPROFIT',
+    viDesc:
+      'Điều khoản sử dụng nội dung giáo dục Forex, công cụ Macro Terminal và bản quyền phần mềm cTrader Algo trên takeprofit.cloud.',
+  },
+  '/affiliate-disclosure': {
+    enTitle: 'Affiliate & IB Partner Disclosure | TAKEPROFIT (takeprofit.cloud)',
+    enDesc:
+      'Transparent disclosure of IC Markets & FxPro Affiliate/IB partnerships, /go/* partner redirects, and independent Trustpilot & FPA broker rankings.',
+    viTitle: 'Công bố Liên kết Affiliate & Đối tác IB | TAKEPROFIT',
+    viDesc:
+      'Công bố minh bạch về liên kết đối tác Affiliate / IB tại IC Markets & FxPro và nguyên tắc xếp hạng sàn độc lập trên takeprofit.cloud.',
+  },
+  '/cookie-policy': {
+    enTitle: 'Cookie Policy | TAKEPROFIT (takeprofit.cloud)',
+    enDesc:
+      'Information on essential authentication/theme storage, Google AdSense advertising cookies, and Consent Management Platform (CMP) opt-out controls.',
+    viTitle: 'Chính sách Cookie (Cookie Policy) | TAKEPROFIT',
+    viDesc:
+      'Thông tin chi tiết về cookie thiết yếu, tùy chọn trình duyệt và quản lý đồng ý quảng cáo Google AdSense tại takeprofit.cloud.',
+  },
+  '/disclaimer': {
+    enTitle: 'Risk Disclaimer & Non-Advice Notice | TAKEPROFIT (takeprofit.cloud)',
+    enDesc:
+      'High-risk Forex & CFD leverage warning, non-investment advice notice, and hypothetical backtest limitations on takeprofit.cloud.',
+    viTitle: 'Cảnh báo Rủi ro & Miễn trừ Trách nhiệm | TAKEPROFIT',
+    viDesc:
+      'Cảnh báo rủi ro đòn bẩy Forex/CFD, tuyên bố không phải lời khuyên đầu tư và lưu ý về giới hạn kết quả backtest.',
+  },
+  '/gdpr': {
+    enTitle: 'GDPR Compliance & Data Rights | TAKEPROFIT (takeprofit.cloud)',
+    enDesc:
+      'EU/UK GDPR data subject rights (access, rectification, erasure) and Data Controller contact (contact@takeprofit.cloud) for takeprofit.cloud.',
+    viTitle: 'Tuân thủ GDPR & Quyền Dữ liệu | TAKEPROFIT',
+    viDesc:
+      'Quyền dữ liệu người dùng theo chuẩn GDPR và đầu mối liên hệ bảo vệ dữ liệu contact@takeprofit.cloud.',
   },
 };
+
+const KNOWN_STATIC_PATHS = new Set([
+  '/',
+  '/macro-terminal',
+  '/terminal',
+  '/algo-bots',
+  '/algo-trade',
+  '/bots',
+  '/ctrader-license',
+  '/license',
+  '/quan-ly-license',
+  '/admin',
+  '/login',
+  '/signup',
+  '/auth',
+  '/auth/callback',
+  '/ib-partners',
+  '/ib',
+  '/brokers',
+  '/course',
+  '/blog',
+  '/books',
+  '/search',
+  '/about',
+  '/lien-he',
+  '/media-kit',
+  '/privacy',
+  '/terms',
+  '/affiliate-disclosure',
+  '/cookie-policy',
+  '/disclaimer',
+  '/gdpr',
+]);
+
+function isKnownAppRoute(basePath: string): boolean {
+  const lower = basePath.toLowerCase();
+  if (KNOWN_STATIC_PATHS.has(lower) || lower.startsWith('/admin/')) return true;
+  if (/\.(html|php|asp|aspx|jsp)$/i.test(lower)) return false;
+
+  if (lower.startsWith('/algo-bots/') || lower.startsWith('/bots/') || lower.startsWith('/algo-trade/')) {
+    const slug = lower.split('/').pop() || '';
+    return KNOWN_BOT_SLUGS.has(slug);
+  }
+  if (lower.startsWith('/chuyen-muc/')) {
+    const slug = lower.slice('/chuyen-muc/'.length);
+    return slug === 'algo-trade' || KNOWN_CATEGORY_SLUGS.has(slug);
+  }
+  const singleSeg = lower.slice(1);
+  if (!singleSeg.includes('/') && KNOWN_CONTENT_SLUGS.has(singleSeg)) {
+    return true;
+  }
+  return false;
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 function buildLocalizedEdgeUrl(basePath: string, prefix: string): string {
   if (basePath === '/' || !basePath) {
@@ -588,13 +710,19 @@ function resolveEdgeSeoContext(pathname: string) {
     lowerBase === '/auth' ||
     lowerBase === '/auth/callback';
 
+  const isNotFound = !isKnownAppRoute(basePath);
+
   const exactMeta = EDGE_ROUTE_META[lowerBase];
-  let title = exactMeta
+  let title = isNotFound
+    ? '404 — Page Not Found | TAKEPROFIT'
+    : exactMeta
     ? activeLocale.code === 'vi' && exactMeta.viTitle
       ? exactMeta.viTitle
       : exactMeta.enTitle
     : null;
-  let description = exactMeta
+  let description = isNotFound
+    ? 'The requested page could not be found on takeprofit.cloud.'
+    : exactMeta
     ? activeLocale.code === 'vi' && exactMeta.viDesc
       ? exactMeta.viDesc
       : exactMeta.enDesc
@@ -615,7 +743,7 @@ function resolveEdgeSeoContext(pathname: string) {
       .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
       .join(' ');
     title = `${pretty} | TAKEPROFIT (takeprofit.cloud)`;
-    description = `Read ${pretty} on TAKEPROFIT (takeprofit.cloud) — Quantitative Forex Academy, 56 Verified Brokers & Macro Rate Spread Terminal.`;
+    description = `Read ${pretty} on TAKEPROFIT (takeprofit.cloud) — Quantitative Forex Academy, 20 Verified Brokers & Macro Rate Spread Terminal.`;
   }
 
   const canonicalUrl = buildLocalizedEdgeUrl(basePath, activeLocale.prefix);
@@ -626,14 +754,39 @@ function resolveEdgeSeoContext(pathname: string) {
     title: title || EDGE_ROUTE_META['/'].enTitle,
     description: description || EDGE_ROUTE_META['/'].enDesc,
     isPrivate,
+    isNotFound,
   };
 }
 
 function injectEdgeSeoHtml(response: Response, pathname: string): Response {
   const ctx = resolveEdgeSeoContext(pathname);
-  const robotsValue = ctx.isPrivate
+  const noIndex = ctx.isPrivate || ctx.isNotFound;
+  const robotsValue = noIndex
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+  const ssrFallbackHtml = `<main style="max-width:960px;margin:0 auto;padding:96px 24px;color:#e5e7eb;font-family:Inter,system-ui,sans-serif">
+    <h1 style="font-size:2rem;font-weight:700;margin-bottom:12px;color:#ffffff">${escapeHtml(ctx.title)}</h1>
+    <p style="font-size:1rem;line-height:1.6;color:#a3a8b8;margin-bottom:24px">${escapeHtml(ctx.description)}</p>
+    <nav aria-label="Primary" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;font-size:0.9rem">
+      <a href="/" style="color:#7cc8ff">Home</a>
+      <a href="/brokers" style="color:#7cc8ff">Verified Broker Rankings</a>
+      <a href="/ib-partners" style="color:#00e676">IB Partner Hub</a>
+      <a href="/macro-terminal" style="color:#7cc8ff">Macro Rate Spread Terminal</a>
+      <a href="/algo-bots" style="color:#7cc8ff">cTrader Algo Store</a>
+      <a href="/course" style="color:#7cc8ff">Forex 101 Course</a>
+      <a href="/blog" style="color:#7cc8ff">Research Blog</a>
+      <a href="/about" style="color:#7cc8ff">About NGUYEN DAT</a>
+    </nav>
+    <footer style="border-top:1px solid #ffffff1a;padding-top:16px;font-size:0.8rem;color:#828899">
+      <a href="/privacy" style="color:#a3a8b8;margin-right:12px">Privacy Policy</a>
+      <a href="/terms" style="color:#a3a8b8;margin-right:12px">Terms of Service</a>
+      <a href="/affiliate-disclosure" style="color:#a3a8b8;margin-right:12px">Affiliate &amp; IB Disclosure</a>
+      <a href="/cookie-policy" style="color:#a3a8b8;margin-right:12px">Cookie Policy</a>
+      <a href="/disclaimer" style="color:#a3a8b8;margin-right:12px">Risk Disclaimer</a>
+      <a href="/gdpr" style="color:#a3a8b8">GDPR</a>
+    </footer>
+  </main>`;
 
   const rewriter = new HTMLRewriter()
     .on('html', {
@@ -709,15 +862,20 @@ function injectEdgeSeoHtml(response: Response, pathname: string): Response {
       element(el) {
         el.setAttribute('content', ctx.canonicalUrl);
       },
+    })
+    .on('#root', {
+      element(el) {
+        el.setInnerContent(ssrFallbackHtml, { html: true });
+      },
     });
 
   const rewritten = rewriter.transform(response);
-  if (ctx.isPrivate) {
+  if (noIndex || ctx.isNotFound) {
     const headers = new Headers(rewritten.headers);
     headers.set('X-Robots-Tag', 'noindex, nofollow');
     return new Response(rewritten.body, {
-      status: rewritten.status,
-      statusText: rewritten.statusText,
+      status: ctx.isNotFound ? 404 : rewritten.status,
+      statusText: ctx.isNotFound ? 'Not Found' : rewritten.statusText,
       headers,
     });
   }

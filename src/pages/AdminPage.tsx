@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ADMIN_EMAIL, useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/AuthContext';
 import { AlgoBotLogo, BrokerBadge } from '../components/Visuals';
 import { SITE_FOUNDER_NAME, SITE_ORIGIN } from '../config/site';
 import { CATEGORIES, type Article, type ArticleSection } from '../data/articles';
@@ -177,7 +177,7 @@ export const AdminPage: React.FC = () => {
   const brokers = useCmsBrokers();
   const algoBots = useCmsAlgoBots();
 
-  // Strict Admin-Only Access Gate (ONLY authenticated admin drminhdat.work@gmail.com)
+  // Strict Admin-Only Access Gate (enforced by Supabase profiles.role === 'admin' + RLS)
   const authed = Boolean(user && isAdmin);
 
   // Supabase Backend Health & Sync State
@@ -595,7 +595,7 @@ export const AdminPage: React.FC = () => {
             Admin Sign-In Required
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Only the authorized administrator account (<strong className="font-mono text-soft">{ADMIN_EMAIL}</strong>) can access the TAKEPROFIT Admin Console.
+            Only an authorized administrator account can access the TAKEPROFIT Admin Console.
           </p>
 
           <button

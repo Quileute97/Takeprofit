@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArticleVisual } from '../components/Visuals';
 import { CATEGORIES } from '../data/articles';
@@ -12,7 +12,12 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
   const { slug } = useParams<{ slug: string }>();
   const trackRef = useRef<HTMLOListElement | null>(null);
   const [page, setPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
   const pageSize = 9;
+
+  useEffect(() => {
+    setPage(1);
+  }, [slug, allBlog, searchQuery]);
 
   const currentSlug = allBlog ? 'blog' : slug ?? 'kien-thuc-forex';
   const meta = allBlog
@@ -25,16 +30,27 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
         longDesc: isVi
           ? 'Tổng hợp toàn bộ bài viết chuyên sâu về kiến thức Forex, Smart Money Concepts, đầu tư chứng khoán, tâm lý giao dịch và đánh giá sàn minh bạch.'
           : 'Explore our full library of quantitative Forex research, Smart Money Concepts (SMC), sovereign rate-spread fundamentals, equity valuation, trading psychology, and verified broker reviews.',
-        badgeCount: isVi ? '704 bài' : '704 articles',
+        badgeCount: isVi ? `${allArticles.length} bài viết` : `${allArticles.length} articles`,
         tagLabel: isVi ? 'Kho bài viết' : 'Research Library',
       }
     : CATEGORIES[currentSlug] ?? CATEGORIES['kien-thuc-forex'];
 
   const filteredArticles = useMemo(() => {
-    if (allBlog) return allArticles;
-    const exact = allArticles.filter((a) => a.categorySlug === currentSlug);
-    return exact.length > 0 ? exact : allArticles;
-  }, [allArticles, allBlog, currentSlug]);
+    const base = allBlog
+      ? allArticles
+      : (() => {
+          const exact = allArticles.filter((a) => a.categorySlug === currentSlug);
+          return exact.length > 0 ? exact : allArticles;
+        })();
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return base;
+    return base.filter(
+      (a) =>
+        a.title.toLowerCase().includes(q) ||
+        a.excerpt.toLowerCase().includes(q) ||
+        a.categoryName.toLowerCase().includes(q)
+    );
+  }, [allArticles, allBlog, currentSlug, searchQuery]);
 
   const starterArticles = useMemo(() => {
     const withOrder = filteredArticles
@@ -51,7 +67,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
   const navPills = [
     { slug: 'kien-thuc-forex', label: isVi ? 'Kiến thức Forex' : 'Forex Academy', to: lp('/chuyen-muc/kien-thuc-forex') },
     { slug: 'kien-thuc-chung-khoan', label: isVi ? 'Kiến thức chứng khoán' : 'Equities & Investing', to: lp('/chuyen-muc/kien-thuc-chung-khoan') },
-    { slug: 'khoa-hoc', label: isVi ? 'Khóa học cho người mới' : 'Forex 101 Course', to: lp('/khoa-hoc/forex-101') },
+    { slug: 'khoa-hoc', label: isVi ? 'Khóa học cho người mới' : 'Forex 101 Course', to: lp('/course') },
     { slug: 'danh-gia-chi-tiet-cac-san-forex', label: isVi ? 'Đánh giá sàn Forex' : 'Broker Reviews', to: lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex') },
     { slug: 'ngoi-den-huyen-thoai', label: isVi ? 'Ngôi đền huyền thoại' : 'Market Legends', to: lp('/chuyen-muc/ngoi-den-huyen-thoai') },
     { slug: 'bai-viet', label: isVi ? 'Chuyện Trading' : 'Trading Insights', to: lp('/chuyen-muc/bai-viet') },
@@ -194,9 +210,30 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
 
       {/* Latest Articles in Category */}
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <h2 className="text-grad tight mb-6 text-[1.75rem] font-bold leading-tight sm:text-[2.1rem]">
-          {isVi ? 'Bài viết mới nhất' : 'Latest Articles'}
-        </h2>
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="text-grad tight text-[1.75rem] font-bold leading-tight sm:text-[2.1rem]">
+              {isVi ? 'Bài viết mới nhất' : 'Latest Articles'}
+            </h2>
+            <p className="mt-1 text-xs text-muted">
+              {isVi
+                ? `Hiển thị ${filteredArticles.length} bài viết · Trang ${page}/${totalPages}`
+                : `Showing ${filteredArticles.length} published articles · Page ${page} of ${totalPages}`}
+            </p>
+          </div>
+          <label className="flex w-full items-center gap-2.5 rounded-full border border-tint/12 bg-card px-4 py-2 sm:w-72">
+            <svg className="h-4 w-4 shrink-0 text-faint" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+              <path strokeLinecap="round" d="m20 20-4.2-4.2M10.8 17.6a6.8 6.8 0 1 0 0-13.6 6.8 6.8 0 0 0 0 13.6Z" />
+            </svg>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={isVi ? 'Lọc bài viết theo từ khóa...' : 'Filter articles by keyword...'}
+              className="w-full bg-transparent text-sm text-strong outline-none placeholder:text-faint"
+            />
+          </label>
+        </div>
 
         {/* Featured Horizontal Lead Card */}
         {leadArticle && (

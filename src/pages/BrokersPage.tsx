@@ -6,7 +6,8 @@ import { BrokerBadge } from '../components/Visuals';
 import { useI18n } from '../i18n/I18nContext';
 
 export const BrokersPage: React.FC = () => {
-  const { t, lp } = useI18n();
+  const { locale, t, lp } = useI18n();
+  const isVi = locale === 'vi';
   const allBrokers = useCmsBrokers();
   const [sortBy, setSortBy] = useState<'all' | 'tp' | 'fpa'>('all');
   const [query, setQuery] = useState('');
@@ -156,7 +157,7 @@ export const BrokersPage: React.FC = () => {
                     <a
                       href={p.traderRefUrl}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="sponsored nofollow noopener noreferrer"
                       className="btn btn-primary flex items-center justify-center gap-1.5 !py-2.5 !text-xs"
                     >
                       <span>🔹 {t.home.openTraderBtn}</span>
@@ -165,13 +166,19 @@ export const BrokersPage: React.FC = () => {
                     <a
                       href={p.ibRefUrl}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="sponsored nofollow noopener noreferrer"
                       className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#00e676]/45 bg-[#00e676]/15 px-4 py-2.5 font-display text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
                     >
                       <span>🤝 {t.home.registerIbBtn}</span>
                       <span>↗</span>
                     </a>
                   </div>
+                  <p className="mt-2 text-center text-[11px] text-faint">
+                    {isVi ? 'Liên kết Affiliate / IB — ' : 'Affiliate / IB link — '}
+                    <Link to={lp('/affiliate-disclosure')} className="underline hover:text-accent">
+                      {isVi ? 'Xem công bố minh bạch' : 'see disclosure'}
+                    </Link>
+                  </p>
                 </div>
               ))}
             </div>
@@ -183,10 +190,14 @@ export const BrokersPage: React.FC = () => {
       <section className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="relative z-20 mb-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="text-grad tight text-3xl font-bold sm:text-[2.6rem]">Bảng xếp hạng</h2>
+            <h2 className="text-grad tight text-3xl font-bold sm:text-[2.6rem]">
+              {isVi ? 'Bảng xếp hạng' : 'Broker Rankings'}
+            </h2>
             <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2.5">
               <p className="text-sm text-muted">
-                {activeBrokers.length} sàn đang hoạt động có đủ dữ liệu · {warningBrokers.length} sàn có lưu ý đánh giá
+                {isVi
+                  ? `${activeBrokers.length} sàn đang hoạt động có đủ dữ liệu · ${warningBrokers.length} sàn có lưu ý đánh giá · ${inactiveBrokers.length} ngừng hoạt động`
+                  : `${activeBrokers.length} active verified brokers · ${warningBrokers.length} review notice · ${inactiveBrokers.length} inactive`}
               </p>
 
               {/* Methodology Popover */}
@@ -204,7 +215,7 @@ export const BrokersPage: React.FC = () => {
                       d="M11.25 11.25l.04-.02a.75.75 0 0 1 1.06.85l-.7 2.84a.75.75 0 0 0 1.06.85l.04-.02M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.01"
                     />
                   </svg>
-                  Cách tính điểm
+                  {isVi ? 'Cách tính điểm' : 'Scoring Methodology'}
                 </button>
 
                 {scoreInfoOpen && (
@@ -212,7 +223,7 @@ export const BrokersPage: React.FC = () => {
                     <div className="menu-panel w-[min(420px,calc(100vw-2.5rem))] p-5">
                       <div className="flex items-center justify-between">
                         <p className="font-display text-[0.95rem] font-semibold text-strong">
-                          Điểm tổng hợp = (<span className="text-trustpilot">Trustpilot</span> +{' '}
+                          {isVi ? 'Điểm tổng hợp' : 'Overall Score'} = (<span className="text-trustpilot">Trustpilot</span> +{' '}
                           <span className="text-cobalt">FPA</span>) ÷ 2
                         </p>
                         <button
@@ -220,7 +231,7 @@ export const BrokersPage: React.FC = () => {
                           onClick={() => setScoreInfoOpen(false)}
                           className="cursor-pointer text-xs text-muted hover:text-strong"
                         >
-                          Đóng
+                          {isVi ? 'Đóng' : 'Close'}
                         </button>
                       </div>
 
@@ -235,8 +246,8 @@ export const BrokersPage: React.FC = () => {
                             <span className="text-[#00b67a]">★</span> Trustpilot ↗
                           </span>
                           <span className="mt-1 block">
-                            <span className="num font-display text-[1.15rem] font-bold text-strong">278.314</span>{' '}
-                            <span className="text-[0.72rem] text-faint">đánh giá</span>
+                            <span className="num font-display text-[1.15rem] font-bold text-strong">278,314</span>{' '}
+                            <span className="text-[0.72rem] text-faint">{isVi ? 'đánh giá' : 'reviews'}</span>
                           </span>
                         </a>
                         <a
@@ -249,16 +260,16 @@ export const BrokersPage: React.FC = () => {
                             <span className="text-cobalt">🛡</span> Forex Peace Army ↗
                           </span>
                           <span className="mt-1 block">
-                            <span className="num font-display text-[1.15rem] font-bold text-strong">12.391</span>{' '}
-                            <span className="text-[0.72rem] text-faint">đánh giá</span>
+                            <span className="num font-display text-[1.15rem] font-bold text-strong">12,391</span>{' '}
+                            <span className="text-[0.72rem] text-faint">{isVi ? 'đánh giá' : 'reviews'}</span>
                           </span>
                         </a>
                       </div>
 
                       <ul className="mt-4 space-y-1.5 text-[0.82rem] leading-snug text-muted">
-                        <li>✓ Bỏ nguồn có dưới <b className="font-semibold text-soft">30 đánh giá</b></li>
-                        <li>✓ Sàn <b className="font-semibold text-soft">đủ 2 nguồn</b> được xếp ưu tiên trước</li>
-                        <li>✓ Tách riêng sàn bị cảnh báo <b className="font-semibold text-soft">đánh giá giả</b></li>
+                        <li>✓ {isVi ? 'Bỏ nguồn có dưới' : 'Excludes sources with fewer than'} <b className="font-semibold text-soft">30 {isVi ? 'đánh giá' : 'reviews'}</b></li>
+                        <li>✓ {isVi ? 'Sàn đủ 2 nguồn được xếp ưu tiên trước' : 'Brokers verified on both sources are prioritized'}</li>
+                        <li>✓ {isVi ? 'Tách riêng sàn bị cảnh báo đánh giá bất thường' : 'Brokers with review-integrity alerts are separated'}</li>
                       </ul>
                     </div>
                   </div>
@@ -272,11 +283,11 @@ export const BrokersPage: React.FC = () => {
             <div
               className="flex rounded-full border border-tint/10 bg-tint/[0.03] p-1 text-sm max-sm:w-full"
               role="group"
-              aria-label="Sắp xếp theo"
+              aria-label={isVi ? 'Sắp xếp theo' : 'Sort by'}
             >
               {(
                 [
-                  { id: 'all', label: 'Tổng hợp' },
+                  { id: 'all', label: isVi ? 'Tổng hợp' : 'Overall' },
                   { id: 'tp', label: 'Trustpilot' },
                   { id: 'fpa', label: 'FPA' },
                 ] as const
@@ -308,8 +319,8 @@ export const BrokersPage: React.FC = () => {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Tìm sàn, giấy phép..."
-                aria-label="Tìm sàn"
+                placeholder={isVi ? 'Tìm sàn, giấy phép...' : 'Search brokers, licenses...'}
+                aria-label={isVi ? 'Tìm sàn' : 'Search brokers'}
                 className="w-full bg-transparent py-2.5 text-sm text-strong outline-none placeholder:text-faint"
               />
             </label>
@@ -319,19 +330,20 @@ export const BrokersPage: React.FC = () => {
         {/* Ranking Glass Container */}
         <div className="glass overflow-hidden p-2">
           <div className="hidden grid-cols-[3rem_46px_1fr_10rem_10rem_6.5rem] items-end gap-5 px-5 pb-3 pt-3 text-xs text-faint lg:grid">
-            <span>Hạng</span>
+            <span>{isVi ? 'Hạng' : 'Rank'}</span>
             <span />
-            <span>Sàn &amp; Giấy phép nổi bật</span>
+            <span>{isVi ? 'Sàn & Giấy phép nổi bật' : 'Broker & Tier-1 Regulation'}</span>
             <span>Trustpilot</span>
             <span>Forex Peace Army</span>
             <span className="text-right">
-              {sortBy === 'tp' ? 'Trustpilot' : sortBy === 'fpa' ? 'Điểm FPA' : 'Tổng hợp'}
+              {sortBy === 'tp' ? 'Trustpilot' : sortBy === 'fpa' ? (isVi ? 'Điểm FPA' : 'FPA Score') : (isVi ? 'Tổng hợp' : 'Overall')}
             </span>
           </div>
 
           {activeBrokers.length === 0 ? (
             <div className="py-14 text-center text-muted">
-              Không tìm thấy sàn nào khớp từ khóa <strong className="text-strong">"{query}"</strong>.
+              {isVi ? 'Không tìm thấy sàn nào khớp từ khóa' : 'No brokers matched'}{' '}
+              <strong className="text-strong">"{query}"</strong>.
             </div>
           ) : (
             <ol className="divide-y divide-tint/[0.05]">
@@ -375,7 +387,7 @@ export const BrokersPage: React.FC = () => {
                             <a
                               href={b.traderRefUrl}
                               target="_blank"
-                              rel="noopener noreferrer"
+                              rel="sponsored nofollow noopener noreferrer"
                               className="rounded-full bg-brand/20 px-2.5 py-0.5 font-display text-[11px] font-bold text-accent transition hover:bg-brand/30"
                             >
                               Trader ↗
@@ -385,7 +397,7 @@ export const BrokersPage: React.FC = () => {
                             <a
                               href={b.ibRefUrl}
                               target="_blank"
-                              rel="noopener noreferrer"
+                              rel="sponsored nofollow noopener noreferrer"
                               className="rounded-full border border-[#00e676]/35 bg-[#00e676]/15 px-2.5 py-0.5 font-display text-[11px] font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
                             >
                               IB ↗
@@ -393,7 +405,7 @@ export const BrokersPage: React.FC = () => {
                           )}
                         </div>
                         <p className="mt-0.5 truncate text-xs text-muted">
-                          {b.licenses.slice(0, 2).join(' · ')} · Nạp từ {b.minDeposit}
+                          {b.licenses.slice(0, 2).join(' · ')} · {isVi ? 'Nạp từ' : 'Min'} {b.minDeposit}
                         </p>
                       </div>
 
@@ -403,13 +415,13 @@ export const BrokersPage: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hidden items-baseline gap-1.5 transition-opacity hover:opacity-80 lg:flex"
-                        title="Xem nguồn Trustpilot"
+                        title={isVi ? 'Xem nguồn Trustpilot' : 'View Trustpilot source'}
                       >
                         <span className="num text-base font-semibold text-accent">
                           {b.tpScore?.toFixed(1) ?? '—'}
                         </span>
                         <span className="text-xs text-faint">
-                          · {b.tpReviews.toLocaleString('vi-VN')} đánh giá
+                          · {b.tpReviews.toLocaleString(isVi ? 'vi-VN' : 'en-US')} {isVi ? 'đánh giá' : 'reviews'}
                         </span>
                       </a>
 
@@ -419,7 +431,7 @@ export const BrokersPage: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hidden items-baseline gap-1.5 transition-opacity hover:opacity-80 lg:flex"
-                        title="Xem nguồn Forex Peace Army"
+                        title={isVi ? 'Xem nguồn Forex Peace Army' : 'View Forex Peace Army source'}
                       >
                         <span
                           className={`num text-base font-semibold ${
@@ -433,7 +445,7 @@ export const BrokersPage: React.FC = () => {
                           {b.fpaScore?.toFixed(1) ?? '—'}
                         </span>
                         <span className="text-xs text-faint">
-                          · {b.fpaReviews.toLocaleString('vi-VN')} đánh giá
+                          · {b.fpaReviews.toLocaleString(isVi ? 'vi-VN' : 'en-US')} {isVi ? 'đánh giá' : 'reviews'}
                         </span>
                       </a>
 
@@ -499,10 +511,10 @@ export const BrokersPage: React.FC = () => {
                           </span>
                         </a>
                         <Link
-                          to={`/${b.slug}`}
+                          to={lp(`/${b.slug}`)}
                           className="flex items-center justify-between rounded-xl border border-tint/[0.08] px-3 py-2.5 text-sm font-medium text-strong sm:col-span-2"
                         >
-                          Đọc đánh giá chi tiết sàn {b.name}
+                          {isVi ? `Đọc đánh giá chi tiết sàn ${b.name}` : `Read full ${b.name} review`}
                           <span>→</span>
                         </Link>
                       </div>
@@ -520,16 +532,20 @@ export const BrokersPage: React.FC = () => {
         <div className="glass p-6">
           <div className="flex items-center gap-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-star" />
-            <h3 className="font-display text-xl font-bold text-strong">Lưu ý cảnh báo đánh giá</h3>
+            <h3 className="font-display text-xl font-bold text-strong">
+              {isVi ? 'Lưu ý cảnh báo đánh giá' : 'Review Integrity Notices'}
+            </h3>
           </div>
           <p className="mt-2 text-sm text-muted">
-            Các sàn từng bị Trustpilot gắn thông báo phát hiện đánh giá bất thường nên được tách khỏi bảng xếp hạng chính để đảm bảo công bằng.
+            {isVi
+              ? 'Các sàn từng bị Trustpilot gắn thông báo phát hiện đánh giá bất thường nên được tách khỏi bảng xếp hạng chính để đảm bảo công bằng.'
+              : 'Brokers that received irregular review activity notices on Trustpilot are separated from the primary ranking table to preserve fairness.'}
           </p>
           <div className="mt-4 space-y-3">
             {warningBrokers.map((b) => (
               <Link
                 key={b.id}
-                to={`/${b.slug}`}
+                to={lp(`/${b.slug}`)}
                 className="flex items-center gap-3.5 rounded-2xl border border-tint/[0.08] bg-tint/[0.02] p-3.5 transition-colors hover:border-tint/20"
               >
                 <BrokerBadge name={b.name} shortCode={b.shortCode} bg={b.brandBg} fg={b.brandFg} size={40} radius={10} />
@@ -537,7 +553,7 @@ export const BrokersPage: React.FC = () => {
                   <p className="font-display font-semibold text-strong">{b.name}</p>
                   <p className="truncate text-xs text-muted">{b.warningNote}</p>
                 </div>
-                <span className="text-xs font-medium text-accent">Xem →</span>
+                <span className="text-xs font-medium text-accent">{isVi ? 'Xem →' : 'View →'}</span>
               </Link>
             ))}
           </div>
@@ -546,16 +562,20 @@ export const BrokersPage: React.FC = () => {
         <div className="glass p-6">
           <div className="flex items-center gap-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-rose" />
-            <h3 className="font-display text-xl font-bold text-strong">Đã ngừng hoạt động</h3>
+            <h3 className="font-display text-xl font-bold text-strong">
+              {isVi ? 'Đã ngừng hoạt động' : 'Inactive / Closed Brokers'}
+            </h3>
           </div>
           <p className="mt-2 text-sm text-muted">
-            Các sàn đã dừng mảng bán lẻ hoặc thu hồi giấy phép. Tuyệt đối không nạp tiền vào các website giả mạo tên thương hiệu cũ.
+            {isVi
+              ? 'Các sàn đã dừng mảng bán lẻ hoặc thu hồi giấy phép. Tuyệt đối không nạp tiền vào các website giả mạo tên thương hiệu cũ.'
+              : 'Brokers that have ceased retail operations or had licenses revoked. Never deposit funds into clone websites using legacy brand names.'}
           </p>
           <div className="mt-4 space-y-3">
             {inactiveBrokers.map((b) => (
               <Link
                 key={b.id}
-                to={`/${b.slug}`}
+                to={lp(`/${b.slug}`)}
                 className="flex items-center gap-3.5 rounded-2xl border border-rose/20 bg-rose/[0.04] p-3.5 transition-colors hover:border-rose/35"
               >
                 <BrokerBadge name={b.name} shortCode={b.shortCode} bg={b.brandBg} fg={b.brandFg} size={40} radius={10} />
@@ -564,7 +584,7 @@ export const BrokersPage: React.FC = () => {
                   <p className="truncate text-xs text-muted">{b.warningNote}</p>
                 </div>
                 <span className="rounded-full bg-rose/15 px-2.5 py-0.5 text-xs font-semibold text-rose">
-                  Ngừng HĐ
+                  {isVi ? 'Ngừng HĐ' : 'Closed'}
                 </span>
               </Link>
             ))}

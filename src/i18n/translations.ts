@@ -217,7 +217,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       viewAllKnowledge: 'Xem tất cả mục Kiến thức',
       viewFullRanking: 'Xem bảng xếp hạng đầy đủ',
       brokerRankingTitle: 'Bảng xếp hạng sàn',
-      brokerRankingDesc: '56 sàn, xếp theo Trustpilot và FPA',
+      brokerRankingDesc: '20 sàn, xếp theo Trustpilot và FPA',
       allBrokerReviewsTitle: 'Tất cả đánh giá sàn',
       allBrokerReviewsDesc: 'Giấy phép, phí, nạp rút từng sàn',
       ibMenuTitle: 'Đăng ký Tài khoản & Đối tác IB',
@@ -239,7 +239,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       heroTitle1: 'Học forex có hệ thống,',
       heroTitle2: 'chọn sàn bằng dữ liệu.',
       heroDesc:
-        'Hệ thống kiến thức giao dịch từ gốc, bảng xếp hạng 56 sàn đối chiếu Trustpilot & FPA, chương trình Đối tác IB chính thức và trạm phân tích vĩ mô lãi suất.',
+        'Hệ thống kiến thức giao dịch từ gốc, bảng xếp hạng 20 sàn đối chiếu Trustpilot & FPA, chương trình Đối tác IB chính thức và trạm phân tích vĩ mô lãi suất.',
       ctaStartCourse: 'Học Forex từ con số 0',
       ctaBrokerRank: 'Xem bảng xếp hạng sàn',
       ctaIbPartner: 'Mở TK & Đối tác IB',
@@ -317,7 +317,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       colActions: 'Cổng Đăng Ký Chính Thức',
     },
     brokersPage: {
-      heroBadge: '49 sàn',
+      heroBadge: '20 sàn',
       heroUpdated: 'Cập nhật 12/2026',
       heroTitle1: 'Xếp hạng sàn theo',
       heroTitle2: 'đánh giá của trader thật.',
@@ -335,13 +335,13 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
     seo: {
       homeTitle: 'TAKEPROFIT (takeprofit.cloud) — Học Forex, Xếp hạng Sàn, Đối tác IB & Macro Terminal',
       homeDesc:
-        'Nền tảng kiến thức Forex, xếp hạng 56 sàn minh bạch từ Trustpilot & FPA, chương trình Đối tác IB IC Markets & FxPro và Macro Rate Spread Terminal.',
+        'Nền tảng kiến thức Forex, xếp hạng 20 sàn minh bạch từ Trustpilot & FPA, chương trình Đối tác IB IC Markets & FxPro và Macro Rate Spread Terminal.',
       macroTitle: 'Multi-Asset Macro & Rate Spread Terminal (2020–2026) | TAKEPROFIT',
       macroDesc:
         'Trạm phân tích vĩ mô & chênh lệch lãi suất 5 khung H4–Q1 cho GBP/USD, EUR/USD, XAU/USD: Nến OHLC, Fair Value Band, Z-Score & Twelve Data Live.',
       brokersTitle: 'Bảng Xếp Hạng 56 Sàn Forex Uy Tín Từ Dữ Liệu Trustpilot & FPA | TAKEPROFIT',
       brokersDesc:
-        'Xếp hạng minh bạch 56 sàn Forex dựa trên 290.705 đánh giá thật từ Trustpilot & FPA kèm logo chuẩn và cổng đăng ký IC Markets, FxPro.',
+        'Xếp hạng minh bạch 20 sàn Forex dựa trên 290.705 đánh giá thật từ Trustpilot & FPA kèm logo chuẩn và cổng đăng ký IC Markets, FxPro.',
       ibTitle: 'Đăng Ký Đối Tác IB & Mở Tài Khoản IC Markets, FxPro | TAKEPROFIT',
       ibDesc:
         'Chuyên mục Đối tác IB & Mở tài khoản giao dịch chính thức trên takeprofit.cloud tại IC Markets và FxPro dành cho Trader & IB.',
@@ -368,7 +368,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       viewAllKnowledge: 'Explore all Academy topics',
       viewFullRanking: 'View full broker rankings',
       brokerRankingTitle: 'Broker Rankings',
-      brokerRankingDesc: '56 brokers ranked by Trustpilot & FPA data',
+      brokerRankingDesc: '20 brokers ranked by Trustpilot & FPA data',
       allBrokerReviewsTitle: 'In-Depth Broker Reviews',
       allBrokerReviewsDesc: 'Tier-1 regulation, spreads, fees & withdrawals',
       ibMenuTitle: 'Official Trader & IB Registration',
@@ -390,7 +390,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       heroTitle1: 'Master Forex systematically,',
       heroTitle2: 'choose brokers with data.',
       heroDesc:
-        'Structured trading curriculum, transparent rankings of 56 brokers cross-verified via Trustpilot & FPA, official IB registration portals, and live Multi-Asset Macro Rate Spread Terminal.',
+        'Structured trading curriculum, transparent rankings of 20 brokers cross-verified via Trustpilot & FPA, official IB registration portals, and live Multi-Asset Macro Rate Spread Terminal.',
       ctaStartCourse: 'Start Forex 101 Course',
       ctaBrokerRank: 'Explore Broker Rankings',
       ctaIbPartner: 'Trader & IB Links',
@@ -468,7 +468,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
       colActions: 'Official Registration Links',
     },
     brokersPage: {
-      heroBadge: '49 Brokers',
+      heroBadge: '20 Verified Brokers',
       heroUpdated: 'Updated Dec 2026',
       heroTitle1: 'Forex Brokers Ranked by',
       heroTitle2: 'Verified Trader Reviews.',
@@ -486,7 +486,7 @@ export const TRANSLATIONS: Record<LocaleCode, UiDictionary> = {
     seo: {
       homeTitle: 'TAKEPROFIT (takeprofit.cloud) — Forex Academy, Broker Rankings, IB Hub & Macro Terminal',
       homeDesc:
-        'Global Forex education, 56 data-ranked brokers via Trustpilot & FPA, official IC Markets & FxPro IB portals, and live Multi-Asset Macro Rate Spread Terminal.',
+        'Global Forex education, 20 data-ranked brokers via Trustpilot & FPA, official IC Markets & FxPro IB portals, and live Multi-Asset Macro Rate Spread Terminal.',
       macroTitle: 'Multi-Asset Macro & Rate Spread Terminal (2020–2026) | TAKEPROFIT',
       macroDesc:
         'Institutional H4–Q1 macro yield spread & OHLC terminal for GBP/USD, EUR/USD & XAU/USD with Fair Value bands, Z-Score & live Twelve Data feed.',

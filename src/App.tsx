@@ -13,6 +13,7 @@ import { CoursePage } from './pages/CoursePage';
 import { DetailPage } from './pages/DetailPage';
 import { HomePage } from './pages/HomePage';
 import { IbPartnersPage } from './pages/IbPartnersPage';
+import { LegalPage } from './pages/LegalPage';
 import { SearchPage } from './pages/SearchPage';
 
 const MacroTerminalPage = lazy(() =>
@@ -107,6 +108,16 @@ function renderLocalizedChildRoutes(prefix = '') {
       <Route path={p('/about')} element={<AboutPage />} />
       <Route path={p('/lien-he')} element={<AboutPage />} />
       <Route path={p('/media-kit')} element={<AboutPage />} />
+
+      {/* Legal & Compliance Pages (AdSense, GDPR, Affiliate Disclosure) */}
+      <Route path={p('/privacy')} element={<LegalPage docKey="privacy" />} />
+      <Route path={p('/privacy-policy')} element={<Navigate to={p('/privacy')} replace />} />
+      <Route path={p('/terms')} element={<LegalPage docKey="terms" />} />
+      <Route path={p('/terms-of-service')} element={<Navigate to={p('/terms')} replace />} />
+      <Route path={p('/affiliate-disclosure')} element={<LegalPage docKey="affiliate-disclosure" />} />
+      <Route path={p('/cookie-policy')} element={<LegalPage docKey="cookie-policy" />} />
+      <Route path={p('/disclaimer')} element={<LegalPage docKey="disclaimer" />} />
+      <Route path={p('/gdpr')} element={<LegalPage docKey="gdpr" />} />
 
       {/* Article, Broker Review & Course Lesson Detail */}
       <Route path={p('/:slug')} element={<DetailPage />} />

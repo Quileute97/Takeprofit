@@ -180,7 +180,7 @@ export const HomePage: React.FC = () => {
               style={{ '--d': '80ms' } as React.CSSProperties}
             >
               <p className="text-sm text-muted">{t.home.articlesStatLabel}</p>
-              <p className="text-num font-display mt-2 text-6xl font-bold">704</p>
+              <p className="text-num font-display mt-2 text-6xl font-bold">72+</p>
               <svg
                 className="absolute bottom-0 right-0 h-20 w-[75%]"
                 viewBox="0 0 200 60"

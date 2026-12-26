@@ -314,7 +314,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                       <a
                         href={broker.traderRefUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="sponsored nofollow noopener noreferrer"
                         className="btn btn-primary flex items-center justify-center gap-2 !py-3 !text-sm"
                       >
                         <span>🔹 {t.ib.openTraderCta}</span>
@@ -325,7 +325,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                       <a
                         href={broker.ibRefUrl}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="sponsored nofollow noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 rounded-full border border-[#00e676]/50 bg-[#00e676]/20 px-5 py-3 font-display text-sm font-bold text-[#00e676] transition hover:bg-[#00e676]/30"
                       >
                         <span>🤝 {t.ib.registerIbCta}</span>
@@ -495,7 +495,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                     <a
                       href={broker.traderRefUrl}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="sponsored nofollow noopener noreferrer"
                       className="btn btn-primary flex w-full items-center justify-center gap-1.5 !py-2.5 !text-xs"
                     >
                       <span>🔹 {t.home.openTraderBtn}</span>
@@ -506,7 +506,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                     <a
                       href={broker.ibRefUrl}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="sponsored nofollow noopener noreferrer"
                       className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#00e676]/45 bg-[#00e676]/15 px-4 py-2.5 font-display text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
                     >
                       <span>🤝 {t.home.registerIbBtn}</span>
