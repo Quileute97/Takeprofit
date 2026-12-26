@@ -1,1334 +1,975 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Chart, { type Plugin } from 'chart.js/auto';
-import {
-  ASSET_CONFIGS,
-  MACRO_REGIME_ZONES,
-  buildInitialTimeframes,
-  computePearsonCorrelation,
-  enrichMacroSeries,
-  type AssetDriverState,
-  type AssetId,
-  type CycleFilterId,
-  type EnrichedMacroBarPoint,
-  type MacroBarPoint,
-  type TimeframeId,
-} from '../data/macroTerminalData';
+import { useI18n } from '../i18n/I18nContext';
 
 const HARDCODED_TWELVEDATA_API_KEY = '5049b6a29a4d492b8517a4c8f3d13a5c';
 
+type AssetKey = 'GBPUSD' | 'EURUSD' | 'XAUUSD';
+type TimeframeKey = 'D1' | 'H4' | 'H1' | 'M15' | 'M5' | 'M1';
+type BarMode = 'delta' | 'mispricing';
 type TdSymbol = 'GBP/USD' | 'EUR/USD' | 'XAU/USD';
-type PillState = { state: 'idle' | 'ok' | 'warn'; text: string };
-type SpotChartStyle = 'candles' | 'area';
-type Chart3Mode = 'mispricing' | 'correlation';
 
-interface OverlayVisibility {
-  spot: boolean;
-  fairValueBand: boolean;
-  movingAverages: boolean;
-  primarySpread: boolean;
-  secondarySpread: boolean;
-  macroAnnotations: boolean;
+interface SignalAssetConfig {
+  id: AssetKey;
+  pair: TdSymbol;
+  accent: string;
+  accentBorder: string;
+  accentGlow: string;
+  badgeVi: string;
+  badgeEn: string;
+  badgeClass: string;
+  isShort: boolean;
+  decimals: number;
+  step: number;
+  isGold: boolean;
+  pipFactor: number;
+  unit: 'pips' | '$';
+  betaPerBp: number;
+  spread2YName: string;
+  spreadExpName: string;
+  defaultPrice: number;
+  defaultSpread2Y: number;
+  defaultSpreadExp: number;
+  entryOffsetMin: number; // offset from anchor price
+  entryOffsetMax: number;
+  slOffset: number;
+  tp1Offset: number;
+  tp2Offset: number;
+  tp1RR: string;
+  tp2RR: string;
+  noteVi: string;
+  noteEn: string;
+  tvFormula: string;
+  tvFormulaLabel: string;
 }
 
-function getSignalBadge(deviation: number, threshold: number) {
-  if (deviation >= threshold) {
-    return {
-      text: 'BULLISH',
-      cls: 'bg-[#00e676]/15 text-[#00e676] border border-[#00e676]/40',
-    };
-  }
-  if (deviation <= -threshold) {
-    return {
-      text: 'BEARISH',
-      cls: 'bg-[#ff5252]/15 text-[#ff5252] border border-[#ff5252]/40',
-    };
-  }
-  return {
-    text: 'NEUTRAL',
-    cls: 'bg-slate-800 text-slate-300 border border-slate-700',
-  };
-}
-
-function formatSpot(assetId: AssetId, val: number): string {
-  if (assetId === 'xauusd') {
-    return `$${val.toLocaleString('en-US', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })}`;
-  }
-  return val.toFixed(ASSET_CONFIGS[assetId].decimals);
-}
-
-function formatGap(assetId: AssetId, deviation: number): string {
-  const sign = deviation >= 0 ? '+' : '';
-  if (assetId === 'xauusd') {
-    return `${sign}$${deviation.toFixed(1)}`;
-  }
-  return `${sign}${Math.round(deviation)} pips`;
-}
-
-function roundRectPath(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number
-) {
-  const radius = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.lineTo(x + w - radius, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-  ctx.lineTo(x + w, y + h - radius);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-  ctx.lineTo(x + radius, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-  ctx.lineTo(x, y + radius);
-  ctx.quadraticCurveTo(x, y, x + radius, y);
-  ctx.closePath();
-}
-
-const ASSET_TAB_THEMES: Record<
-  AssetId,
-  {
-    accent: string;
-    softBg: string;
-    border: string;
-    headerTint: string;
-    glow: string;
-    tdSymbol: TdSymbol;
-    driverTag: string;
-    driverLabel: string;
-    formulas: { title: string; code: string }[];
-  }
-> = {
-  gbpusd: {
+const INITIAL_ASSETS: Record<AssetKey, SignalAssetConfig> = {
+  GBPUSD: {
+    id: 'GBPUSD',
+    pair: 'GBP/USD',
     accent: '#00e5ff',
-    softBg: 'rgba(0, 229, 255, 0.14)',
-    border: 'rgba(0, 229, 255, 0.45)',
-    headerTint: 'radial-gradient(65% 130% at 0% 0%, rgba(0, 229, 255, 0.14), transparent 72%)',
-    glow: '0 0 28px -6px rgba(0, 229, 255, 0.45)',
-    tdSymbol: 'GBP/USD',
-    driverTag: 'UK2Y - US2Y',
-    driverLabel: '2Y Spread: ',
-    formulas: [
-      { title: 'GBP/USD 2Y Yield Spread', code: 'TVC:GB02Y - TVC:US02Y' },
-      { title: 'SONIA vs SOFR Futures', code: 'CME:SR31! - ICE:SO31!' },
-      { title: 'UK 2Y Gilt Yield', code: 'TVC:GB02Y' },
-      { title: 'US 2Y Treasury Yield', code: 'TVC:US02Y' },
-    ],
+    accentBorder: 'rgba(0, 229, 255, 0.72)',
+    accentGlow: '0 0 28px rgba(0, 229, 255, 0.22)',
+    badgeVi: 'SHORT KHI HỒI',
+    badgeEn: 'SELL RALLIES',
+    badgeClass: 'bg-rose-500/15 text-rose-400 border border-rose-500/30',
+    isShort: true,
+    decimals: 4,
+    step: 0.0001,
+    isGold: false,
+    pipFactor: 10000,
+    unit: 'pips',
+    betaPerBp: 1.25,
+    spread2YName: 'Spread UK2Y - US2Y',
+    spreadExpName: 'SONIA - SOFR',
+    defaultPrice: 1.2935,
+    defaultSpread2Y: -1,
+    defaultSpreadExp: -15,
+    entryOffsetMin: 0.005,
+    entryOffsetMax: 0.0085,
+    slOffset: 0.015,
+    tp1Offset: -0.0075,
+    tp2Offset: -0.0155,
+    tp1RR: 'R:R 1:1.7',
+    tp2RR: 'R:R 1:2.7',
+    noteVi: 'Ưu tiên bán hồi retest vùng Entry; chốt 50% & dời BE trước các cuộc họp BoE / Fed.',
+    noteEn: 'Favor selling pullbacks into Entry Zone; take 50% at TP1 and move SL to breakeven ahead of BoE / Fed.',
+    tvFormula: 'TVC:GB02Y - TVC:US02Y',
+    tvFormulaLabel: 'UK2Y-US2Y',
   },
-  eurusd: {
+  EURUSD: {
+    id: 'EURUSD',
+    pair: 'EUR/USD',
     accent: '#b388ff',
-    softBg: 'rgba(179, 136, 255, 0.16)',
-    border: 'rgba(179, 136, 255, 0.48)',
-    headerTint: 'radial-gradient(65% 130% at 0% 0%, rgba(179, 136, 255, 0.16), transparent 72%)',
-    glow: '0 0 28px -6px rgba(179, 136, 255, 0.48)',
-    tdSymbol: 'EUR/USD',
-    driverTag: 'DE2Y - US2Y',
-    driverLabel: '2Y Spread: ',
-    formulas: [
-      { title: 'EUR/USD 2Y Yield Spread', code: 'TVC:DE02Y - TVC:US02Y' },
-      { title: 'Euribor vs SOFR Futures', code: 'CME:SR31! - ICE:ER1!' },
-      { title: 'Germany 2Y Bund Yield', code: 'TVC:DE02Y' },
-      { title: 'US 2Y Treasury Yield', code: 'TVC:US02Y' },
-    ],
+    accentBorder: 'rgba(179, 136, 255, 0.72)',
+    accentGlow: '0 0 28px rgba(179, 136, 255, 0.22)',
+    badgeVi: 'THUẦN SHORT',
+    badgeEn: 'PURE SHORT',
+    badgeClass: 'bg-rose-500/15 text-rose-400 border border-rose-500/30',
+    isShort: true,
+    decimals: 5,
+    step: 0.0001,
+    isGold: false,
+    pipFactor: 10000,
+    unit: 'pips',
+    betaPerBp: 0.95,
+    spread2YName: 'Spread DE2Y - US2Y',
+    spreadExpName: 'Euribor - SOFR',
+    defaultPrice: 1.07855,
+    defaultSpread2Y: -172,
+    defaultSpreadExp: -186,
+    entryOffsetMin: 0.00495,
+    entryOffsetMax: 0.00795,
+    slOffset: 0.01345,
+    tp1Offset: -0.00655,
+    tp2Offset: -0.01455,
+    tp1RR: 'R:R 1:1.9',
+    tp2RR: 'R:R 1:3.0',
+    noteVi: 'Chênh lệch lợi suất DE2Y–US2Y âm sâu, ưu tiên bán thuận xu hướng hưởng Swap dương.',
+    noteEn: 'Deep negative DE2Y–US2Y yield differential favors trend-following shorts with positive carry.',
+    tvFormula: 'TVC:DE02Y - TVC:US02Y',
+    tvFormulaLabel: 'DE2Y-US2Y',
   },
-  xauusd: {
+  XAUUSD: {
+    id: 'XAUUSD',
+    pair: 'XAU/USD',
     accent: '#f5b82e',
-    softBg: 'rgba(245, 184, 46, 0.16)',
-    border: 'rgba(245, 184, 46, 0.5)',
-    headerTint: 'radial-gradient(65% 130% at 0% 0%, rgba(245, 184, 46, 0.16), transparent 72%)',
-    glow: '0 0 28px -6px rgba(245, 184, 46, 0.45)',
-    tdSymbol: 'XAU/USD',
-    driverTag: 'US10Y TIPS & DXY',
-    driverLabel: 'Real Yield TIPS: ',
-    formulas: [
-      { title: 'US 10Y Real Yield (TIPS)', code: 'FRED:DFII10' },
-      { title: 'US Dollar Index (DXY)', code: 'TVC:DXY' },
-      { title: 'Spot Gold (XAU/USD)', code: 'OANDA:XAUUSD' },
-      { title: 'US 10Y Nominal Treasury', code: 'TVC:US10Y' },
-    ],
+    accentBorder: 'rgba(245, 184, 46, 0.72)',
+    accentGlow: '0 0 28px rgba(245, 184, 46, 0.22)',
+    badgeVi: 'CANH MUA ĐIỀU CHỈNH',
+    badgeEn: 'BUY DIPS',
+    badgeClass: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30',
+    isShort: false,
+    decimals: 1,
+    step: 0.5,
+    isGold: true,
+    pipFactor: 1,
+    unit: '$',
+    betaPerBp: -1.8,
+    spread2YName: 'US 10Y TIPS (bps)',
+    spreadExpName: 'Fed Cut Expectations (bps)',
+    defaultPrice: 3720.5,
+    defaultSpread2Y: 230,
+    defaultSpreadExp: -35,
+    entryOffsetMin: -40.5,
+    entryOffsetMax: -25.5,
+    slOffset: -80.5,
+    tp1Offset: 44.5,
+    tp2Offset: 99.5,
+    tp1RR: 'R:R 1:1.6',
+    tp2RR: 'R:R 1:2.8',
+    noteVi: 'Chờ tín hiệu rút chân phiên Mỹ tại vùng cầu hợp lưu Fair Value TIPS 10Y.',
+    noteEn: 'Wait for NY session wick rejection inside the Fair Value demand zone aligned with US 10Y TIPS.',
+    tvFormula: 'FRED:DFII10',
+    tvFormulaLabel: 'DFII10',
   },
 };
 
+const TF_CONFIG: Record<TimeframeKey, { tdInterval: string; scale: number; count: number }> = {
+  D1: { tdInterval: '1day', scale: 1.45, count: 18 },
+  H4: { tdInterval: '4h', scale: 1.0, count: 18 },
+  H1: { tdInterval: '1h', scale: 0.65, count: 18 },
+  M15: { tdInterval: '15min', scale: 0.35, count: 18 },
+  M5: { tdInterval: '5min', scale: 0.22, count: 18 },
+  M1: { tdInterval: '1min', scale: 0.12, count: 18 },
+};
+
+const TIMEFRAMES: TimeframeKey[] = ['D1', 'H4', 'H1', 'M15', 'M5', 'M1'];
+
+function formatPrice(cfg: SignalAssetConfig, val: number): string {
+  if (cfg.isGold) {
+    return `$${val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`;
+  }
+  return val.toFixed(cfg.decimals);
+}
+
+function pearsonR(x: number[], y: number[]): number {
+  const n = Math.min(x.length, y.length);
+  if (n < 2) return 0;
+  const meanX = x.slice(0, n).reduce((a, b) => a + b, 0) / n;
+  const meanY = y.slice(0, n).reduce((a, b) => a + b, 0) / n;
+  let num = 0;
+  let denX = 0;
+  let denY = 0;
+  for (let i = 0; i < n; i++) {
+    const dx = x[i] - meanX;
+    const dy = y[i] - meanY;
+    num += dx * dy;
+    denX += dx * dx;
+    denY += dy * dy;
+  }
+  const den = Math.sqrt(denX * denY);
+  return den === 0 ? 0 : num / den;
+}
+
+function formatTdTimeLabel(datetime: string, tf: TimeframeKey): string {
+  const parts = datetime.split(' ');
+  const dateParts = (parts[0] || '').split('-');
+  const timePart = (parts[1] || '').slice(0, 5);
+  if (tf === 'D1' && dateParts.length === 3) {
+    return `${dateParts[2]}/${dateParts[1]}`;
+  }
+  if (tf === 'H4' && dateParts.length === 3 && timePart) {
+    return `${dateParts[2]}/${dateParts[1]} ${timePart.slice(0, 2)}h`;
+  }
+  return timePart || datetime.slice(-5);
+}
+
+function getSessionStatus(isVi: boolean): { text: string; active: boolean } {
+  const now = new Date();
+  // Convert to UTC+7 (Vietnam time) for consistent trading session labels
+  const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+  const vnDate = new Date(utcMs + 7 * 3600000);
+  const day = vnDate.getDay();
+  const hour = vnDate.getHours();
+
+  if (day === 0 || (day === 6 && hour >= 5)) {
+    return {
+      text: isVi ? 'Cuối tuần • Thị trường đóng cửa' : 'Weekend • FX Market Closed',
+      active: false,
+    };
+  }
+  if (hour >= 14 && hour < 19) {
+    return {
+      text: isVi ? 'Phiên Âu (London) • Thanh khoản cao' : 'London Session • High Liquidity',
+      active: true,
+    };
+  }
+  if (hour >= 19 && hour < 23) {
+    return {
+      text: isVi ? 'Giao phiên Âu–Mỹ • Lưu ý tin đỏ' : 'London–NY Overlap • Peak Volatility',
+      active: true,
+    };
+  }
+  if (hour >= 23 || hour < 4) {
+    return {
+      text: isVi ? 'Phiên Mỹ (NY) • Canh chốt TP1 / BE' : 'New York Session • Manage TP1 / BE',
+      active: true,
+    };
+  }
+  return {
+    text: isVi ? 'Phiên Á • Quan sát biên độ' : 'Asian Session • Range Observation',
+    active: true,
+  };
+}
+
+interface LiveStateMap {
+  price: number;
+  spread2Y: number;
+  spreadExp: number;
+  tickDir: 'up' | 'down' | 'flat';
+  isLive: boolean;
+  updatedAt: string;
+}
+
+interface SeriesBundle {
+  labels: string[];
+  prices: number[];
+  spread2Y: number[];
+  spreadExp: number[];
+  delta2Y: number[];
+  deltaExp: number[];
+  mispricing: number[];
+  signals: ('none' | 'divergence' | 'entry')[];
+  fromLiveCandles: boolean;
+}
+
 export const MacroTerminalPage: React.FC = () => {
-  // Per-asset simulator states
-  const [assetStates, setAssetStates] = useState<Record<AssetId, AssetDriverState>>(() => ({
-    gbpusd: { ...ASSET_CONFIGS.gbpusd.defaults },
-    eurusd: { ...ASSET_CONFIGS.eurusd.defaults },
-    xauusd: { ...ASSET_CONFIGS.xauusd.defaults },
-  }));
+  const { locale } = useI18n();
+  const isVi = locale === 'vi';
 
-  // Multi-timeframe series storage (H4, D1, W1, M1, Q1)
-  const [seriesStore, setSeriesStore] = useState<
-    Record<AssetId, Record<TimeframeId, MacroBarPoint[]>>
-  >(() => buildInitialTimeframes());
+  const [selectedId, setSelectedId] = useState<AssetKey>('GBPUSD');
+  const [timeframe, setTimeframe] = useState<TimeframeKey>('H4');
+  const [barMode, setBarMode] = useState<BarMode>('delta');
+  const [checks, setChecks] = useState<[boolean, boolean, boolean]>([false, false, false]);
+  const [feedStatus, setFeedStatus] = useState<'connecting' | 'live' | 'rest' | 'fallback'>('connecting');
+  const [lastSyncTime, setLastSyncTime] = useState<string>('');
+  const [toast, setToast] = useState<string | null>(null);
 
-  const [activeAssetId, setActiveAssetId] = useState<AssetId>('gbpusd');
-  const [activeTimeframe, setActiveTimeframe] = useState<TimeframeId>('M1');
-  const [activeCycle, setActiveCycle] = useState<CycleFilterId>('all');
-  const [spotChartStyle, setSpotChartStyle] = useState<SpotChartStyle>('candles');
-  const [chart3Mode, setChart3Mode] = useState<Chart3Mode>('mispricing');
-  const [expandedChart, setExpandedChart] = useState(false);
-  const [showDataTable, setShowDataTable] = useState(false);
+  // Quick Update Modal state
+  const [modalOpen, setModalOpen] = useState(false);
+  const [quPrice, setQuPrice] = useState('');
+  const [quSpread, setQuSpread] = useState('');
 
-  // Fine-grained viewport zoom range [startPct, endPct] within active cycle slice
-  const [zoomWindow, setZoomWindow] = useState<[number, number]>([0, 100]);
-
-  // Rich Chart 1 Overlay Toggles
-  const [overlays, setOverlays] = useState<OverlayVisibility>({
-    spot: true,
-    fairValueBand: true,
-    movingAverages: true,
-    primarySpread: true,
-    secondarySpread: true,
-    macroAnnotations: true,
+  // Live prices & spreads for all 3 assets
+  const [liveMap, setLiveMap] = useState<Record<AssetKey, LiveStateMap>>({
+    GBPUSD: {
+      price: INITIAL_ASSETS.GBPUSD.defaultPrice,
+      spread2Y: INITIAL_ASSETS.GBPUSD.defaultSpread2Y,
+      spreadExp: INITIAL_ASSETS.GBPUSD.defaultSpreadExp,
+      tickDir: 'flat',
+      isLive: false,
+      updatedAt: '',
+    },
+    EURUSD: {
+      price: INITIAL_ASSETS.EURUSD.defaultPrice,
+      spread2Y: INITIAL_ASSETS.EURUSD.defaultSpread2Y,
+      spreadExp: INITIAL_ASSETS.EURUSD.defaultSpreadExp,
+      tickDir: 'flat',
+      isLive: false,
+      updatedAt: '',
+    },
+    XAUUSD: {
+      price: INITIAL_ASSETS.XAUUSD.defaultPrice,
+      spread2Y: INITIAL_ASSETS.XAUUSD.defaultSpread2Y,
+      spreadExp: INITIAL_ASSETS.XAUUSD.defaultSpreadExp,
+      tickDir: 'flat',
+      isLive: false,
+      updatedAt: '',
+    },
   });
 
-  // Hover bar index synced across HUD & charts (null => defaults to latest bar)
-  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
-  const hoverIdxRef = useRef<number | null>(null);
+  // Real-time Twelve Data candle cache keyed by `${asset}_${tf}`
+  const [candleCache, setCandleCache] = useState<
+    Record<string, { labels: string[]; prices: number[] }>
+  >({});
 
-  // Live Twelve Data OHLC Sync state
-  const [ohlcSyncLoading, setOhlcSyncLoading] = useState(false);
-  const [syncedOhlcBadges, setSyncedOhlcBadges] = useState<Record<string, number>>({});
-  const ohlcCacheRef = useRef<Set<string>>(new Set());
-
-  // Toast notification
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const lineCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const barCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const lineChartRef = useRef<Chart | null>(null);
+  const barChartRef = useRef<Chart | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
   const showToast = useCallback((msg: string) => {
-    setToastMsg(msg);
+    setToast(msg);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => {
-      setToastMsg(null);
-    }, 3000);
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 2600);
   }, []);
 
-  // Tick flash tracker
-  const [tickFlash, setTickFlash] = useState<
-    Partial<Record<AssetId, { dir: 'up' | 'down'; seq: number }>>
-  >({});
+  // 1. Fetch Live Prices (REST) for all 3 assets on mount & every 45s
+  const fetchLivePrices = useCallback(async () => {
+    try {
+      const url = `https://api.twelvedata.com/price?symbol=GBP/USD,EUR/USD,XAU/USD&apikey=${HARDCODED_TWELVEDATA_API_KEY}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = (await res.json()) as Record<string, { price?: string }>;
+      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
-  // Twelve Data Realtime Engine State (Hardcoded API Key & Auto-Connect)
-  const [connStatus, setConnStatus] = useState<{
-    type: 'offline' | 'rest' | 'live';
-    text: string;
-  }>({ type: 'rest', text: 'Đang đồng bộ Twelve Data...' });
-  const [lastTickTime, setLastTickTime] = useState('--:--:--');
-  const [symbolPills, setSymbolPills] = useState<Record<TdSymbol, PillState>>({
-    'GBP/USD': { state: 'idle', text: 'GBP: Chờ' },
-    'EUR/USD': { state: 'idle', text: 'EUR: Chờ' },
-    'XAU/USD': { state: 'idle', text: 'XAU: Chờ' },
-  });
+      const mapping: [AssetKey, TdSymbol][] = [
+        ['GBPUSD', 'GBP/USD'],
+        ['EURUSD', 'EUR/USD'],
+        ['XAUUSD', 'XAU/USD'],
+      ];
 
-  const isConnectedRef = useRef(false);
-  const wsRef = useRef<WebSocket | null>(null);
-  const restTimerRef = useRef<number | null>(null);
-
-  // Append D1 Modal State
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalDate, setModalDate] = useState('2026-12-14');
-  const [modalD1, setModalD1] = useState(0);
-  const [modalD2, setModalD2] = useState(0);
-  const [modalD3, setModalD3] = useState(0);
-  const [modalD4, setModalD4] = useState(0);
-  const [modalOpenPrice, setModalOpenPrice] = useState(0);
-  const [modalHighPrice, setModalHighPrice] = useState(0);
-  const [modalLowPrice, setModalLowPrice] = useState(0);
-  const [modalSpot, setModalSpot] = useState(0);
-
-  // Chart Canvas & Instance Refs (3 synchronized panels)
-  const canvas1Ref = useRef<HTMLCanvasElement | null>(null);
-  const canvas2Ref = useRef<HTMLCanvasElement | null>(null);
-  const canvas3Ref = useRef<HTMLCanvasElement | null>(null);
-  const chart1Ref = useRef<Chart | null>(null);
-  const chart2Ref = useRef<Chart | null>(null);
-  const chart3Ref = useRef<Chart | null>(null);
-
-  const cfg = ASSET_CONFIGS[activeAssetId];
-  const currentSt = assetStates[activeAssetId];
-  const currentComputed = useMemo(() => cfg.compute(currentSt), [cfg, currentSt]);
-  const currentSignal = getSignalBadge(currentComputed.deviation, cfg.threshold);
-
-  // Synchronize latest bar in active series with live simulator & realtime feed
-  const enrichedFullSeries = useMemo<EnrichedMacroBarPoint[]>(() => {
-    const baseArr = seriesStore[activeAssetId][activeTimeframe];
-    if (!baseArr || baseArr.length === 0) return [];
-    const copy = baseArr.slice();
-    const last = { ...copy[copy.length - 1] };
-    last.spot = currentSt.spot;
-    last.high = Math.max(last.high, currentSt.spot);
-    last.low = Math.min(last.low, currentSt.spot);
-    last.d1 = currentSt.d1;
-    last.d2 = currentSt.d2;
-    last.d3 = currentSt.d3;
-    last.d4 = currentSt.d4;
-    last.primary = Number(currentComputed.primaryVal.toFixed(2));
-    last.secondary =
-      activeAssetId === 'xauusd'
-        ? Number(currentSt.d2.toFixed(2))
-        : Number(currentComputed.secondaryVal.toFixed(2));
-    last.isCurrent = true;
-    copy[copy.length - 1] = last;
-    return enrichMacroSeries(activeAssetId, copy, currentSt);
-  }, [activeAssetId, activeTimeframe, currentComputed, currentSt, seriesStore]);
-
-  // Apply cycle preset filter
-  const cycleFilteredSlice = useMemo<EnrichedMacroBarPoint[]>(() => {
-    if (activeCycle === 'covid_qe') {
-      const f = enrichedFullSeries.filter((d) => d.year === 2020 || d.year === 2021);
-      return f.length >= 4 ? f : enrichedFullSeries;
-    }
-    if (activeCycle === 'tightening') {
-      const f = enrichedFullSeries.filter((d) => d.year === 2022 || d.year === 2023);
-      return f.length >= 4 ? f : enrichedFullSeries;
-    }
-    if (activeCycle === 'pivot2024') {
-      const f = enrichedFullSeries.filter((d) => d.year === 2024);
-      return f.length >= 4 ? f : enrichedFullSeries;
-    }
-    if (activeCycle === 'recent2y') {
-      const f = enrichedFullSeries.filter((d) => d.year === 2025 || d.year === 2026);
-      return f.length >= 4 ? f : enrichedFullSeries;
-    }
-    if (activeCycle === 'last60') {
-      return enrichedFullSeries.slice(-60);
-    }
-    if (activeCycle === 'last30') {
-      return enrichedFullSeries.slice(-30);
-    }
-    return enrichedFullSeries;
-  }, [activeCycle, enrichedFullSeries]);
-
-  // Apply fine-grained viewport zoom [startPct, endPct]
-  const chartDataSlice = useMemo<EnrichedMacroBarPoint[]>(() => {
-    const total = cycleFilteredSlice.length;
-    if (total <= 6) return cycleFilteredSlice;
-    const [sPct, ePct] = zoomWindow;
-    if (sPct <= 0 && ePct >= 100) return cycleFilteredSlice;
-    const startIdx = Math.max(0, Math.min(total - 5, Math.floor((sPct / 100) * total)));
-    const endIdx = Math.max(startIdx + 5, Math.min(total, Math.ceil((ePct / 100) * total)));
-    return cycleFilteredSlice.slice(startIdx, endIdx);
-  }, [cycleFilteredSlice, zoomWindow]);
-
-  // Reset hover index when visible slice length changes
-  useEffect(() => {
-    hoverIdxRef.current = null;
-    setHoverIdx(null);
-  }, [activeAssetId, activeTimeframe, activeCycle, zoomWindow]);
-
-  // Active inspected bar for the top TradingView-style HUD
-  const inspectedBar = useMemo<EnrichedMacroBarPoint | null>(() => {
-    if (chartDataSlice.length === 0) return null;
-    if (hoverIdx !== null && hoverIdx >= 0 && hoverIdx < chartDataSlice.length) {
-      return chartDataSlice[hoverIdx];
-    }
-    return chartDataSlice[chartDataSlice.length - 1];
-  }, [chartDataSlice, hoverIdx]);
-
-  // Quantitative summary stats for the active visible viewport
-  const viewportStats = useMemo(() => {
-    if (chartDataSlice.length === 0) {
-      return {
-        high: 0,
-        highDate: '',
-        low: 0,
-        lowDate: '',
-        avgRange: 0,
-        spreadMin: 0,
-        spreadMax: 0,
-        maxPosGap: 0,
-        maxNegGap: 0,
-        pearsonR: 0,
-        extremeRatio: 0,
-      };
-    }
-    let high = -Infinity;
-    let highDate = '';
-    let low = Infinity;
-    let lowDate = '';
-    let sumRange = 0;
-    let spreadMin = Infinity;
-    let spreadMax = -Infinity;
-    let maxPosGap = -Infinity;
-    let maxNegGap = Infinity;
-    let extremeCount = 0;
-
-    chartDataSlice.forEach((b) => {
-      if (b.high > high) {
-        high = b.high;
-        highDate = b.date;
-      }
-      if (b.low < low) {
-        low = b.low;
-        lowDate = b.date;
-      }
-      sumRange += b.barRange;
-      if (b.primary < spreadMin) spreadMin = b.primary;
-      if (b.primary > spreadMax) spreadMax = b.primary;
-      if (b.deviation > maxPosGap) maxPosGap = b.deviation;
-      if (b.deviation < maxNegGap) maxNegGap = b.deviation;
-      if (Math.abs(b.deviation) >= cfg.threshold) extremeCount++;
-    });
-
-    const pearsonR = computePearsonCorrelation(
-      chartDataSlice.map((b) => b.spot),
-      chartDataSlice.map((b) => b.primary)
-    );
-
-    return {
-      high,
-      highDate,
-      low,
-      lowDate,
-      avgRange: Number((sumRange / chartDataSlice.length).toFixed(activeAssetId === 'xauusd' ? 1 : 0)),
-      spreadMin,
-      spreadMax,
-      maxPosGap,
-      maxNegGap,
-      pearsonR,
-      extremeRatio: Math.round((extremeCount / chartDataSlice.length) * 100),
-    };
-  }, [activeAssetId, cfg.threshold, chartDataSlice]);
-
-  // Fetch REAL OHLC candles from Twelve Data /time_series and merge into seriesStore
-  const syncLiveTwelveDataOhlc = useCallback(
-    async (targetAsset: AssetId, targetTf: TimeframeId, silent = false) => {
-      if (targetTf === 'Q1') {
-        if (!silent) {
-          showToast('Khung Q1 Quý được tổng hợp chuẩn xác từ chuỗi 84 tháng M1 (2020–2026).');
-        }
-        return;
-      }
-      const cacheKey = `${targetAsset}:${targetTf}`;
-      const intervalMap: Record<Exclude<TimeframeId, 'Q1'>, { interval: string; size: number }> = {
-        H4: { interval: '4h', size: 120 },
-        D1: { interval: '1day', size: 120 },
-        W1: { interval: '1week', size: 100 },
-        M1: { interval: '1month', size: 84 },
-      };
-      const spec = intervalMap[targetTf];
-      const targetCfg = ASSET_CONFIGS[targetAsset];
-
-      setOhlcSyncLoading(true);
-      try {
-        const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(
-          targetCfg.tdSymbol
-        )}&interval=${spec.interval}&outputsize=${spec.size}&apikey=${encodeURIComponent(
-          HARDCODED_TWELVEDATA_API_KEY
-        )}`;
-        const resp = await fetch(url);
-        const data = await resp.json();
-
-        if (!data || !Array.isArray(data.values) || data.values.length === 0) {
-          if (!silent) {
-            showToast(
-              data?.message
-                ? `Twelve Data OHLC: ${data.message}`
-                : 'Tạm chạm giới hạn 8 credits/phút của Twelve Data, vui lòng thử lại sau ít giây.'
-            );
-          }
-          return;
-        }
-
-        // Twelve Data returns newest first -> reverse to chronological order
-        const rawCandles = [...data.values].reverse();
-        const parsedCandles = rawCandles
-          .map((v: { datetime: string; open: string; high: string; low: string; close: string }) => ({
-            datetime: String(v.datetime),
-            open: Number(parseFloat(v.open).toFixed(targetCfg.decimals)),
-            high: Number(parseFloat(v.high).toFixed(targetCfg.decimals)),
-            low: Number(parseFloat(v.low).toFixed(targetCfg.decimals)),
-            close: Number(parseFloat(v.close).toFixed(targetCfg.decimals)),
-          }))
-          .filter(
-            (c) =>
-              !Number.isNaN(c.open) &&
-              !Number.isNaN(c.high) &&
-              !Number.isNaN(c.low) &&
-              !Number.isNaN(c.close)
-          );
-
-        if (parsedCandles.length === 0) return;
-
-        setSeriesStore((prev) => {
-          const existing = prev[targetAsset][targetTf].slice();
-          const mergeCount = Math.min(existing.length, parsedCandles.length);
-          const startOffset = existing.length - mergeCount;
-
-          for (let i = 0; i < mergeCount; i++) {
-            const barIdx = startOffset + i;
-            const c = parsedCandles[parsedCandles.length - mergeCount + i];
-            const oldBar = existing[barIdx];
-
-            let nextLabel = oldBar.label;
-            let nextDate = oldBar.date;
-            if (targetTf === 'H4') {
-              nextDate = c.datetime.slice(0, 16);
-              const dtPart = c.datetime.slice(5, 10).split('-');
-              const hrPart = c.datetime.slice(11, 13);
-              if (dtPart.length === 2) {
-                nextLabel = `${dtPart[1]}/${dtPart[0]} ${hrPart}h`;
-              }
-            } else if (targetTf === 'D1') {
-              nextDate = c.datetime.slice(0, 10);
-              const parts = nextDate.split('-');
-              if (parts.length === 3) nextLabel = `${parts[2]}/${parts[1]}`;
-            }
-
-            existing[barIdx] = {
-              ...oldBar,
-              date: nextDate,
-              label: nextLabel,
-              open: c.open,
-              high: c.high,
-              low: c.low,
-              spot: c.close,
-              isLiveOhlc: true,
+      let updatedAny = false;
+      setLiveMap((prev) => {
+        const next = { ...prev };
+        for (const [key, sym] of mapping) {
+          const raw = data?.[sym]?.price;
+          const num = raw ? parseFloat(raw) : NaN;
+          if (!Number.isNaN(num) && num > 0) {
+            updatedAny = true;
+            const prevPrice = prev[key].price;
+            next[key] = {
+              ...prev[key],
+              price: Number(num.toFixed(INITIAL_ASSETS[key].decimals)),
+              tickDir: num > prevPrice ? 'up' : num < prevPrice ? 'down' : 'flat',
+              isLive: true,
+              updatedAt: nowStr,
             };
           }
+        }
+        return next;
+      });
 
-          return {
-            ...prev,
-            [targetAsset]: {
-              ...prev[targetAsset],
-              [targetTf]: existing,
-            },
-          };
-        });
+      if (updatedAny) {
+        setLastSyncTime(nowStr);
+        setFeedStatus((s) => (s === 'live' ? 'live' : 'rest'));
+      } else {
+        setFeedStatus((s) => (s === 'live' ? 'live' : 'fallback'));
+      }
+    } catch {
+      setFeedStatus((s) => (s === 'live' ? 'live' : 'fallback'));
+    }
+  }, []);
 
-        // Sync latest spot price as well
-        const latestClose = parsedCandles[parsedCandles.length - 1].close;
-        setAssetStates((prev) => ({
+  // 2. Fetch Real-Time Historical Candles for active asset + timeframe
+  const fetchTimeSeries = useCallback(async (assetKey: AssetKey, tf: TimeframeKey) => {
+    const cacheKey = `${assetKey}_${tf}`;
+    const sym = INITIAL_ASSETS[assetKey].pair;
+    const interval = TF_CONFIG[tf].tdInterval;
+    try {
+      const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym)}&interval=${interval}&outputsize=18&apikey=${HARDCODED_TWELVEDATA_API_KEY}`;
+      const res = await fetch(url);
+      if (!res.ok) return;
+      const json = (await res.json()) as { values?: { datetime: string; close: string }[] };
+      if (!Array.isArray(json.values) || json.values.length < 6) return;
+
+      const chronological = [...json.values].reverse();
+      const labels = chronological.map((v) => formatTdTimeLabel(v.datetime, tf));
+      const prices = chronological.map((v) =>
+        Number(parseFloat(v.close).toFixed(INITIAL_ASSETS[assetKey].decimals))
+      );
+
+      setCandleCache((prev) => ({
+        ...prev,
+        [cacheKey]: { labels, prices },
+      }));
+
+      // Also sync the latest close price if live REST/WS hasn't ticked yet
+      const lastClose = prices[prices.length - 1];
+      if (lastClose > 0) {
+        const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        setLiveMap((prev) => ({
           ...prev,
-          [targetAsset]: {
-            ...prev[targetAsset],
-            spot: latestClose,
+          [assetKey]: {
+            ...prev[assetKey],
+            price: prev[assetKey].isLive ? prev[assetKey].price : lastClose,
+            isLive: true,
+            updatedAt: prev[assetKey].updatedAt || nowStr,
           },
         }));
-
-        ohlcCacheRef.current.add(cacheKey);
-        setSyncedOhlcBadges((prev) => ({
-          ...prev,
-          [cacheKey]: parsedCandles.length,
-        }));
-
-        if (!silent) {
-          showToast(
-            `Đã nạp ${parsedCandles.length} nến OHLC thực (${targetTf}) của ${targetCfg.name} từ Twelve Data!`
-          );
-        }
-      } catch {
-        if (!silent) {
-          showToast('Lỗi kết nối khi tải chuỗi nến OHLC từ Twelve Data.');
-        }
-      } finally {
-        setOhlcSyncLoading(false);
       }
-    },
-    [showToast]
-  );
+    } catch {
+      // Fallback to synchronized structural series automatically
+    }
+  }, []);
 
-  // Auto-fetch real OHLC once when user switches to H4 or D1 if not yet cached
+  // Mount REST polling + WebSocket streaming
   useEffect(() => {
-    if (activeTimeframe !== 'H4' && activeTimeframe !== 'D1') return;
-    const cacheKey = `${activeAssetId}:${activeTimeframe}`;
-    if (ohlcCacheRef.current.has(cacheKey)) return;
-    const timer = window.setTimeout(() => {
-      if (!ohlcCacheRef.current.has(cacheKey)) {
-        syncLiveTwelveDataOhlc(activeAssetId, activeTimeframe, true);
-      }
-    }, 900);
-    return () => window.clearTimeout(timer);
-  }, [activeAssetId, activeTimeframe, syncLiveTwelveDataOhlc]);
+    void fetchLivePrices();
+    const poll = window.setInterval(() => {
+      void fetchLivePrices();
+    }, 45000);
 
-  // Render / Update 3 Synchronized Institutional Chart.js Panels
+    let ws: WebSocket | null = null;
+    try {
+      ws = new WebSocket(
+        `wss://ws.twelvedata.com/v1/quotes/price?apikey=${HARDCODED_TWELVEDATA_API_KEY}`
+      );
+      ws.onopen = () => {
+        ws?.send(
+          JSON.stringify({
+            action: 'subscribe',
+            params: { symbols: 'GBP/USD,EUR/USD,XAU/USD' },
+          })
+        );
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(String(ev.data)) as {
+            event?: string;
+            symbol?: TdSymbol;
+            price?: number;
+          };
+          if (msg.event === 'subscribe-status') {
+            setFeedStatus('live');
+            return;
+          }
+          if (msg.event === 'price' && msg.symbol && typeof msg.price === 'number') {
+            const key: AssetKey | null =
+              msg.symbol === 'GBP/USD'
+                ? 'GBPUSD'
+                : msg.symbol === 'EUR/USD'
+                ? 'EURUSD'
+                : msg.symbol === 'XAU/USD'
+                ? 'XAUUSD'
+                : null;
+            if (!key) return;
+            const nowStr = new Date().toLocaleTimeString([], {
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+            });
+            setFeedStatus('live');
+            setLastSyncTime(nowStr);
+            setLiveMap((prev) => {
+              const prevPrice = prev[key].price;
+              const nextPrice = Number(msg.price!.toFixed(INITIAL_ASSETS[key].decimals));
+              return {
+                ...prev,
+                [key]: {
+                  ...prev[key],
+                  price: nextPrice,
+                  tickDir: nextPrice > prevPrice ? 'up' : nextPrice < prevPrice ? 'down' : prev[key].tickDir,
+                  isLive: true,
+                  updatedAt: nowStr,
+                },
+              };
+            });
+          }
+        } catch {}
+      };
+    } catch {}
+
+    return () => {
+      window.clearInterval(poll);
+      try {
+        ws?.close();
+      } catch {}
+    };
+  }, [fetchLivePrices]);
+
+  // Fetch candles when asset or timeframe changes (if not already cached)
   useEffect(() => {
-    if (!canvas1Ref.current || !canvas2Ref.current || !canvas3Ref.current) return;
-    if (chartDataSlice.length === 0) return;
+    const cacheKey = `${selectedId}_${timeframe}`;
+    if (!candleCache[cacheKey]) {
+      void fetchTimeSeries(selectedId, timeframe);
+    }
+  }, [selectedId, timeframe, candleCache, fetchTimeSeries]);
 
-    chart1Ref.current?.destroy();
-    chart1Ref.current = null;
-    chart2Ref.current?.destroy();
-    chart2Ref.current = null;
-    chart3Ref.current?.destroy();
-    chart3Ref.current = null;
-
-    const labels = chartDataSlice.map((d) => d.label);
-    const spotArr = chartDataSlice.map((d) => d.spot);
-    const highArr = chartDataSlice.map((d) => d.high);
-    const lowArr = chartDataSlice.map((d) => d.low);
-    const fvArr = chartDataSlice.map((d) => d.fairValue);
-    const fvUpperArr = chartDataSlice.map((d) => d.fvUpper);
-    const fvLowerArr = chartDataSlice.map((d) => d.fvLower);
-    const ema20Arr = chartDataSlice.map((d) => d.ema20);
-    const sma50Arr = chartDataSlice.map((d) => d.sma50);
-    const primaryArr = chartDataSlice.map((d) => d.primary);
-    const secondaryArr = chartDataSlice.map((d) => d.secondary);
-
-    // Compute clean yLeft bounds so OHLC wicks & Fair Value Bands never clip
-    const priceCandidates: number[] = [];
-    if (overlays.spot) {
-      if (spotChartStyle === 'candles') {
-        priceCandidates.push(...highArr, ...lowArr);
-      } else {
-        priceCandidates.push(...spotArr);
+  // Compute dynamic levels for each asset anchored to current live price
+  const computedLevels = useMemo(() => {
+    const result = {} as Record<
+      AssetKey,
+      {
+        price: number;
+        entryMin: number;
+        entryMax: number;
+        sl: number;
+        tp1: number;
+        tp2: number;
+        slDistLabel: string;
+        spreadLabel: string;
       }
-    }
-    if (overlays.fairValueBand) {
-      priceCandidates.push(...fvUpperArr, ...fvLowerArr);
-    }
-    if (overlays.movingAverages) {
-      priceCandidates.push(...ema20Arr, ...sma50Arr);
-    }
-    const minPriceRaw =
-      priceCandidates.length > 0 ? Math.min(...priceCandidates) : Math.min(...lowArr);
-    const maxPriceRaw =
-      priceCandidates.length > 0 ? Math.max(...priceCandidates) : Math.max(...highArr);
-    const pricePad = Math.max(
-      activeAssetId === 'xauusd' ? 18 : 0.0025,
-      (maxPriceRaw - minPriceRaw) * 0.09
-    );
+    >;
 
-    // Find Highest High & Lowest Low indices in visible slice
-    let hhIdx = 0;
-    let llIdx = 0;
-    chartDataSlice.forEach((b, idx) => {
-      if (b.high > chartDataSlice[hhIdx].high) hhIdx = idx;
-      if (b.low < chartDataSlice[llIdx].low) llIdx = idx;
+    (['GBPUSD', 'EURUSD', 'XAUUSD'] as AssetKey[]).forEach((id) => {
+      const cfg = INITIAL_ASSETS[id];
+      const live = liveMap[id];
+      const p = live.price;
+      const entryMin = Number((p + cfg.entryOffsetMin).toFixed(cfg.decimals));
+      const entryMax = Number((p + cfg.entryOffsetMax).toFixed(cfg.decimals));
+      const sl = Number((p + cfg.slOffset).toFixed(cfg.decimals));
+      const tp1 = Number((p + cfg.tp1Offset).toFixed(cfg.decimals));
+      const tp2 = Number((p + cfg.tp2Offset).toFixed(cfg.decimals));
+      const entryMid = (entryMin + entryMax) / 2;
+      const slDist = Math.abs(sl - entryMid);
+      const slDistLabel = cfg.isGold
+        ? `$${slDist.toFixed(1)}`
+        : `${Math.round(slDist * cfg.pipFactor)} pips`;
+
+      const spreadLabel = cfg.isGold
+        ? `US 10Y Real Yield (TIPS): ${live.spread2Y >= 0 ? '+' : ''}${(live.spread2Y / 100).toFixed(2)}%`
+        : `${cfg.spread2YName}: ${live.spread2Y >= 0 ? '+' : ''}${live.spread2Y} bps`;
+
+      result[id] = { price: p, entryMin, entryMax, sl, tp1, tp2, slDistLabel, spreadLabel };
     });
 
-    // Shared hover sync callback across all 3 charts
-    const handleHoverIndex = (idx: number | null) => {
-      if (hoverIdxRef.current !== idx) {
-        hoverIdxRef.current = idx;
-        setHoverIdx(idx);
-        // Trigger lightweight redraw on sibling canvases so vertical crosshair tracks smoothly
-        chart1Ref.current?.draw();
-        chart2Ref.current?.draw();
-        chart3Ref.current?.draw();
+    return result;
+  }, [liveMap]);
+
+  // Build synchronized 18-bar chart series (using live Twelve Data candles when available!)
+  const seriesData = useMemo<SeriesBundle>(() => {
+    const cfg = INITIAL_ASSETS[selectedId];
+    const lv = computedLevels[selectedId];
+    const live = liveMap[selectedId];
+    const tfMeta = TF_CONFIG[timeframe];
+    const cache = candleCache[`${selectedId}_${timeframe}`];
+
+    const n = cache ? cache.prices.length : tfMeta.count;
+    const labels: string[] = [];
+    const prices: number[] = [];
+    const spread2Y: number[] = [];
+    const spreadExp: number[] = [];
+    const signals: ('none' | 'divergence' | 'entry')[] = [];
+    const seedShift = selectedId === 'GBPUSD' ? 0 : selectedId === 'EURUSD' ? 1.7 : 3.2;
+
+    for (let i = 0; i < n; i++) {
+      const progress = i / Math.max(1, n - 1);
+      const wave = Math.sin(i * 0.72 + seedShift) * 0.6 + Math.cos(i * 0.35 + seedShift) * 0.4;
+
+      if (cache) {
+        labels.push(cache.labels[i]);
+        prices.push(i === n - 1 ? live.price : cache.prices[i]);
+      } else {
+        labels.push(`T-${n - 1 - i}`);
+        let priceVal: number;
+        if (cfg.isGold) {
+          const drift = (1 - progress) * 52 * tfMeta.scale;
+          priceVal = lv.price + drift + wave * 20 * tfMeta.scale;
+        } else {
+          const drift = (1 - progress) * 0.0105 * tfMeta.scale;
+          priceVal = lv.price + drift + wave * 0.0024 * tfMeta.scale;
+        }
+        if (i === n - 1) priceVal = lv.price;
+        prices.push(Number(priceVal.toFixed(cfg.decimals)));
       }
+
+      const sDrift = (1 - progress) * (cfg.isGold ? -18 : 16) * tfMeta.scale;
+      let s2y = live.spread2Y + sDrift + wave * 7.5 * tfMeta.scale;
+      let sExp =
+        live.spreadExp +
+        sDrift * 1.18 +
+        Math.sin(i * 0.8 + seedShift + 0.4) * 9.5 * tfMeta.scale;
+
+      if (i === Math.floor(n * 0.4)) {
+        s2y -= 13 * Math.max(0.6, tfMeta.scale);
+        sExp -= 15 * Math.max(0.6, tfMeta.scale);
+      }
+      if (i === Math.floor(n * 0.7)) {
+        s2y -= 11 * Math.max(0.6, tfMeta.scale);
+        sExp -= 14 * Math.max(0.6, tfMeta.scale);
+      }
+      if (i === n - 1) {
+        s2y = live.spread2Y;
+        sExp = live.spreadExp;
+      }
+
+      spread2Y.push(Number(s2y.toFixed(1)));
+      spreadExp.push(Number(sExp.toFixed(1)));
+
+      if (i === Math.floor(n * 0.4)) signals.push('divergence');
+      else if (i === Math.floor(n * 0.7)) signals.push('entry');
+      else signals.push('none');
+    }
+
+    const delta2Y = spread2Y.map((v, i) => (i === 0 ? 0 : Number((v - spread2Y[i - 1]).toFixed(1))));
+    const deltaExp = spreadExp.map((v, i) =>
+      i === 0 ? 0 : Number((v - spreadExp[i - 1]).toFixed(1))
+    );
+    const mispricing = prices.map((p, i) => {
+      const sDiff = spread2Y[i] - live.spread2Y;
+      const fv = cfg.isGold
+        ? lv.price + sDiff * cfg.betaPerBp
+        : lv.price + (sDiff * cfg.betaPerBp) / cfg.pipFactor;
+      const diff = (p - fv) * cfg.pipFactor;
+      return Number(diff.toFixed(cfg.isGold ? 1 : 0));
+    });
+
+    return {
+      labels,
+      prices,
+      spread2Y,
+      spreadExp,
+      delta2Y,
+      deltaExp,
+      mispricing,
+      signals,
+      fromLiveCandles: Boolean(cache),
     };
+  }, [selectedId, timeframe, computedLevels, liveMap, candleCache]);
 
-    // Plugin 1: Macro Regime Background Shading (before datasets)
-    const regimeZonesPlugin: Plugin = {
-      id: 'macroRegimeZones',
-      beforeDatasetsDraw(chart) {
-        if (!overlays.macroAnnotations) return;
-        const { ctx, chartArea, scales } = chart;
-        const xScale = scales.x;
-        if (!xScale || !chartArea) return;
+  const r2Y = useMemo(
+    () => pearsonR(seriesData.prices, seriesData.spread2Y),
+    [seriesData.prices, seriesData.spread2Y]
+  );
+  const rExp = useMemo(
+    () => pearsonR(seriesData.prices, seriesData.spreadExp),
+    [seriesData.prices, seriesData.spreadExp]
+  );
 
-        ctx.save();
-        MACRO_REGIME_ZONES.forEach((zone) => {
-          let firstIdx = -1;
-          let lastIdx = -1;
-          chartDataSlice.forEach((bar, i) => {
-            const ym = bar.date.slice(0, 7);
-            if (ym >= zone.startYearMonth && ym <= zone.endYearMonth) {
-              if (firstIdx === -1) firstIdx = i;
-              lastIdx = i;
-            }
-          });
-          if (firstIdx === -1 || lastIdx === -1 || lastIdx <= firstIdx) return;
+  // Render Chart 1 (Price + Entry/SL/TP Annotations + Dual Spreads) & Chart 2 (Delta Momentum / Mispricing)
+  useEffect(() => {
+    const cfg = INITIAL_ASSETS[selectedId];
+    const lv = computedLevels[selectedId];
+    const isGold = cfg.isGold;
 
-          const x1 = Math.max(chartArea.left, xScale.getPixelForValue(firstIdx));
-          const x2 = Math.min(chartArea.right, xScale.getPixelForValue(lastIdx));
-          if (x2 - x1 < 28) return;
+    if (lineChartRef.current) {
+      lineChartRef.current.destroy();
+      lineChartRef.current = null;
+    }
+    if (barChartRef.current) {
+      barChartRef.current.destroy();
+      barChartRef.current = null;
+    }
 
-          ctx.fillStyle = zone.fillColor;
-          ctx.fillRect(x1, chartArea.top, x2 - x1, chartArea.bottom - chartArea.top);
-
-          ctx.strokeStyle = zone.borderColor;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(x1, chartArea.top);
-          ctx.lineTo(x2, chartArea.top);
-          ctx.stroke();
-
-          if (x2 - x1 >= 78) {
-            ctx.font = '600 9.5px "JetBrains Mono", monospace';
-            ctx.fillStyle = 'rgba(203, 213, 225, 0.72)';
-            ctx.textAlign = 'left';
-            ctx.fillText(zone.shortLabel, x1 + 5, chartArea.top + 13);
-          }
-        });
-        ctx.restore();
-      },
-    };
-
-    // Plugin 2: Crisp Japanese Candlesticks + Event Pins + HH/LL + Live Price Lines + Crosshair
-    const institutionalCanvasPlugin: Plugin = {
-      id: 'institutionalCanvasLayer',
+    // Custom Annotation Plugin for Chart 1 (Entry Zone box + SL / TP1 / TP2 dashed lines)
+    const levelsPlugin: Plugin<'line'> = {
+      id: 'tpOrderLevels',
       afterDatasetsDraw(chart) {
-        const { ctx, chartArea, scales } = chart;
-        const xScale = scales.x;
-        const yLeft = scales.yLeft;
-        if (!xScale || !yLeft || !chartArea) return;
-
-        const count = chartDataSlice.length;
-        const plotWidth = chartArea.right - chartArea.left;
-        const stepPx = count > 1 ? plotWidth / count : 16;
-        const bodyWidth = Math.max(2.5, Math.min(13, stepPx * 0.62));
-
-        // A. Draw OHLC Candlesticks if 'candles' mode & Spot overlay enabled
-        if (overlays.spot && spotChartStyle === 'candles') {
-          ctx.save();
-          // Clip strictly inside chartArea
-          ctx.beginPath();
-          ctx.rect(
-            chartArea.left,
-            chartArea.top,
-            chartArea.right - chartArea.left,
-            chartArea.bottom - chartArea.top
-          );
-          ctx.clip();
-
-          chartDataSlice.forEach((bar, i) => {
-            const cx = xScale.getPixelForValue(i);
-            if (cx < chartArea.left - 10 || cx > chartArea.right + 10) return;
-
-            const yOpen = yLeft.getPixelForValue(bar.open);
-            const yClose = yLeft.getPixelForValue(bar.spot);
-            const yHigh = yLeft.getPixelForValue(bar.high);
-            const yLow = yLeft.getPixelForValue(bar.low);
-
-            const isBull = bar.spot >= bar.open;
-            const wickColor = isBull ? '#00e676' : '#ff5252';
-            const fillColor = isBull
-              ? 'rgba(0, 230, 118, 0.88)'
-              : 'rgba(255, 82, 82, 0.88)';
-
-            // High-Low Wick
-            ctx.strokeStyle = wickColor;
-            ctx.lineWidth = count > 140 ? 1 : 1.35;
-            ctx.beginPath();
-            ctx.moveTo(cx, yHigh);
-            ctx.lineTo(cx, yLow);
-            ctx.stroke();
-
-            // Open-Close Body
-            const topY = Math.min(yOpen, yClose);
-            const rawBodyH = Math.abs(yClose - yOpen);
-            const bodyH = Math.max(1.8, rawBodyH);
-
-            ctx.fillStyle = fillColor;
-            ctx.fillRect(cx - bodyWidth / 2, topY, bodyWidth, bodyH);
-
-            if (bodyWidth >= 4.5) {
-              ctx.strokeStyle = isBull ? '#34d399' : '#fb7185';
-              ctx.lineWidth = 0.8;
-              ctx.strokeRect(cx - bodyWidth / 2, topY, bodyWidth, bodyH);
-            }
-
-            // Highlight active live last candle
-            if (bar.isCurrent) {
-              ctx.strokeStyle = '#ffffff';
-              ctx.lineWidth = 1.4;
-              ctx.strokeRect(cx - bodyWidth / 2 - 1, topY - 1, bodyWidth + 2, bodyH + 2);
-            }
-          });
-          ctx.restore();
-        }
-
-        // B. Horizontal Reference Lines for Current Spot & Current Fair Value + Right-Edge Tags
-        const lastBar = chartDataSlice[count - 1];
-        if (lastBar) {
-          ctx.save();
-          const drawPriceLevel = (
-            priceVal: number,
-            tagText: string,
-            bgHex: string,
-            textHex: string,
-            dash: number[]
-          ) => {
-            const yPx = yLeft.getPixelForValue(priceVal);
-            if (yPx < chartArea.top || yPx > chartArea.bottom) return;
-
-            ctx.strokeStyle = bgHex;
-            ctx.lineWidth = 1;
-            ctx.setLineDash(dash);
-            ctx.beginPath();
-            ctx.moveTo(chartArea.left, yPx);
-            ctx.lineTo(chartArea.right, yPx);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            ctx.font = '700 9.5px "JetBrains Mono", monospace';
-            const padX = 5;
-            const tw = ctx.measureText(tagText).width + padX * 2;
-            const th = 16;
-            const bx = chartArea.left + 6;
-            const by = Math.max(chartArea.top + 4, Math.min(chartArea.bottom - th - 2, yPx - th / 2));
-
-            ctx.fillStyle = 'rgba(11, 14, 20, 0.92)';
-            roundRectPath(ctx, bx, by, tw, th, 4);
-            ctx.fill();
-            ctx.strokeStyle = bgHex;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-
-            ctx.fillStyle = textHex;
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(tagText, bx + padX, by + th / 2 + 0.5);
-          };
-
-          if (overlays.fairValueBand) {
-            drawPriceLevel(
-              lastBar.fairValue,
-              `FV ${formatSpot(activeAssetId, lastBar.fairValue)}`,
-              'rgba(250, 204, 21, 0.65)',
-              '#fde047',
-              [3, 4]
-            );
-          }
-          if (overlays.spot) {
-            drawPriceLevel(
-              lastBar.spot,
-              `SPOT ${formatSpot(activeAssetId, lastBar.spot)}`,
-              'rgba(0, 229, 255, 0.7)',
-              '#00e5ff',
-              [2, 3]
-            );
-          }
-          ctx.restore();
-        }
-
-        // C. Macro Event Vertical Pins & Highest High (HH) / Lowest Low (LL) Callouts
-        if (overlays.macroAnnotations) {
-          ctx.save();
-          let lastLabelRightPx = -999;
-          let rowToggle = 0;
-
-          chartDataSlice.forEach((bar, i) => {
-            if (!bar.eventTag) return;
-            const cx = xScale.getPixelForValue(i);
-            if (cx < chartArea.left + 8 || cx > chartArea.right - 8) return;
-
-            const toneColors: Record<string, { stroke: string; text: string }> = {
-              cyan: { stroke: 'rgba(0, 229, 255, 0.55)', text: '#67e8f9' },
-              amber: { stroke: 'rgba(251, 191, 36, 0.6)', text: '#fcd34d' },
-              rose: { stroke: 'rgba(255, 82, 82, 0.6)', text: '#fda4af' },
-              emerald: { stroke: 'rgba(0, 230, 118, 0.6)', text: '#6ee7b7' },
-              purple: { stroke: 'rgba(179, 136, 255, 0.65)', text: '#d8b4fe' },
-            };
-            const palette = toneColors[bar.eventTone || 'cyan'];
-
-            ctx.strokeStyle = palette.stroke;
-            ctx.lineWidth = 1;
-            ctx.setLineDash([3, 3]);
-            ctx.beginPath();
-            ctx.moveTo(cx, chartArea.top + 18);
-            ctx.lineTo(cx, chartArea.bottom);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            ctx.font = '700 9px "JetBrains Mono", monospace';
-            const labelTxt = bar.eventTag;
-            const w = ctx.measureText(labelTxt).width + 10;
-            const h = 15;
-            if (cx - w / 2 < lastLabelRightPx + 6) {
-              rowToggle = (rowToggle + 1) % 3;
-            } else {
-              rowToggle = 0;
-            }
-            const bx = Math.max(
-              chartArea.left + 2,
-              Math.min(chartArea.right - w - 2, cx - w / 2)
-            );
-            const by = chartArea.top + 19 + rowToggle * 17;
-            lastLabelRightPx = bx + w;
-
-            ctx.fillStyle = 'rgba(11, 14, 20, 0.92)';
-            roundRectPath(ctx, bx, by, w, h, 4);
-            ctx.fill();
-            ctx.strokeStyle = palette.stroke;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-
-            ctx.fillStyle = palette.text;
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(labelTxt, bx + 5, by + h / 2 + 0.5);
-          });
-
-          // Swing High (HH) & Swing Low (LL) Callouts
-          if (overlays.spot && count >= 5) {
-            const drawExtremePin = (idx: number, isHigh: boolean) => {
-              const b = chartDataSlice[idx];
-              const price = isHigh ? b.high : b.low;
-              const cx = xScale.getPixelForValue(idx);
-              const cy = yLeft.getPixelForValue(price);
-              if (cx < chartArea.left || cx > chartArea.right) return;
-
-              const txt = `${isHigh ? 'ĐỈNH' : 'ĐÁY'} ${formatSpot(activeAssetId, price)}`;
-              ctx.font = '700 9.5px "JetBrains Mono", monospace';
-              const w = ctx.measureText(txt).width + 10;
-              const h = 15;
-              const bx = Math.max(
-                chartArea.left + 4,
-                Math.min(chartArea.right - w - 4, cx - w / 2)
-              );
-              const by = isHigh
-                ? Math.max(chartArea.top + 4, cy - h - 6)
-                : Math.min(chartArea.bottom - h - 4, cy + 6);
-
-              ctx.fillStyle = isHigh ? 'rgba(0, 230, 118, 0.18)' : 'rgba(255, 82, 82, 0.18)';
-              roundRectPath(ctx, bx, by, w, h, 4);
-              ctx.fill();
-              ctx.strokeStyle = isHigh ? 'rgba(0, 230, 118, 0.7)' : 'rgba(255, 82, 82, 0.7)';
-              ctx.lineWidth = 1;
-              ctx.stroke();
-
-              ctx.fillStyle = isHigh ? '#6ee7b7' : '#fda4af';
-              ctx.textAlign = 'left';
-              ctx.textBaseline = 'middle';
-              ctx.fillText(txt, bx + 5, by + h / 2 + 0.5);
-            };
-            drawExtremePin(hhIdx, true);
-            if (llIdx !== hhIdx) drawExtremePin(llIdx, false);
-          }
-          ctx.restore();
-        }
-
-        // D. Synchronized Vertical & Horizontal Crosshair Guide
-        const activeIdx = hoverIdxRef.current;
-        if (activeIdx !== null && activeIdx >= 0 && activeIdx < count) {
-          const b = chartDataSlice[activeIdx];
-          const cx = xScale.getPixelForValue(activeIdx);
-          const cy = yLeft.getPixelForValue(b.spot);
-          if (cx >= chartArea.left && cx <= chartArea.right) {
-            ctx.save();
-            ctx.strokeStyle = 'rgba(226, 232, 240, 0.42)';
-            ctx.lineWidth = 1;
-            ctx.setLineDash([4, 4]);
-            ctx.beginPath();
-            ctx.moveTo(cx, chartArea.top);
-            ctx.lineTo(cx, chartArea.bottom);
-            if (cy >= chartArea.top && cy <= chartArea.bottom) {
-              ctx.moveTo(chartArea.left, cy);
-              ctx.lineTo(chartArea.right, cy);
-            }
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            if (cy >= chartArea.top && cy <= chartArea.bottom) {
-              ctx.fillStyle = '#00e5ff';
-              ctx.beginPath();
-              ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.strokeStyle = '#0b0e14';
-              ctx.lineWidth = 1.5;
-              ctx.stroke();
-            }
-            ctx.restore();
-          }
-        }
-      },
-    };
-
-    // Shared vertical crosshair plugin for Chart 2 & Chart 3
-    const subChartCrosshairPlugin: Plugin = {
-      id: 'subChartCrosshair',
-      afterDatasetsDraw(chart) {
-        const activeIdx = hoverIdxRef.current;
-        if (activeIdx === null || activeIdx < 0 || activeIdx >= chartDataSlice.length) return;
-        const { ctx, chartArea, scales } = chart;
-        const xScale = scales.x;
-        if (!xScale || !chartArea) return;
-        const cx = xScale.getPixelForValue(activeIdx);
-        if (cx < chartArea.left || cx > chartArea.right) return;
-
+        const yScale = chart.scales.yPrice;
+        const { left, right, top, bottom } = chart.chartArea;
+        if (!yScale) return;
+        const ctx = chart.ctx;
         ctx.save();
-        ctx.strokeStyle = 'rgba(226, 232, 240, 0.38)';
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 4]);
         ctx.beginPath();
-        ctx.moveTo(cx, chartArea.top);
-        ctx.lineTo(cx, chartArea.bottom);
-        ctx.stroke();
+        ctx.rect(left, top, right - left, bottom - top);
+        ctx.clip();
+
+        // Entry Zone shaded rectangle
+        const yEntryTop = yScale.getPixelForValue(Math.max(lv.entryMin, lv.entryMax));
+        const yEntryBot = yScale.getPixelForValue(Math.min(lv.entryMin, lv.entryMax));
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+        ctx.fillRect(left, yEntryTop, right - left, Math.max(2, yEntryBot - yEntryTop));
+        ctx.strokeStyle = 'rgba(59, 130, 246, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(left, yEntryTop, right - left, Math.max(2, yEntryBot - yEntryTop));
+
+        ctx.font = 'bold 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#93c5fd';
+        ctx.fillText('ENTRY ZONE', left + 8, Math.min(bottom - 6, Math.max(top + 12, yEntryTop + 13)));
+
+        const drawLevelLine = (val: number, label: string, color: string, bg: string) => {
+          const y = yScale.getPixelForValue(val);
+          if (y < top - 10 || y > bottom + 10) return;
+          ctx.beginPath();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.5;
+          ctx.moveTo(left, y);
+          ctx.lineTo(right, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const textW = ctx.measureText(label).width + 12;
+          const bx = right - textW - 4;
+          const by = Math.min(bottom - 18, Math.max(top + 2, y - 9));
+          ctx.fillStyle = bg;
+          ctx.fillRect(bx, by, textW, 17);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(label, bx + 6, by + 12);
+        };
+
+        drawLevelLine(lv.sl, `SL ${formatPrice(cfg, lv.sl)}`, '#f43f5e', 'rgba(244, 63, 94, 0.92)');
+        drawLevelLine(lv.tp1, `TP1 ${formatPrice(cfg, lv.tp1)}`, '#10b981', 'rgba(16, 185, 129, 0.9)');
+        drawLevelLine(lv.tp2, `TP2 ${formatPrice(cfg, lv.tp2)}`, '#34d399', 'rgba(5, 150, 105, 0.92)');
+
         ctx.restore();
       },
     };
 
-    // -------------------------------------------------------------------------
-    // CHART 1: MAIN INSTITUTIONAL MULTI-AXIS OHLC + FAIR VALUE BAND + SPREAD
-    // -------------------------------------------------------------------------
-    const ctx1 = canvas1Ref.current.getContext('2d');
-    if (ctx1) {
-      const grad = ctx1.createLinearGradient(0, 0, 0, expandedChart ? 560 : 420);
-      grad.addColorStop(0, 'rgba(0, 229, 255, 0.22)');
-      grad.addColorStop(1, 'rgba(0, 229, 255, 0.0)');
+    if (lineCanvasRef.current) {
+      const pointRadii = seriesData.signals.map((s) => (s === 'none' ? 2.5 : 7));
+      const pointBg = seriesData.signals.map((s) =>
+        s === 'divergence' ? '#facc15' : s === 'entry' ? '#38bdf8' : '#f8fafc'
+      );
+      const pointBorder = seriesData.signals.map((s) => (s === 'none' ? '#0f172a' : '#ffffff'));
 
-      chart1Ref.current = new Chart(ctx1, {
+      const allPricesWithLevels = [
+        ...seriesData.prices,
+        lv.entryMin,
+        lv.entryMax,
+        lv.sl,
+        lv.tp1,
+        lv.tp2,
+      ];
+      const pMin = Math.min(...allPricesWithLevels);
+      const pMax = Math.max(...allPricesWithLevels);
+      const pPad = (pMax - pMin) * 0.08 || (isGold ? 20 : 0.003);
+
+      lineChartRef.current = new Chart(lineCanvasRef.current, {
         type: 'line',
-        plugins: [regimeZonesPlugin, institutionalCanvasPlugin],
         data: {
-          labels,
+          labels: seriesData.labels,
           datasets: [
-            // 0: Spot Line / Area (transparent stroke in candle mode so tooltips/hover still snap accurately)
             {
-              label: cfg.labels.series0,
-              data: spotArr,
-              borderColor:
-                spotChartStyle === 'candles' ? 'rgba(0, 229, 255, 0.01)' : '#00e5ff',
-              backgroundColor: spotChartStyle === 'candles' ? 'transparent' : grad,
-              borderWidth: spotChartStyle === 'candles' ? 0.5 : 2.3,
-              pointRadius:
-                spotChartStyle === 'candles'
-                  ? 0
-                  : chartDataSlice.map((d) =>
-                      d.isCurrent ? 5 : chartDataSlice.length > 60 ? 0 : 2
-                    ),
-              pointBackgroundColor: '#ffffff',
-              tension: 0.2,
-              yAxisID: 'yLeft',
-              fill: spotChartStyle === 'area',
-              hidden: !overlays.spot,
-              order: 2,
-            },
-            // 1: Fair Value Upper Equilibrium Band (+Threshold)
-            {
-              label: `Biên trên Fair Value (+${cfg.threshold} ${cfg.unitLabel})`,
-              data: fvUpperArr,
-              borderColor: 'rgba(250, 204, 21, 0.22)',
-              borderWidth: 1,
-              borderDash: [2, 3],
-              pointRadius: 0,
+              label: `${cfg.pair}`,
+              data: seriesData.prices,
+              yAxisID: 'yPrice',
+              borderColor: '#f8fafc',
+              backgroundColor: 'rgba(248, 250, 252, 0.06)',
+              borderWidth: 2.2,
               tension: 0.25,
-              yAxisID: 'yLeft',
               fill: false,
-              hidden: !overlays.fairValueBand,
-              order: 6,
+              pointRadius: pointRadii,
+              pointHoverRadius: 8,
+              pointBackgroundColor: pointBg,
+              pointBorderColor: pointBorder,
+              pointBorderWidth: 1.5,
             },
-            // 2: Fair Value Lower Equilibrium Band (-Threshold, fills to dataset 1)
             {
-              label: `Biên dưới Fair Value (-${cfg.threshold} ${cfg.unitLabel})`,
-              data: fvLowerArr,
-              borderColor: 'rgba(250, 204, 21, 0.22)',
-              backgroundColor: 'rgba(250, 204, 21, 0.075)',
-              borderWidth: 1,
-              borderDash: [2, 3],
+              label: cfg.spread2YName,
+              data: seriesData.spread2Y,
+              yAxisID: 'ySpread',
+              borderColor: '#22d3ee',
+              borderWidth: 2,
+              tension: 0.25,
               pointRadius: 0,
-              tension: 0.25,
-              yAxisID: 'yLeft',
-              fill: '-1',
-              hidden: !overlays.fairValueBand,
-              order: 6,
+              pointHoverRadius: 5,
             },
-            // 3: Model Fair Value Center Curve
             {
-              label: 'Fair Value Định lượng (FV)',
-              data: fvArr,
-              borderColor: '#facc15',
-              borderWidth: 1.9,
-              borderDash: [6, 3],
-              pointRadius: 0,
-              tension: 0.25,
-              yAxisID: 'yLeft',
-              fill: false,
-              hidden: !overlays.fairValueBand,
-              order: 3,
-            },
-            // 4: EMA 20
-            {
-              label: 'EMA 20 (Xu hướng ngắn)',
-              data: ema20Arr,
-              borderColor: '#fb923c',
-              borderWidth: 1.5,
-              pointRadius: 0,
-              tension: 0.25,
-              yAxisID: 'yLeft',
-              fill: false,
-              hidden: !overlays.movingAverages,
-              order: 4,
-            },
-            // 5: SMA 50
-            {
-              label: 'SMA 50 (Xu hướng trung hạn)',
-              data: sma50Arr,
-              borderColor: '#f472b6',
-              borderDash: [4, 3],
-              borderWidth: 1.4,
-              pointRadius: 0,
-              tension: 0.25,
-              yAxisID: 'yLeft',
-              fill: false,
-              hidden: !overlays.movingAverages,
-              order: 5,
-            },
-            // 6: Primary Yield Spread (yRight)
-            {
-              label: cfg.labels.series1,
-              data: primaryArr,
-              borderColor: '#00e676',
-              borderWidth: 2.1,
-              pointRadius: chartDataSlice.map((d) => (d.isCurrent ? 4.5 : 0)),
-              pointBackgroundColor: '#ffffff',
-              tension: 0.25,
-              yAxisID: 'yRight',
-              hidden: !overlays.primarySpread,
-              order: 1,
-            },
-            // 7: Secondary Futures / Breakeven Spread (yRight)
-            {
-              label: cfg.labels.series2,
-              data: secondaryArr,
-              borderColor: '#b388ff',
+              label: cfg.spreadExpName,
+              data: seriesData.spreadExp,
+              yAxisID: 'ySpread',
+              borderColor: '#f59e0b',
+              borderWidth: 2,
               borderDash: [5, 4],
-              borderWidth: 1.6,
-              pointRadius: 0,
               tension: 0.25,
-              yAxisID: 'yRight',
-              hidden: !overlays.secondarySpread,
-              order: 2,
+              pointRadius: 0,
+              pointHoverRadius: 5,
             },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: false,
+          animation: { duration: 250 },
           interaction: { mode: 'index', intersect: false },
-          onHover: (_event, elements) => {
-            if (elements && elements.length > 0) {
-              handleHoverIndex(elements[0].index);
-            }
-          },
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: 'rgba(11, 14, 20, 0.96)',
+              backgroundColor: 'rgba(15, 23, 42, 0.96)',
               titleColor: '#f8fafc',
               bodyColor: '#e2e8f0',
-              footerColor: '#fde047',
               borderColor: '#334155',
               borderWidth: 1,
-              padding: 11,
-              titleFont: { family: 'JetBrains Mono', size: 12, weight: 'bold' },
-              bodyFont: { family: 'JetBrains Mono', size: 11 },
-              footerFont: { family: 'JetBrains Mono', size: 10.5 },
-              filter: (item) => item.datasetIndex !== 1 && item.datasetIndex !== 2,
+              padding: 10,
               callbacks: {
-                title: (items) => {
-                  const pt = chartDataSlice[items[0].dataIndex];
-                  if (!pt) return '';
-                  const tag = pt.isLiveOhlc ? ' • Twelve Data OHLC' : '';
-                  return `${pt.date} (${activeTimeframe}${tag})`;
-                },
-                beforeBody: (items) => {
-                  const pt = chartDataSlice[items[0].dataIndex];
-                  if (!pt) return [];
-                  const sign = pt.changePct >= 0 ? '+' : '';
+                afterBody: (items) => {
+                  const idx = items[0]?.dataIndex ?? 0;
+                  const mp = seriesData.mispricing[idx] ?? 0;
+                  const sig = seriesData.signals[idx];
+                  const action =
+                    sig === 'divergence'
+                      ? isVi
+                        ? '⚡ Phân kỳ Dẫn dắt — Chuẩn bị vị thế'
+                        : '⚡ Leading Divergence — Prepare setup'
+                      : sig === 'entry'
+                      ? isVi
+                        ? '🎯 Chạm Entry Zone — Chờ xác nhận nến'
+                        : '🎯 Entry Zone Test — Await candle confirmation'
+                      : Math.abs(mp) >= 25
+                      ? isVi
+                        ? 'Lệch lớn khỏi Fair Value — Chờ hồi cân bằng'
+                        : 'Wide Fair Value gap — Wait for reversion'
+                      : isVi
+                      ? 'Giữ kỷ luật / Chờ tín hiệu rõ ràng'
+                      : 'Stay disciplined / Await clear trigger';
+                  const mpText =
+                    cfg.unit === '$'
+                      ? `${mp >= 0 ? '+' : ''}$${mp}`
+                      : `${mp >= 0 ? '+' : ''}${mp} pips`;
                   return [
-                    `O: ${formatSpot(activeAssetId, pt.open)}   H: ${formatSpot(activeAssetId, pt.high)}`,
-                    `L: ${formatSpot(activeAssetId, pt.low)}   C: ${formatSpot(activeAssetId, pt.spot)} (${sign}${pt.changePct}%)`,
-                    `Biên độ nến: ${pt.barRange} ${cfg.unitLabel} | Z-Score: ${pt.zScore >= 0 ? '+' : ''}${pt.zScore}σ`,
+                    `${isVi ? 'Độ lệch Fair Value' : 'Fair Value Gap'}: ${mpText}`,
+                    `${isVi ? 'Hành động' : 'Action'}: ${action}`,
                   ];
-                },
-                label: (ctx) => {
-                  const pt = chartDataSlice[ctx.dataIndex];
-                  const val = ctx.parsed.y ?? 0;
-                  if (ctx.datasetIndex === 0) {
-                    return ` Đóng cửa ${cfg.name}: ${formatSpot(activeAssetId, val)}`;
-                  }
-                  if (ctx.datasetIndex === 3) {
-                    return ` Fair Value: ${formatSpot(activeAssetId, val)} (Gap: ${formatGap(
-                      activeAssetId,
-                      pt.deviation
-                    )})`;
-                  }
-                  if (ctx.datasetIndex === 4 || ctx.datasetIndex === 5) {
-                    return ` ${ctx.dataset.label}: ${formatSpot(activeAssetId, val)}`;
-                  }
-                  const sign = val >= 0 ? '+' : '';
-                  return ` ${ctx.dataset.label}: ${sign}${val.toFixed(2)}% (${sign}${Math.round(
-                    val * 100
-                  )} bps)`;
-                },
-                footer: (items) => {
-                  const pt = chartDataSlice[items[0].dataIndex];
-                  if (!pt?.eventTag) return '';
-                  return `★ ${pt.eventTag}: ${pt.eventDetail || ''}`;
                 },
               },
             },
           },
           scales: {
             x: {
-              grid: { color: 'rgba(42, 46, 57, 0.45)' },
+              grid: { color: 'rgba(51, 65, 85, 0.35)' },
               ticks: {
                 color: '#94a3b8',
-                maxTicksLimit: expandedChart ? 18 : 13,
-                font: { family: 'JetBrains Mono', size: 10.5 },
+                font: { family: 'JetBrains Mono', size: 10 },
+                maxRotation: 0,
               },
             },
-            yLeft: {
+            yPrice: {
               type: 'linear',
               position: 'left',
-              min: Number((minPriceRaw - pricePad).toFixed(cfg.decimals)),
-              max: Number((maxPriceRaw + pricePad).toFixed(cfg.decimals)),
-              grid: { color: 'rgba(42, 46, 57, 0.45)' },
+              min: pMin - pPad,
+              max: pMax + pPad,
+              grid: { color: 'rgba(51, 65, 85, 0.35)' },
               ticks: {
-                color: '#00e5ff',
-                maxTicksLimit: 9,
-                font: { family: 'JetBrains Mono', size: 10.5 },
+                color: '#f8fafc',
+                font: { family: 'JetBrains Mono', size: 10 },
                 callback: (v) =>
-                  activeAssetId === 'xauusd'
-                    ? `$${Number(v).toLocaleString('en-US', { maximumFractionDigits: 0 })}`
-                    : Number(v).toFixed(cfg.decimals === 5 ? 4 : 3),
+                  isGold
+                    ? `$${Number(v).toLocaleString('en-US', { maximumFractionDigits: 1 })}`
+                    : Number(v).toFixed(cfg.decimals),
               },
             },
-            yRight: {
+            ySpread: {
               type: 'linear',
               position: 'right',
-              reverse: cfg.labels.yRightInverted,
               grid: { drawOnChartArea: false },
               ticks: {
-                color: '#00e676',
-                maxTicksLimit: 8,
-                font: { family: 'JetBrains Mono', size: 10.5 },
-                callback: (v) => `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(2)}%`,
+                color: '#22d3ee',
+                font: { family: 'JetBrains Mono', size: 10 },
+                callback: (v) => `${v} bps`,
               },
             },
           },
         },
+        plugins: [levelsPlugin],
       });
     }
 
-    // -------------------------------------------------------------------------
-    // CHART 2: 4-STATE SPREAD MOMENTUM HISTOGRAM + SMA 20 + BOLLINGER (±1.5σ)
-    // -------------------------------------------------------------------------
-    const ctx2 = canvas2Ref.current.getContext('2d');
-    if (ctx2) {
-      const spSmaArr = chartDataSlice.map((d) => d.spreadSma20);
-      const spUpperArr = chartDataSlice.map((d) => d.spreadUpper);
-      const spLowerArr = chartDataSlice.map((d) => d.spreadLower);
+    // Custom Threshold Plugin for Chart 2 (±10 bps or 0 line)
+    const isDelta = barMode === 'delta';
+    const thresholdPlugin: Plugin<'bar'> = {
+      id: 'tpBarThresholds',
+      afterDatasetsDraw(chart) {
+        const yScale = chart.scales.y;
+        const { left, right, top, bottom } = chart.chartArea;
+        if (!yScale) return;
+        const ctx = chart.ctx;
+        ctx.save();
+        ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
 
-      const barColors = chartDataSlice.map((d) => {
-        const isBullRegime =
-          activeAssetId === 'xauusd'
-            ? d.primary <= d.spreadSma20
-            : d.primary >= d.spreadSma20;
-        const isExpandingBull =
-          activeAssetId === 'xauusd' ? d.spreadDelta <= 0 : d.spreadDelta >= 0;
+        const drawRef = (val: number, label: string, color: string) => {
+          const y = yScale.getPixelForValue(val);
+          if (y < top || y > bottom) return;
+          ctx.beginPath();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.2;
+          ctx.moveTo(left, y);
+          ctx.lineTo(right, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          if (label) {
+            ctx.fillStyle = color;
+            ctx.fillText(label, right - ctx.measureText(label).width - 6, y - 4);
+          }
+        };
 
-        if (isBullRegime) {
-          return isExpandingBull
-            ? 'rgba(0, 230, 118, 0.85)' // Strong bullish momentum expansion
-            : 'rgba(52, 211, 153, 0.42)'; // Bullish but consolidating
+        if (isDelta) {
+          drawRef(10, '+10 bps', 'rgba(16, 185, 129, 0.85)');
+          drawRef(-10, '-10 bps', 'rgba(244, 63, 94, 0.85)');
+        } else {
+          drawRef(0, 'FAIR VALUE (0)', 'rgba(148, 163, 184, 0.75)');
         }
-        return !isExpandingBull
-          ? 'rgba(255, 82, 82, 0.85)' // Strong bearish pressure expansion
-          : 'rgba(251, 113, 133, 0.42)'; // Bearish pressure easing (early reversal watch)
-      });
+        ctx.restore();
+      },
+    };
 
-      chart2Ref.current = new Chart(ctx2, {
+    if (barCanvasRef.current) {
+      const barDatasets = isDelta
+        ? [
+            {
+              label: isVi ? 'Δ Spread 2Y (bps)' : 'Δ 2Y Spread (bps)',
+              data: seriesData.delta2Y,
+              backgroundColor: seriesData.delta2Y.map((v) => {
+                const abs = Math.abs(v);
+                if (abs >= 10) return v >= 0 ? 'rgba(16, 185, 129, 0.95)' : 'rgba(244, 63, 94, 0.95)';
+                if (abs < 5) return 'rgba(100, 116, 139, 0.35)';
+                return v >= 0 ? 'rgba(16, 185, 129, 0.55)' : 'rgba(244, 63, 94, 0.55)';
+              }),
+              borderRadius: 4,
+            },
+            {
+              label: isVi ? 'Δ Spread Kỳ vọng (bps)' : 'Δ Futures Spread (bps)',
+              data: seriesData.deltaExp,
+              backgroundColor: seriesData.deltaExp.map((v) => {
+                const abs = Math.abs(v);
+                if (abs >= 10) return 'rgba(245, 158, 11, 0.92)';
+                if (abs < 5) return 'rgba(148, 163, 184, 0.25)';
+                return 'rgba(245, 158, 11, 0.5)';
+              }),
+              borderRadius: 4,
+            },
+          ]
+        : [
+            {
+              label: `${isVi ? 'Độ lệch Fair Value' : 'Fair Value Mispricing'} (${cfg.unit})`,
+              data: seriesData.mispricing,
+              backgroundColor: seriesData.mispricing.map((v) =>
+                v >= 0 ? 'rgba(244, 63, 94, 0.82)' : 'rgba(16, 185, 129, 0.82)'
+              ),
+              borderRadius: 4,
+            },
+          ];
+
+      barChartRef.current = new Chart(barCanvasRef.current, {
         type: 'bar',
-        plugins: [subChartCrosshairPlugin],
-        data: {
-          labels,
-          datasets: [
-            {
-              type: 'line',
-              label: 'Bollinger Spread (+1.5σ)',
-              data: spUpperArr,
-              borderColor: 'rgba(255, 183, 77, 0.35)',
-              borderDash: [2, 3],
-              borderWidth: 1,
-              pointRadius: 0,
-              tension: 0.3,
-              fill: false,
-              order: 1,
-            },
-            {
-              type: 'line',
-              label: 'Bollinger Spread (-1.5σ)',
-              data: spLowerArr,
-              borderColor: 'rgba(255, 183, 77, 0.35)',
-              backgroundColor: 'rgba(255, 183, 77, 0.06)',
-              borderDash: [2, 3],
-              borderWidth: 1,
-              pointRadius: 0,
-              tension: 0.3,
-              fill: '-1',
-              order: 1,
-            },
-            {
-              type: 'line',
-              label: 'Spread SMA 20',
-              data: spSmaArr,
-              borderColor: '#ffb74d',
-              borderWidth: 2,
-              pointRadius: 0,
-              tension: 0.3,
-              order: 1,
-            },
-            {
-              type: 'line',
-              label: cfg.labels.series2,
-              data: secondaryArr,
-              borderColor: '#b388ff',
-              borderDash: [4, 4],
-              borderWidth: 1.6,
-              pointRadius: 0,
-              tension: 0.3,
-              order: 2,
-            },
-            {
-              type: 'bar',
-              label: cfg.labels.series1,
-              data: primaryArr,
-              backgroundColor: barColors,
-              borderRadius: 2,
-              order: 3,
-            },
-          ],
-        },
+        data: { labels: seriesData.labels, datasets: barDatasets },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: false,
+          animation: { duration: 250 },
           interaction: { mode: 'index', intersect: false },
-          onHover: (_event, elements) => {
-            if (elements && elements.length > 0) {
-              handleHoverIndex(elements[0].index);
-            }
-          },
           plugins: {
             legend: {
-              position: 'top',
-              labels: {
-                color: '#cbd5e1',
-                font: { family: 'Inter', size: 10.5 },
-                boxWidth: 10,
-                usePointStyle: true,
-                filter: (item) => (item.datasetIndex ?? 0) >= 2,
-              },
+              labels: { color: '#cbd5e1', font: { family: 'Inter', size: 11 }, boxWidth: 10 },
             },
             tooltip: {
-              backgroundColor: 'rgba(11, 14, 20, 0.95)',
+              backgroundColor: 'rgba(15, 23, 42, 0.96)',
+              titleColor: '#f8fafc',
+              bodyColor: '#e2e8f0',
               borderColor: '#334155',
               borderWidth: 1,
-              titleFont: { family: 'JetBrains Mono', size: 11 },
-              bodyFont: { family: 'JetBrains Mono', size: 10.5 },
               callbacks: {
-                title: (items) => {
-                  const pt = chartDataSlice[items[0].dataIndex];
-                  return pt ? `${pt.date} • Xung lực Spread` : '';
-                },
                 afterBody: (items) => {
-                  const pt = chartDataSlice[items[0].dataIndex];
-                  if (!pt) return '';
-                  const dBps = Math.round(pt.spreadDelta * 100);
-                  return `Biến thiên kỳ này: ${dBps >= 0 ? '+' : ''}${dBps} bps | BB(±1.5σ): [${pt.spreadLower.toFixed(
-                    2
-                  )}%, ${pt.spreadUpper.toFixed(2)}%]`;
+                  const idx = items[0]?.dataIndex ?? 0;
+                  if (isDelta) {
+                    const peak = Math.max(
+                      Math.abs(seriesData.delta2Y[idx] ?? 0),
+                      Math.abs(seriesData.deltaExp[idx] ?? 0)
+                    );
+                    if (peak >= 10)
+                      return isVi
+                        ? 'Nhận định: Xác nhận dòng tiền lớn (≥ 10 bps)'
+                        : 'Verdict: Institutional flow confirmed (≥ 10 bps)';
+                    if (peak < 5)
+                      return isVi
+                        ? 'Nhận định: Nhiễu thanh khoản (< 5 bps) — Không vào lệnh'
+                        : 'Verdict: Liquidity noise (< 5 bps) — Stand aside';
+                    return isVi
+                      ? 'Nhận định: Biến động trung bình — Chờ xác nhận'
+                      : 'Verdict: Moderate impulse — Await follow-through';
+                  }
+                  const val = seriesData.mispricing[idx] ?? 0;
+                  return val >= 0
+                    ? isVi
+                      ? 'Nhận định: Đắt hơn Fair Value — Ưu tiên canh Bán (Short)'
+                      : 'Verdict: Rich vs Fair Value — Favor Shorts'
+                    : isVi
+                    ? 'Nhận định: Rẻ hơn Fair Value — Ưu tiên canh Mua (Long)'
+                    : 'Verdict: Cheap vs Fair Value — Favor Longs';
                 },
               },
             },
@@ -1338,2117 +979,743 @@ export const MacroTerminalPage: React.FC = () => {
               grid: { display: false },
               ticks: {
                 color: '#94a3b8',
-                maxTicksLimit: 13,
                 font: { family: 'JetBrains Mono', size: 10 },
+                maxRotation: 0,
               },
             },
             y: {
-              grid: { color: 'rgba(42, 46, 57, 0.45)' },
+              grid: { color: 'rgba(51, 65, 85, 0.35)' },
               ticks: {
                 color: '#cbd5e1',
-                maxTicksLimit: 6,
                 font: { family: 'JetBrains Mono', size: 10 },
-                callback: (v) => `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(2)}%`,
+                callback: (v) => (isDelta ? `${v} bps` : cfg.unit === '$' ? `$${v}` : `${v}p`),
               },
             },
           },
         },
+        plugins: [thresholdPlugin],
       });
-    }
-
-    // -------------------------------------------------------------------------
-    // CHART 3: QUANTITATIVE MISPRICING GAP + Z-SCORE (σ) OR ROLLING CORR + ATR
-    // -------------------------------------------------------------------------
-    const ctx3 = canvas3Ref.current.getContext('2d');
-    if (ctx3) {
-      if (chart3Mode === 'mispricing') {
-        const devArr = chartDataSlice.map((d) => d.deviation);
-        const zArr = chartDataSlice.map((d) => d.zScore);
-        const posThreshArr = chartDataSlice.map(() => cfg.threshold);
-        const negThreshArr = chartDataSlice.map(() => -cfg.threshold);
-
-        chart3Ref.current = new Chart(ctx3, {
-          type: 'bar',
-          plugins: [subChartCrosshairPlugin],
-          data: {
-            labels,
-            datasets: [
-              {
-                type: 'line',
-                label: 'Z-Score Độ lệch (σ)',
-                data: zArr,
-                borderColor: '#f59e0b',
-                borderWidth: 1.9,
-                pointRadius: 0,
-                tension: 0.28,
-                yAxisID: 'yZ',
-                order: 1,
-              },
-              {
-                type: 'line',
-                label: `Ngưỡng Định giá Thấp (+${cfg.threshold} ${cfg.unitLabel})`,
-                data: posThreshArr,
-                borderColor: 'rgba(0, 230, 118, 0.5)',
-                borderDash: [4, 4],
-                borderWidth: 1.1,
-                pointRadius: 0,
-                yAxisID: 'yGap',
-                order: 2,
-              },
-              {
-                type: 'line',
-                label: `Ngưỡng Định giá Cao (-${cfg.threshold} ${cfg.unitLabel})`,
-                data: negThreshArr,
-                borderColor: 'rgba(255, 82, 82, 0.5)',
-                borderDash: [4, 4],
-                borderWidth: 1.1,
-                pointRadius: 0,
-                yAxisID: 'yGap',
-                order: 2,
-              },
-              {
-                type: 'bar',
-                label: `Mispricing Gap (FV - Spot • ${cfg.unitLabel})`,
-                data: devArr,
-                backgroundColor: devArr.map((v) => {
-                  if (v >= cfg.threshold) return 'rgba(0, 230, 118, 0.82)';
-                  if (v <= -cfg.threshold) return 'rgba(255, 82, 82, 0.82)';
-                  return v >= 0
-                    ? 'rgba(56, 189, 248, 0.42)'
-                    : 'rgba(148, 163, 184, 0.38)';
-                }),
-                borderRadius: 2,
-                yAxisID: 'yGap',
-                order: 3,
-              },
-            ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            animation: false,
-            interaction: { mode: 'index', intersect: false },
-            onHover: (_event, elements) => {
-              if (elements && elements.length > 0) {
-                handleHoverIndex(elements[0].index);
-              }
-            },
-            plugins: {
-              legend: {
-                position: 'top',
-                labels: {
-                  color: '#cbd5e1',
-                  font: { family: 'Inter', size: 10.5 },
-                  boxWidth: 10,
-                  usePointStyle: true,
-                  filter: (item) => item.datasetIndex === 0 || item.datasetIndex === 3,
-                },
-              },
-              tooltip: {
-                backgroundColor: 'rgba(11, 14, 20, 0.95)',
-                borderColor: '#334155',
-                borderWidth: 1,
-                titleFont: { family: 'JetBrains Mono', size: 11 },
-                bodyFont: { family: 'JetBrains Mono', size: 10.5 },
-              },
-            },
-            scales: {
-              x: {
-                grid: { display: false },
-                ticks: {
-                  color: '#94a3b8',
-                  maxTicksLimit: 13,
-                  font: { family: 'JetBrains Mono', size: 10 },
-                },
-              },
-              yGap: {
-                type: 'linear',
-                position: 'left',
-                grid: { color: 'rgba(42, 46, 57, 0.45)' },
-                ticks: {
-                  color: '#e2e8f0',
-                  maxTicksLimit: 6,
-                  font: { family: 'JetBrains Mono', size: 10 },
-                  callback: (v) =>
-                    activeAssetId === 'xauusd'
-                      ? `${Number(v) >= 0 ? '+' : ''}$${Number(v).toFixed(0)}`
-                      : `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(0)}p`,
-                },
-              },
-              yZ: {
-                type: 'linear',
-                position: 'right',
-                suggestedMin: -2.5,
-                suggestedMax: 2.5,
-                grid: { drawOnChartArea: false },
-                ticks: {
-                  color: '#f59e0b',
-                  maxTicksLimit: 5,
-                  font: { family: 'JetBrains Mono', size: 10 },
-                  callback: (v) => `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(1)}σ`,
-                },
-              },
-            },
-          },
-        });
-      } else {
-        const corrArr = chartDataSlice.map((d) => d.rollingCorr);
-        const rangeArr = chartDataSlice.map((d) => d.barRange);
-
-        chart3Ref.current = new Chart(ctx3, {
-          type: 'bar',
-          plugins: [subChartCrosshairPlugin],
-          data: {
-            labels,
-            datasets: [
-              {
-                type: 'line',
-                label: 'Tương quan Trượt r(16) (Spot vs Spread)',
-                data: corrArr,
-                borderColor: '#00e5ff',
-                backgroundColor: 'rgba(0, 229, 255, 0.1)',
-                borderWidth: 2,
-                pointRadius: 0,
-                tension: 0.3,
-                fill: true,
-                yAxisID: 'yCorr',
-                order: 1,
-              },
-              {
-                type: 'bar',
-                label: `Biên độ Dao động Nến (High - Low • ${cfg.unitLabel})`,
-                data: rangeArr,
-                backgroundColor: 'rgba(179, 136, 255, 0.42)',
-                borderRadius: 2,
-                yAxisID: 'yAtr',
-                order: 2,
-              },
-            ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            animation: false,
-            interaction: { mode: 'index', intersect: false },
-            onHover: (_event, elements) => {
-              if (elements && elements.length > 0) {
-                handleHoverIndex(elements[0].index);
-              }
-            },
-            plugins: {
-              legend: {
-                position: 'top',
-                labels: {
-                  color: '#cbd5e1',
-                  font: { family: 'Inter', size: 10.5 },
-                  boxWidth: 10,
-                  usePointStyle: true,
-                },
-              },
-              tooltip: {
-                backgroundColor: 'rgba(11, 14, 20, 0.95)',
-                borderColor: '#334155',
-                borderWidth: 1,
-                titleFont: { family: 'JetBrains Mono', size: 11 },
-                bodyFont: { family: 'JetBrains Mono', size: 10.5 },
-              },
-            },
-            scales: {
-              x: {
-                grid: { display: false },
-                ticks: {
-                  color: '#94a3b8',
-                  maxTicksLimit: 13,
-                  font: { family: 'JetBrains Mono', size: 10 },
-                },
-              },
-              yCorr: {
-                type: 'linear',
-                position: 'left',
-                min: -1,
-                max: 1,
-                grid: { color: 'rgba(42, 46, 57, 0.45)' },
-                ticks: {
-                  color: '#00e5ff',
-                  stepSize: 0.5,
-                  font: { family: 'JetBrains Mono', size: 10 },
-                  callback: (v) => `r=${Number(v).toFixed(1)}`,
-                },
-              },
-              yAtr: {
-                type: 'linear',
-                position: 'right',
-                grid: { drawOnChartArea: false },
-                ticks: {
-                  color: '#b388ff',
-                  maxTicksLimit: 5,
-                  font: { family: 'JetBrains Mono', size: 10 },
-                  callback: (v) =>
-                    activeAssetId === 'xauusd'
-                      ? `$${Number(v).toFixed(0)}`
-                      : `${Number(v).toFixed(0)}p`,
-                },
-              },
-            },
-          },
-        });
-      }
     }
 
     return () => {
-      chart1Ref.current?.destroy();
-      chart1Ref.current = null;
-      chart2Ref.current?.destroy();
-      chart2Ref.current = null;
-      chart3Ref.current?.destroy();
-      chart3Ref.current = null;
+      lineChartRef.current?.destroy();
+      barChartRef.current?.destroy();
     };
-  }, [
-    activeAssetId,
-    activeTimeframe,
-    cfg,
-    chart3Mode,
-    chartDataSlice,
-    expandedChart,
-    overlays,
-    spotChartStyle,
-  ]);
+  }, [selectedId, timeframe, barMode, seriesData, computedLevels, isVi]);
 
-  // Cleanup WebSocket & Polling on unmount
-  useEffect(() => {
-    return () => {
-      isConnectedRef.current = false;
-      if (restTimerRef.current) window.clearInterval(restTimerRef.current);
-      if (wsRef.current) {
-        try {
-          wsRef.current.close();
-        } catch {}
-      }
-      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    };
-  }, []);
+  const activeAsset = INITIAL_ASSETS[selectedId];
+  const activeLevels = computedLevels[selectedId];
+  const session = getSessionStatus(isVi);
+  const checkedCount = checks.filter(Boolean).length;
 
-  // Handlers
-  const updateDriver = (key: keyof AssetDriverState, value: number) => {
-    if (Number.isNaN(value)) return;
-    setAssetStates((prev) => ({
-      ...prev,
-      [activeAssetId]: {
-        ...prev[activeAssetId],
-        [key]: value,
-      },
-    }));
+  const planLine = `${activeAsset.pair} | ${isVi ? activeAsset.badgeVi : activeAsset.badgeEn} | Entry: ${formatPrice(activeAsset, activeLevels.entryMin)}–${formatPrice(activeAsset, activeLevels.entryMax)} | SL: ${formatPrice(activeAsset, activeLevels.sl)} | TP1: ${formatPrice(activeAsset, activeLevels.tp1)} | TP2: ${formatPrice(activeAsset, activeLevels.tp2)}`;
+
+  const handleSelectAsset = (id: AssetKey) => {
+    setSelectedId(id);
+    setChecks([false, false, false]);
   };
 
-  const resetCurrentAsset = () => {
-    setAssetStates((prev) => ({
-      ...prev,
-      [activeAssetId]: { ...ASSET_CONFIGS[activeAssetId].defaults },
-    }));
-    showToast(`Đã đặt lại thông số ${cfg.name} về chốt phiên 11/12/2026`);
-  };
-
-  const handleSetTimeframe = (tf: TimeframeId) => {
-    setActiveTimeframe(tf);
-    setZoomWindow([0, 100]);
-    if (
-      (tf === 'D1' || tf === 'H4') &&
-      (activeCycle === 'covid_qe' || activeCycle === 'tightening' || activeCycle === 'pivot2024')
-    ) {
-      setActiveCycle('all');
-    }
-  };
-
-  const handleSetCycle = (cyc: CycleFilterId) => {
-    setActiveCycle(cyc);
-    setZoomWindow([0, 100]);
-    if (
-      (cyc === 'covid_qe' || cyc === 'tightening' || cyc === 'pivot2024') &&
-      (activeTimeframe === 'D1' || activeTimeframe === 'H4')
-    ) {
-      setActiveTimeframe('W1');
-    }
-  };
-
-  const toggleOverlay = (key: keyof OverlayVisibility) => {
-    setOverlays((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
-
-  // Viewport Zoom & Pan Controls
-  const handleZoomStep = (dir: 'in' | 'out' | 'left' | 'right' | 'reset') => {
-    setZoomWindow(([s, e]) => {
-      if (dir === 'reset') return [0, 100];
-      const span = e - s;
-      if (dir === 'in') {
-        const nextSpan = Math.max(15, span * 0.7);
-        return [Math.max(0, e - nextSpan), e];
-      }
-      if (dir === 'out') {
-        const nextSpan = Math.min(100, span * 1.35);
-        const ns = Math.max(0, e - nextSpan);
-        const ne = Math.min(100, ns + nextSpan);
-        return [ns, ne];
-      }
-      const shift = Math.max(5, span * 0.25);
-      if (dir === 'left') {
-        const ns = Math.max(0, s - shift);
-        return [ns, Math.min(100, ns + span)];
-      }
-      const ne = Math.min(100, e + shift);
-      return [Math.max(0, ne - span), ne];
-    });
-  };
-
-  // Realtime Engine
-  const applyIncomingLivePrice = useCallback((symbol: string, rawPrice: string | number) => {
-    const price = typeof rawPrice === 'number' ? rawPrice : parseFloat(rawPrice);
-    if (Number.isNaN(price) || price <= 0) return;
-
-    const nowStr = new Date().toLocaleTimeString('vi-VN', { hour12: false });
-    setLastTickTime(nowStr);
-
-    const map: Record<string, AssetId> = {
-      'GBP/USD': 'gbpusd',
-      'EUR/USD': 'eurusd',
-      'XAU/USD': 'xauusd',
-    };
-    const targetId = map[symbol];
-    if (!targetId) return;
-
-    const targetCfg = ASSET_CONFIGS[targetId];
-    const formattedPrice = Number(price.toFixed(targetCfg.decimals));
-
-    setAssetStates((prev) => {
-      const prevSpot = prev[targetId].spot;
-      if (formattedPrice !== prevSpot) {
-        const dir: 'up' | 'down' = formattedPrice > prevSpot ? 'up' : 'down';
-        setTickFlash((f) => ({
-          ...f,
-          [targetId]: { dir, seq: (f[targetId]?.seq ?? 0) + 1 },
-        }));
-      }
-      return {
-        ...prev,
-        [targetId]: {
-          ...prev[targetId],
-          spot: formattedPrice,
-        },
-      };
-    });
-  }, []);
-
-  const fetchRestSnapshotsIndividually = useCallback(
-    async (key: string) => {
-      const symbols: TdSymbol[] = ['GBP/USD', 'EUR/USD', 'XAU/USD'];
-      const shortNames: Record<TdSymbol, string> = {
-        'GBP/USD': 'GBP',
-        'EUR/USD': 'EUR',
-        'XAU/USD': 'XAU',
-      };
-
-      const requests = symbols.map(async (sym) => {
-        const url = `https://api.twelvedata.com/price?symbol=${encodeURIComponent(
-          sym
-        )}&apikey=${encodeURIComponent(key)}`;
-        const resp = await fetch(url);
-        const data = await resp.json();
-        if (data && data.price) {
-          return { sym, ok: true as const, price: data.price };
-        }
-        return {
-          sym,
-          ok: false as const,
-          code: data?.code,
-          message: data?.message || 'Gói Free không hỗ trợ',
-        };
-      });
-
-      const results = await Promise.allSettled(requests);
-      let successCount = 0;
-      let authErrorMsg: string | null = null;
-      const nextPills = {} as Record<TdSymbol, PillState>;
-
-      results.forEach((res, idx) => {
-        const sym = symbols[idx];
-        const short = shortNames[sym];
-        if (res.status === 'fulfilled' && res.value.ok) {
-          successCount++;
-          applyIncomingLivePrice(sym, res.value.price);
-          nextPills[sym] = { state: 'ok', text: `${short}: Live` };
-        } else {
-          const reason =
-            res.status === 'fulfilled' ? res.value : { code: 0, message: 'Lỗi mạng' };
-          if (reason.code === 401) {
-            authErrorMsg = reason.message || 'API Key không hợp lệ';
-          }
-          nextPills[sym] = { state: 'warn', text: `${short}: Giới hạn Free` };
-        }
-      });
-
-      setSymbolPills(nextPills);
-      return { successCount, authErrorMsg };
-    },
-    [applyIncomingLivePrice]
-  );
-
-  const disconnectRealtime = useCallback(
-    (silent = false) => {
-      isConnectedRef.current = false;
-      if (restTimerRef.current) {
-        window.clearInterval(restTimerRef.current);
-        restTimerRef.current = null;
-      }
-      if (wsRef.current) {
-        try {
-          wsRef.current.close();
-        } catch {}
-        wsRef.current = null;
-      }
-      setSymbolPills({
-        'GBP/USD': { state: 'idle', text: 'GBP: Tạm dừng' },
-        'EUR/USD': { state: 'idle', text: 'EUR: Tạm dừng' },
-        'XAU/USD': { state: 'idle', text: 'XAU: Tạm dừng' },
-      });
-      setConnStatus({ type: 'offline', text: 'Tạm dừng (Chốt 11/12/2026)' });
-      if (!silent) {
-        showToast('Đã tạm dừng kết nối Twelve Data Realtime');
-      }
-    },
-    [showToast]
-  );
-
-  const connectRealtime = useCallback(
-    async (silentToast = false) => {
-      if (isConnectedRef.current) return;
-
-      isConnectedRef.current = true;
-      setConnStatus({ type: 'rest', text: 'Đang đồng bộ Twelve Data...' });
-
-      const { successCount, authErrorMsg } = await fetchRestSnapshotsIndividually(
-        HARDCODED_TWELVEDATA_API_KEY
-      );
-
-      if (!isConnectedRef.current) return;
-
-      if (successCount === 0) {
-        isConnectedRef.current = false;
-        setConnStatus({
-          type: 'offline',
-          text: authErrorMsg ? 'Lỗi xác thực API (401)' : 'Tạm gián đoạn kết nối API',
-        });
-        if (!silentToast) {
-          showToast(
-            authErrorMsg
-              ? `Lỗi API: ${authErrorMsg}`
-              : 'Không lấy được dữ liệu từ Twelve Data.'
-          );
-        }
-        return;
-      }
-
-      setConnStatus({ type: 'live', text: `Live Feed (${successCount}/3 mã)` });
-      if (!silentToast) {
-        showToast(`Đã đồng bộ trực tiếp ${successCount}/3 mã từ Twelve Data!`);
-      }
-
-      if (restTimerRef.current) window.clearInterval(restTimerRef.current);
-      restTimerRef.current = window.setInterval(() => {
-        if (isConnectedRef.current) {
-          fetchRestSnapshotsIndividually(HARDCODED_TWELVEDATA_API_KEY);
-        }
-      }, 30000);
-
-      try {
-        const ws = new WebSocket(
-          `wss://ws.twelvedata.com/v1/quotes/price?apikey=${encodeURIComponent(
-            HARDCODED_TWELVEDATA_API_KEY
-          )}`
-        );
-        wsRef.current = ws;
-
-        ws.onopen = () => {
-          if (!isConnectedRef.current) {
-            ws.close();
-            return;
-          }
-          setConnStatus({ type: 'live', text: 'WebSocket Live + REST 30s' });
-          ws.send(
-            JSON.stringify({
-              action: 'subscribe',
-              params: { symbols: 'GBP/USD,EUR/USD,XAU/USD' },
-            })
-          );
-        };
-
-        ws.onmessage = (event) => {
-          try {
-            const msg = JSON.parse(event.data);
-            if (msg.event === 'price' && msg.symbol && msg.price) {
-              applyIncomingLivePrice(msg.symbol, msg.price);
-            }
-          } catch {}
-        };
-
-        ws.onerror = () => {
-          if (isConnectedRef.current) {
-            setConnStatus({
-              type: 'rest',
-              text: `REST Auto-Sync 30s (${successCount}/3 mã)`,
-            });
-          }
-        };
-
-        ws.onclose = () => {
-          if (isConnectedRef.current) {
-            setConnStatus({
-              type: 'rest',
-              text: `REST Auto-Sync 30s (${successCount}/3 mã)`,
-            });
-          }
-        };
-      } catch {
-        setConnStatus({
-          type: 'rest',
-          text: `REST Auto-Sync 30s (${successCount}/3 mã)`,
-        });
-      }
-    },
-    [applyIncomingLivePrice, fetchRestSnapshotsIndividually, showToast]
-  );
-
-  const toggleRealtimeConnection = () => {
-    if (isConnectedRef.current) {
-      disconnectRealtime(false);
-    } else {
-      connectRealtime(false);
-    }
-  };
-
-  const manualRefreshNow = async () => {
-    const { successCount } = await fetchRestSnapshotsIndividually(
-      HARDCODED_TWELVEDATA_API_KEY
-    );
-    if (successCount > 0) {
-      showToast(`Đã cập nhật giá mới nhất cho ${successCount}/3 mã!`);
-    }
-  };
-
-  // Auto-connect on mount (debounced 150ms for StrictMode)
-  useEffect(() => {
-    const initTimer = window.setTimeout(() => {
-      connectRealtime(true);
-    }, 150);
-    return () => {
-      window.clearTimeout(initTimer);
-    };
-  }, [connectRealtime]);
-
-  // Copy & Enriched OHLC + Fair Value CSV Export
-  const copyFormula = async (code: string) => {
+  const copyText = async (text: string, msg: string) => {
     try {
-      await navigator.clipboard.writeText(code);
-      showToast(`Đã sao chép: ${code}`);
+      await navigator.clipboard.writeText(text);
+      showToast(msg);
     } catch {
-      showToast(`Đã sao chép: ${code}`);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
     }
   };
 
-  const exportCurrentAssetCsv = () => {
-    const rows = [cfg.csvHeader];
-    enrichedFullSeries.forEach((pt) => {
-      if (activeAssetId === 'xauusd') {
-        rows.push(
-          [
-            pt.date,
-            pt.open.toFixed(2),
-            pt.high.toFixed(2),
-            pt.low.toFixed(2),
-            pt.spot.toFixed(2),
-            pt.d1.toFixed(2),
-            pt.d2.toFixed(2),
-            pt.primary.toFixed(2),
-            pt.d3.toFixed(2),
-            pt.fairValue.toFixed(2),
-            pt.deviation.toFixed(1),
-          ].join(',')
-        );
-      } else {
-        rows.push(
-          [
-            pt.date,
-            pt.open.toFixed(cfg.decimals),
-            pt.high.toFixed(cfg.decimals),
-            pt.low.toFixed(cfg.decimals),
-            pt.spot.toFixed(cfg.decimals),
-            pt.d1.toFixed(2),
-            pt.d2.toFixed(2),
-            pt.primary.toFixed(2),
-            pt.d3.toFixed(2),
-            pt.d4.toFixed(2),
-            pt.fairValue.toFixed(cfg.decimals),
-            Math.round(pt.deviation),
-          ].join(',')
-        );
-      }
-    });
-
-    const filename = `${cfg.csvFilename}_${activeTimeframe}.csv`;
-    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast(`Đã xuất ${filename} (${enrichedFullSeries.length} dòng OHLC + Fair Value) cho cTrader!`);
+  const handleCopyPlan = () => {
+    if (checkedCount < 3) {
+      showToast(
+        isVi
+          ? `Hãy tích đủ 3/3 điều kiện Checklist trước khi sao chép! (Hiện tại: ${checkedCount}/3)`
+          : `Complete all 3/3 Pre-Trade Checklist rules before copying! (${checkedCount}/3)`
+      );
+      return;
+    }
+    void copyText(
+      planLine,
+      isVi ? 'Đã sao chép kế hoạch lệnh vào clipboard!' : 'Trade plan copied to clipboard!'
+    );
   };
 
-  // Append D1 Modal
-  const openAppendModal = () => {
-    const d1Series = seriesStore[activeAssetId].D1;
-    const lastBar = d1Series[d1Series.length - 1];
-    const dt = new Date(`${lastBar.date.slice(0, 10)}T00:00:00Z`);
-    dt.setUTCDate(dt.getUTCDate() + 1);
-    if (dt.getUTCDay() === 6) dt.setUTCDate(dt.getUTCDate() + 2);
-    if (dt.getUTCDay() === 0) dt.setUTCDate(dt.getUTCDate() + 1);
-
-    const pad = activeAssetId === 'xauusd' ? 14 : 0.0028;
-    setModalDate(dt.toISOString().slice(0, 10));
-    setModalD1(currentSt.d1);
-    setModalD2(currentSt.d2);
-    setModalD3(currentSt.d3);
-    setModalD4(currentSt.d4);
-    setModalOpenPrice(lastBar.spot);
-    setModalHighPrice(Number((Math.max(lastBar.spot, currentSt.spot) + pad).toFixed(cfg.decimals)));
-    setModalLowPrice(Number((Math.min(lastBar.spot, currentSt.spot) - pad).toFixed(cfg.decimals)));
-    setModalSpot(currentSt.spot);
+  const openQuickModal = () => {
+    setQuPrice(String(liveMap[selectedId].price));
+    setQuSpread(String(liveMap[selectedId].spread2Y));
     setModalOpen(true);
   };
 
-  const submitAppendD1Bar = () => {
-    if (
-      !modalDate ||
-      Number.isNaN(modalD1) ||
-      Number.isNaN(modalD2) ||
-      Number.isNaN(modalD3) ||
-      Number.isNaN(modalOpenPrice) ||
-      Number.isNaN(modalHighPrice) ||
-      Number.isNaN(modalLowPrice) ||
-      Number.isNaN(modalSpot)
-    ) {
-      showToast('Vui lòng nhập đầy đủ thông số OHLC & Lợi suất hợp lệ!');
+  const applyQuickUpdate = () => {
+    const p = parseFloat(quPrice);
+    const sp = parseFloat(quSpread);
+    if (Number.isNaN(p) || Number.isNaN(sp)) {
+      showToast(isVi ? 'Vui lòng nhập số hợp lệ!' : 'Please enter valid numbers!');
       return;
     }
-
-    const parts = modalDate.split('-');
-    const label = parts.length === 3 ? `${parts[2]}/${parts[1]}` : modalDate;
-    const primary = Number((modalD1 - modalD2).toFixed(2));
-    const d4Val = cfg.sliders.d4 ? modalD4 : 0;
-    const secondary =
-      activeAssetId === 'xauusd'
-        ? Number(modalD2.toFixed(2))
-        : Number((100 - modalD3 - (100 - d4Val)).toFixed(2));
-
-    const cleanHigh = Math.max(modalHighPrice, modalOpenPrice, modalSpot);
-    const cleanLow = Math.min(modalLowPrice, modalOpenPrice, modalSpot);
-
-    const newBar: MacroBarPoint = {
-      date: modalDate,
-      label,
-      year: parseInt(parts[0], 10) || 2026,
-      open: modalOpenPrice,
-      high: cleanHigh,
-      low: cleanLow,
-      spot: modalSpot,
-      d1: modalD1,
-      d2: modalD2,
-      d3: modalD3,
-      d4: d4Val,
-      primary,
-      secondary,
-      isCurrent: true,
-    };
-
-    setSeriesStore((prev) => {
-      const prevD1: MacroBarPoint[] = prev[activeAssetId].D1.map((pt) => ({
-        ...pt,
-        isCurrent: false,
-      }));
-      if (prevD1[prevD1.length - 1]?.date === modalDate) {
-        prevD1[prevD1.length - 1] = newBar;
-      } else {
-        prevD1.push(newBar);
-      }
-      return {
-        ...prev,
-        [activeAssetId]: {
-          ...prev[activeAssetId],
-          D1: prevD1,
-        },
-      };
-    });
-
-    setAssetStates((prev) => ({
+    const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setLiveMap((prev) => ({
       ...prev,
-      [activeAssetId]: {
-        ...prev[activeAssetId],
-        d1: modalD1,
-        d2: modalD2,
-        d3: modalD3,
-        d4: d4Val,
-        spot: modalSpot,
+      [selectedId]: {
+        ...prev[selectedId],
+        price: Number(p.toFixed(activeAsset.decimals)),
+        spread2Y: sp,
+        updatedAt: nowStr,
       },
     }));
-
     setModalOpen(false);
-    setActiveTimeframe('D1');
-    setActiveCycle('all');
-    setZoomWindow([0, 100]);
-    showToast(`Đã lưu nến OHLC D1 (${modalDate}) cho ${cfg.name}`);
+    showToast(
+      isVi
+        ? `Đã cập nhật dữ liệu mới cho ${activeAsset.pair}!`
+        : `Updated live override for ${activeAsset.pair}!`
+    );
   };
 
-  const activeGapText = formatGap(activeAssetId, currentComputed.deviation);
-  const activeOhlcSyncCount = syncedOhlcBadges[`${activeAssetId}:${activeTimeframe}`];
-
-  const tfBadgeText =
-    activeTimeframe === 'H4'
-      ? `H4 (${chartDataSlice.length}/${enrichedFullSeries.length} NẾN 4H SWING)`
-      : activeTimeframe === 'D1'
-      ? `D1 (${chartDataSlice.length}/${enrichedFullSeries.length} PHIÊN NGÀY)`
-      : activeTimeframe === 'W1'
-      ? `W1 (${chartDataSlice.length}/${enrichedFullSeries.length} TUẦN • 2020–2026)`
-      : activeTimeframe === 'M1'
-      ? `M1 (${chartDataSlice.length}/${enrichedFullSeries.length} THÁNG • 2020–2026)`
-      : `Q1 (${chartDataSlice.length}/${enrichedFullSeries.length} QUÝ • 2020–2026)`;
-
-  const activeFlash = tickFlash[activeAssetId];
-  const activeTheme = ASSET_TAB_THEMES[activeAssetId];
-  const activeSignalBadge = getSignalBadge(currentComputed.deviation, cfg.threshold);
-  const activePill = symbolPills[activeTheme.tdSymbol];
+  const corrBadgeText = (r: number) => {
+    if (Math.abs(r) >= 0.75) return isVi ? 'Rất chặt' : 'Very Tight';
+    if (Math.abs(r) >= 0.45) return isVi ? 'Trung bình' : 'Moderate';
+    return isVi ? 'Yếu' : 'Weak';
+  };
 
   return (
-    <div className="macro-terminal-scope min-h-screen bg-[#0b0e14] pt-[72px] text-[#e2e8f0] antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+    <div className="min-h-screen bg-[#0b1120] pt-[72px] text-slate-100">
       {/* Toast Notification */}
-      {toastMsg && (
-        <div className="fixed bottom-5 right-5 z-50 transition-all duration-300">
-          <div
-            className="flex items-center gap-2.5 rounded-xl border bg-[#181d2b] px-4 py-3 text-white shadow-2xl"
-            style={{ borderColor: activeTheme.border }}
-          >
-            <span
-              className="h-2 w-2 shrink-0 rounded-full"
-              style={{ backgroundColor: activeTheme.accent }}
-            />
-            <span className="font-mono text-xs font-medium sm:text-sm">{toastMsg}</span>
+      {toast && (
+        <div className="fixed bottom-5 right-5 z-50">
+          <div className="flex items-center gap-2.5 rounded-xl border border-blue-500/60 bg-slate-900 px-4 py-3 text-blue-100 shadow-2xl">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+            <span className="text-xs font-medium sm:text-sm">{toast}</span>
           </div>
         </div>
       )}
 
-      {/* TOP TERMINAL HEADER BAR (Per-Asset Signature Theme) */}
-      <div
-        className="border-b bg-[#131722] transition-colors duration-300"
-        style={{
-          borderColor: activeTheme.border,
-          backgroundImage: activeTheme.headerTint,
-        }}
-      >
-        <div className="mx-auto max-w-[1440px] space-y-4 px-4 py-4 sm:px-6">
-          {/* Row 1: Active Asset Title + Distinct Colored Asset Tabs */}
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-            <div className="flex min-w-0 items-center gap-3">
-              <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors"
-                style={{
-                  borderColor: activeTheme.border,
-                  backgroundColor: activeTheme.softBg,
-                  color: activeTheme.accent,
-                }}
-              >
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+      {/* Compact Sticky Terminal Sub-Header */}
+      <div className="border-b border-slate-800/90 bg-slate-950/85 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <div
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-lg font-extrabold text-slate-950 shadow-lg"
+              style={{ backgroundColor: activeAsset.accent }}
+            >
+              M
+            </div>
+            <div className="min-w-0">
+              <h1 className="truncate font-display text-base font-bold text-white sm:text-lg">
+                Simple Macro Signals
+              </h1>
+              <p className="truncate text-xs text-slate-400">
+                {isVi
+                  ? 'Bảng Tín Hiệu Vĩ Mô Tinh Gọn (H4 – D1) · Dữ liệu Real-time Twelve Data'
+                  : 'Streamlined Sovereign Rate Spread Signals (H4 – D1) · Real-Time Twelve Data Feed'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Session Badge */}
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300">
+              <span className="h-2 w-2 rounded-full bg-amber-400" />
+              <span>{session.text}</span>
+            </span>
+
+            {/* Quick Update Button */}
+            <button
+              type="button"
+              onClick={openQuickModal}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-blue-500/35 bg-blue-500/15 px-3 py-1.5 text-xs font-semibold text-blue-300 transition hover:bg-blue-500/25"
+            >
+              ✎ {isVi ? 'Nhập nhanh' : 'Quick Edit'}
+            </button>
+
+            {/* Live Feed Status Pill */}
+            <button
+              type="button"
+              onClick={() => {
+                void fetchLivePrices();
+                void fetchTimeSeries(selectedId, timeframe);
+                showToast(isVi ? 'Đang đồng bộ giá thực tế...' : 'Refreshing live quotes...');
+              }}
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                feedStatus === 'live' || feedStatus === 'rest'
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20'
+                  : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500'
+              }`}
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  feedStatus === 'live' || feedStatus === 'rest'
+                    ? 'animate-pulse bg-emerald-400'
+                    : 'bg-amber-400'
+                }`}
+              />
+              <span>
+                {feedStatus === 'live'
+                  ? `WS LIVE${lastSyncTime ? ` · ${lastSyncTime}` : ''}`
+                  : feedStatus === 'rest'
+                  ? `API LIVE${lastSyncTime ? ` · ${lastSyncTime}` : ''}`
+                  : feedStatus === 'connecting'
+                  ? isVi
+                    ? 'Đang kết nối Live...'
+                    : 'Connecting Live...'
+                  : isVi
+                  ? 'Dữ liệu chuẩn (Click để tải lại)'
+                  : 'Baseline Feed (Click to sync)'}
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        {/* 1. Three Signal Cards Grid */}
+        <section aria-label="3 Macro Signal Cards">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3">
+            {(['GBPUSD', 'EURUSD', 'XAUUSD'] as AssetKey[]).map((id) => {
+              const cfg = INITIAL_ASSETS[id];
+              const lv = computedLevels[id];
+              const live = liveMap[id];
+              const isSelected = id === selectedId;
+
+              return (
+                <div
+                  key={id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleSelectAsset(id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleSelectAsset(id);
+                    }
+                  }}
+                  style={
+                    isSelected
+                      ? { borderColor: cfg.accentBorder, boxShadow: cfg.accentGlow }
+                      : undefined
+                  }
+                  className={`flex cursor-pointer flex-col justify-between space-y-4 rounded-2xl p-5 transition-all duration-200 ${
+                    isSelected
+                      ? 'border-2 bg-slate-800/90'
+                      : 'border border-slate-700/85 bg-slate-900/85 hover:-translate-y-0.5 hover:border-slate-500'
+                  }`}
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"
-                  />
-                </svg>
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="truncate text-sm font-bold tracking-wide text-white uppercase sm:text-base lg:text-lg">
-                    <span style={{ color: activeTheme.accent }}>{cfg.name}</span> — MACRO &amp; RATE SPREAD TERMINAL
-                  </h1>
-                  <span
-                    className="shrink-0 rounded border px-2 py-0.5 font-mono text-[11px] font-bold"
-                    style={{
-                      borderColor: activeTheme.border,
-                      backgroundColor: activeTheme.softBg,
-                      color: activeTheme.accent,
-                    }}
-                  >
-                    {activeTheme.driverTag} • 5 TF H4–Q1
-                  </span>
+                  {/* Card Header */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h2 className="font-mono text-xl font-extrabold tracking-tight text-white">
+                            {cfg.pair}
+                          </h2>
+                          {isSelected && (
+                            <span
+                              className="rounded px-1.5 py-0.5 text-[10px] font-bold uppercase"
+                              style={{
+                                backgroundColor: `${cfg.accent}22`,
+                                color: cfg.accent,
+                                border: `1px solid ${cfg.accent}55`,
+                              }}
+                            >
+                              {isVi ? 'Đang chọn' : 'Active'}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1 font-mono text-xs text-slate-400">{lv.spreadLabel}</p>
+                      </div>
+                      <span
+                        className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-bold ${cfg.badgeClass}`}
+                      >
+                        {isVi ? cfg.badgeVi : cfg.badgeEn}
+                      </span>
+                    </div>
+
+                    {/* Real-Time Current Price */}
+                    <div className="flex items-baseline justify-between rounded-xl border border-slate-800/80 bg-slate-950/75 px-3.5 py-2.5">
+                      <span className="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            live.isLive ? 'animate-pulse bg-emerald-400' : 'bg-slate-500'
+                          }`}
+                        />
+                        {isVi ? 'Giá thực tế' : 'Live Spot'}
+                      </span>
+                      <span
+                        className={`num font-mono text-lg font-extrabold transition-colors ${
+                          live.tickDir === 'up'
+                            ? 'text-emerald-300'
+                            : live.tickDir === 'down'
+                            ? 'text-rose-300'
+                            : 'text-white'
+                        }`}
+                      >
+                        {formatPrice(cfg, lv.price)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Entry / SL / TP1 / TP2 Levels */}
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center justify-between rounded-lg border border-blue-500/20 bg-blue-500/10 px-3 py-2">
+                      <span className="font-medium text-blue-300">Entry Zone</span>
+                      <span className="num font-mono font-bold text-white">
+                        {formatPrice(cfg, lv.entryMin)} – {formatPrice(cfg, lv.entryMax)}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2">
+                      <span className="font-medium text-rose-300">SL</span>
+                      <span className="num font-mono font-bold text-white">
+                        {formatPrice(cfg, lv.sl)}{' '}
+                        <span className="font-normal text-rose-300/80">({lv.slDistLabel})</span>
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-2">
+                      <span className="font-medium text-emerald-300">TP1</span>
+                      <span className="num font-mono font-bold text-white">
+                        {formatPrice(cfg, lv.tp1)}{' '}
+                        <span className="font-normal text-emerald-400/90">({cfg.tp1RR})</span>
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/15 px-3 py-2">
+                      <span className="font-medium text-emerald-300">TP2</span>
+                      <span className="num font-mono font-bold text-white">
+                        {formatPrice(cfg, lv.tp2)}{' '}
+                        <span className="font-normal text-emerald-400/90">({cfg.tp2RR})</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Short Macro Note */}
+                  <p className="border-t border-slate-800/80 pt-2 text-xs leading-relaxed text-slate-300">
+                    {isVi ? cfg.noteVi : cfg.noteEn}
+                  </p>
                 </div>
-                <p className="mt-0.5 truncate text-xs text-slate-400">
-                  Dedicated {cfg.name} workspace ({cfg.subTag}): OHLC Candlesticks, Fair Value Band, Z-Score &amp; Live Twelve Data
-                </p>
-              </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 2. Compact 1-Line Copy Trade Plan Bar + Interactive Checklist + TV Formulas */}
+        <section className="space-y-4 rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 shadow-xl sm:p-5">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="min-w-0 flex-1 rounded-xl border border-slate-800 bg-slate-950 px-4 py-2.5">
+              <span className="block text-[10px] font-semibold tracking-wider text-slate-500 uppercase sm:mr-2 sm:inline">
+                {isVi ? 'Kế hoạch lệnh:' : 'Trade Plan:'}
+              </span>
+              <code className="break-words font-mono text-xs text-slate-200 sm:text-sm">
+                {planLine}
+              </code>
             </div>
 
-            {/* Distinct Color-Coded Asset Switcher Tabs */}
-            <div className="grid w-full shrink-0 grid-cols-3 gap-2 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-1.5 lg:w-auto">
-              {(['gbpusd', 'eurusd', 'xauusd'] as AssetId[]).map((id) => {
-                const c = ASSET_CONFIGS[id];
-                const tTheme = ASSET_TAB_THEMES[id];
-                const isAct = id === activeAssetId;
+            <button
+              type="button"
+              onClick={handleCopyPlan}
+              className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold transition sm:text-sm ${
+                checkedCount === 3
+                  ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-500/25 hover:bg-emerald-500'
+                  : 'border border-slate-600 bg-slate-800 text-slate-300 hover:bg-slate-700'
+              }`}
+            >
+              <span>
+                {checkedCount === 3
+                  ? isVi
+                    ? 'Sao chép kế hoạch lệnh'
+                    : 'Copy Trade Plan'
+                  : isVi
+                  ? `Sao chép (Tích đủ ${checkedCount}/3)`
+                  : `Copy (Check ${checkedCount}/3)`}
+              </span>
+            </button>
+          </div>
+
+          {/* Checklist + TradingView Formula Copy */}
+          <div className="flex flex-col justify-between gap-3 border-t border-slate-800/90 pt-3 text-xs lg:flex-row lg:items-center">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                Checklist:
+              </span>
+              {[
+                isVi ? 'Spread đồng thuận' : 'Spread aligned',
+                isVi ? 'Nến H4 xác nhận' : 'H4 candle confirmed',
+                isVi ? 'Không có tin đỏ sắp ra' : 'No high-impact news',
+              ].map((label, idx) => (
+                <label
+                  key={label}
+                  className="inline-flex cursor-pointer select-none items-center gap-2 text-slate-300 hover:text-white"
+                >
+                  <input
+                    type="checkbox"
+                    checked={checks[idx]}
+                    onChange={(e) => {
+                      const next: [boolean, boolean, boolean] = [...checks] as [
+                        boolean,
+                        boolean,
+                        boolean,
+                      ];
+                      next[idx] = e.target.checked;
+                      setChecks(next);
+                    }}
+                    className="h-4 w-4 cursor-pointer rounded border-slate-600 bg-slate-950 accent-emerald-500"
+                  />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] text-slate-500">TV Formula:</span>
+              {(['GBPUSD', 'EURUSD', 'XAUUSD'] as AssetKey[]).map((k) => {
+                const c = INITIAL_ASSETS[k];
                 return (
                   <button
-                    key={id}
+                    key={k}
                     type="button"
-                    onClick={() => setActiveAssetId(id)}
-                    style={
-                      isAct
-                        ? {
-                            backgroundColor: tTheme.softBg,
-                            color: tTheme.accent,
-                            borderColor: tTheme.border,
-                            boxShadow: tTheme.glow,
-                          }
-                        : {
-                            backgroundColor: 'rgba(255,255,255,0.02)',
-                            color: '#94a3b8',
-                            borderColor: `${tTheme.accent}28`,
-                          }
+                    onClick={() =>
+                      void copyText(
+                        c.tvFormula,
+                        isVi
+                          ? `Đã sao chép công thức ${c.pair}: ${c.tvFormula}`
+                          : `Copied ${c.pair} TradingView formula: ${c.tvFormula}`
+                      )
                     }
-                    className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border px-3 py-2 text-xs font-bold transition sm:flex-row sm:gap-2 sm:px-5 sm:text-sm"
+                    className="cursor-pointer rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 font-mono text-[11px] transition hover:bg-slate-800"
+                    style={{ color: c.accent }}
                   >
-                    <span
-                      className="h-2 w-2 shrink-0 rounded-full"
-                      style={{
-                        backgroundColor: tTheme.accent,
-                        boxShadow: isAct ? `0 0 8px ${tTheme.accent}` : 'none',
-                      }}
-                    />
-                    <span className="font-mono">{c.name}</span>
-                    <span className="text-[10px] font-normal opacity-80">{c.subTag}</span>
+                    {c.tvFormulaLabel}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Advanced Dual Chart Analytics Section */}
+        <section className="space-y-5 rounded-2xl border border-slate-700/80 bg-slate-900/90 p-5 shadow-xl sm:p-6">
+          <div className="flex flex-col justify-between gap-4 border-b border-slate-800 pb-4 lg:flex-row lg:items-center">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-base font-bold text-white sm:text-lg">
+                  {isVi
+                    ? 'Phân Tích Tương Quan & Xung Lực 2 Spread'
+                    : 'Dual Yield-Spread Correlation & Momentum Analytics'}
+                </h2>
+                <span
+                  className="rounded-md px-2 py-0.5 font-mono text-xs font-bold"
+                  style={{
+                    backgroundColor: `${activeAsset.accent}20`,
+                    color: activeAsset.accent,
+                    border: `1px solid ${activeAsset.accent}45`,
+                  }}
+                >
+                  {activeAsset.pair}
+                </span>
+                <span className="rounded-md border border-slate-700 bg-slate-800 px-2 py-0.5 font-mono text-xs font-bold text-slate-300">
+                  {timeframe}
+                </span>
+                {seriesData.fromLiveCandles && (
+                  <span className="rounded-md border border-emerald-500/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10.5px] font-bold text-emerald-300">
+                    ● LIVE CANDLES
+                  </span>
+                )}
+              </div>
+              <p className="mt-1 text-xs text-slate-400">
+                {isVi
+                  ? 'So sánh đồng bộ Giá thực tế, Spread 2Y (Trái phiếu), Spread kỳ vọng (Futures) và các mốc Entry / SL / TP1 / TP2'
+                  : 'Synchronized live spot price, 2Y sovereign yield spread, futures rate expectations, and Entry / SL / TP1 / TP2 zones'}
+              </p>
+            </div>
+
+            {/* 6 Timeframes Switcher */}
+            <div className="flex flex-wrap items-center gap-1.5 self-start rounded-xl border border-slate-800 bg-slate-950 p-1 lg:self-auto">
+              {TIMEFRAMES.map((tf) => {
+                const active = tf === timeframe;
+                return (
+                  <button
+                    key={tf}
+                    type="button"
+                    onClick={() => setTimeframe(tf)}
+                    className={`cursor-pointer rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition ${
+                      active
+                        ? 'bg-blue-600 text-white shadow'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {tf}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Row 2: Active-Asset-Only Twelve Data Realtime Feed Status Bar */}
-          <div className="flex flex-col justify-between gap-3 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-3 xl:flex-row xl:items-center">
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-              <div className="flex shrink-0 items-center gap-2">
-                <span
-                  className={`h-2.5 w-2.5 rounded-full ${
-                    connStatus.type === 'live'
-                      ? 'animate-pulse bg-[#00e676]'
-                      : connStatus.type === 'rest'
-                      ? 'bg-[#00e5ff]'
-                      : 'bg-slate-500'
-                  }`}
-                />
-                <span className="font-mono text-xs font-bold text-slate-200">
-                  TWELVE DATA ({cfg.name}):
+          {/* 4-Tile Quantitative Summary Strip */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <p className="text-[11px] font-medium text-slate-400">
+                {isVi ? 'Tương quan Pearson r (Giá vs Spread 2Y)' : 'Pearson r (Price vs 2Y Spread)'}
+              </p>
+              <div className="mt-1 flex items-baseline justify-between">
+                <span className="num font-mono text-lg font-extrabold text-cyan-400">
+                  {r2Y >= 0 ? '+' : ''}
+                  {r2Y.toFixed(2)}
                 </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={manualRefreshNow}
-                className="shrink-0 cursor-pointer rounded-lg border border-[#2a2e39] bg-[#131722] px-3 py-1.5 font-mono text-xs font-semibold text-slate-300 transition hover:text-white"
-                style={{ borderColor: activeTheme.border }}
-              >
-                Refresh {cfg.name} Spot
-              </button>
-
-              <button
-                type="button"
-                disabled={ohlcSyncLoading || activeTimeframe === 'Q1'}
-                onClick={() => syncLiveTwelveDataOhlc(activeAssetId, activeTimeframe, false)}
-                style={{
-                  borderColor: activeTheme.border,
-                  backgroundColor: activeTheme.softBg,
-                  color: activeTheme.accent,
-                }}
-                className="shrink-0 cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-xs font-bold transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
-              >
-                {ohlcSyncLoading
-                  ? `Loading ${cfg.name} OHLC...`
-                  : activeOhlcSyncCount
-                  ? `✓ ${activeOhlcSyncCount} live ${activeTimeframe} bars (${cfg.name})`
-                  : `Sync Live ${cfg.name} ${activeTimeframe}`}
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleRealtimeConnection}
-                className={`shrink-0 cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-xs font-bold transition ${
-                  connStatus.type !== 'offline'
-                    ? 'border-[#ff5252]/40 bg-[#ff5252]/15 text-[#ff5252] hover:bg-[#ff5252]/25'
-                    : 'border-[#00e676]/40 bg-[#00e676]/20 text-[#00e676] hover:bg-[#00e676]/30'
-                }`}
-              >
-                {connStatus.type !== 'offline' ? 'Pause Feed' : 'Reconnect'}
-              </button>
-            </div>
-
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 font-mono text-[11px] xl:justify-end">
-              {/* ONLY the currently selected asset's feed status pill */}
-              <span
-                className="rounded border px-2.5 py-0.5 font-bold"
-                style={{
-                  borderColor: activeTheme.border,
-                  backgroundColor: activeTheme.softBg,
-                  color: activeTheme.accent,
-                }}
-              >
-                {activePill.text}
-              </span>
-
-              <span
-                className={`rounded-md border px-2.5 py-1 font-semibold ${
-                  connStatus.type === 'live'
-                    ? 'border-[#00e676]/30 bg-[#00e676]/15 text-[#00e676]'
-                    : connStatus.type === 'rest'
-                    ? 'border-[#00e5ff]/30 bg-[#00e5ff]/15 text-[#00e5ff]'
-                    : 'border-slate-700 bg-slate-800 text-slate-300'
-                }`}
-              >
-                {connStatus.text}
-              </span>
-
-              <span className="text-slate-400">
-                Tick: <strong className="num text-slate-200">{lastTickTime}</strong>
-              </span>
-            </div>
-          </div>
-
-          {/* Row 3: Active-Asset-Only Focused Executive Strip (ONLY selected tab info) */}
-          <div
-            className="grid grid-cols-2 items-center gap-3 rounded-xl border-2 bg-[#0b0e14] p-4 sm:grid-cols-4"
-            style={{ borderColor: activeTheme.border }}
-          >
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-base font-extrabold text-white">{cfg.name}</span>
-                <span
-                  className="rounded px-2 py-0.5 font-mono text-[10px] font-bold"
-                  style={{
-                    backgroundColor: activeTheme.softBg,
-                    color: activeTheme.accent,
-                  }}
-                >
-                  {activeTheme.driverTag}
-                </span>
-              </div>
-              <div className="mt-1 flex items-baseline gap-2">
-                <span
-                  key={activeFlash ? `${activeAssetId}-${activeFlash.seq}` : activeAssetId}
-                  className={`num rounded px-1 font-mono text-xl font-extrabold text-white ${
-                    activeFlash ? (activeFlash.dir === 'up' ? 'tick-up' : 'tick-down') : ''
-                  }`}
-                >
-                  {formatSpot(activeAssetId, currentSt.spot)}
+                <span className="rounded border border-cyan-500/25 bg-cyan-500/15 px-2 py-0.5 text-[10px] font-semibold text-cyan-300">
+                  {corrBadgeText(r2Y)}
                 </span>
               </div>
             </div>
 
-            <div>
-              <span className="block font-mono text-[11px] text-slate-400">Model Fair Value</span>
-              <strong
-                className="num mt-0.5 block font-mono text-lg font-extrabold"
-                style={{ color: activeTheme.accent }}
-              >
-                {formatSpot(activeAssetId, currentComputed.fairValue)}
-              </strong>
+            <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <p className="text-[11px] font-medium text-slate-400">
+                {isVi ? 'Tương quan Pearson r (Giá vs Kỳ vọng)' : 'Pearson r (Price vs Futures)'}
+              </p>
+              <div className="mt-1 flex items-baseline justify-between">
+                <span className="num font-mono text-lg font-extrabold text-amber-400">
+                  {rExp >= 0 ? '+' : ''}
+                  {rExp.toFixed(2)}
+                </span>
+                <span className="rounded border border-amber-500/25 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
+                  {corrBadgeText(rExp)}
+                </span>
+              </div>
             </div>
 
-            <div>
-              <span className="block font-mono text-[11px] text-slate-400">
-                {activeTheme.driverLabel}
-              </span>
-              <strong
-                className="num mt-0.5 block font-mono text-lg font-extrabold"
-                style={{ color: activeTheme.accent }}
-              >
-                {currentComputed.radarDriver}
-              </strong>
-            </div>
-
-            <div className="flex flex-col items-start sm:items-end">
-              <span className="block font-mono text-[11px] text-slate-400">Mispricing Signal</span>
-              <div className="mt-1 flex items-center gap-2">
+            <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <p className="text-[11px] font-medium text-slate-400">
+                {isVi ? 'Trạng thái Đồng thuận / Phân kỳ' : 'Confluence / Divergence Status'}
+              </p>
+              <div className="mt-1 flex items-baseline justify-between gap-2">
                 <span
-                  className={`num font-mono text-sm font-bold ${
-                    currentComputed.deviation >= cfg.threshold
-                      ? 'text-[#00e676]'
-                      : currentComputed.deviation <= -cfg.threshold
-                      ? 'text-[#ff5252]'
-                      : 'text-slate-300'
+                  className={`truncate text-sm font-bold ${
+                    activeAsset.isGold ? 'text-amber-400' : 'text-rose-400'
                   }`}
                 >
-                  {activeGapText}
+                  {activeAsset.isGold
+                    ? isVi
+                      ? 'Phân kỳ Tăng nhẹ'
+                      : 'Mild Bullish Divergence'
+                    : isVi
+                    ? 'Đồng thuận Giảm'
+                    : 'Bearish Confluence'}
                 </span>
-                <span className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold ${activeSignalBadge.cls}`}>
-                  {activeSignalBadge.text}
+                <span
+                  className={`shrink-0 rounded border px-2 py-0.5 font-mono text-[10px] ${
+                    activeAsset.isGold
+                      ? 'border-amber-500/25 bg-amber-500/15 text-amber-300'
+                      : 'border-rose-500/25 bg-rose-500/15 text-rose-300'
+                  }`}
+                >
+                  {activeAsset.isGold ? (isVi ? 'Canh mua' : 'Buy Dips') : isVi ? 'Ưu tiên Short' : 'Favor Short'}
+                </span>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <p className="text-[11px] font-medium text-slate-400">
+                {isVi ? 'Ngưỡng xác nhận dòng tiền lớn' : 'Institutional Flow Threshold'}
+              </p>
+              <div className="mt-1 flex items-baseline justify-between gap-2">
+                <span className="num font-mono text-sm font-bold text-white">&ge; 10 bps</span>
+                <span className="font-mono text-[10px] text-slate-400">
+                  {isVi ? '(< 5 bps: Nhiễu)' : '(< 5 bps: Noise)'}
                 </span>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* MAIN 12-COLUMN RESPONSIVE GRID */}
-      <div className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 sm:px-6">
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          {/* LEFT COLUMN (4 COLS -> 3 COLS IN EXPANDED FOCUS MODE): LIVE YIELD SIMULATOR */}
-          <aside
-            className={`space-y-4 rounded-2xl border border-[#2a2e39] bg-[#131722] p-5 ${
-              expandedChart ? 'lg:col-span-3' : 'lg:col-span-4'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2 border-b border-[#2a2e39] pb-3">
-              <div className="min-w-0">
-                <h2 className="truncate text-sm font-bold text-white sm:text-base">
-                  {cfg.labels.simTitle}
-                </h2>
-                <p className="mt-0.5 text-xs text-slate-400">
-                  Kéo thanh trượt hoặc nhập số để kiểm tra độ lệch Fair Value
+          {/* CHART 1: Line Chart */}
+          <div className="space-y-3 rounded-2xl border border-slate-800/90 bg-slate-950/70 p-4 sm:p-5">
+            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <div>
+                <h3 className="text-sm font-bold text-white">
+                  {isVi
+                    ? 'Biểu đồ 1: Cấu trúc Giá, Mốc Lệnh & Phân kỳ 2 Spread'
+                    : 'Chart 1: Live Price Structure, Order Levels & Dual Spread Overlay'}
+                </h3>
+                <p className="text-[11px] text-slate-400">
+                  {isVi
+                    ? 'Trục Y trái: Giá • Trục Y phải: Spread (bps) • Marker vàng/xanh đánh dấu Phân kỳ Dẫn dắt & Điểm chạm Entry'
+                    : 'Left Y-Axis: Spot Price • Right Y-Axis: Yield Spread (bps) • Yellow/Blue dots highlight Divergence & Entry tests'}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={resetCurrentAsset}
-                className="shrink-0 cursor-pointer rounded-lg border border-[#2a2e39] bg-[#0b0e14] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#00e5ff] transition hover:bg-[#1c2233]"
-              >
-                Reset 11/12/26
-              </button>
-            </div>
-
-            {/* BLOCK 1: BOND YIELDS */}
-            <div className="space-y-3 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-3.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold tracking-wider text-slate-300 uppercase">
-                  {cfg.labels.block1Title}
+              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+                <span className="flex items-center gap-1.5 text-slate-200">
+                  <span className="inline-block h-0.5 w-3 bg-white" /> {isVi ? 'Giá' : 'Price'}
                 </span>
-                <span className="num rounded bg-[#00e5ff]/15 px-2 py-0.5 font-mono text-xs font-bold text-[#00e5ff]">
-                  {currentComputed.primarySub.replace(/[()]/g, '')}
+                <span className="flex items-center gap-1.5 text-cyan-400">
+                  <span className="inline-block h-0.5 w-3 bg-cyan-400" /> {activeAsset.spread2YName}
                 </span>
-              </div>
-
-              {/* Driver 1 */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-between text-xs">
-                  <label className="font-medium text-[#00e5ff]">
-                    {cfg.sliders.d1.label}
-                  </label>
-                  <input
-                    type="number"
-                    step={cfg.sliders.d1.step}
-                    value={currentSt.d1}
-                    onChange={(e) => updateDriver('d1', parseFloat(e.target.value))}
-                    className="num w-24 rounded border border-[#2a2e39] bg-[#131722] px-2 py-1 text-right font-mono text-xs font-bold text-[#00e5ff] focus:border-[#00e5ff] focus:outline-none"
-                  />
-                </div>
-                <input
-                  type="range"
-                  min={cfg.sliders.d1.min}
-                  max={cfg.sliders.d1.max}
-                  step={cfg.sliders.d1.step}
-                  value={currentSt.d1}
-                  onChange={(e) => updateDriver('d1', parseFloat(e.target.value))}
-                  className="terminal-range"
-                />
-              </div>
-
-              {/* Driver 2 */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-between text-xs">
-                  <label className="font-medium text-[#b388ff]">
-                    {cfg.sliders.d2.label}
-                  </label>
-                  <input
-                    type="number"
-                    step={cfg.sliders.d2.step}
-                    value={currentSt.d2}
-                    onChange={(e) => updateDriver('d2', parseFloat(e.target.value))}
-                    className="num w-24 rounded border border-[#2a2e39] bg-[#131722] px-2 py-1 text-right font-mono text-xs font-bold text-[#b388ff] focus:border-[#b388ff] focus:outline-none"
-                  />
-                </div>
-                <input
-                  type="range"
-                  min={cfg.sliders.d2.min}
-                  max={cfg.sliders.d2.max}
-                  step={cfg.sliders.d2.step}
-                  value={currentSt.d2}
-                  onChange={(e) => updateDriver('d2', parseFloat(e.target.value))}
-                  className="terminal-range purple-thumb"
-                />
-              </div>
-            </div>
-
-            {/* BLOCK 2: FUTURES EXPECTATIONS OR DXY */}
-            <div className="space-y-3 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-3.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold tracking-wider text-slate-300 uppercase">
-                  {cfg.labels.block2Title}
+                <span className="flex items-center gap-1.5 text-amber-400">
+                  <span className="inline-block h-0.5 w-3 border-t border-dashed border-amber-400" />{' '}
+                  {activeAsset.spreadExpName}
                 </span>
-                <span className="num rounded bg-[#b388ff]/15 px-2 py-0.5 font-mono text-xs font-bold text-[#b388ff]">
-                  {currentComputed.secondarySub.replace(/[()]/g, '')}
-                </span>
-              </div>
-
-              {/* Driver 3 */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <label className="truncate font-medium text-[#00e5ff]">
-                    {cfg.sliders.d3.label}
-                  </label>
-                  <div className="flex shrink-0 items-center gap-2">
-                    {cfg.sliders.d3.isFutures && (
-                      <span className="font-mono text-[11px] text-slate-400">
-                        LS:{' '}
-                        <strong className="num text-[#00e5ff]">
-                          {(100 - currentSt.d3).toFixed(2)}%
-                        </strong>
-                      </span>
-                    )}
-                    <input
-                      type="number"
-                      step={cfg.sliders.d3.step}
-                      value={currentSt.d3}
-                      onChange={(e) => updateDriver('d3', parseFloat(e.target.value))}
-                      className="num w-24 rounded border border-[#2a2e39] bg-[#131722] px-2 py-1 text-right font-mono text-xs font-bold text-[#00e5ff] focus:border-[#00e5ff] focus:outline-none"
-                    />
-                  </div>
-                </div>
-                <input
-                  type="range"
-                  min={cfg.sliders.d3.min}
-                  max={cfg.sliders.d3.max}
-                  step={cfg.sliders.d3.step}
-                  value={currentSt.d3}
-                  onChange={(e) => updateDriver('d3', parseFloat(e.target.value))}
-                  className="terminal-range"
-                />
-              </div>
-
-              {/* Driver 4 */}
-              {cfg.sliders.d4 && (
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <label className="truncate font-medium text-[#b388ff]">
-                      {cfg.sliders.d4.label}
-                    </label>
-                    <div className="flex shrink-0 items-center gap-2">
-                      {cfg.sliders.d4.isFutures && (
-                        <span className="font-mono text-[11px] text-slate-400">
-                          LS:{' '}
-                          <strong className="num text-[#b388ff]">
-                            {(100 - currentSt.d4).toFixed(2)}%
-                          </strong>
-                        </span>
-                      )}
-                      <input
-                        type="number"
-                        step={cfg.sliders.d4.step}
-                        value={currentSt.d4}
-                        onChange={(e) => updateDriver('d4', parseFloat(e.target.value))}
-                        className="num w-24 rounded border border-[#2a2e39] bg-[#131722] px-2 py-1 text-right font-mono text-xs font-bold text-[#b388ff] focus:border-[#b388ff] focus:outline-none"
-                      />
-                    </div>
-                  </div>
-                  <input
-                    type="range"
-                    min={cfg.sliders.d4.min}
-                    max={cfg.sliders.d4.max}
-                    step={cfg.sliders.d4.step}
-                    value={currentSt.d4}
-                    onChange={(e) => updateDriver('d4', parseFloat(e.target.value))}
-                    className="terminal-range purple-thumb"
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* BLOCK 3: SPOT, BETA, BASE & FAIR VALUE OUTPUT */}
-            <div className="space-y-3 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-3.5">
-              <div className="flex items-center justify-between gap-2">
-                <label className="text-xs font-bold tracking-wider text-slate-300 uppercase">
-                  {cfg.labels.spotLabel}
-                </label>
-                <input
-                  type="number"
-                  step={cfg.sliders.spotStep}
-                  value={currentSt.spot}
-                  onChange={(e) => updateDriver('spot', parseFloat(e.target.value))}
-                  className="num w-28 rounded border border-[#2a2e39] bg-[#131722] px-2.5 py-1 text-right font-mono text-sm font-bold text-white focus:border-[#00e5ff] focus:outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5 pt-1">
-                <div className="flex items-center justify-between rounded-lg border border-[#2a2e39] bg-[#131722] px-2.5 py-1.5">
-                  <span className="text-[11px] text-slate-400">{cfg.labels.betaLabel}</span>
-                  <input
-                    type="number"
-                    step={1}
-                    value={currentSt.beta}
-                    onChange={(e) => updateDriver('beta', parseFloat(e.target.value))}
-                    className="num w-16 bg-transparent text-right font-mono text-xs font-bold text-slate-200 focus:outline-none"
-                  />
-                </div>
-                <div className="flex items-center justify-between rounded-lg border border-[#2a2e39] bg-[#131722] px-2.5 py-1.5">
-                  <span className="text-[11px] text-slate-400">Base:</span>
-                  <input
-                    type="number"
-                    step={cfg.sliders.baseStep}
-                    value={currentSt.base}
-                    onChange={(e) => updateDriver('base', parseFloat(e.target.value))}
-                    className="num w-20 bg-transparent text-right font-mono text-xs font-bold text-slate-200 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2 rounded-xl border border-[#2a2e39] bg-[#131722] p-3">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-400">Fair Value ước tính:</span>
-                  <span className="num font-mono text-sm font-bold text-[#fde047]">
-                    {formatSpot(activeAssetId, currentComputed.fairValue)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-400">Độ lệch (Mispricing):</span>
-                  <span
-                    className={`num font-mono font-semibold ${
-                      currentComputed.deviation >= cfg.threshold
-                        ? 'text-[#00e676]'
-                        : currentComputed.deviation <= -cfg.threshold
-                        ? 'text-[#ff5252]'
-                        : 'text-slate-300'
-                    }`}
-                  >
-                    {activeGapText}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between border-t border-[#2a2e39] pt-2">
-                  <span className="text-xs text-slate-400">Tín hiệu Swing H4–D1:</span>
-                  <span
-                    className={`rounded px-2.5 py-0.5 font-mono text-xs font-bold ${currentSignal.cls}`}
-                  >
-                    {currentSignal.text}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </aside>
-
-          {/* RIGHT COLUMN (8 COLS -> 9 COLS IN EXPANDED FOCUS MODE): 3-PANE INSTITUTIONAL CHARTS */}
-          <section
-            className={`min-w-0 space-y-5 ${
-              expandedChart ? 'lg:col-span-9' : 'lg:col-span-8'
-            }`}
-          >
-            {/* TOP 4 KPI SUMMARY CARDS */}
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
-              <div className="flex flex-col justify-between rounded-xl border border-[#2a2e39] bg-[#131722] p-3.5">
-                <div className="flex items-center justify-between text-xs text-slate-400">
-                  <span className="font-medium">{cfg.labels.kpi1Label}</span>
-                  <span className="rounded border border-[#00e5ff]/20 bg-[#00e5ff]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#00e5ff]">
-                    SPOT LIVE
-                  </span>
-                </div>
-                <div className="mt-2 flex items-baseline justify-between gap-1">
-                  <span
-                    key={activeFlash ? `kpi-${activeAssetId}-${activeFlash.seq}` : activeAssetId}
-                    className={`num rounded px-1 font-mono text-xl font-bold text-white sm:text-2xl ${
-                      activeFlash ? (activeFlash.dir === 'up' ? 'tick-up' : 'tick-down') : ''
-                    }`}
-                  >
-                    {formatSpot(activeAssetId, currentSt.spot)}
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-400">{activeTimeframe}</span>
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-between rounded-xl border border-[#2a2e39] bg-[#131722] p-3.5">
-                <div className="flex items-center justify-between text-xs text-slate-400">
-                  <span className="truncate font-medium">{cfg.labels.kpi2Label}</span>
-                  <span className="shrink-0 rounded border border-[#00e5ff]/20 bg-[#00e5ff]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#00e5ff]">
-                    {cfg.labels.kpi2Tag}
-                  </span>
-                </div>
-                <div className="mt-2 flex items-baseline justify-between gap-1">
-                  <span
-                    className="num font-mono text-xl font-bold sm:text-2xl"
-                    style={{ color: cfg.accentColor }}
-                  >
-                    {currentComputed.primaryText}
-                  </span>
-                  <span className="num font-mono text-xs font-semibold text-slate-300">
-                    {currentComputed.primarySub}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-between rounded-xl border border-[#2a2e39] bg-[#131722] p-3.5">
-                <div className="flex items-center justify-between text-xs text-slate-400">
-                  <span className="truncate font-medium">{cfg.labels.kpi3Label}</span>
-                  <span className="shrink-0 rounded border border-[#b388ff]/20 bg-[#b388ff]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#b388ff]">
-                    {cfg.labels.kpi3Tag}
-                  </span>
-                </div>
-                <div className="mt-2 flex items-baseline justify-between gap-1">
-                  <span className="num font-mono text-xl font-bold text-[#b388ff] sm:text-2xl">
-                    {currentComputed.secondaryText}
-                  </span>
-                  <span className="num font-mono text-xs font-semibold text-slate-300">
-                    {currentComputed.secondarySub}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-between rounded-xl border border-[#2a2e39] bg-[#131722] p-3.5">
-                <div className="flex items-center justify-between text-xs text-slate-400">
-                  <span className="font-medium">Swing Fair Value Gap</span>
-                  <span className="shrink-0 rounded border border-[#00e676]/20 bg-[#00e676]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#00e676]">
-                    r(vùng) = {viewportStats.pearsonR}
-                  </span>
-                </div>
-                <div className="mt-2 flex items-baseline justify-between gap-1">
-                  <span
-                    className={`num font-mono text-xl font-bold sm:text-2xl ${
-                      currentComputed.deviation >= cfg.threshold
-                        ? 'text-[#00e676]'
-                        : currentComputed.deviation <= -cfg.threshold
-                        ? 'text-[#ff5252]'
-                        : 'text-slate-200'
-                    }`}
-                  >
-                    {activeGapText}
-                  </span>
-                  <span className="font-mono text-[11px] text-[#fde047]">
-                    FV: {formatSpot(activeAssetId, currentComputed.fairValue)}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* CHART 1: MAIN MULTI-LAYER INSTITUTIONAL CHART PANEL */}
-            <div
-              onMouseLeave={() => {
-                hoverIdxRef.current = null;
-                setHoverIdx(null);
-              }}
-              className="space-y-3 rounded-2xl border border-[#2a2e39] bg-[#131722] p-4 sm:p-5"
-            >
-              {/* Header Row: Title + 5 Timeframes + Chart Mode + Focus + Append D1 */}
-              <div className="flex flex-col justify-between gap-3 border-b border-[#2a2e39] pb-3 xl:flex-row xl:items-center">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-sm font-bold text-white sm:text-base">
-                      {cfg.labels.chart1Title}
-                    </h2>
-                    <span className="rounded border border-[#00e676]/30 bg-[#00e676]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#00e676]">
-                      {tfBadgeText}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    Trục trái: Nến OHLC / Đường Giá + Dải Fair Value (±{cfg.threshold} {cfg.unitLabel}) + EMA20/SMA50 | Trục phải: Chênh lệch Lợi suất (%)
-                  </p>
-                </div>
-
-                {/* 5 Timeframes + Candlestick/Area Switcher + Expand + Add D1 */}
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  {/* 5 Timeframes */}
-                  <div className="flex items-center gap-0.5 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-1">
-                    {(
-                      [
-                        { id: 'H4', label: 'H4' },
-                        { id: 'D1', label: 'D1' },
-                        { id: 'W1', label: 'W1' },
-                        { id: 'M1', label: 'M1' },
-                        { id: 'Q1', label: 'Q1' },
-                      ] as const
-                    ).map((tf) => {
-                      const active = activeTimeframe === tf.id;
-                      const count = seriesStore[activeAssetId][tf.id].length;
-                      return (
-                        <button
-                          key={tf.id}
-                          type="button"
-                          onClick={() => handleSetTimeframe(tf.id)}
-                          title={`${tf.id} (${count} nến)`}
-                          className={`cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition ${
-                            active
-                              ? 'border-[#00e676]/40 bg-[#00e676]/20 text-[#00e676]'
-                              : 'border-transparent text-slate-400 hover:text-white'
-                          }`}
-                        >
-                          {tf.label}
-                          <span className="ml-1 hidden text-[10px] font-normal opacity-75 sm:inline">
-                            {count}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Candlestick vs Area Switcher */}
-                  <div className="flex items-center gap-0.5 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-1">
-                    <button
-                      type="button"
-                      onClick={() => setSpotChartStyle('candles')}
-                      className={`cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition ${
-                        spotChartStyle === 'candles'
-                          ? 'border-[#00e5ff]/40 bg-[#00e5ff]/20 text-[#00e5ff]'
-                          : 'border-transparent text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      Nến OHLC
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSpotChartStyle('area')}
-                      className={`cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition ${
-                        spotChartStyle === 'area'
-                          ? 'border-[#00e5ff]/40 bg-[#00e5ff]/20 text-[#00e5ff]'
-                          : 'border-transparent text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      Đường Vùng
-                    </button>
-                  </div>
-
-                  {/* Focus Height Toggle */}
-                  <button
-                    type="button"
-                    onClick={() => setExpandedChart((v) => !v)}
-                    className={`cursor-pointer rounded-xl border px-2.5 py-2 font-mono text-xs font-bold transition ${
-                      expandedChart
-                        ? 'border-amber-400/50 bg-amber-400/15 text-amber-300'
-                        : 'border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    {expandedChart ? 'Thu gọn' : 'Phóng rộng'}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={openAppendModal}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#b388ff]/40 bg-[#b388ff]/15 px-3 py-2 font-mono text-xs font-bold text-[#b388ff] transition hover:bg-[#b388ff]/25"
-                  >
-                    + Nến D1
-                  </button>
-                </div>
-              </div>
-
-              {/* Cycle Preset Filter + Interactive Zoom Brush Controls */}
-              <div className="flex flex-col justify-between gap-2.5 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-2.5 xl:flex-row xl:items-center">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="px-1 font-mono text-[11px] text-slate-400">Chu kỳ:</span>
-                  {(
-                    [
-                      { id: 'all', label: 'Toàn bộ' },
-                      { id: 'covid_qe', label: 'COVID & QE (20–21)' },
-                      { id: 'tightening', label: 'Thắt chặt (22–23)' },
-                      { id: 'pivot2024', label: 'Fed Pivot (2024)' },
-                      { id: 'recent2y', label: 'Chu kỳ 25–26' },
-                      { id: 'last60', label: '60 nến' },
-                      { id: 'last30', label: '30 nến' },
-                    ] as const
-                  ).map((cyc) => {
-                    const active = activeCycle === cyc.id;
-                    return (
-                      <button
-                        key={cyc.id}
-                        type="button"
-                        onClick={() => handleSetCycle(cyc.id)}
-                        className={`cursor-pointer rounded-lg border px-2 py-1 font-mono text-[11px] transition ${
-                          active
-                            ? 'border-[#00e5ff]/40 bg-[#00e5ff]/20 font-bold text-[#00e5ff]'
-                            : 'border-[#2a2e39] bg-[#131722] font-semibold text-slate-400 hover:text-white'
-                        }`}
-                      >
-                        {cyc.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Interactive Zoom & Pan Toolbar */}
-                <div className="flex shrink-0 flex-wrap items-center gap-1.5 font-mono text-[11px]">
-                  <span className="text-slate-400">
-                    Zoom ({Math.round(zoomWindow[1] - zoomWindow[0])}%):
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleZoomStep('left')}
-                    disabled={zoomWindow[0] <= 0}
-                    className="cursor-pointer rounded border border-[#2a2e39] bg-[#131722] px-2 py-1 text-slate-300 hover:text-white disabled:opacity-35"
-                    title="Trượt sang trái"
-                  >
-                    ◀
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleZoomStep('in')}
-                    className="cursor-pointer rounded border border-[#2a2e39] bg-[#131722] px-2 py-1 font-bold text-[#00e5ff] hover:border-[#00e5ff]/40"
-                    title="Phóng to chi tiết nến"
-                  >
-                    + Phóng to
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleZoomStep('out')}
-                    disabled={zoomWindow[0] <= 0 && zoomWindow[1] >= 100}
-                    className="cursor-pointer rounded border border-[#2a2e39] bg-[#131722] px-2 py-1 text-slate-300 hover:text-white disabled:opacity-35"
-                    title="Thu nhỏ"
-                  >
-                    - Thu nhỏ
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleZoomStep('right')}
-                    disabled={zoomWindow[1] >= 100}
-                    className="cursor-pointer rounded border border-[#2a2e39] bg-[#131722] px-2 py-1 text-slate-300 hover:text-white disabled:opacity-35"
-                    title="Trượt sang phải"
-                  >
-                    ▶
-                  </button>
-                  {(zoomWindow[0] > 0 || zoomWindow[1] < 100) && (
-                    <button
-                      type="button"
-                      onClick={() => handleZoomStep('reset')}
-                      className="cursor-pointer rounded border border-amber-400/40 bg-amber-400/15 px-2 py-1 text-amber-300"
-                    >
-                      100%
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* 6 Multi-Layer Overlay Toggles */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                {(
-                  [
-                    {
-                      key: 'spot' as const,
-                      label: `${cfg.name} (${spotChartStyle === 'candles' ? 'OHLC' : 'Line'})`,
-                      dot: 'bg-[#00e5ff]',
-                      onCls: 'border-[#00e5ff]/40 bg-[#00e5ff]/15 text-[#00e5ff]',
-                    },
-                    {
-                      key: 'fairValueBand' as const,
-                      label: `Fair Value & Dải ±${cfg.threshold}${cfg.unitLabel === 'USD' ? '$' : 'p'}`,
-                      dot: 'bg-[#fde047]',
-                      onCls: 'border-yellow-400/40 bg-yellow-400/15 text-yellow-200',
-                    },
-                    {
-                      key: 'movingAverages' as const,
-                      label: 'EMA 20 & SMA 50',
-                      dot: 'bg-orange-400',
-                      onCls: 'border-orange-400/40 bg-orange-400/15 text-orange-200',
-                    },
-                    {
-                      key: 'primarySpread' as const,
-                      label: cfg.labels.series1,
-                      dot: 'bg-[#00e676]',
-                      onCls: 'border-[#00e676]/40 bg-[#00e676]/15 text-[#00e676]',
-                    },
-                    {
-                      key: 'secondarySpread' as const,
-                      label: cfg.labels.series2,
-                      dot: 'bg-[#b388ff]',
-                      onCls: 'border-[#b388ff]/40 bg-[#b388ff]/15 text-[#b388ff]',
-                    },
-                    {
-                      key: 'macroAnnotations' as const,
-                      label: 'Vùng Chu kỳ, Sự kiện & Đỉnh/Đáy',
-                      dot: 'bg-rose-400',
-                      onCls: 'border-rose-400/40 bg-rose-400/15 text-rose-200',
-                    },
-                  ] as const
-                ).map((item) => (
-                  <button
-                    key={item.key}
-                    type="button"
-                    onClick={() => toggleOverlay(item.key)}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] transition ${
-                      overlays[item.key]
-                        ? item.onCls
-                        : 'border-[#2a2e39] bg-[#0b0e14] text-slate-500'
-                    }`}
-                  >
-                    <span className={`h-2 w-2 rounded-full ${item.dot}`} />
-                    <span>{item.label}</span>
-                  </button>
-                ))}
-              </div>
-
-              {/* LIVE TRADINGVIEW-STYLE OHLC + MACRO CROSSHAIR INSPECTOR HUD */}
-              {inspectedBar && (
-                <div className="space-y-1.5 rounded-xl border border-[#2a2e39] bg-[#0b0e14] px-3 py-2.5 font-mono text-[11px]">
-                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="rounded bg-[#182032] px-2 py-0.5 font-bold text-white">
-                        {inspectedBar.date}
-                      </span>
-                      {inspectedBar.isCurrent && (
-                        <span className="rounded bg-[#00e676]/20 px-1.5 py-0.5 text-[10px] font-bold text-[#00e676]">
-                          LIVE
-                        </span>
-                      )}
-                      {inspectedBar.isLiveOhlc && (
-                        <span className="rounded bg-[#00e5ff]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#00e5ff]">
-                          TwelveData OHLC
-                        </span>
-                      )}
-                      <span className="text-slate-400">
-                        O <strong className="num text-slate-200">{formatSpot(activeAssetId, inspectedBar.open)}</strong>
-                      </span>
-                      <span className="text-slate-400">
-                        H <strong className="num text-[#00e676]">{formatSpot(activeAssetId, inspectedBar.high)}</strong>
-                      </span>
-                      <span className="text-slate-400">
-                        L <strong className="num text-[#ff5252]">{formatSpot(activeAssetId, inspectedBar.low)}</strong>
-                      </span>
-                      <span className="text-slate-400">
-                        C{' '}
-                        <strong
-                          className={`num ${
-                            inspectedBar.spot >= inspectedBar.open
-                              ? 'text-[#00e676]'
-                              : 'text-[#ff5252]'
-                          }`}
-                        >
-                          {formatSpot(activeAssetId, inspectedBar.spot)}
-                        </strong>{' '}
-                        <span
-                          className={
-                            inspectedBar.changePct >= 0 ? 'text-[#00e676]' : 'text-[#ff5252]'
-                          }
-                        >
-                          ({inspectedBar.changePct >= 0 ? '+' : ''}
-                          {inspectedBar.changePct}%)
-                        </span>
-                      </span>
-                      <span className="text-slate-400">
-                        Biên độ:{' '}
-                        <strong className="num text-slate-200">
-                          {inspectedBar.barRange} {cfg.unitLabel}
-                        </strong>
-                      </span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="text-slate-400">
-                        FV:{' '}
-                        <strong className="num text-[#fde047]">
-                          {formatSpot(activeAssetId, inspectedBar.fairValue)}
-                        </strong>
-                      </span>
-                      <span className="text-slate-400">
-                        Gap:{' '}
-                        <strong
-                          className={`num ${
-                            inspectedBar.deviation >= cfg.threshold
-                              ? 'text-[#00e676]'
-                              : inspectedBar.deviation <= -cfg.threshold
-                              ? 'text-[#ff5252]'
-                              : 'text-slate-200'
-                          }`}
-                        >
-                          {formatGap(activeAssetId, inspectedBar.deviation)}
-                        </strong>
-                      </span>
-                      <span className="text-slate-400">
-                        Z:{' '}
-                        <strong className="num text-amber-300">
-                          {inspectedBar.zScore >= 0 ? '+' : ''}
-                          {inspectedBar.zScore}σ
-                        </strong>
-                      </span>
-                      <span className="text-slate-400">
-                        Spread:{' '}
-                        <strong className="num text-[#00e676]">
-                          {inspectedBar.primary >= 0 ? '+' : ''}
-                          {inspectedBar.primary.toFixed(2)}%
-                        </strong>
-                      </span>
-                      <span className="text-slate-400">
-                        r(16):{' '}
-                        <strong className="num text-[#00e5ff]">{inspectedBar.rollingCorr}</strong>
-                      </span>
-                    </div>
-                  </div>
-
-                  {inspectedBar.eventTag && (
-                    <div className="flex items-center gap-2 border-t border-[#2a2e39]/80 pt-1.5 text-[11px] text-amber-200">
-                      <span className="rounded bg-amber-400/20 px-1.5 py-0.5 font-bold text-amber-300">
-                        ★ SỰ KIỆN VĨ MÔ: {inspectedBar.eventTag}
-                      </span>
-                      <span className="truncate text-slate-300">{inspectedBar.eventDetail}</span>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Main Chart 1 Canvas */}
-              <div
-                className={`relative w-full transition-all duration-200 ${
-                  expandedChart ? 'h-[560px]' : 'h-[430px]'
-                }`}
-              >
-                <canvas ref={canvas1Ref} />
-              </div>
-            </div>
-
-            {/* CHART 2: 4-STATE SPREAD MOMENTUM + SMA 20 + BOLLINGER (±1.5σ) */}
-            <div
-              onMouseLeave={() => {
-                hoverIdxRef.current = null;
-                setHoverIdx(null);
-              }}
-              className="rounded-2xl border border-[#2a2e39] bg-[#131722] p-4 sm:p-5"
-            >
-              <div className="flex flex-col justify-between gap-2 border-b border-[#2a2e39] pb-3 sm:flex-row sm:items-center">
-                <div>
-                  <h2 className="text-sm font-bold text-white sm:text-base">
-                    Biểu đồ 2: Xung lực Spread 4 Trạng thái, SMA 20 &amp; Dải Bollinger Lợi suất (±1.5σ)
-                  </h2>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    Màu đậm: Xung lực lợi suất đang mở rộng mạnh | Màu nhạt: Xung lực chững lại / Cảnh báo phân kỳ đảo chiều sớm
-                  </p>
-                </div>
-                <div className="flex shrink-0 flex-wrap items-center gap-2.5 font-mono text-[10.5px]">
-                  <span className="flex items-center gap-1 text-[#00e676]">
-                    <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#00e676]" /> Tăng mở rộng
-                  </span>
-                  <span className="flex items-center gap-1 text-emerald-300/80">
-                    <span className="inline-block h-2.5 w-2.5 rounded-sm bg-emerald-400/45" /> Tăng tích lũy
-                  </span>
-                  <span className="flex items-center gap-1 text-[#ff5252]">
-                    <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#ff5252]" /> Giảm mở rộng
-                  </span>
-                  <span className="flex items-center gap-1 text-rose-300/80">
-                    <span className="inline-block h-2.5 w-2.5 rounded-sm bg-rose-400/45" /> Giảm thu hẹp
-                  </span>
-                </div>
-              </div>
-
-              <div className="relative mt-3 h-[235px] w-full">
-                <canvas ref={canvas2Ref} />
-              </div>
-            </div>
-
-            {/* CHART 3: QUANT MISPRICING GAP + Z-SCORE (σ) OR ROLLING CORRELATION + ATR */}
-            <div
-              onMouseLeave={() => {
-                hoverIdxRef.current = null;
-                setHoverIdx(null);
-              }}
-              className="rounded-2xl border border-[#2a2e39] bg-[#131722] p-4 sm:p-5"
-            >
-              <div className="flex flex-col justify-between gap-3 border-b border-[#2a2e39] pb-3 sm:flex-row sm:items-center">
-                <div>
-                  <h2 className="text-sm font-bold text-white sm:text-base">
-                    {chart3Mode === 'mispricing'
-                      ? `Biểu đồ 3: Định lượng Độ lệch Fair Value (${cfg.unitLabel}) & Chuẩn hóa Z-Score (σ)`
-                      : 'Biểu đồ 3: Hệ số Tương quan Trượt r(16) & Biên độ Dao động Nến (Volatility)'}
-                  </h2>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    {chart3Mode === 'mispricing'
-                      ? `Phát hiện điểm cực trị hồi quy trung bình (Mean-Reversion) khi Gap vượt ngưỡng ±${cfg.threshold} ${cfg.unitLabel} hoặc |Z-Score| > 1.5σ`
-                      : 'Kiểm định độ tin cậy vĩ mô: |r| > 0.65 cho thấy tỷ giá đang bám chặt chênh lệch lãi suất'}
-                  </p>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-1 rounded-xl border border-[#2a2e39] bg-[#0b0e14] p-1">
-                  <button
-                    type="button"
-                    onClick={() => setChart3Mode('mispricing')}
-                    className={`cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition ${
-                      chart3Mode === 'mispricing'
-                        ? 'border-amber-400/40 bg-amber-400/15 text-amber-300'
-                        : 'border-transparent text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    Mispricing &amp; Z-Score
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setChart3Mode('correlation')}
-                    className={`cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition ${
-                      chart3Mode === 'correlation'
-                        ? 'border-[#00e5ff]/40 bg-[#00e5ff]/15 text-[#00e5ff]'
-                        : 'border-transparent text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    Tương quan r &amp; Biên độ
-                  </button>
-                </div>
-              </div>
-
-              <div className="relative mt-3 h-[225px] w-full">
-                <canvas ref={canvas3Ref} />
-              </div>
-            </div>
-
-            {/* 6-METRIC VIEWPORT QUANTITATIVE SUMMARY STRIP */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-              <div className="rounded-xl border border-[#2a2e39] bg-[#131722] p-3">
-                <span className="block font-mono text-[10.5px] text-slate-400">Đỉnh vùng xem</span>
-                <strong className="num mt-1 block font-mono text-sm text-[#00e676]">
-                  {formatSpot(activeAssetId, viewportStats.high)}
-                </strong>
-                <span className="font-mono text-[10px] text-slate-500">{viewportStats.highDate}</span>
-              </div>
-
-              <div className="rounded-xl border border-[#2a2e39] bg-[#131722] p-3">
-                <span className="block font-mono text-[10.5px] text-slate-400">Đáy vùng xem</span>
-                <strong className="num mt-1 block font-mono text-sm text-[#ff5252]">
-                  {formatSpot(activeAssetId, viewportStats.low)}
-                </strong>
-                <span className="font-mono text-[10px] text-slate-500">{viewportStats.lowDate}</span>
-              </div>
-
-              <div className="rounded-xl border border-[#2a2e39] bg-[#131722] p-3">
-                <span className="block font-mono text-[10.5px] text-slate-400">Biên độ TB / nến</span>
-                <strong className="num mt-1 block font-mono text-sm text-white">
-                  {viewportStats.avgRange} {cfg.unitLabel}
-                </strong>
-                <span className="font-mono text-[10px] text-slate-500">
-                  {chartDataSlice.length} nến ({activeTimeframe})
-                </span>
-              </div>
-
-              <div className="rounded-xl border border-[#2a2e39] bg-[#131722] p-3">
-                <span className="block font-mono text-[10.5px] text-slate-400">Biên Spread vùng xem</span>
-                <strong className="num mt-1 block font-mono text-sm text-[#00e5ff]">
-                  {viewportStats.spreadMin.toFixed(2)}% → {viewportStats.spreadMax.toFixed(2)}%
-                </strong>
-                <span className="font-mono text-[10px] text-slate-500">
-                  Δ {Math.round((viewportStats.spreadMax - viewportStats.spreadMin) * 100)} bps
-                </span>
-              </div>
-
-              <div className="rounded-xl border border-[#2a2e39] bg-[#131722] p-3">
-                <span className="block font-mono text-[10.5px] text-slate-400">Cực trị Mispricing</span>
-                <strong className="num mt-1 block font-mono text-xs text-amber-300">
-                  {formatGap(activeAssetId, viewportStats.maxNegGap)} /{' '}
-                  {formatGap(activeAssetId, viewportStats.maxPosGap)}
-                </strong>
-                <span className="font-mono text-[10px] text-slate-500">
-                  {viewportStats.extremeRatio}% nến vượt ngưỡng
-                </span>
-              </div>
-
-              <div className="rounded-xl border border-[#2a2e39] bg-[#131722] p-3">
-                <span className="block font-mono text-[10.5px] text-slate-400">Tương quan vùng xem</span>
-                <strong className="num mt-1 block font-mono text-sm text-[#b388ff]">
-                  r = {viewportStats.pearsonR}
-                </strong>
-                <span className="font-mono text-[10px] text-slate-500">
-                  {Math.abs(viewportStats.pearsonR) >= 0.65 ? 'Bám sát lãi suất' : 'Phân kỳ / Nhiễu vĩ mô'}
+                <span className="flex items-center gap-1.5 text-yellow-300">
+                  <span className="inline-block h-2.5 w-2.5 rounded-full bg-yellow-400" />{' '}
+                  {isVi ? 'Tín hiệu' : 'Signal'}
                 </span>
               </div>
             </div>
 
-            {/* COLLAPSIBLE BAR-BY-BAR DATA INSPECTOR TABLE */}
-            <div className="rounded-2xl border border-[#2a2e39] bg-[#131722] p-4">
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <h3 className="text-xs font-bold tracking-wide text-white uppercase sm:text-sm">
-                    Bảng Sổ Cái Dữ Liệu Chi Tiết Từng Nến ({cfg.name} • {activeTimeframe})
-                  </h3>
-                  <p className="text-xs text-slate-400">
-                    Tra cứu trực tiếp OHLC, Lợi suất thành phần, Fair Value, Mispricing Gap &amp; Z-Score của các phiên trong vùng đang xem
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowDataTable((v) => !v)}
-                  className="shrink-0 cursor-pointer rounded-xl border border-[#2a2e39] bg-[#0b0e14] px-3.5 py-2 font-mono text-xs font-bold text-[#00e5ff] transition hover:border-[#00e5ff]/40"
-                >
-                  {showDataTable ? 'Ẩn bảng chi tiết ▲' : `Mở bảng chi tiết (${chartDataSlice.length} nến) ▼`}
-                </button>
-              </div>
-
-              {showDataTable && (
-                <div className="mt-4 max-h-[340px] overflow-auto rounded-xl border border-[#2a2e39] bg-[#0b0e14]">
-                  <table className="w-full border-collapse text-left font-mono text-xs">
-                    <thead className="sticky top-0 z-10 bg-[#181e2c] text-[11px] text-slate-300">
-                      <tr>
-                        <th className="px-3 py-2.5">Thời gian</th>
-                        <th className="px-3 py-2.5 text-right">Open</th>
-                        <th className="px-3 py-2.5 text-right">High</th>
-                        <th className="px-3 py-2.5 text-right">Low</th>
-                        <th className="px-3 py-2.5 text-right">Close</th>
-                        <th className="px-3 py-2.5 text-right">Spread</th>
-                        <th className="px-3 py-2.5 text-right">Fair Value</th>
-                        <th className="px-3 py-2.5 text-right">Gap</th>
-                        <th className="px-3 py-2.5 text-right">Z-Score</th>
-                        <th className="px-3 py-2.5 text-center">Tín hiệu</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#2a2e39]/60">
-                      {[...chartDataSlice]
-                        .reverse()
-                        .slice(0, 60)
-                        .map((row) => {
-                          const sig = getSignalBadge(row.deviation, cfg.threshold);
-                          return (
-                            <tr
-                              key={row.date}
-                              className="transition hover:bg-[#131722]"
-                            >
-                              <td className="whitespace-nowrap px-3 py-2 text-slate-200">
-                                {row.date}
-                                {row.eventTag && (
-                                  <span className="ml-1.5 rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] text-amber-300">
-                                    {row.eventTag}
-                                  </span>
-                                )}
-                              </td>
-                              <td className="num px-3 py-2 text-right text-slate-400">
-                                {formatSpot(activeAssetId, row.open)}
-                              </td>
-                              <td className="num px-3 py-2 text-right text-[#00e676]">
-                                {formatSpot(activeAssetId, row.high)}
-                              </td>
-                              <td className="num px-3 py-2 text-right text-[#ff5252]">
-                                {formatSpot(activeAssetId, row.low)}
-                              </td>
-                              <td className="num px-3 py-2 text-right font-bold text-white">
-                                {formatSpot(activeAssetId, row.spot)}
-                              </td>
-                              <td className="num px-3 py-2 text-right text-[#00e5ff]">
-                                {row.primary >= 0 ? '+' : ''}
-                                {row.primary.toFixed(2)}%
-                              </td>
-                              <td className="num px-3 py-2 text-right text-[#fde047]">
-                                {formatSpot(activeAssetId, row.fairValue)}
-                              </td>
-                              <td
-                                className={`num px-3 py-2 text-right font-semibold ${
-                                  row.deviation >= cfg.threshold
-                                    ? 'text-[#00e676]'
-                                    : row.deviation <= -cfg.threshold
-                                    ? 'text-[#ff5252]'
-                                    : 'text-slate-300'
-                                }`}
-                              >
-                                {formatGap(activeAssetId, row.deviation)}
-                              </td>
-                              <td className="num px-3 py-2 text-right text-amber-300">
-                                {row.zScore >= 0 ? '+' : ''}
-                                {row.zScore}σ
-                              </td>
-                              <td className="px-3 py-2 text-center">
-                                <span
-                                  className={`rounded px-2 py-0.5 text-[10px] font-bold ${sig.cls}`}
-                                >
-                                  {sig.text}
-                                </span>
-                              </td>
-                            </tr>
-                          );
-                        })}
-                    </tbody>
-                  </table>
-                </div>
-              )}
+            <div className="relative h-[320px] w-full">
+              <canvas ref={lineCanvasRef} />
             </div>
-          </section>
-        </div>
-
-        {/* BOTTOM ROW: TRADINGVIEW FORMULAS & CTRADER CSV EXPORT */}
-        <section className="space-y-4 rounded-2xl border border-[#2a2e39] bg-[#131722] p-5">
-          <div className="flex flex-col justify-between gap-3 border-b border-[#2a2e39] pb-3.5 md:flex-row md:items-center">
-            <div>
-              <h3 className="text-sm font-bold text-white sm:text-base">
-                Công thức TradingView (1-Click Copy) &amp; Xuất Dữ liệu OHLC + Fair Value cho cTrader
-              </h3>
-              <p className="mt-0.5 text-xs text-slate-400">
-                Sao chép công thức lên TradingView hoặc tải file CSV đầy đủ 12 cột (OHLC + Lợi suất + Fair Value + Gap) cho C# Indicator trên cTrader
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={exportCurrentAssetCsv}
-              className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#00e676]/40 bg-[#00e676]/15 px-4 py-2.5 font-mono text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
-            >
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-                />
-              </svg>
-              <span>
-                Xuất CSV OHLC + FV ({cfg.csvFilename}_{activeTimeframe}.csv)
-              </span>
-            </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {activeTheme.formulas.map((f) => (
-              <div
-                key={f.code}
-                className="flex items-center justify-between gap-2 rounded-xl border bg-[#0b0e14] p-3 transition-colors"
-                style={{ borderColor: `${activeTheme.accent}33` }}
-              >
-                <div className="min-w-0">
-                  <span
-                    className="block truncate text-[11px] font-semibold"
-                    style={{ color: activeTheme.accent }}
-                  >
-                    {f.title}
-                  </span>
-                  <code className="block truncate font-mono text-xs font-bold text-white">
-                    {f.code}
-                  </code>
-                </div>
+          {/* CHART 2: Bar Chart */}
+          <div className="space-y-3 rounded-2xl border border-slate-800/90 bg-slate-950/70 p-4 sm:p-5">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div>
+                <h3 className="text-sm font-bold text-white">
+                  {barMode === 'delta'
+                    ? isVi
+                      ? 'Biểu đồ 2: Xung lực Biến động Δ Spread & Lọc Nhiễu'
+                      : 'Chart 2: Δ Spread Momentum & Noise Filter'
+                    : isVi
+                    ? 'Biểu đồ 2: Độ lệch Giá so với Fair Value'
+                    : 'Chart 2: Spot Mispricing vs Fair Value'}
+                </h3>
+                <p className="text-[11px] text-slate-400">
+                  {barMode === 'delta'
+                    ? isVi
+                      ? 'Ngưỡng chuẩn ±10 bps phân biệt dòng tiền lớn (cột đậm) vs nhiễu thanh khoản (<5 bps, cột mờ)'
+                      : '±10 bps threshold separates institutional flow (solid bars) from liquidity noise (<5 bps, dimmed)'
+                    : isVi
+                    ? 'Giá dương = Đang đắt hơn Fair Value (canh bán) • Giá âm = Đang rẻ hơn Fair Value (canh mua)'
+                    : 'Positive = Rich vs Fair Value (favor shorts) • Negative = Cheap vs Fair Value (favor longs)'}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-1.5 self-start rounded-xl border border-slate-800 bg-slate-900 p-1 sm:self-auto">
                 <button
                   type="button"
-                  onClick={() => copyFormula(f.code)}
-                  style={{
-                    borderColor: activeTheme.border,
-                    backgroundColor: activeTheme.softBg,
-                    color: activeTheme.accent,
-                  }}
-                  className="shrink-0 cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition hover:opacity-85"
+                  onClick={() => setBarMode('delta')}
+                  className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                    barMode === 'delta'
+                      ? 'bg-blue-600 text-white'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
                 >
-                  Copy
+                  {isVi ? 'Xung lực Δ (bps)' : 'Δ Impulse (bps)'}
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setBarMode('mispricing')}
+                  className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                    barMode === 'mispricing'
+                      ? 'bg-blue-600 text-white'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {isVi ? 'Lệch Fair Value' : 'Fair Value Gap'}
+                </button>
+              </div>
+            </div>
+
+            <div className="relative h-[220px] w-full">
+              <canvas ref={barCanvasRef} />
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Quick 4-Step User Guide */}
+        <section className="space-y-5 rounded-2xl border border-slate-700/80 bg-slate-900/90 p-5 shadow-xl sm:p-6">
+          <div className="flex flex-col justify-between gap-2 border-b border-slate-800 pb-3 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="text-base font-bold text-white sm:text-lg">
+                {isVi ? 'Hướng Dẫn Sử Dụng Nhanh' : 'Quick 4-Step Execution Workflow'}
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-400">
+                {isVi
+                  ? 'Quy trình 4 bước thực chiến giúp lọc tín hiệu vĩ mô và khớp lệnh kỷ luật'
+                  : 'Disciplined 4-step workflow to filter sovereign rate signals and execute cleanly'}
+              </p>
+            </div>
+            <span className="self-start rounded-md border border-blue-500/25 bg-blue-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-blue-300 sm:self-auto">
+              {isVi ? 'Quy trình 1 → 4' : 'Workflow 1 → 4'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                n: '1',
+                cls: 'bg-blue-600/20 text-blue-300 border-blue-500/40',
+                title: isVi ? 'Lọc xu hướng & Pearson r (5 giây)' : 'Filter Bias & Pearson r (5s)',
+                body: isVi
+                  ? 'Chọn 1 trong 3 thẻ tín hiệu để kiểm tra thiên hướng. Khi |r| ≥ 0.75 (Rất chặt) và Đồng thuận, ưu tiên đánh thuận chiều vĩ mô.'
+                  : 'Click any of the 3 live cards to inspect directional bias. When |r| ≥ 0.75 and confluence aligns, trade strictly with the macro trend.',
+              },
+              {
+                n: '2',
+                cls: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+                title: isVi ? 'Soi Entry Zone & Phân kỳ (D1 / H4)' : 'Inspect Entry Zone & Divergence',
+                body: isVi
+                  ? 'Trên Biểu đồ 1, theo dõi Marker Vàng (Phân kỳ Dẫn dắt) và Marker Xanh (Chạm Entry Zone). Chốt 50% tại TP1 và dời SL về hòa vốn.'
+                  : 'On Chart 1, watch Yellow markers (Leading Divergence) and Blue markers (Entry Zone test). Scale out 50% at TP1 and move SL to breakeven.',
+              },
+              {
+                n: '3',
+                cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+                title: isVi ? 'Lọc nhiễu ±10 bps & Fair Value' : 'Filter ±10 bps & Fair Value',
+                body: isVi
+                  ? 'Trên Biểu đồ 2, bỏ qua cột mờ (< 5 bps). Tự tin giữ lệnh Swing khi cột đậm vượt ±10 bps và chuyển tab Lệch Fair Value để tránh mua đuổi.'
+                  : 'On Chart 2, ignore dimmed noise bars (< 5 bps). Hold swing positions when solid bars break ±10 bps and verify Fair Value Gap.',
+              },
+              {
+                n: '4',
+                cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+                title: isVi ? 'Sao chép & Xác nhận trên cTrader' : 'Copy Plan & Confirm on cTrader',
+                body: isVi
+                  ? 'Tích đủ 3/3 Checklist, sao chép kế hoạch lệnh 1 dòng và chờ nến H4 xác nhận (Pinbar / Engulfing) tại Entry Zone trên cTrader.'
+                  : 'Check all 3/3 rules, copy the 1-line trade plan, and wait for an H4 confirmation candle (Pinbar / Engulfing) inside Entry Zone on cTrader.',
+              },
+            ].map((step) => (
+              <div
+                key={step.n}
+                className="space-y-2.5 rounded-xl border border-slate-800/90 bg-slate-950/75 p-4 transition hover:border-blue-500/40"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-extrabold ${step.cls}`}
+                  >
+                    {step.n}
+                  </span>
+                  <h3 className="text-sm font-bold text-white">{step.title}</h3>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-300">{step.body}</p>
               </div>
             ))}
           </div>
+
+          <p className="rounded-xl border border-slate-800/80 bg-slate-950/60 px-4 py-2.5 text-[11px] leading-relaxed text-slate-400 sm:text-xs">
+            <strong className="text-amber-300">{isVi ? 'Lưu ý:' : 'Risk Notice:'}</strong>{' '}
+            {isVi
+              ? 'Giá thị trường được đồng bộ real-time qua Twelve Data API; dữ liệu Spread 2Y có thể cập nhật thủ công qua nút "Nhập nhanh". Nội dung chỉ phục vụ mục đích nghiên cứu giáo dục, không phải lời khuyên đầu tư.'
+              : 'Spot prices stream real-time via Twelve Data API; 2Y sovereign spreads can be refreshed anytime via Quick Edit. Educational research only — not investment advice.'}
+          </p>
         </section>
       </div>
 
-      {/* MODAL: APPEND NEW D1 OHLC BAR */}
+      {/* Quick Update Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg space-y-4 rounded-2xl border border-[#2a2e39] bg-[#131722] p-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#2a2e39] pb-3">
+          <div className="w-full max-w-md space-y-4 rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-white sm:text-base">
-                  Thêm Nến OHLC D1 Mới ({cfg.name})
+                  {isVi ? 'Cập Nhật Nhanh Dữ Liệu' : 'Quick Update Data'} (
+                  <span className="font-mono text-blue-400">{activeAsset.pair}</span>)
                 </h3>
                 <p className="mt-0.5 text-xs text-slate-400">
-                  Cập nhật đầy đủ Open / High / Low / Close &amp; Lợi suất vào biểu đồ
+                  {isVi
+                    ? 'Nhập giá & Spread 2Y mới nhất để đồng bộ toàn bộ thẻ & biểu đồ'
+                    : 'Override live price & 2Y spread to recalculate cards and charts'}
                 </p>
               </div>
               <button
@@ -3460,134 +1727,51 @@ export const MacroTerminalPage: React.FC = () => {
               </button>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-3 text-xs">
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-300">
-                  Ngày giao dịch (YYYY-MM-DD)
+                <label className="mb-1 block font-medium text-slate-300">
+                  {isVi ? 'Giá hiện tại' : 'Current Spot Price'}
                 </label>
                 <input
-                  type="date"
-                  value={modalDate}
-                  onChange={(e) => setModalDate(e.target.value)}
-                  className="w-full rounded-lg border border-[#2a2e39] bg-[#0b0e14] px-3 py-2 font-mono text-xs text-white focus:border-[#00e5ff] focus:outline-none"
+                  type="number"
+                  step={activeAsset.step}
+                  value={quPrice}
+                  onChange={(e) => setQuPrice(e.target.value)}
+                  className="num w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm font-bold text-white focus:border-blue-500 focus:outline-none"
                 />
               </div>
-
-              {/* OHLC 4 inputs */}
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-slate-300">Open</label>
-                  <input
-                    type="number"
-                    step={cfg.sliders.spotStep}
-                    value={modalOpenPrice}
-                    onChange={(e) => setModalOpenPrice(parseFloat(e.target.value))}
-                    className="num w-full rounded-lg border border-[#2a2e39] bg-[#0b0e14] px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-[#00e5ff] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#00e676]">High</label>
-                  <input
-                    type="number"
-                    step={cfg.sliders.spotStep}
-                    value={modalHighPrice}
-                    onChange={(e) => setModalHighPrice(parseFloat(e.target.value))}
-                    className="num w-full rounded-lg border border-[#2a2e39] bg-[#0b0e14] px-2.5 py-2 font-mono text-xs font-bold text-[#00e676] focus:border-[#00e676] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#ff5252]">Low</label>
-                  <input
-                    type="number"
-                    step={cfg.sliders.spotStep}
-                    value={modalLowPrice}
-                    onChange={(e) => setModalLowPrice(parseFloat(e.target.value))}
-                    className="num w-full rounded-lg border border-[#2a2e39] bg-[#0b0e14] px-2.5 py-2 font-mono text-xs font-bold text-[#ff5252] focus:border-[#ff5252] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#00e5ff]">Close</label>
-                  <input
-                    type="number"
-                    step={cfg.sliders.spotStep}
-                    value={modalSpot}
-                    onChange={(e) => setModalSpot(parseFloat(e.target.value))}
-                    className="num w-full rounded-lg border border-[#2a2e39] bg-[#0b0e14] px-2.5 py-2 font-mono text-xs font-bold text-[#00e5ff] focus:border-[#00e5ff] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#00e5ff]">
-                    {cfg.sliders.d1.label}
-                  </label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={modalD1}
-                    onChange={(e) => setModalD1(parseFloat(e.target.value))}
-                    className="num w-full rounded-lg border border-[#2a2e39] bg-[#0b0e14] px-3 py-2 font-mono text-xs font-bold text-[#00e5ff] focus:border-[#00e5ff] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#b388ff]">
-                    {cfg.sliders.d2.label}
-                  </label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={modalD2}
-                    onChange={(e) => setModalD2(parseFloat(e.target.value))}
-                    className="num w-full rounded-lg border border-[#2a2e39] bg-[#0b0e14] px-3 py-2 font-mono text-xs font-bold text-[#b388ff] focus:border-[#b388ff] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-[#00e5ff]">
-                    {cfg.sliders.d3.label}
-                  </label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    value={modalD3}
-                    onChange={(e) => setModalD3(parseFloat(e.target.value))}
-                    className="num w-full rounded-lg border border-[#2a2e39] bg-[#0b0e14] px-3 py-2 font-mono text-xs font-bold text-[#00e5ff] focus:border-[#00e5ff] focus:outline-none"
-                  />
-                </div>
-                {cfg.sliders.d4 && (
-                  <div>
-                    <label className="mb-1 block text-xs font-medium text-[#b388ff]">
-                      {cfg.sliders.d4.label}
-                    </label>
-                    <input
-                      type="number"
-                      step="0.01"
-                      value={modalD4}
-                      onChange={(e) => setModalD4(parseFloat(e.target.value))}
-                      className="num w-full rounded-lg border border-[#2a2e39] bg-[#0b0e14] px-3 py-2 font-mono text-xs font-bold text-[#b388ff] focus:border-[#b388ff] focus:outline-none"
-                    />
-                  </div>
-                )}
+              <div>
+                <label className="mb-1 block font-medium text-cyan-300">
+                  {selectedId === 'XAUUSD'
+                    ? isVi
+                      ? 'US 10Y Real Yield TIPS (bps, ví dụ 230 = +2.30%)'
+                      : 'US 10Y Real Yield TIPS (bps, e.g. 230 = +2.30%)'
+                    : `${activeAsset.spread2YName} (bps)`}
+                </label>
+                <input
+                  type="number"
+                  step={1}
+                  value={quSpread}
+                  onChange={(e) => setQuSpread(e.target.value)}
+                  className="num w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm font-bold text-cyan-300 focus:border-cyan-500 focus:outline-none"
+                />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 border-t border-[#2a2e39] pt-2">
+            <div className="flex items-center justify-end gap-2 border-t border-slate-800 pt-2">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="cursor-pointer rounded-xl bg-[#0b0e14] px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800"
+                className="cursor-pointer rounded-xl bg-slate-950 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800"
               >
-                Hủy
+                {isVi ? 'Hủy' : 'Cancel'}
               </button>
               <button
                 type="button"
-                onClick={submitAppendD1Bar}
-                className="cursor-pointer rounded-xl border border-[#00e676]/40 bg-[#00e676]/20 px-4 py-2 font-mono text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/30"
+                onClick={applyQuickUpdate}
+                className="cursor-pointer rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-500"
               >
-                Lưu nến OHLC D1
+                {isVi ? 'Áp dụng ngay' : 'Apply Now'}
               </button>
             </div>
           </div>
