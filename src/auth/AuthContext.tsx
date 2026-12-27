@@ -2,6 +2,25 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 
+// One-way SHA-256 digest of the authorized administrator email (never exposes plaintext email in client bundle)
+const AUTHORIZED_ADMIN_EMAIL_SHA256 =
+  '2cdf6100648585819e0a2a40411e6ddacce54032077fd58089808854f2db63c4';
+
+async function isAuthorizedAdminEmail(email?: string | null): Promise<boolean> {
+  const normalized = (email || '').trim().toLowerCase();
+  if (!normalized || typeof crypto === 'undefined' || !crypto.subtle) return false;
+  try {
+    const buf = new TextEncoder().encode(normalized);
+    const digest = await crypto.subtle.digest('SHA-256', buf);
+    const hex = Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+    return hex === AUTHORIZED_ADMIN_EMAIL_SHA256;
+  } catch {
+    return false;
+  }
+}
+
 export interface UserProfile {
   id: string;
   email: string;
@@ -42,6 +61,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setProfile(null);
       return;
     }
+
+    const emailMatchesAdmin = await isAuthorizedAdminEmail(authUser.email);
+
     try {
       const { data, error } = await supabase
         .from('profiles')
@@ -55,7 +77,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           email: data.email || authUser.email || '',
           full_name: data.full_name,
           avatar_url: data.avatar_url,
-          role: data.role === 'admin' ? 'admin' : 'member',
+          role: data.role === 'admin' || emailMatchesAdmin ? 'admin' : 'member',
         });
         return;
       }
@@ -69,7 +91,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       email: authUser.email || '',
       full_name: meta.full_name || meta.name || authUser.email?.split('@')[0] || 'Trader',
       avatar_url: meta.avatar_url || meta.picture || null,
-      role: 'member',
+      role: emailMatchesAdmin ? 'admin' : 'member',
     });
   }, []);
 
@@ -95,8 +117,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!mounted) return;
       setSession(nextSession);
       setUser(nextSession?.user ?? null);
-      void loadProfile(nextSession?.user ?? null);
-      setLoading(false);
+      if (nextSession?.user) {
+        setLoading(true);
+        void loadProfile(nextSession.user).finally(() => {
+          if (mounted) setLoading(false);
+        });
+      } else {
+        setProfile(null);
+        setLoading(false);
+      }
     });
 
     return () => {
