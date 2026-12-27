@@ -352,6 +352,29 @@ h1, h2, h3, h4, h5, h6 {
     border: 1px solid transparent;
     border-radius: 22px;
   }
+
+  .ai-card {
+    background:
+      linear-gradient(165deg, rgba(16, 22, 36, 0.92), rgba(9, 13, 23, 0.96)) padding-box,
+      linear-gradient(145deg, rgba(0, 229, 255, 0.28), rgba(139, 92, 246, 0.18) 50%, rgba(0, 230, 118, 0.22)) border-box;
+    border: 1px solid transparent;
+    box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease, background 0.35s ease;
+  }
+
+  .ai-card:hover {
+    background:
+      linear-gradient(165deg, rgba(20, 28, 46, 0.96), rgba(10, 15, 28, 0.98)) padding-box,
+      linear-gradient(145deg, rgba(0, 229, 255, 0.65), rgba(139, 92, 246, 0.5) 50%, rgba(0, 230, 118, 0.55)) border-box;
+    box-shadow: 0 28px 70px -28px rgba(0, 229, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .ai-neural-grid {
+    background-image:
+      linear-gradient(rgba(0, 229, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 92, 246, 0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
 }
 
 :root[data-theme="light"] .nav-pill,
