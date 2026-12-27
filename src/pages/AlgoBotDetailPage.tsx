@@ -23,6 +23,15 @@ function formatDownloads(n?: number): string {
   return String(v);
 }
 
+function getNormalizedFileName(fileName: string, platform: string, slug: string): string {
+  const raw = (fileName || '').trim();
+  const base = raw ? raw.replace(/\.(algo|ex5|ex4|mq5|mq4|pine|zip)$/i, '') : slug;
+  if (platform === 'MT5') return `${base}.ex5`;
+  if (platform === 'MT4') return `${base}.ex4`;
+  if (platform === 'TradingView') return `${base}.pine`;
+  return `${base}.algo`;
+}
+
 export const AlgoBotDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { locale, lp } = useI18n();
@@ -76,6 +85,7 @@ export const AlgoBotDetailPage: React.FC = () => {
   }
 
   const seoDetails = getResolvedBotSeoDetails(bot, isVi);
+  const normalizedFileName = getNormalizedFileName(bot.fileName, bot.platform, bot.slug);
   const activeDoc = docs.find((d) => d.id === selectedDocId) || docs[0] || null;
   const activeEmbedUrl = activeDoc?.googleDriveUrl
     ? toGoogleDrivePdfEmbedUrl(activeDoc.googleDriveUrl)
@@ -233,7 +243,7 @@ export const AlgoBotDetailPage: React.FC = () => {
               <div className="space-y-3 rounded-2xl border border-[#00e5ff]/35 bg-[#00e5ff]/[0.06] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-[#00e5ff] uppercase">
-                    ⬇ {bot.fileName} ({bot.fileSize}) · {bot.priceLabel || `Free ${bot.trialDays}D Trial`}
+                    ⬇ {normalizedFileName} ({bot.fileSize}) · {bot.priceLabel || `Free ${bot.trialDays}D Trial`}
                   </span>
                   <button
                     type="button"
@@ -511,7 +521,7 @@ export const AlgoBotDetailPage: React.FC = () => {
                 { k: 'Category', v: bot.category },
                 { k: 'Markets', v: bot.markets },
                 { k: 'Timeframe', v: bot.timeframe },
-                { k: 'Package File', v: `${bot.fileName} (${bot.fileSize})`, mono: true },
+                { k: 'Package File', v: `${normalizedFileName} (${bot.fileSize})`, mono: true },
                 { k: 'License Product ID', v: bot.licenseProductId || bot.id.toUpperCase(), mono: true },
                 { k: 'cTrader AccessRights', v: 'AccessRights.None (Cloud Safe)', mono: true },
                 { k: 'Security Protocol', v: 'Local + Edge ECDSA P-256', mono: true },

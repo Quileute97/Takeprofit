@@ -22,6 +22,20 @@ function parsePercentNum(str: string): number {
   return Math.max(18, Math.min(100, val));
 }
 
+function getNormalizedPlatformBadge(bot: AlgoBotItem): string {
+  const platShort = bot.platform.startsWith('cTrader') ? 'cTrader' : bot.platform;
+  return `${bot.category} · ${platShort}`;
+}
+
+function getNormalizedFileName(bot: AlgoBotItem): string {
+  const raw = (bot.fileName || '').trim();
+  const base = raw ? raw.replace(/\.(algo|ex5|ex4|mq5|mq4|pine|zip)$/i, '') : bot.slug;
+  if (bot.platform === 'MT5') return `${base}.ex5`;
+  if (bot.platform === 'MT4') return `${base}.ex4`;
+  if (bot.platform === 'TradingView') return `${base}.pine`;
+  return `${base}.algo`;
+}
+
 export const AlgoBotsPage: React.FC = () => {
   const { locale, lp } = useI18n();
   const isVi = locale === 'vi';
@@ -149,8 +163,8 @@ export const AlgoBotsPage: React.FC = () => {
 
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300/90 sm:text-base">
                 {isVi
-                  ? 'Kho cBot tự động, chỉ báo chênh lệch lãi suất vĩ mô và lá chắn quản trị rủi ro chuẩn AccessRights.None — tích hợp sẵn trình xem PDF Backtest & Hướng dẫn trực tiếp từ Google Drive và xác thực ECDSA P-256.'
-                  : 'Deploy sandbox-safe AccessRights.None cBots, sovereign yield-spread indicators, and prop-firm equity shields — complete with inline Google Drive PDF Backtest reports and ECDSA P-256 cryptographic licensing.'}
+                  ? 'Kho cBot tự động, chỉ báo chênh lệch lãi suất vĩ mô và lá chắn quản trị rủi ro chuẩn AccessRights.None — tích hợp sẵn trình xem PDF Backtest & Hướng dẫn xác thực trực tiếp cùng bảo mật chữ ký số ECDSA P-256.'
+                  : 'Deploy sandbox-safe AccessRights.None cBots, sovereign yield-spread indicators, and prop-firm equity shields — complete with verified inline PDF Backtest reports and ECDSA P-256 cryptographic licensing.'}
               </p>
 
               {/* 4 Live Telemetry Stat Chips */}
@@ -173,7 +187,10 @@ export const AlgoBotsPage: React.FC = () => {
                   },
                   {
                     label: isVi ? 'Tài liệu PDF' : 'PDF Reports',
-                    value: `${storeStats.totalPdfs} Docs`,
+                    value:
+                      storeStats.totalPdfs === 1
+                        ? '1 Doc'
+                        : `${storeStats.totalPdfs} Docs`,
                     color: 'text-[#a78bfa]',
                   },
                 ].map((stat) => (
@@ -199,8 +216,15 @@ export const AlgoBotsPage: React.FC = () => {
                   <span>⌘</span>
                   <span>{isVi ? 'Tìm kiếm nhanh hệ thống Algo' : 'AI System Command Finder'}</span>
                 </span>
-                <span className="rounded-md border border-[#00e676]/30 bg-[#00e676]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#00e676]">
-                  AccessRights.None
+                <span
+                  title="Sandbox-safe: No unauthorized filesystem or network access."
+                  className="group/tip relative inline-flex cursor-help items-center gap-1 rounded-md border border-slate-600/70 bg-slate-800/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-200 select-none"
+                >
+                  <span className="text-[#00e5ff]">ⓘ</span>
+                  <span>AccessRights.None</span>
+                  <span className="pointer-events-none invisible absolute right-0 top-full z-30 mt-2 w-60 rounded-xl border border-[#00e5ff]/35 bg-[#070b16] p-2.5 font-sans text-[11px] font-normal leading-snug text-slate-200 opacity-0 shadow-2xl transition group-hover/tip:visible group-hover/tip:opacity-100">
+                    Sandbox-safe: No unauthorized filesystem or network access.
+                  </span>
                 </span>
               </div>
 
@@ -260,18 +284,20 @@ export const AlgoBotsPage: React.FC = () => {
                 })}
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/[0.07] pt-3.5">
+              <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/[0.07] pt-3.5">
                 <Link
                   to={lp('/ib-partners')}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#00e676]/40 bg-[#00e676]/12 px-3 py-2 font-display text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/22"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#00e676] to-[#10b981] px-3 font-display text-xs font-extrabold text-slate-950 shadow-[0_0_20px_-4px_rgba(0,230,118,0.55)] transition hover:brightness-110"
                 >
-                  🤝 {isVi ? 'Nhận VIP qua IB' : 'Free VIP via IB'}
+                  <span>🤝</span>
+                  <span>{isVi ? 'Nhận VIP qua IB' : 'Free VIP via IB'}</span>
                 </Link>
                 <Link
                   to={lp('/ctrader-license')}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#8b5cf6]/40 bg-[#8b5cf6]/15 px-3 py-2 font-display text-xs font-bold text-[#c4b5fd] transition hover:bg-[#8b5cf6]/25"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#8b5cf6]/45 bg-[#8b5cf6]/15 px-3 font-display text-xs font-bold text-[#d8ccff] transition hover:border-[#a78bfa] hover:bg-[#8b5cf6]/25 hover:text-white"
                 >
-                  🔑 License Portal
+                  <span>🔑</span>
+                  <span>License Portal</span>
                 </Link>
               </div>
             </div>
@@ -282,8 +308,8 @@ export const AlgoBotsPage: React.FC = () => {
       {/* 2. FLOATING CYBER CONTROL DOCK + AI PRODUCT GRID */}
       <section className="relative mx-auto max-w-[1300px] px-5 pt-8 sm:px-8">
         <div className="mb-8 flex flex-col gap-3 rounded-2xl border border-white/[0.09] bg-[#0b1020]/85 p-3 shadow-xl backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between">
-          {/* Category Pills */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          {/* Category Pills (smooth horizontal scroll on mobile) */}
+          <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {categoryTabs.map((tab) => {
               const active = categoryFilter === tab.id;
               return (
@@ -291,7 +317,7 @@ export const AlgoBotsPage: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setCategoryFilter(tab.id)}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 font-display text-xs font-bold transition sm:text-[0.82rem] ${
+                  className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 font-display text-xs font-bold transition sm:text-[0.82rem] ${
                     active
                       ? 'bg-gradient-to-r from-[#00e5ff] to-[#3b82f6] text-slate-950 shadow-[0_0_20px_-4px_rgba(0,229,255,0.65)]'
                       : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
@@ -369,10 +395,15 @@ export const AlgoBotsPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((bot) => {
               const pdfCount = (bot.documents || []).length;
               const winPct = parsePercentNum(bot.metrics.winRate);
+              const normalizedFile = getNormalizedFileName(bot);
+              const platformBadge = getNormalizedPlatformBadge(bot);
+              const showTagline =
+                Boolean(bot.tagline?.trim()) &&
+                bot.tagline.trim().toLowerCase() !== bot.platform.toLowerCase();
               const accentHex =
                 bot.category === 'cBot'
                   ? '#00e676'
@@ -388,14 +419,14 @@ export const AlgoBotsPage: React.FC = () => {
                   {/* Top Neural Telemetry Bar */}
                   <div>
                     <div className="mb-4 flex items-center justify-between gap-2 border-b border-white/[0.07] pb-2.5 font-mono text-[10.5px]">
-                      <span className="inline-flex items-center gap-1.5 font-bold" style={{ color: accentHex }}>
+                      <span className="inline-flex items-center gap-1.5 font-bold uppercase" style={{ color: accentHex }}>
                         <span
                           className="h-1.5 w-1.5 rounded-full"
                           style={{ backgroundColor: accentHex, boxShadow: `0 0 8px ${accentHex}` }}
                         />
-                        {bot.category.toUpperCase()} · {bot.platform}
+                        {platformBadge}
                       </span>
-                      <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-slate-300">
+                      <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-slate-200">
                         {bot.version}
                       </span>
                     </div>
@@ -413,9 +444,9 @@ export const AlgoBotsPage: React.FC = () => {
                           logoUrl={bot.logoUrl}
                           portrait
                           size={128}
-                          className="ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-[1.03] group-hover:ring-[#00e5ff]/50"
+                          className="rounded-2xl border border-white/15 ring-1 ring-white/10 transition-transform duration-300 group-hover:scale-[1.03] group-hover:ring-[#00e5ff]/50"
                         />
-                        <span className="absolute bottom-2 left-2 rounded-md bg-black/75 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#00e676] backdrop-blur">
+                        <span className="absolute bottom-2 left-2 rounded-md bg-black/80 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#00e676] backdrop-blur">
                           {bot.trialDays}D FREE
                         </span>
                       </Link>
@@ -432,7 +463,7 @@ export const AlgoBotsPage: React.FC = () => {
                             <span className="font-bold text-amber-300">
                               ★ {(bot.rating ?? 4.9).toFixed(1)}
                             </span>
-                            <span className="text-slate-400">⬇ {formatDownloads(bot.downloads)}</span>
+                            <span className="text-slate-300">⬇ {formatDownloads(bot.downloads)}</span>
                             {pdfCount > 0 && (
                               <span className="rounded-md border border-[#00e5ff]/35 bg-[#00e5ff]/12 px-1.5 py-0.5 text-[10px] font-bold text-[#00e5ff]">
                                 📄 {pdfCount} PDF
@@ -441,27 +472,27 @@ export const AlgoBotsPage: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* AI Telemetry Performance Bars */}
-                        <div className="mt-3 space-y-2 rounded-2xl border border-white/[0.07] bg-[#050812]/90 p-2.5">
+                        {/* AI Telemetry Performance Bars (Enhanced Readability Contrast) */}
+                        <div className="mt-3 space-y-2 rounded-2xl border border-white/[0.09] bg-[#050812]/90 p-2.5">
                           <div>
-                            <div className="flex items-center justify-between font-mono text-[10px]">
-                              <span className="text-slate-400">Win Rate</span>
+                            <div className="flex items-center justify-between font-mono text-[10.5px]">
+                              <span className="font-medium text-slate-200">Win Rate</span>
                               <strong className="text-[#00e676]">{bot.metrics.winRate}</strong>
                             </div>
-                            <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                            <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/12">
                               <div
                                 className="h-full rounded-full bg-gradient-to-r from-[#00e5ff] to-[#00e676]"
                                 style={{ width: `${winPct}%` }}
                               />
                             </div>
                           </div>
-                          <div className="grid grid-cols-2 gap-1.5 border-t border-white/[0.06] pt-1.5 font-mono text-[10px]">
+                          <div className="grid grid-cols-2 gap-1.5 border-t border-white/[0.07] pt-1.5 font-mono text-[10.5px]">
                             <div>
-                              <span className="block text-slate-500">PF</span>
+                              <span className="block font-medium text-slate-300">PF</span>
                               <strong className="text-[#00e5ff]">{bot.metrics.profitFactor}</strong>
                             </div>
                             <div className="text-right">
-                              <span className="block text-slate-500">Max DD</span>
+                              <span className="block font-medium text-slate-300">Max DD</span>
                               <strong className="text-amber-300">{bot.metrics.maxDrawdown}</strong>
                             </div>
                           </div>
@@ -469,20 +500,22 @@ export const AlgoBotsPage: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Tagline */}
-                    <p className="mt-4 line-clamp-2 text-xs leading-relaxed text-slate-300/90 sm:text-[0.83rem]">
-                      {bot.tagline}
-                    </p>
+                    {/* Tagline (skip if redundant platform string) */}
+                    {showTagline && (
+                      <p className="mt-4 line-clamp-2 text-xs leading-relaxed text-slate-200/90 sm:text-[0.83rem]">
+                        {bot.tagline}
+                      </p>
+                    )}
 
                     {/* Markets / Timeframe / Security Chips */}
-                    <div className="mt-3 flex flex-wrap gap-1.5 font-mono text-[10px]">
-                      <span className="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-0.5 text-slate-200">
+                    <div className="mt-3 flex flex-wrap gap-1.5 font-mono text-[10.5px]">
+                      <span className="rounded-lg border border-white/12 bg-white/[0.04] px-2 py-0.5 text-slate-100">
                         {bot.markets}
                       </span>
-                      <span className="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-0.5 text-slate-400">
+                      <span className="rounded-lg border border-white/12 bg-white/[0.04] px-2 py-0.5 text-slate-300">
                         {bot.timeframe}
                       </span>
-                      <span className="rounded-lg border border-[#00e676]/25 bg-[#00e676]/[0.07] px-2 py-0.5 text-[#00e676]">
+                      <span className="rounded-lg border border-[#00e676]/30 bg-[#00e676]/[0.08] px-2 py-0.5 text-[#00e676]">
                         ECDSA P-256
                       </span>
                     </div>
@@ -494,24 +527,23 @@ export const AlgoBotsPage: React.FC = () => {
                       <span className="block truncate font-mono text-[11px] font-bold text-[#00e676]">
                         {bot.priceLabel || `Free ${bot.trialDays}D Trial · VIP via IB`}
                       </span>
-                      <span className="block truncate font-mono text-[10px] text-slate-400">
-                        {bot.fileName}
+                      <span className="mt-0.5 block truncate font-mono text-[10.5px] font-medium text-slate-200/90">
+                        {normalizedFile}
                       </span>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-1.5">
-                      <a
-                        href={bot.googleDriveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={isVi ? 'Tải bản dùng thử Google Drive' : 'Download Free Trial'}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] text-xs font-bold text-slate-200 transition hover:border-[#00e5ff]/60 hover:text-[#00e5ff]"
+                      <Link
+                        to={`${lp(`/algo-bots/${bot.slug}`)}#parameters`}
+                        title="Quick Specs & License Terms"
+                        aria-label={`Quick Specs & License Terms for ${bot.name}`}
+                        className="group/info relative inline-flex h-9 w-9 min-h-[36px] min-w-[36px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] font-mono text-xs font-extrabold text-slate-100 transition hover:border-[#00e5ff]/60 hover:bg-[#00e5ff]/12 hover:text-[#00e5ff]"
                       >
-                        ⬇
-                      </a>
+                        <span>i</span>
+                      </Link>
                       <Link
                         to={lp(`/algo-bots/${bot.slug}`)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#3b82f6] px-3.5 py-2 font-display text-xs font-extrabold text-slate-950 shadow-[0_0_20px_-4px_rgba(0,229,255,0.55)] transition hover:brightness-110"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#3b82f6] px-3.5 font-display text-xs font-extrabold text-slate-950 shadow-[0_0_20px_-4px_rgba(0,229,255,0.55)] transition hover:brightness-110"
                       >
                         <span>{isVi ? 'Khám phá' : 'Inspect'}</span>
                         <span>→</span>
