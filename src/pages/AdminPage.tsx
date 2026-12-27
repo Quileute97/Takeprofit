@@ -1845,10 +1845,16 @@ export const AdminPage: React.FC = () => {
                 </div>
 
                 <div className="grid gap-4 lg:grid-cols-2">
-                  {filteredBots.map((bot) => (
+                  {filteredBots.map((bot) => {
+                    const isBotActive = bot.active !== false;
+                    return (
                     <div
                       key={bot.id}
-                      className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-bg/55 p-5"
+                      className={`flex flex-col justify-between gap-4 rounded-2xl border p-5 transition ${
+                        isBotActive
+                          ? 'border-line bg-bg/55'
+                          : 'border-amber-500/35 bg-bg/35 opacity-80'
+                      }`}
                     >
                       <div className="flex items-start gap-3.5">
                         <AlgoBotLogo
@@ -1860,9 +1866,18 @@ export const AdminPage: React.FC = () => {
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                               <span className="rounded-full border border-[#00e676]/40 bg-[#00e676]/15 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#00e676]">
                                 {bot.category}
+                              </span>
+                              <span
+                                className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                                  isBotActive
+                                    ? 'border border-emerald-500/40 bg-emerald-500/15 text-emerald-400'
+                                    : 'border border-amber-500/40 bg-amber-500/15 text-amber-300'
+                                }`}
+                              >
+                                {isBotActive ? '● Active in Store' : '○ Hidden'}
                               </span>
                               <span className="font-mono text-xs text-muted">
                                 {bot.platform} · {bot.version}
@@ -1884,7 +1899,26 @@ export const AdminPage: React.FC = () => {
                         <span className="font-mono text-[11px] text-faint">
                           {bot.fileName} ({bot.fileSize})
                         </span>
-                        <div className="flex gap-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const nextActive = !isBotActive;
+                              saveCmsAlgoBot({ ...bot, active: nextActive });
+                              showToast(
+                                nextActive
+                                  ? `Shown "${bot.name}" (Active in Store)`
+                                  : `Hidden "${bot.name}" from Store`
+                              );
+                            }}
+                            className={`cursor-pointer rounded-lg border px-2.5 py-1 font-mono text-[11px] font-bold transition ${
+                              isBotActive
+                                ? 'border-amber-500/40 bg-amber-500/12 text-amber-300 hover:bg-amber-500/20'
+                                : 'border-emerald-500/40 bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25'
+                            }`}
+                          >
+                            {isBotActive ? 'Hide from Store' : 'Activate in Store'}
+                          </button>
                           <a
                             href={bot.googleDriveUrl}
                             target="_blank"
@@ -1915,7 +1949,8 @@ export const AdminPage: React.FC = () => {
                         </div>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ) : (
@@ -2277,6 +2312,21 @@ export const AdminPage: React.FC = () => {
                       placeholder="Free 14D Trial · VIP via IB"
                       className="w-full rounded-xl border border-line bg-bg/70 px-3.5 py-2 text-xs text-[#00e676] outline-none"
                     />
+                  </div>
+                  <div className="sm:col-span-2 lg:col-span-4">
+                    <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-line bg-bg/60 px-3.5 py-2.5 text-xs font-semibold text-strong">
+                      <input
+                        type="checkbox"
+                        checked={editingBot.active !== false}
+                        onChange={(e) => setEditingBot({ ...editingBot, active: e.target.checked })}
+                        className="h-4 w-4 cursor-pointer accent-emerald-500"
+                      />
+                      <span>
+                        {editingBot.active !== false
+                          ? '● Active — Visible publicly in Algo Store (/algo-bots)'
+                          : '○ Hidden — Concealed from public Algo Store (Admin preview only)'}
+                      </span>
+                    </label>
                   </div>
                 </div>
 

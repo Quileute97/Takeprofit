@@ -272,6 +272,7 @@ create table if not exists public.cms_algo_bots (
   rating numeric(3,1) not null default 4.9,
   downloads integer not null default 320,
   price_label text not null default 'Free Trial · VIP via IB',
+  is_active boolean not null default true,
   featured boolean not null default false,
   updated_at timestamptz not null default now()
 );
@@ -280,6 +281,7 @@ alter table public.cms_algo_bots add column if not exists documents jsonb not nu
 alter table public.cms_algo_bots add column if not exists rating numeric(3,1) not null default 4.9;
 alter table public.cms_algo_bots add column if not exists downloads integer not null default 320;
 alter table public.cms_algo_bots add column if not exists price_label text not null default 'Free Trial · VIP via IB';
+alter table public.cms_algo_bots add column if not exists is_active boolean not null default true;
 
 create index if not exists idx_cms_algo_bots_category on public.cms_algo_bots (category);
 
@@ -290,7 +292,7 @@ create policy "Public read algo bots"
   on public.cms_algo_bots
   for select
   to anon, authenticated
-  using (true);
+  using (is_active or (select private.is_admin()));
 
 drop policy if exists "Admins insert algo bots" on public.cms_algo_bots;
 create policy "Admins insert algo bots"

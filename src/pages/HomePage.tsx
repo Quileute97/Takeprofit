@@ -46,7 +46,7 @@ export const HomePage: React.FC = () => {
   }, []);
   const allArticles = useCmsArticles();
   const allBrokers = useCmsBrokers();
-  const algoBots = useCmsAlgoBots();
+  const algoBots = useCmsAlgoBots().filter((b) => b.active !== false);
   const icPartner = allBrokers.find((b) => b.id === 'icmarkets') ?? allBrokers[0];
   const fxproPartner = allBrokers.find((b) => b.id === 'fxpro') ?? allBrokers[1];
   const heroArticle = allArticles.find((a) => a.slug === 'backtest-la-gi') ?? allArticles[0];

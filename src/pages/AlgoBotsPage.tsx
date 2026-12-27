@@ -18,7 +18,8 @@ function formatDownloads(n?: number): string {
 export const AlgoBotsPage: React.FC = () => {
   const { locale, lp } = useI18n();
   const isVi = locale === 'vi';
-  const algoBots = useCmsAlgoBots();
+  const allAlgoBots = useCmsAlgoBots();
+  const algoBots = useMemo(() => allAlgoBots.filter((b) => b.active !== false), [allAlgoBots]);
 
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');

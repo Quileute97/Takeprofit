@@ -71,6 +71,7 @@ export interface AlgoBotItem {
   downloads?: number;
   priceLabel?: string;
   author?: string;
+  active?: boolean;
   featured?: boolean;
   updatedAt: string;
 }
@@ -464,6 +465,7 @@ function botToRow(bot: AlgoBotItem) {
     rating: bot.rating ?? 4.9,
     downloads: bot.downloads ?? 320,
     price_label: bot.priceLabel ?? `Free ${bot.trialDays}D Trial · VIP via IB`,
+    is_active: bot.active !== false,
     featured: Boolean(bot.featured),
     updated_at: new Date().toISOString(),
   };
@@ -500,6 +502,7 @@ function rowToBot(r: Record<string, unknown>): AlgoBotItem {
     downloads: r.downloads !== null && r.downloads !== undefined ? Number(r.downloads) : 320,
     priceLabel: r.price_label ? String(r.price_label) : undefined,
     author: 'NGUYEN DAT',
+    active: r.is_active !== false,
     featured: Boolean(r.featured),
     updatedAt: r.updated_at
       ? new Date(String(r.updated_at)).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })

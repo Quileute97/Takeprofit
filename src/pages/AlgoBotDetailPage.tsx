@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
 import { AlgoBotLogo } from '../components/Visuals';
 import { SITE_FB_GROUP_URL, SITE_TG_CHANNEL_URL, SITE_TG_GROUP_URL } from '../config/site';
 import { toGoogleDrivePdfEmbedUrl, useCmsAlgoBots } from '../data/cmsStore';
@@ -16,6 +17,7 @@ function formatDownloads(n?: number): string {
 export const AlgoBotDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { locale, lp } = useI18n();
+  const { isAdmin } = useAuth();
   const isVi = locale === 'vi';
   const algoBots = useCmsAlgoBots();
 
@@ -24,7 +26,9 @@ export const AlgoBotDetailPage: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [copiedDoc, setCopiedDoc] = useState(false);
 
-  const bot = algoBots.find((b) => b.slug === slug || b.id === slug);
+  const rawBot = algoBots.find((b) => b.slug === slug || b.id === slug);
+  const bot = rawBot && (rawBot.active !== false || isAdmin) ? rawBot : undefined;
+  const isHiddenPreview = Boolean(bot && bot.active === false && isAdmin);
   const docs = bot?.documents ?? [];
 
   useEffect(() => {
@@ -66,7 +70,7 @@ export const AlgoBotDetailPage: React.FC = () => {
   const activeEmbedUrl = activeDoc?.googleDriveUrl
     ? toGoogleDrivePdfEmbedUrl(activeDoc.googleDriveUrl)
     : '';
-  const relatedBots = algoBots.filter((b) => b.id !== bot.id).slice(0, 3);
+  const relatedBots = algoBots.filter((b) => b.id !== bot.id && b.active !== false).slice(0, 3);
 
   const accentGlow =
     bot.category === 'cBot'
@@ -115,6 +119,13 @@ export const AlgoBotDetailPage: React.FC = () => {
           <span>/</span>
           <span className="truncate font-semibold text-accent">{bot.name}</span>
         </nav>
+
+        {/* Admin Hidden Preview Banner */}
+        {isHiddenPreview && (
+          <div className="mb-5 rounded-2xl border border-amber-500/40 bg-amber-500/15 px-4 py-3 font-mono text-xs font-bold text-amber-300">
+            ○ HIDDEN FROM PUBLIC STORE · ADMIN PREVIEW ONLY (Toggle Active in /admin to publish)
+          </div>
+        )}
 
         {/* cTrader Store Product Header Card */}
         <div className="glass relative overflow-hidden p-6 sm:p-10" style={{ borderRadius: 30 }}>
