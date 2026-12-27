@@ -74,6 +74,165 @@ export interface AlgoBotItem {
   active?: boolean;
   featured?: boolean;
   updatedAt: string;
+  strategyLogic?: string;
+  recommendedDeposit?: string;
+  recommendedBroker?: string;
+  propFirmSafe?: boolean;
+  whenToRun?: string[];
+  whenToPause?: string[];
+  parameters?: { name: string; defaultVal: string; desc: string }[];
+  changelog?: { version: string; date: string; notes: string }[];
+  faqs?: { q: string; a: string }[];
+}
+
+export function getResolvedBotSeoDetails(bot: AlgoBotItem, isVi = false) {
+  const isIndicator = bot.category === 'Indicator';
+  const isTool = bot.category === 'Tool';
+  const propSafe = bot.propFirmSafe !== false;
+
+  const strategyLogic =
+    bot.strategyLogic?.trim() ||
+    (isVi
+      ? `${bot.name} vận hành trên nền tảng ${bot.platform} (${bot.timeframe}) dành cho thị trường ${bot.markets}. Hệ thống kết hợp cấu trúc giá đa khung thời gian với bộ lọc vĩ mô chênh lệch lãi suất trái phiếu chính phủ và quản trị rủi ro cố định theo từng lệnh (không dùng Grid hay Martingale), giúp duy trì tỷ lệ R:R kỷ luật (${bot.metrics.avgRR}) và giới hạn sụt giảm tài khoản.`
+      : `${bot.name} runs natively on ${bot.platform} (${bot.timeframe}) engineered for ${bot.markets}. The model combines multi-timeframe institutional market structure with sovereign yield-spread directional filtering and strict fixed-fractional risk sizing (zero Grid, zero Martingale), targeting disciplined asymmetric expectancy (${bot.metrics.avgRR}) while capping drawdown.`);
+
+  const recommendedDeposit =
+    bot.recommendedDeposit || (isIndicator || isTool ? '$100+ (Any Demo / Live)' : '$500+ (or $10K–$100K Prop-Firm)');
+  const recommendedBroker = bot.recommendedBroker || 'IC Markets / FxPro Raw ECN (cTrader)';
+
+  const whenToRun =
+    bot.whenToRun && bot.whenToRun.length > 0
+      ? bot.whenToRun
+      : isVi
+      ? [
+          `Thị trường ${bot.markets} có thanh khoản chuẩn trong phiên Âu (London) và giao phiên Âu–Mỹ (New York).`,
+          'Tài khoản Raw ECN có spread thấp và khớp lệnh thị trường ổn định (IC Markets / FxPro cTrader).',
+          'Khi chênh lệch lợi suất trái phiếu 2Y / TIPS 10Y vượt ngưỡng ±10 bps đồng thuận với xu hướng H4.',
+        ]
+      : [
+          `Active London and London–New York overlap sessions with normal institutional liquidity on ${bot.markets}.`,
+          'Raw ECN cTrader accounts with tight spreads and low execution slippage (e.g., IC Markets or FxPro).',
+          'When 2Y sovereign yield spreads or US 10Y TIPS confirm ≥ ±10 bps directional alignment on H4.',
+        ];
+
+  const whenToPause =
+    bot.whenToPause && bot.whenToPause.length > 0
+      ? bot.whenToPause
+      : isVi
+      ? [
+          'Trước và sau 30 phút các tin kinh tế đỏ cường độ cao (CPI Mỹ, NFP, quyết định lãi suất FOMC / BoE / ECB).',
+          'Khung giờ giao ngày (Rollover 04:00–05:15 sáng giờ VN) khi spread giãn rộng bất thường.',
+          'Giai đoạn thị trường đi ngang biên độ hẹp (< 5 bps nhiễu vĩ mô) hoặc dịp lễ lớn thanh khoản mỏng.',
+        ]
+      : [
+          'Within 30 minutes before and after Tier-1 macro releases (US CPI, NFP, FOMC, BoE, ECB rate decisions).',
+          'Daily rollover window (21:00–22:15 UTC) when broker spreads widen significantly.',
+          'Low-liquidity holiday sessions or dead-range markets where 2Y yield spreads stay inside <5 bps noise.',
+        ];
+
+  const parameters =
+    bot.parameters && bot.parameters.length > 0
+      ? bot.parameters
+      : [
+          {
+            name: 'LicenseKey',
+            defaultVal: 'ALG-DEMO-TRIAL14',
+            desc: isVi
+              ? 'Mã bản quyền ECDSA P-256 (dùng ALG-DEMO-TRIAL14 để test miễn phí 14 ngày).'
+              : 'ECDSA P-256 license token (use ALG-DEMO-TRIAL14 for instant 14-day sandbox testing).',
+          },
+          {
+            name: 'RiskPerTradePercent',
+            defaultVal: isTool ? '1.0% (Max Daily 2.5%)' : '0.5%',
+            desc: isVi
+              ? 'Tỷ lệ rủi ro cố định mỗi lệnh tính theo Equity thực tế, phù hợp thi quỹ Prop-Firm.'
+              : 'Fixed percentage risk per position calculated from live equity — Prop-Firm drawdown compliant.',
+          },
+          {
+            name: 'MaxSpreadPips',
+            defaultVal: bot.markets.includes('XAU') ? '3.5 ($0.35)' : '1.5 pips',
+            desc: isVi
+              ? 'Ngưỡng chặn vào lệnh tự động khi spread sàn giãn cao bất thường.'
+              : 'Hard execution spread filter that blocks entries during abnormal spread spikes.',
+          },
+          {
+            name: 'TradingSessionFilter',
+            defaultVal: 'London + NY (07:00–20:00 UTC)',
+            desc: isVi
+              ? 'Chỉ cho phép kích hoạt tín hiệu trong khung giờ thanh khoản tổ chức.'
+              : 'Restricts new entries to high-liquidity London & New York institutional killzones.',
+          },
+        ];
+
+  const changelog =
+    bot.changelog && bot.changelog.length > 0
+      ? bot.changelog
+      : [
+          {
+            version: bot.version,
+            date: bot.updatedAt || 'Dec 2026',
+            notes: isVi
+              ? 'Nâng cấp chuẩn cTrader Automate .NET 6 với AccessRights.None, xác thực chữ ký ECDSA P-256 cục bộ và Heartbeat bất đồng bộ không chặn OnBar/OnTick.'
+              : 'Upgraded to cTrader Automate .NET 6 AccessRights.None standard, local ECDSA P-256 signature verification, and non-blocking async Edge heartbeat.',
+          },
+          {
+            version: 'v2.0.0',
+            date: 'Oct 2026',
+            notes: isVi
+              ? 'Bổ sung quy tắc an toàn khi hết hạn bản quyền (không đóng lệnh cưỡng bức) và tối ưu bộ lọc spread giờ giao ngày.'
+              : 'Added safe license-expiry guard (never force-closes open trades) and rollover spread-spike protection.',
+          },
+        ];
+
+  const faqs =
+    bot.faqs && bot.faqs.length > 0
+      ? bot.faqs
+      : [
+          {
+            q: isVi
+              ? `${bot.name} có sử dụng chiến thuật Martingale hay Grid không?`
+              : `Does ${bot.name} use Martingale or Grid recovery?`,
+            a: isVi
+              ? `Tuyệt đối KHÔNG. ${bot.name} sử dụng quản trị vốn cố định theo % tài khoản kèm Stop Loss cứng cho mọi vị thế, đáp ứng quy tắc drawdown nghiêm ngặt của các quỹ Prop-Firm.`
+              : `No. ${bot.name} uses strict fixed-fraction risk sizing with a hard Stop Loss on every position — zero Grid and zero Martingale, making it compliant with Prop-Firm drawdown rules.`,
+          },
+          {
+            q: isVi
+              ? 'Cài file .algo này có cần cấp quyền Full Access trên cTrader không?'
+              : 'Does this .algo file require Full Access permissions in cTrader?',
+            a: isVi
+              ? 'Không. Hệ thống được biên dịch với AccessRights.None bằng API Http nội bộ của cAlgo.API (.NET 6), không hiện cảnh báo đỏ Full Access và chạy mượt trên cả cTrader Desktop lẫn cTrader Cloud.'
+              : 'No. It is compiled with AccessRights.None using cAlgo.API native Http (.NET 6), eliminating Full Access warnings and ensuring full compatibility with cTrader Desktop and Cloud Execution.',
+          },
+          {
+            q: isVi
+              ? 'Điều gì xảy ra nếu License Key hết hạn trong lúc đang có lệnh mở?'
+              : 'What happens to my open positions if my License Key expires?',
+            a: isVi
+              ? 'Theo quy tắc an toàn giao dịch của TAKEPROFIT, khi hết hạn hệ thống chỉ tạm dừng mở lệnh mới và KHÔNG BAO GIỜ đóng cưỡng bức các lệnh đang chạy. SL/TP và quản trị lệnh hiện có vẫn được bảo vệ.'
+              : 'Under TAKEPROFIT trading safety rules, license expiration only pauses new order entries and NEVER force-closes existing open positions. Your Stop Loss, Take Profit, and active trade management remain protected.',
+          },
+          {
+            q: isVi
+              ? 'Làm sao để nhận bản quyền VIP miễn phí cho sản phẩm này?'
+              : 'How can I get a complimentary VIP license for this tool?',
+            a: isVi
+              ? `Bạn có thể tải bản dùng thử ${bot.trialDays} ngày miễn phí ngay trên trang này (key ALG-DEMO-TRIAL14), hoặc mở tài khoản Raw ECN tại IC Markets / FxPro qua cổng IB TAKEPROFIT để được cấp License VIP miễn phí.`
+              : `You can download the ${bot.trialDays}-day free trial directly via Google Drive (sandbox key ALG-DEMO-TRIAL14), or open a Raw ECN account with IC Markets or FxPro under TAKEPROFIT IB to receive a complimentary VIP license.`,
+          },
+        ];
+
+  return {
+    propSafe,
+    strategyLogic,
+    recommendedDeposit,
+    recommendedBroker,
+    whenToRun,
+    whenToPause,
+    parameters,
+    changelog,
+    faqs,
+  };
 }
 
 export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [

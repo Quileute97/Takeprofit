@@ -2314,6 +2314,19 @@ export const AdminPage: React.FC = () => {
                     />
                   </div>
                   <div className="sm:col-span-2 lg:col-span-4">
+                    <label className="mb-1 block text-xs font-semibold text-soft">
+                      Strategy Logic / How It Works (SEO Content Depth — optional)
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={editingBot.strategyLogic || ''}
+                      onChange={(e) => setEditingBot({ ...editingBot, strategyLogic: e.target.value })}
+                      placeholder="Explain entry logic, yield spread filters, SL/TP management (auto-generated if left blank)..."
+                      className="w-full rounded-xl border border-line bg-bg/70 px-3.5 py-2 text-xs text-strong outline-none"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2 lg:col-span-4">
                     <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-line bg-bg/60 px-3.5 py-2.5 text-xs font-semibold text-strong">
                       <input
                         type="checkbox"

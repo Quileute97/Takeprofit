@@ -11,7 +11,7 @@ import {
   buildCanonicalUrl,
 } from '../config/site';
 import { CATEGORIES } from '../data/articles';
-import { findMergedArticleBySlug, getAllAlgoBots, getAllBrokers } from '../data/cmsStore';
+import { findMergedArticleBySlug, getAllAlgoBots, getAllBrokers, getResolvedBotSeoDetails } from '../data/cmsStore';
 import { FOREX_101_CHAPTERS } from '../data/course';
 import {
   DEFAULT_LOCALE,
@@ -203,26 +203,65 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
     const botSlug = basePath.split('/').pop() || '';
     const bot = getAllAlgoBots().find((b) => b.slug === botSlug || b.id === botSlug);
     if (bot) {
+      const details = getResolvedBotSeoDetails(bot, isVi);
       title = `${bot.name} (${bot.platform} ${bot.version}) — Free ${bot.trialDays}D Trial | ${SITE_NAME}`;
       description = `${bot.tagline} ${bot.description}`.slice(0, 165);
       ogType = 'article';
       breadcrumbName = bot.name;
       extraSchema = {
         '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: bot.name,
-        softwareVersion: bot.version,
-        applicationCategory: 'FinanceApplication',
-        operatingSystem: bot.platform,
-        url: canonicalUrl,
-        inLanguage: locale,
-        description: bot.description,
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-          availability: 'https://schema.org/InStock',
-        },
+        '@graph': [
+          {
+            '@type': 'SoftwareApplication',
+            name: bot.name,
+            softwareVersion: bot.version,
+            applicationCategory: 'FinanceApplication',
+            operatingSystem: bot.platform,
+            url: canonicalUrl,
+            inLanguage: locale,
+            description: bot.description,
+            dateModified: '2026-12-27',
+            author: { '@type': 'Person', name: SITE_FOUNDER_NAME, url: SITE_FOUNDER_FB_URL },
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+              availability: 'https://schema.org/InStock',
+            },
+          },
+          {
+            '@type': 'HowTo',
+            name: isVi ? `Cách cài đặt ${bot.name} trên cTrader` : `How to Install ${bot.name} on cTrader`,
+            step: [
+              {
+                '@type': 'HowToStep',
+                position: 1,
+                name: 'Download Free Trial Package',
+                text: `Download ${bot.fileName} from the official Google Drive trial link on takeprofit.cloud.`,
+              },
+              {
+                '@type': 'HowToStep',
+                position: 2,
+                name: 'Import into cTrader Automate',
+                text: `Double-click ${bot.fileName} to import into ${bot.platform} (AccessRights.None — no Full Access warning).`,
+              },
+              {
+                '@type': 'HowToStep',
+                position: 3,
+                name: 'Activate Sandbox or VIP License',
+                text: 'Enter ALG-DEMO-TRIAL14 for instant 14-day testing or activate your ECDSA P-256 VIP license key.',
+              },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: details.faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          },
+        ],
       };
     } else {
       title = `Algo & Bot Product | ${SITE_NAME}`;
