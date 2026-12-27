@@ -231,27 +231,50 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
           },
           {
             '@type': 'HowTo',
-            name: isVi ? `Cách cài đặt ${bot.name} trên cTrader` : `How to Install ${bot.name} on cTrader`,
-            step: [
-              {
-                '@type': 'HowToStep',
-                position: 1,
-                name: 'Download Free Trial Package',
-                text: `Download ${bot.fileName} from the official Google Drive trial link on takeprofit.cloud.`,
-              },
-              {
-                '@type': 'HowToStep',
-                position: 2,
-                name: 'Import into cTrader Automate',
-                text: `Double-click ${bot.fileName} to import into ${bot.platform} (AccessRights.None — no Full Access warning).`,
-              },
-              {
-                '@type': 'HowToStep',
-                position: 3,
-                name: 'Activate Sandbox or VIP License',
-                text: 'Enter ALG-DEMO-TRIAL14 for instant 14-day testing or activate your ECDSA P-256 VIP license key.',
-              },
-            ],
+            name:
+              bot.platform === 'MT5' || bot.platform === 'MT4'
+                ? isVi
+                  ? `Hướng dẫn cài đặt & kích hoạt ${bot.name} trên ${bot.platform}`
+                  : `MT5 EA Installation & Activation Guide for ${bot.name}`
+                : isVi
+                ? `Cách cài đặt ${bot.name} trên cTrader`
+                : `How to Install ${bot.name} on cTrader`,
+            step:
+              bot.platform === 'MT5' || bot.platform === 'MT4'
+                ? [
+                    {
+                      '@type': 'HowToStep',
+                      position: 1,
+                      name: 'Configure System Settings on MT5',
+                      text: 'Open MT5 -> Tools -> Options (Ctrl + O) -> Expert Advisors tab -> enable Allow WebRequest for listed URL and add https://script.google.com and https://script.googleusercontent.com, then click OK.',
+                    },
+                    {
+                      '@type': 'HowToStep',
+                      position: 2,
+                      name: 'Attach the EA & Activate License',
+                      text: 'Drag and drop the EA onto your desired trading chart, load the Setup Parameter file if provided, and enter the License Key assigned to your trading account.',
+                    },
+                  ]
+                : [
+                    {
+                      '@type': 'HowToStep',
+                      position: 1,
+                      name: 'Download Free Trial Package',
+                      text: `Download ${bot.fileName} from the official Google Drive trial link on takeprofit.cloud.`,
+                    },
+                    {
+                      '@type': 'HowToStep',
+                      position: 2,
+                      name: 'Import into cTrader Automate',
+                      text: `Double-click ${bot.fileName} to import into ${bot.platform} (AccessRights.None — no Full Access warning).`,
+                    },
+                    {
+                      '@type': 'HowToStep',
+                      position: 3,
+                      name: 'Activate Sandbox or VIP License',
+                      text: 'Enter ALG-DEMO-TRIAL14 for instant 14-day testing or activate your ECDSA P-256 VIP license key.',
+                    },
+                  ],
           },
           {
             '@type': 'FAQPage',

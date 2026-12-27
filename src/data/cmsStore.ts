@@ -90,6 +90,7 @@ export interface AlgoBotItem {
 export function getResolvedBotSeoDetails(bot: AlgoBotItem, isVi = false) {
   const isIndicator = bot.category === 'Indicator';
   const isTool = bot.category === 'Tool';
+  const isMt5 = bot.platform === 'MT5' || bot.platform === 'MT4';
   const propSafe = bot.propFirmSafe !== false;
 
   const strategyLogic =
@@ -100,7 +101,9 @@ export function getResolvedBotSeoDetails(bot: AlgoBotItem, isVi = false) {
 
   const recommendedDeposit =
     bot.recommendedDeposit || (isIndicator || isTool ? '$100+ (Any Demo / Live)' : '$500+ (or $10K–$100K Prop-Firm)');
-  const recommendedBroker = bot.recommendedBroker || 'IC Markets / FxPro Raw ECN (cTrader)';
+  const recommendedBroker =
+    bot.recommendedBroker ||
+    (isMt5 ? 'IC Markets / FxPro Raw ECN (MT5)' : 'IC Markets / FxPro Raw ECN (cTrader)');
 
   const whenToRun =
     bot.whenToRun && bot.whenToRun.length > 0
@@ -169,6 +172,16 @@ export function getResolvedBotSeoDetails(bot: AlgoBotItem, isVi = false) {
   const changelog =
     bot.changelog && bot.changelog.length > 0
       ? bot.changelog
+      : isMt5
+      ? [
+          {
+            version: bot.version,
+            date: bot.updatedAt || 'Dec 2026',
+            notes: isVi
+              ? 'Tối ưu hóa tương thích MetaTrader 5 (.ex5), hỗ trợ xác thực License Key trực tuyến qua WebRequest và bộ Setup Parameter (.set) đi kèm.'
+              : 'Optimized MetaTrader 5 (.ex5) execution engine with online WebRequest license validation and ready-to-import Setup Parameter (.set) support.',
+          },
+        ]
       : [
           {
             version: bot.version,
@@ -198,14 +211,23 @@ export function getResolvedBotSeoDetails(bot: AlgoBotItem, isVi = false) {
               ? `Tuyệt đối KHÔNG. ${bot.name} sử dụng quản trị vốn cố định theo % tài khoản kèm Stop Loss cứng cho mọi vị thế, đáp ứng quy tắc drawdown nghiêm ngặt của các quỹ Prop-Firm.`
               : `No. ${bot.name} uses strict fixed-fraction risk sizing with a hard Stop Loss on every position — zero Grid and zero Martingale, making it compliant with Prop-Firm drawdown rules.`,
           },
-          {
-            q: isVi
-              ? 'Cài file .algo này có cần cấp quyền Full Access trên cTrader không?'
-              : 'Does this .algo file require Full Access permissions in cTrader?',
-            a: isVi
-              ? 'Không. Hệ thống được biên dịch với AccessRights.None bằng API Http nội bộ của cAlgo.API (.NET 6), không hiện cảnh báo đỏ Full Access và chạy mượt trên cả cTrader Desktop lẫn cTrader Cloud.'
-              : 'No. It is compiled with AccessRights.None using cAlgo.API native Http (.NET 6), eliminating Full Access warnings and ensuring full compatibility with cTrader Desktop and Cloud Execution.',
-          },
+          isMt5
+            ? {
+                q: isVi
+                  ? 'Cài EA trên MT5 cần thêm những URL nào trong mục WebRequest?'
+                  : 'Which WebRequest URLs must be allowed in MT5 Options?',
+                a: isVi
+                  ? 'Vào Tools -> Options (Ctrl + O) -> tab Expert Advisors, bật Allow WebRequest for listed URL và thêm lần lượt 2 đường dẫn: https://script.google.com và https://script.googleusercontent.com rồi nhấn OK.'
+                  : 'Open MT5 -> Tools -> Options (Ctrl + O) -> Expert Advisors tab, enable Allow WebRequest for listed URL, and add both https://script.google.com and https://script.googleusercontent.com, then click OK.',
+              }
+            : {
+                q: isVi
+                  ? 'Cài file .algo này có cần cấp quyền Full Access trên cTrader không?'
+                  : 'Does this .algo file require Full Access permissions in cTrader?',
+                a: isVi
+                  ? 'Không. Hệ thống được biên dịch với AccessRights.None bằng API Http nội bộ của cAlgo.API (.NET 6), không hiện cảnh báo đỏ Full Access và chạy mượt trên cả cTrader Desktop lẫn cTrader Cloud.'
+                  : 'No. It is compiled with AccessRights.None using cAlgo.API native Http (.NET 6), eliminating Full Access warnings and ensuring full compatibility with cTrader Desktop and Cloud Execution.',
+              },
           {
             q: isVi
               ? 'Điều gì xảy ra nếu License Key hết hạn trong lúc đang có lệnh mở?'

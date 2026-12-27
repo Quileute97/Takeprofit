@@ -17,6 +17,11 @@ import {
 } from '../data/cmsStore';
 import { useI18n } from '../i18n/I18nContext';
 
+const MT5_TUTORIAL_DRIVE_URL =
+  'https://drive.google.com/drive/u/0/folders/1ES5C_xeqW8Z3UGugw26kM84Hjp5FrIiq';
+const MT5_TUTORIAL_EMBED_URL =
+  'https://drive.google.com/embeddedfolderview?id=1ES5C_xeqW8Z3UGugw26kM84Hjp5FrIiq#grid';
+
 function formatDownloads(n?: number): string {
   const v = n ?? 320;
   if (v >= 1000) return `${(v / 1000).toFixed(1)}k`;
@@ -44,6 +49,7 @@ export const AlgoBotDetailPage: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [copiedDoc, setCopiedDoc] = useState(false);
   const [copiedParam, setCopiedParam] = useState(false);
+  const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
 
   const rawBot = algoBots.find((b) => b.slug === slug || b.id === slug);
   const bot = rawBot && (rawBot.active !== false || isAdmin) ? rawBot : undefined;
@@ -86,6 +92,7 @@ export const AlgoBotDetailPage: React.FC = () => {
   }
 
   const seoDetails = getResolvedBotSeoDetails(bot, isVi);
+  const isMt5 = bot.platform === 'MT5' || bot.platform === 'MT4';
   const normalizedFileName = getNormalizedFileName(bot.fileName, bot.platform, bot.slug);
   const activeDoc = docs.find((d) => d.id === selectedDocId) || docs[0] || null;
   const activeEmbedUrl = activeDoc?.googleDriveUrl
@@ -114,6 +121,14 @@ export const AlgoBotDetailPage: React.FC = () => {
       await navigator.clipboard.writeText(url);
       setCopiedParam(true);
       window.setTimeout(() => setCopiedParam(false), 2000);
+    } catch {}
+  };
+
+  const handleCopyMt5Url = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedUrl(url);
+      window.setTimeout(() => setCopiedUrl(null), 2000);
     } catch {}
   };
 
@@ -189,7 +204,7 @@ export const AlgoBotDetailPage: React.FC = () => {
               </div>
               <div className="flex flex-wrap justify-center gap-1.5">
                 <span className="rounded-full border border-[#00e676]/35 bg-[#00e676]/12 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#00e676]">
-                  ✓ AccessRights.None
+                  {isMt5 ? '✓ MT5 WebRequest Ready' : '✓ AccessRights.None'}
                 </span>
                 {seoDetails.propSafe && (
                   <span className="rounded-full border border-[#00e5ff]/35 bg-[#00e5ff]/12 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#00e5ff]">
@@ -574,7 +589,11 @@ export const AlgoBotDetailPage: React.FC = () => {
                 { k: 'Timeframe', v: bot.timeframe },
                 { k: 'Package File', v: `${normalizedFileName} (${bot.fileSize})`, mono: true },
                 { k: 'License Product ID', v: bot.licenseProductId || bot.id.toUpperCase(), mono: true },
-                { k: 'cTrader AccessRights', v: 'AccessRights.None (Cloud Safe)', mono: true },
+                {
+                  k: isMt5 ? 'MT5 Permissions' : 'cTrader AccessRights',
+                  v: isMt5 ? 'Allow Algo Trading + WebRequest URLs' : 'AccessRights.None (Cloud Safe)',
+                  mono: true,
+                },
                 { k: 'Security Protocol', v: 'Local + Edge ECDSA P-256', mono: true },
               ].map((row) => (
                 <div key={row.k} className="flex items-center justify-between gap-4 py-2.5">
@@ -625,39 +644,199 @@ export const AlgoBotDetailPage: React.FC = () => {
           </div>
         </section>
 
-        {/* 7. INSTALLATION GUIDE & VIP IB ACTIVATION (H2) */}
+        {/* 7. INSTALLATION GUIDE & VIP IB ACTIVATION (H2 — AUTO MT5 vs CTRADER) */}
         <section id="install" className="ai-card mt-8 rounded-[26px] p-6 sm:p-8 scroll-mt-24">
-          <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+          <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-start">
             <div>
               <p className="font-mono text-[11px] font-bold tracking-widest text-[#00e5ff] uppercase">
-                05 · QUICK INSTALLATION (HOW-TO)
+                {isMt5
+                  ? '05 · MT5 EA INSTALLATION & ACTIVATION GUIDE'
+                  : '05 · QUICK INSTALLATION (HOW-TO)'}
               </p>
               <h2 className="mt-1.5 font-display text-xl font-extrabold text-white sm:text-2xl">
-                {isVi ? `3 bước cài đặt ${bot.name} trên cTrader` : `3 Steps to Install & Run ${bot.name}`}
+                {isMt5
+                  ? isVi
+                    ? `Hướng Dẫn Cài Đặt & Kích Hoạt ${bot.name} Trên ${bot.platform}`
+                    : `${bot.platform} EA Installation & Activation Guide — TAKEPROFIT`
+                  : isVi
+                  ? `3 bước cài đặt ${bot.name} trên cTrader`
+                  : `3 Steps to Install & Run ${bot.name}`}
               </h2>
-              <ol className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
-                <li>
-                  <strong className="font-mono text-[#00e5ff]">01.</strong>{' '}
-                  {isVi ? 'Tải gói dùng thử' : 'Download'} <code className="font-mono text-white">{bot.fileName}</code>{' '}
-                  {isVi ? 'từ nút Google Drive phía trên.' : 'from the official Google Drive link above.'}
-                </li>
-                <li>
-                  <strong className="font-mono text-[#00e5ff]">02.</strong>{' '}
-                  {isVi
-                    ? `Nhấp đúp file để nạp vào ${bot.platform} (AccessRights.None — không cảnh báo Full Access) và gắn lên biểu đồ ${bot.markets}.`
-                    : `Double-click to import into ${bot.platform} (AccessRights.None — zero Full Access prompts) and attach to a ${bot.markets} chart.`}
-                </li>
-                <li>
-                  <strong className="font-mono text-[#00e5ff]">03.</strong>{' '}
-                  {isVi ? 'Nhập key thử nghiệm' : 'Enter sandbox key'}{' '}
-                  <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[#00e676]">
-                    ALG-DEMO-TRIAL14
-                  </code>{' '}
-                  {isVi
-                    ? 'để test ngay 14 ngày, hoặc kích hoạt License VIP ECDSA P-256.'
-                    : 'for instant 14-day testing, or activate a full ECDSA P-256 VIP license.'}
-                </li>
-              </ol>
+
+              {isMt5 ? (
+                <div className="mt-5 space-y-5 text-sm leading-relaxed text-slate-300">
+                  {/* Step 1: Configure System Settings on MT5 */}
+                  <div className="rounded-2xl border border-white/[0.08] bg-[#060913]/85 p-5">
+                    <h3 className="font-display text-base font-bold text-[#00e5ff]">
+                      {isVi
+                        ? 'Bước 1: Cấu hình hệ thống trên MT5'
+                        : 'Step 1: Configure System Settings on MT5'}
+                    </h3>
+                    <ol className="mt-3 space-y-2.5 text-xs sm:text-sm">
+                      <li>
+                        <strong className="font-mono text-white">1.</strong>{' '}
+                        {isVi ? (
+                          <>
+                            Mở MT5, vào <strong className="text-white">Tools → Options</strong> (hoặc nhấn{' '}
+                            <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[#00e5ff]">Ctrl + O</code>).
+                          </>
+                        ) : (
+                          <>
+                            Open MT5, go to <strong className="text-white">Tools → Options</strong> (or press{' '}
+                            <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[#00e5ff]">Ctrl + O</code>).
+                          </>
+                        )}
+                      </li>
+                      <li>
+                        <strong className="font-mono text-white">2.</strong>{' '}
+                        {isVi ? (
+                          <>
+                            Chuyển sang tab <strong className="text-white">Expert Advisors</strong> và tích chọn{' '}
+                            <strong className="text-white">Allow Algorithmic Trading</strong> cùng{' '}
+                            <strong className="text-white">Allow WebRequest for listed URL</strong>.
+                          </>
+                        ) : (
+                          <>
+                            Switch to the <strong className="text-white">Expert Advisors</strong> tab and check{' '}
+                            <strong className="text-white">Allow Algorithmic Trading</strong> and{' '}
+                            <strong className="text-white">Allow WebRequest for listed URL</strong>.
+                          </>
+                        )}
+                      </li>
+                      <li>
+                        <strong className="font-mono text-white">3.</strong>{' '}
+                        {isVi
+                          ? 'Nhấp đúp vào "+ add new URL like \'https://www.mql5.com\'" và thêm lần lượt 2 đường dẫn sau:'
+                          : 'Double-click on "+ add new URL like \'https://www.mql5.com\'" and add the following two URLs one by one:'}
+                        <div className="mt-2.5 space-y-2">
+                          {['https://script.google.com', 'https://script.googleusercontent.com'].map(
+                            (url) => (
+                              <div
+                                key={url}
+                                className="flex items-center justify-between gap-2 rounded-xl border border-[#00e5ff]/25 bg-[#0b1224] px-3 py-2"
+                              >
+                                <code className="truncate font-mono text-xs font-semibold text-[#00e676]">
+                                  {url}
+                                </code>
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopyMt5Url(url)}
+                                  className="shrink-0 cursor-pointer rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[10.5px] font-bold text-slate-200 transition hover:border-[#00e5ff]/60 hover:text-[#00e5ff]"
+                                >
+                                  {copiedUrl === url ? '✓ Copied' : 'Copy URL'}
+                                </button>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </li>
+                      <li>
+                        <strong className="font-mono text-white">4.</strong>{' '}
+                        {isVi ? (
+                          <>
+                            Nhấn <strong className="text-white">OK</strong> để lưu cài đặt.
+                          </>
+                        ) : (
+                          <>
+                            Click <strong className="text-white">OK</strong> to save your settings.
+                          </>
+                        )}
+                      </li>
+                    </ol>
+                  </div>
+
+                  {/* Step 2: Attach the EA & Activate License */}
+                  <div className="rounded-2xl border border-white/[0.08] bg-[#060913]/85 p-5">
+                    <h3 className="font-display text-base font-bold text-[#00e676]">
+                      {isVi
+                        ? 'Bước 2: Gắn EA lên biểu đồ & Kích hoạt License'
+                        : 'Step 2: Attach the EA & Activate License'}
+                    </h3>
+                    <ol className="mt-3 space-y-2.5 text-xs sm:text-sm">
+                      <li>
+                        <strong className="font-mono text-white">1.</strong>{' '}
+                        {isVi
+                          ? `Kéo thả file EA (${normalizedFileName}) vào biểu đồ cặp tiền bạn muốn giao dịch (và nạp file Setup Parameter nếu có).`
+                          : `Drag and drop the EA (${normalizedFileName}) onto your desired trading chart (and load the Setup Parameter file if provided).`}
+                      </li>
+                      <li>
+                        <strong className="font-mono text-white">2.</strong>{' '}
+                        {isVi
+                          ? 'Nhập mã License Key đã được cấp cho số tài khoản giao dịch của bạn để kích hoạt.'
+                          : 'Enter the License Key assigned to your trading account to activate.'}
+                      </li>
+                      <li className="rounded-xl border border-amber-400/25 bg-amber-400/[0.06] px-3.5 py-2.5 text-slate-200">
+                        <strong className="text-amber-300">{isVi ? 'Lưu ý:' : 'Note:'}</strong>{' '}
+                        {isVi
+                          ? 'Nếu bạn chưa có License Key, vui lòng liên hệ trực tiếp qua '
+                          : "If you don't have a License Key yet, please contact us via "}
+                        <a
+                          href={SITE_TG_GROUP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold text-[#38bdf8] underline hover:text-white"
+                        >
+                          Telegram Group TAKEPROFIT ↗
+                        </a>{' '}
+                        {isVi ? 'để nhận key miễn phí.' : 'to receive a free key.'}
+                      </li>
+                    </ol>
+                  </div>
+
+                  {/* Embedded MT5 Installation Video Guide (Google Drive) */}
+                  <div className="overflow-hidden rounded-2xl border border-[#00e5ff]/30 bg-[#060913]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0d1324] px-4 py-2.5">
+                      <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#00e5ff]">
+                        <span>▶</span>
+                        <span>
+                          {isVi
+                            ? 'Video Hướng Dẫn Cài Đặt & Kích Hoạt EA Trên MT5'
+                            : 'MT5 EA Installation & Activation Video Tutorial'}
+                        </span>
+                      </span>
+                      <a
+                        href={MT5_TUTORIAL_DRIVE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg border border-[#00e5ff]/40 bg-[#00e5ff]/15 px-2.5 py-1 font-mono text-[10.5px] font-bold text-[#00e5ff] transition hover:bg-[#00e5ff]/25"
+                      >
+                        {isVi ? 'Mở toàn màn hình ↗' : 'Open Fullscreen ↗'}
+                      </a>
+                    </div>
+                    <iframe
+                      src={MT5_TUTORIAL_EMBED_URL}
+                      title="MT5 EA Installation Video Tutorial"
+                      className="h-[360px] w-full border-0 bg-[#0b1020] sm:h-[420px]"
+                      allow="autoplay; fullscreen"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <ol className="mt-4 space-y-3 text-sm leading-relaxed text-slate-300">
+                  <li>
+                    <strong className="font-mono text-[#00e5ff]">01.</strong>{' '}
+                    {isVi ? 'Tải gói dùng thử' : 'Download'} <code className="font-mono text-white">{normalizedFileName}</code>{' '}
+                    {isVi ? 'từ nút Google Drive phía trên.' : 'from the official Google Drive link above.'}
+                  </li>
+                  <li>
+                    <strong className="font-mono text-[#00e5ff]">02.</strong>{' '}
+                    {isVi
+                      ? `Nhấp đúp file để nạp vào ${bot.platform} (AccessRights.None — không cảnh báo Full Access) và gắn lên biểu đồ ${bot.markets}.`
+                      : `Double-click to import into ${bot.platform} (AccessRights.None — zero Full Access prompts) and attach to a ${bot.markets} chart.`}
+                  </li>
+                  <li>
+                    <strong className="font-mono text-[#00e5ff]">03.</strong>{' '}
+                    {isVi ? 'Nhập key thử nghiệm' : 'Enter sandbox key'}{' '}
+                    <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[#00e676]">
+                      ALG-DEMO-TRIAL14
+                    </code>{' '}
+                    {isVi
+                      ? 'để test ngay 14 ngày, hoặc kích hoạt License VIP ECDSA P-256.'
+                      : 'for instant 14-day testing, or activate a full ECDSA P-256 VIP license.'}
+                  </li>
+                </ol>
+              )}
             </div>
 
             <div className="rounded-2xl border border-[#00e5ff]/30 bg-[#0b1328] p-6">
