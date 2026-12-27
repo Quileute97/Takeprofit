@@ -7,10 +7,6 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/" />
   </url>
   <url>
@@ -20,62 +16,6 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/" />
   </url>
   <url>
@@ -85,10 +25,6 @@
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/brokers" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/brokers" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/brokers" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/brokers" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/brokers" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/brokers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/brokers" />
   </url>
   <url>
@@ -98,62 +34,6 @@
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/brokers" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/brokers" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/brokers" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/brokers" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/brokers" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/brokers" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/brokers" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/brokers</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/brokers" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/brokers" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/brokers" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/brokers" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/brokers" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/brokers" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/brokers" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/brokers</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/brokers" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/brokers" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/brokers" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/brokers" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/brokers" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/brokers" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/brokers" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/brokers</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/brokers" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/brokers" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/brokers" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/brokers" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/brokers" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/brokers" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/brokers" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/brokers</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/brokers" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/brokers" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/brokers" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/brokers" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/brokers" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/brokers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/brokers" />
   </url>
   <url>
@@ -163,10 +43,6 @@
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ib-partners" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ib-partners" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ib-partners" />
   </url>
   <url>
@@ -176,62 +52,6 @@
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ib-partners" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ib-partners" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/ib-partners</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ib-partners" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/ib-partners</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ib-partners" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/ib-partners</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ib-partners" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/ib-partners</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/ib-partners" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/ib-partners" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/ib-partners" />
   </url>
   <url>
@@ -241,10 +61,6 @@
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/macro-terminal" />
   </url>
   <url>
@@ -254,62 +70,6 @@
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/macro-terminal" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/macro-terminal</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/macro-terminal" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/macro-terminal</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/macro-terminal" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/macro-terminal</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/macro-terminal" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/macro-terminal</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/macro-terminal" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/macro-terminal" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/macro-terminal" />
   </url>
   <url>
@@ -319,10 +79,6 @@
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots" />
   </url>
   <url>
@@ -332,62 +88,6 @@
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/algo-bots</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/algo-bots</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/algo-bots</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/algo-bots</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots" />
   </url>
   <url>
@@ -397,10 +97,6 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/course" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/course" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/course" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/course" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/course" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/course" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/course" />
   </url>
   <url>
@@ -410,62 +106,6 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/course" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/course" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/course" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/course" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/course" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/course" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/course" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/course</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/course" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/course" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/course" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/course" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/course" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/course" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/course" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/course</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/course" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/course" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/course" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/course" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/course" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/course" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/course" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/course</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/course" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/course" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/course" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/course" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/course" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/course" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/course" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/course</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/course" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/course" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/course" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/course" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/course" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/course" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/course" />
   </url>
   <url>
@@ -475,10 +115,6 @@
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/books" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/books" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/books" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/books" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/books" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/books" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/books" />
   </url>
   <url>
@@ -488,62 +124,6 @@
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/books" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/books" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/books" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/books" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/books" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/books" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/books" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/books</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/books" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/books" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/books" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/books" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/books" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/books" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/books" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/books</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/books" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/books" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/books" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/books" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/books" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/books" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/books" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/books</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/books" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/books" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/books" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/books" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/books" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/books" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/books" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/books</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/books" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/books" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/books" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/books" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/books" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/books" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/books" />
   </url>
   <url>
@@ -553,10 +133,6 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/about" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/about" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/about" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/about" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/about" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/about" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/about" />
   </url>
   <url>
@@ -566,62 +142,6 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/about" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/about" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/about" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/about" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/about" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/about" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/about</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/about" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/about" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/about" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/about" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/about" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/about" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/about</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/about" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/about" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/about" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/about" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/about" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/about" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/about</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/about" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/about" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/about" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/about" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/about" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/about" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/about</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/about" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/about" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/about" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/about" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/about" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/about" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/about" />
   </url>
   <url>
@@ -631,10 +151,6 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/blog" />
   </url>
   <url>
@@ -644,62 +160,6 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/blog" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/blog" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/blog</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/blog" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/blog" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/blog</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/blog" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/blog" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/blog</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/blog" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/blog" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/blog</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/blog" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/blog" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/blog" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/blog" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/blog" />
   </url>
   <url>
@@ -781,10 +241,6 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/macro-rate-spread-overlay-ctrader" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
   </url>
   <url>
@@ -794,62 +250,6 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/algo-bots/macro-rate-spread-overlay-ctrader</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/algo-bots/macro-rate-spread-overlay-ctrader</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/algo-bots/macro-rate-spread-overlay-ctrader</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/algo-bots/macro-rate-spread-overlay-ctrader</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/macro-rate-spread-overlay-ctrader" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/macro-rate-spread-overlay-ctrader" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
   </url>
   <url>
@@ -859,10 +259,6 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/gbpusd-yield-spread-swing-alchemist" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
   </url>
   <url>
@@ -872,62 +268,6 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/algo-bots/gbpusd-yield-spread-swing-alchemist</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/algo-bots/gbpusd-yield-spread-swing-alchemist</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/algo-bots/gbpusd-yield-spread-swing-alchemist</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/algo-bots/gbpusd-yield-spread-swing-alchemist</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/gbpusd-yield-spread-swing-alchemist" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/gbpusd-yield-spread-swing-alchemist" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
   </url>
   <url>
@@ -937,10 +277,6 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/xauusd-real-yield-session-sniper" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
   </url>
   <url>
@@ -950,62 +286,6 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/algo-bots/xauusd-real-yield-session-sniper</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/algo-bots/xauusd-real-yield-session-sniper</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/algo-bots/xauusd-real-yield-session-sniper</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/algo-bots/xauusd-real-yield-session-sniper</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/xauusd-real-yield-session-sniper" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/xauusd-real-yield-session-sniper" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
   </url>
   <url>
@@ -1015,10 +295,6 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/prop-firm-daily-drawdown-equity-guard" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
   </url>
   <url>
@@ -1028,62 +304,6 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/zh/algo-bots/prop-firm-daily-drawdown-equity-guard</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ja/algo-bots/prop-firm-daily-drawdown-equity-guard</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/ko/algo-bots/prop-firm-daily-drawdown-equity-guard</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/th/algo-bots/prop-firm-daily-drawdown-equity-guard</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://takeprofit.cloud/zh/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://takeprofit.cloud/ja/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="ko-KR" href="https://takeprofit.cloud/ko/algo-bots/prop-firm-daily-drawdown-equity-guard" />
-    <xhtml:link rel="alternate" hreflang="th-TH" href="https://takeprofit.cloud/th/algo-bots/prop-firm-daily-drawdown-equity-guard" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
   </url>
   <url>

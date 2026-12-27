@@ -7,10 +7,6 @@ const TODAY = '2026-12-26';
 const LOCALIZED_LOCALES = [
   { prefix: '', hreflang: 'en' },
   { prefix: '/vi', hreflang: 'vi-VN' },
-  { prefix: '/zh', hreflang: 'zh-CN' },
-  { prefix: '/ja', hreflang: 'ja-JP' },
-  { prefix: '/ko', hreflang: 'ko-KR' },
-  { prefix: '/th', hreflang: 'th-TH' },
 ];
 
 function extractSlugs(filePath, pattern) {

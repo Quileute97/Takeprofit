@@ -130,7 +130,8 @@ const OFFICIAL_BROKER_REDIRECTS: Record<string, string> = {
   '/go/fxpro-ib': 'https://direct.promo.investments/vi/register/sub-ib/256f5243B?platform=web',
 };
 
-const NON_DEFAULT_LOCALE_PREFIXES = new Set(['vi', 'zh', 'ja', 'ko', 'th']);
+const NON_DEFAULT_LOCALE_PREFIXES = new Set(['vi']);
+const RETIRED_LOCALE_PREFIXES = new Set(['en', 'zh', 'ja', 'ko', 'th']);
 
 /** Maps legacy Vietnamese & duplicate legal slugs to clean international canonical slugs (single-hop 301) */
 const CANONICAL_SLUG_MAP: Record<string, string> = {
@@ -154,24 +155,29 @@ const CANONICAL_SLUG_MAP: Record<string, string> = {
   '/gdpr.html': '/gdpr',
 };
 
-function resolveCanonicalSeoRedirect(url: URL): string | null {
+function resolveCanonicalSeoRedirect(url: URL, request: Request): string | null {
   const hostLower = url.hostname.toLowerCase();
+  const isProdHost = hostLower === 'takeprofit.cloud' || hostLower === 'www.takeprofit.cloud';
   const isWww = hostLower === 'www.takeprofit.cloud';
+  const forwardedProto = (request.headers.get('x-forwarded-proto') || '').toLowerCase();
+  const isInsecureHttp = isProdHost && (url.protocol === 'http:' || forwardedProto === 'http');
+
   const rawPath = url.pathname;
   const trimmedPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
 
   let localePrefix = '';
   let restPath = trimmedPath;
-  let changed = isWww;
+  let changed = isWww || isInsecureHttp;
 
-  // 1. Canonicalize legacy /en and /en/* to root English URLs
-  if (/^\/en(\/|$)/i.test(restPath)) {
-    restPath = restPath.replace(/^\/en(?=\/|$)/i, '') || '/';
-    changed = true;
-  } else {
-    const segMatch = restPath.match(/^\/([a-z]{2})(\/.*|$)/i);
-    if (segMatch && NON_DEFAULT_LOCALE_PREFIXES.has(segMatch[1].toLowerCase())) {
-      localePrefix = `/${segMatch[1].toLowerCase()}`;
+  // 1. Canonicalize legacy /en/* and retired thin locales (/zh, /ja, /ko, /th) -> root English URLs (single-hop 301)
+  const segMatch = restPath.match(/^\/([a-z]{2})(\/.*|$)/i);
+  if (segMatch) {
+    const code = segMatch[1].toLowerCase();
+    if (RETIRED_LOCALE_PREFIXES.has(code)) {
+      restPath = segMatch[2] || '/';
+      changed = true;
+    } else if (NON_DEFAULT_LOCALE_PREFIXES.has(code)) {
+      localePrefix = `/${code}`;
       restPath = segMatch[2] || '/';
     }
   }
@@ -199,7 +205,7 @@ function resolveCanonicalSeoRedirect(url: URL): string | null {
       ? localePrefix
       : `${localePrefix}${restPath}`
     : restPath;
-  const targetOrigin = isWww ? 'https://takeprofit.cloud' : url.origin;
+  const targetOrigin = isProdHost ? 'https://takeprofit.cloud' : url.origin;
   return `${targetOrigin}${finalPath}${url.search}`;
 }
 
@@ -494,10 +500,6 @@ const SITE_ORIGIN = 'https://takeprofit.cloud';
 const EDGE_LOCALES = [
   { code: 'en', prefix: '', htmlLang: 'en', hreflang: 'en', ogLocale: 'en_US' },
   { code: 'vi', prefix: '/vi', htmlLang: 'vi', hreflang: 'vi-VN', ogLocale: 'vi_VN' },
-  { code: 'zh', prefix: '/zh', htmlLang: 'zh-CN', hreflang: 'zh-CN', ogLocale: 'zh_CN' },
-  { code: 'ja', prefix: '/ja', htmlLang: 'ja', hreflang: 'ja-JP', ogLocale: 'ja_JP' },
-  { code: 'ko', prefix: '/ko', htmlLang: 'ko', hreflang: 'ko-KR', ogLocale: 'ko_KR' },
-  { code: 'th', prefix: '/th', htmlLang: 'th', hreflang: 'th-TH', ogLocale: 'th_TH' },
 ] as const;
 
 const EDGE_ROUTE_META: Record<string, { enTitle: string; enDesc: string; viTitle?: string; viDesc?: string }> = {
@@ -716,6 +718,7 @@ function resolveEdgeSeoContext(pathname: string) {
   }
 
   const lowerBase = basePath.toLowerCase();
+  const isSearchPage = lowerBase === '/search';
   const isPrivate =
     lowerBase === '/admin' ||
     lowerBase.startsWith('/admin/') ||
@@ -768,15 +771,18 @@ function resolveEdgeSeoContext(pathname: string) {
     title: title || EDGE_ROUTE_META['/'].enTitle,
     description: description || EDGE_ROUTE_META['/'].enDesc,
     isPrivate,
+    isSearchPage,
     isNotFound,
   };
 }
 
 function injectEdgeSeoHtml(response: Response, pathname: string): Response {
   const ctx = resolveEdgeSeoContext(pathname);
-  const noIndex = ctx.isPrivate || ctx.isNotFound;
-  const robotsValue = noIndex
+  const noIndexNoFollow = ctx.isPrivate || ctx.isNotFound;
+  const robotsValue = noIndexNoFollow
     ? 'noindex, nofollow'
+    : ctx.isSearchPage
+    ? 'noindex, follow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
   const ssrFallbackHtml = `<main style="max-width:960px;margin:0 auto;padding:96px 24px;color:#e5e7eb;font-family:Inter,system-ui,sans-serif">
@@ -896,8 +902,10 @@ function injectEdgeSeoHtml(response: Response, pathname: string): Response {
     "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.twelvedata.com wss://ws.twelvedata.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://fundingchoicesmessages.google.com; frame-src 'self' https://drive.google.com https://docs.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
   );
   headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
-  if (noIndex || ctx.isNotFound) {
+  if (noIndexNoFollow) {
     headers.set('X-Robots-Tag', 'noindex, nofollow');
+  } else if (ctx.isSearchPage) {
+    headers.set('X-Robots-Tag', 'noindex, follow');
   }
   return new Response(rewritten.body, {
     status: ctx.isNotFound ? 404 : rewritten.status,
@@ -911,9 +919,9 @@ export default {
     const url = new URL(request.url);
     const cleanPath = url.pathname.replace(/\/+$/, '').toLowerCase();
 
-    // Single-hop HTTP 301 Permanent Redirects for www, legacy /en/*, and Vietnamese core slugs -> international slugs
+    // Single-hop HTTP 301 Permanent Redirects: HTTP -> HTTPS, www -> apex, legacy /en/* & thin locales, Vietnamese core slugs
     if (request.method === 'GET' || request.method === 'HEAD') {
-      const canonicalRedirect = resolveCanonicalSeoRedirect(url);
+      const canonicalRedirect = resolveCanonicalSeoRedirect(url, request);
       if (canonicalRedirect) {
         return new Response(null, {
           status: 301,

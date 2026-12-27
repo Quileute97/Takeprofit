@@ -610,6 +610,7 @@ export const SeoHead: React.FC = () => {
       SUPPORTED_LOCALES.find((l) => l.code === locale) ?? SUPPORTED_LOCALES[0];
     const seo = resolveMultilingualSeo(locale, basePath);
 
+    const isSearchRoute = basePath === '/search';
     const isPrivateRoute =
       seo.isNotFound ||
       basePath === '/admin' ||
@@ -630,6 +631,8 @@ export const SeoHead: React.FC = () => {
       'robots',
       isPrivateRoute
         ? 'noindex, nofollow'
+        : isSearchRoute
+        ? 'noindex, follow'
         : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     );
     upsertMeta('name', 'application-name', SITE_NAME);
@@ -638,16 +641,20 @@ export const SeoHead: React.FC = () => {
     // Self-referencing canonical per Google International SEO spec
     upsertLink('canonical', seo.canonicalUrl);
 
-    // Full bidirectional hreflang cluster across all 6 languages + English x-default
-    SUPPORTED_LOCALES.forEach((loc) => {
-      const altUrl = buildCanonicalUrl(buildLocalizedPath(basePath, loc.code));
-      upsertLink('alternate', altUrl, loc.hreflang);
-    });
-    upsertLink(
-      'alternate',
-      buildCanonicalUrl(buildLocalizedPath(basePath, DEFAULT_LOCALE)),
-      'x-default'
-    );
+    // Clean bidirectional hreflang cluster ONLY for genuinely localized EN + VI pages (prevents brand cannibalization)
+    document.head
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((n) => n.remove());
+    if (!seo.isNotFound && !isSearchRoute && !isPrivateRoute) {
+      if (seo.englishOnlyContent) {
+        upsertLink('alternate', buildCanonicalUrl(basePath), 'en');
+        upsertLink('alternate', buildCanonicalUrl(basePath), 'x-default');
+      } else {
+        upsertLink('alternate', buildCanonicalUrl(buildLocalizedPath(basePath, 'en')), 'en');
+        upsertLink('alternate', buildCanonicalUrl(buildLocalizedPath(basePath, 'vi')), 'vi-VN');
+        upsertLink('alternate', buildCanonicalUrl(buildLocalizedPath(basePath, DEFAULT_LOCALE)), 'x-default');
+      }
+    }
 
     // Multilingual Open Graph (en_US primary default)
     upsertMeta('property', 'og:site_name', SITE_NAME);
