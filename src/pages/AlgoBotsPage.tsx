@@ -469,6 +469,11 @@ export const AlgoBotsPage: React.FC = () => {
                                 📄 {pdfCount} PDF
                               </span>
                             )}
+                            {bot.setupParameterUrl && (
+                              <span className="rounded-md border border-[#00e676]/35 bg-[#00e676]/12 px-1.5 py-0.5 text-[10px] font-bold text-[#00e676]">
+                                ⚙️ Setfile
+                              </span>
+                            )}
                           </div>
                         </div>
 

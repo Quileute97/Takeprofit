@@ -2068,6 +2068,34 @@ export const AdminPage: React.FC = () => {
                         className="w-full rounded-xl border border-line bg-bg/80 px-3.5 py-2.5 font-mono text-xs text-strong outline-none"
                       />
                     </div>
+                    <div className="sm:col-span-2">
+                      <label className="mb-1 block text-xs font-semibold text-[#00e676]">
+                        ⚙️ Setup Parameter Pack — Google Drive URL (.cbotset / .set / .zip)
+                      </label>
+                      <input
+                        type="url"
+                        value={editingBot.setupParameterUrl || ''}
+                        onChange={(e) =>
+                          setEditingBot({ ...editingBot, setupParameterUrl: e.target.value })
+                        }
+                        placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+                        className="w-full rounded-xl border border-[#00e676]/35 bg-bg/80 px-3.5 py-2.5 font-mono text-xs text-strong outline-none focus:border-[#00e676]"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-soft">
+                        Setup File Label (optional)
+                      </label>
+                      <input
+                        type="text"
+                        value={editingBot.setupParameterFileName || ''}
+                        onChange={(e) =>
+                          setEditingBot({ ...editingBot, setupParameterFileName: e.target.value })
+                        }
+                        placeholder="Setup_Parameters.cbotset"
+                        className="w-full rounded-xl border border-line bg-bg/80 px-3.5 py-2.5 font-mono text-xs text-strong outline-none focus:border-[#00e676]"
+                      />
+                    </div>
                     <div>
                       <label className="mb-1 block text-xs font-semibold text-soft">File Name</label>
                       <input

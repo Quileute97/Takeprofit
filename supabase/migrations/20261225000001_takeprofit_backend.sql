@@ -264,6 +264,8 @@ create table if not exists public.cms_algo_bots (
   features jsonb not null default '[]'::jsonb,
   metrics jsonb not null default '{}'::jsonb,
   google_drive_url text not null,
+  setup_parameter_url text,
+  setup_parameter_file_name text,
   trial_days integer not null default 14,
   file_name text not null default '',
   file_size text not null default '',
@@ -282,6 +284,8 @@ alter table public.cms_algo_bots add column if not exists rating numeric(3,1) no
 alter table public.cms_algo_bots add column if not exists downloads integer not null default 320;
 alter table public.cms_algo_bots add column if not exists price_label text not null default 'Free Trial · VIP via IB';
 alter table public.cms_algo_bots add column if not exists is_active boolean not null default true;
+alter table public.cms_algo_bots add column if not exists setup_parameter_url text;
+alter table public.cms_algo_bots add column if not exists setup_parameter_file_name text;
 
 create index if not exists idx_cms_algo_bots_category on public.cms_algo_bots (category);
 

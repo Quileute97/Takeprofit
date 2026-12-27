@@ -43,6 +43,7 @@ export const AlgoBotDetailPage: React.FC = () => {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
   const [copiedDoc, setCopiedDoc] = useState(false);
+  const [copiedParam, setCopiedParam] = useState(false);
 
   const rawBot = algoBots.find((b) => b.slug === slug || b.id === slug);
   const bot = rawBot && (rawBot.active !== false || isAdmin) ? rawBot : undefined;
@@ -105,6 +106,14 @@ export const AlgoBotDetailPage: React.FC = () => {
       await navigator.clipboard.writeText(url);
       setCopiedDoc(true);
       window.setTimeout(() => setCopiedDoc(false), 2000);
+    } catch {}
+  };
+
+  const handleCopyParamLink = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedParam(true);
+      window.setTimeout(() => setCopiedParam(false), 2000);
     } catch {}
   };
 
@@ -263,6 +272,16 @@ export const AlgoBotDetailPage: React.FC = () => {
                   >
                     ⬇ {isVi ? 'Tải Dùng Thử Miễn Phí (Google Drive)' : 'Download Free Trial (Google Drive)'} ↗
                   </a>
+                  {bot.setupParameterUrl && (
+                    <a
+                      href={bot.setupParameterUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#00e676]/50 bg-[#00e676]/15 px-4 py-3 font-display text-sm font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
+                    >
+                      ⚙️ {isVi ? 'Tải Bộ Setup Parameter ↗' : 'Setup Parameters ↗'}
+                    </a>
+                  )}
                   <a
                     href="#pdf-docs"
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#00e5ff]/45 bg-[#00e5ff]/15 px-4 py-3 font-display text-sm font-bold text-[#00e5ff] transition hover:bg-[#00e5ff]/25"
@@ -486,6 +505,38 @@ export const AlgoBotDetailPage: React.FC = () => {
             <h2 className="mt-1.5 font-display text-xl font-extrabold text-white sm:text-2xl">
               {isVi ? 'Bảng Tham Số Chính & Gợi Ý Cấu Hình' : 'Key Input Parameters & Defaults'}
             </h2>
+
+            {/* Dedicated Setup Parameter Pack Download Box (Google Drive) */}
+            {bot.setupParameterUrl && (
+              <div className="mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-[#00e676]/40 bg-[#00e676]/[0.07] p-4 sm:flex-row sm:items-center">
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] font-bold tracking-wider text-[#00e676] uppercase">
+                    ⚙️ {isVi ? 'Bộ Setup Parameter (.cbotset / .set)' : 'Ready-to-Import Setup Parameter Pack'}
+                  </p>
+                  <p className="mt-0.5 truncate font-mono text-xs text-slate-200">
+                    {bot.setupParameterFileName || `${bot.slug}_Setup_Parameters.cbotset`}
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCopyParamLink(bot.setupParameterUrl!)}
+                    className="cursor-pointer rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 font-mono text-[11px] font-semibold text-slate-200 hover:text-white"
+                  >
+                    {copiedParam ? '✓ Copied' : 'Copy Link'}
+                  </button>
+                  <a
+                    href={bot.setupParameterUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#00e676] px-4 py-2 font-display text-xs font-extrabold text-slate-950 transition hover:brightness-110"
+                  >
+                    ⬇ {isVi ? 'Tải Setup Parameter (Google Drive) ↗' : 'Download Setup Pack ↗'}
+                  </a>
+                </div>
+              </div>
+            )}
+
             <div className="mt-5 overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>

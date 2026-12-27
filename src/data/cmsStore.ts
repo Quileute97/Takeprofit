@@ -62,6 +62,8 @@ export interface AlgoBotItem {
     avgRR: string;
   };
   googleDriveUrl: string;
+  setupParameterUrl?: string;
+  setupParameterFileName?: string;
   trialDays: number;
   fileName: string;
   fileSize: string;
@@ -616,6 +618,8 @@ function botToRow(bot: AlgoBotItem) {
     features: bot.features,
     metrics: bot.metrics,
     google_drive_url: bot.googleDriveUrl,
+    setup_parameter_url: bot.setupParameterUrl ?? null,
+    setup_parameter_file_name: bot.setupParameterFileName ?? null,
     trial_days: bot.trialDays,
     file_name: bot.fileName,
     file_size: bot.fileSize,
@@ -652,6 +656,8 @@ function rowToBot(r: Record<string, unknown>): AlgoBotItem {
       avgRR: m.avgRR || '1 : 2.5',
     },
     googleDriveUrl: String(r.google_drive_url || ''),
+    setupParameterUrl: r.setup_parameter_url ? String(r.setup_parameter_url) : undefined,
+    setupParameterFileName: r.setup_parameter_file_name ? String(r.setup_parameter_file_name) : undefined,
     trialDays: Number(r.trial_days || 14),
     fileName: String(r.file_name || ''),
     fileSize: String(r.file_size || ''),
