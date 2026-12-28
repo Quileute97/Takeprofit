@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="tp-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191336"/>
+      <stop offset="55%" stop-color="#0d0a1f"/>
+      <stop offset="100%" stop-color="#07060d"/>
+    </linearGradient>
+    <linearGradient id="tp-rim" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.85"/>
+      <stop offset="48%" stop-color="#7c3aed" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="tp-bolt" x1="16" y1="48" x2="48" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="55%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+    <radialGradient id="tp-glow" cx="50%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded Obsidian Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tp-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tp-glow)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="url(#tp-rim)" stroke-width="1.5"/>
+
+  <!-- Geometric "T" Pillar (Crisp White) -->
+  <path d="M14 19.5C14 17.567 15.567 16 17.5 16H36.5C38.433 16 40 17.567 40 19.5C40 21.433 38.433 23 36.5 23H30.5V45.5C30.5 47.433 28.933 49 27 49C25.067 49 23.5 47.433 23.5 45.5V23H17.5C15.567 23 14 21.433 14 19.5Z" fill="#ffffff"/>
+
+  <!-- Ascending Take-Profit Breakout Vector + Target Node -->
+  <path d="M35.5 44.5L47.5 32.5M47.5 32.5V41.5M47.5 32.5H38.5" stroke="url(#tp-bolt)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Luminous Emerald Take-Profit Target Dot -->
+  <circle cx="48" cy="19.5" r="4.5" fill="#4ade80"/>
+  <circle cx="48" cy="19.5" r="8" fill="#22c55e" fill-opacity="0.22"/>
+</svg>

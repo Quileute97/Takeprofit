@@ -2,33 +2,67 @@ import React from 'react';
 import type { BookReview } from '../data/books';
 import { useI18n } from '../i18n/I18nContext';
 
-/** TAKEPROFIT Brand Logo (takeprofit.cloud) — renders the user's official brand emblem */
+/** TAKEPROFIT Bespoke Vector Brand Mark & Wordmark (takeprofit.cloud) */
 export const SinvestLogo: React.FC<{ height?: number }> = ({ height = 34 }) => {
-  const iconSize = Math.round(height * 0.96);
+  const iconSize = Math.round(height * 1.02);
   return (
-    <span className="inline-flex items-center gap-2.5 select-none" style={{ height }}>
+    <span className="group inline-flex items-center gap-2.5 select-none" style={{ height }}>
       <span
-        className="relative inline-flex shrink-0 overflow-hidden rounded-[10px] shadow-[0_4px_14px_-4px_rgba(45,140,165,0.55)] ring-1 ring-white/15"
+        className="relative inline-flex shrink-0 items-center justify-center rounded-[10px] shadow-[0_6px_20px_-6px_rgba(124,58,237,0.68)] transition-transform duration-300 group-hover:scale-[1.04]"
         style={{ width: iconSize, height: iconSize }}
       >
-        <img
-          src="/brand-logo.jpg"
-          alt="TAKEPROFIT Logo"
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 64 64"
           width={iconSize}
           height={iconSize}
-          className="h-full w-full object-cover"
-        />
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="tp-nav-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#191336" />
+              <stop offset="55%" stopColor="#0d0a1f" />
+              <stop offset="100%" stopColor="#07060d" />
+            </linearGradient>
+            <linearGradient id="tp-nav-rim" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#c4b5fd" stopOpacity="0.85" />
+              <stop offset="48%" stopColor="#7c3aed" stopOpacity="0.72" />
+              <stop offset="100%" stopColor="#22c55e" stopOpacity="0.78" />
+            </linearGradient>
+            <linearGradient id="tp-nav-bolt" x1="34" y1="46" x2="50" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#8b5cf6" />
+              <stop offset="55%" stopColor="#a78bfa" />
+              <stop offset="100%" stopColor="#4ade80" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tp-nav-bg)" />
+          <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="url(#tp-nav-rim)" strokeWidth="1.6" />
+          <path
+            d="M14 19.5C14 17.567 15.567 16 17.5 16H36.5C38.433 16 40 17.567 40 19.5C40 21.433 38.433 23 36.5 23H30.5V45.5C30.5 47.433 28.933 49 27 49C25.067 49 23.5 47.433 23.5 45.5V23H17.5C15.567 23 14 21.433 14 19.5Z"
+            fill="#ffffff"
+          />
+          <path
+            d="M35.5 44.5L47.5 32.5M47.5 32.5V41.5M47.5 32.5H38.5"
+            stroke="url(#tp-nav-bolt)"
+            strokeWidth="5.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="48" cy="19.5" r="4.5" fill="#4ade80" />
+          <circle cx="48" cy="19.5" r="8" fill="#22c55e" fillOpacity="0.22" />
+        </svg>
       </span>
       <span className="inline-flex items-baseline gap-1">
         <span
-          className="font-display font-extrabold tracking-[-0.03em] text-strong"
-          style={{ fontSize: height * 0.58, lineHeight: 1 }}
+          className="font-display font-extrabold tracking-[-0.035em] text-strong"
+          style={{ fontSize: height * 0.56, lineHeight: 1 }}
         >
-          TAKEPROFIT
+          TAKE<span className="text-aurora">PROFIT</span>
         </span>
         <span
-          className="rounded bg-brand/15 px-1.5 py-0.5 font-mono font-bold text-accent"
-          style={{ fontSize: Math.max(9.5, height * 0.26), lineHeight: 1 }}
+          className="rounded-md border border-accent/30 bg-brand/15 px-1.5 py-0.5 font-mono font-bold text-accent"
+          style={{ fontSize: Math.max(9, height * 0.24), lineHeight: 1 }}
         >
           .CLOUD
         </span>

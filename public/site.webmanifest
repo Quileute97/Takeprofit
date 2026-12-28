@@ -1,19 +1,31 @@
 {
   "name": "TAKEPROFIT — Forex Academy, Verified Broker Rankings, IB Hub & Macro Terminal",
   "short_name": "TAKEPROFIT",
-  "description": "Global Forex trading academy, 56 data-ranked brokers via Trustpilot & FPA, official IC Markets & FxPro IB portals, cTrader Algo licensing, and Multi-Asset Macro Rate Spread Terminal at takeprofit.cloud.",
+  "description": "Global Forex trading academy, 20 data-ranked brokers via Trustpilot & FPA, official IC Markets & FxPro IB portals, cTrader & MT5 Algo Store, live Forex News Wire, and Multi-Asset Macro Rate Spread Terminal at takeprofit.cloud.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#06070b",
-  "theme_color": "#06070b",
+  "background_color": "#07060d",
+  "theme_color": "#07060d",
   "lang": "en-US",
   "icons": [
     {
-      "src": "/brand-logo.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
