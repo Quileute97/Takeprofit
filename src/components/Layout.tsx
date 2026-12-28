@@ -152,7 +152,7 @@ export const Layout: React.FC = () => {
     root.setAttribute('data-theme', next);
     document
       .querySelectorAll('meta[name="theme-color"]')
-      .forEach((m) => m.setAttribute('content', next === 'light' ? '#e9ecf1' : '#06070b'));
+      .forEach((m) => m.setAttribute('content', next === 'light' ? '#f4f3fb' : '#07060d'));
     try {
       localStorage.setItem('sinvest-theme', next);
     } catch {}
@@ -200,9 +200,9 @@ export const Layout: React.FC = () => {
             <SinvestLogo height={34} />
           </Link>
 
-          {/* Centered Desktop Pill Nav */}
+          {/* Centered Desktop Pill Nav (ForTraders Glass Bar) */}
           <nav
-            className="nav-pill hidden items-center gap-0.5 whitespace-nowrap rounded-full border border-tint/[0.08] bg-tint/[0.04] p-1.5 backdrop-blur-xl lg:flex"
+            className="nav-pill hidden items-center gap-0.5 whitespace-nowrap rounded-full border border-accent/20 bg-card/75 p-1.5 shadow-[0_8px_32px_-12px_rgba(124,58,237,0.32)] backdrop-blur-2xl lg:flex"
             aria-label="Primary Navigation"
           >
             {/* 1. Kiến thức Mega Menu */}
@@ -808,7 +808,7 @@ export const Layout: React.FC = () => {
           fallback={
             <div className="flex min-h-[60vh] items-center justify-center px-5 pt-28 text-center">
               <div className="inline-flex items-center gap-3 rounded-full border border-tint/10 bg-tint/[0.04] px-5 py-2.5 text-sm font-medium text-soft">
-                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-accent shadow-[0_0_10px_#7cc8ff]" />
+                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-accent shadow-[0_0_10px_#a78bfa]" />
                 <span>{isVi ? 'Đang tải dữ liệu TAKEPROFIT...' : 'Loading TAKEPROFIT...'}</span>
               </div>
             </div>

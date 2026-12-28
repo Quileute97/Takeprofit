@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArticleVisual, BookCoverArt, BrokerBadge } from '../components/Visuals';
+import { SITE_FB_GROUP_URL, SITE_TG_CHANNEL_URL } from '../config/site';
 import { BOOKS } from '../data/books';
 import { MARQUEE_BROKERS } from '../data/brokers';
 import { useCmsAlgoBots, useCmsArticles, useCmsBrokers } from '../data/cmsStore';
@@ -44,6 +45,7 @@ export const HomePage: React.FC = () => {
       active = false;
     };
   }, []);
+
   const allArticles = useCmsArticles();
   const allBrokers = useCmsBrokers();
   const algoBots = useCmsAlgoBots().filter((b) => b.active !== false);
@@ -62,7 +64,15 @@ export const HomePage: React.FC = () => {
     'phan-ky-la-gi',
   ];
   const latestArticles = [
-    ...allArticles.filter((a) => !latestSlugs.includes(a.slug) && a.slug !== heroArticle.slug && a.slug !== sponsorArticle.slug && a.slug !== smcArticle.slug).slice(0, 2),
+    ...allArticles
+      .filter(
+        (a) =>
+          !latestSlugs.includes(a.slug) &&
+          a.slug !== heroArticle.slug &&
+          a.slug !== sponsorArticle.slug &&
+          a.slug !== smcArticle.slug
+      )
+      .slice(0, 2),
     ...latestSlugs.map((s) => allArticles.find((a) => a.slug === s)!).filter(Boolean),
   ].slice(0, 6);
 
@@ -101,30 +111,87 @@ export const HomePage: React.FC = () => {
 
   const topBrokers = allBrokers.filter((b) => b.status === 'active').slice(0, 6);
 
+  const steps = isVi
+    ? [
+        {
+          num: '01',
+          tag: 'Bước 1 · Chọn Hạ Tầng',
+          title: 'Mở tài khoản Raw ECN chuẩn',
+          desc: 'Đăng ký qua cổng IB chính thức IC Markets hoặc FxPro với spread từ 0.0 pip, không tăng phí ẩn và được mở khóa quyền lợi VIP.',
+          cta: 'Xem cổng IB chính thức →',
+          to: lp('/ib-partners'),
+        },
+        {
+          num: '02',
+          tag: 'Bước 2 · Lợi Thế Dữ Liệu',
+          title: 'Kết hợp Macro Terminal & Algo Bot',
+          desc: 'Đọc định giá Fair Value theo lợi suất trái phiếu 2Y (GBP/USD, EUR/USD, XAU/USD) và dùng thử 14 ngày miễn phí bot MT5/cTrader.',
+          cta: 'Khám phá Kho Algo →',
+          to: lp('/algo-bots'),
+        },
+        {
+          num: '03',
+          tag: 'Bước 3 · Kỷ Luật Thực Chiến',
+          title: 'Chuẩn hóa quy trình & quản lý vốn',
+          desc: 'Học trọn bộ 39 bài Forex 101, nhật ký giao dịch, quy tắc quản lý vốn thi quỹ và kết nối cộng đồng trader thực chiến.',
+          cta: 'Bắt đầu Forex 101 →',
+          to: lp('/course'),
+        },
+      ]
+    : [
+        {
+          num: '01',
+          tag: 'Step 1 · Execution Edge',
+          title: 'Select a Verified ECN Broker',
+          desc: 'Open via our official IC Markets or FxPro IB desks for institutional 0.0 pip raw spreads, zero hidden markup, and Free VIP access.',
+          cta: 'Open Official IB Hub →',
+          to: lp('/ib-partners'),
+        },
+        {
+          num: '02',
+          tag: 'Step 2 · Quantitative Edge',
+          title: 'Deploy Macro Signals & Algo Bots',
+          desc: 'Combine live 2Y sovereign yield-spread Fair Value models with verified MT5 & cTrader bots, setup parameter packs, and 14-day trials.',
+          cta: 'Explore Algo Store →',
+          to: lp('/algo-bots'),
+        },
+        {
+          num: '03',
+          tag: 'Step 3 · Scale with Discipline',
+          title: 'Master Risk & Prop-Firm Playbooks',
+          desc: 'Complete 39 structured Forex 101 lessons, institutional risk sizing frameworks, and daily research inside our trader community.',
+          cta: 'Start Forex 101 →',
+          to: lp('/course'),
+        },
+      ];
+
   return (
     <>
-      {/* 1. HERO + BENTO GRID */}
+      {/* 1. FORTRADERS-STYLE COSMIC HERO + LIVE PLATFORM PREVIEW */}
       <section className="relative overflow-hidden">
         <div
-          className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
+          className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_62%,transparent)]"
           aria-hidden="true"
         >
+          <div className="ft-hero-dome absolute inset-0" />
           <div className="aurora" />
           <div className="grid-bg" />
         </div>
 
-        <div className="relative mx-auto max-w-[1240px] px-5 pt-36 text-center sm:px-8 sm:pt-44">
+        <div className="relative mx-auto max-w-[1240px] px-5 pt-32 text-center sm:px-8 sm:pt-40">
+          {/* Announcement Pill */}
           <Link
             to={lp('/macro-terminal')}
-            className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-tint/[0.12] bg-tint/[0.03] py-1.5 pl-1.5 pr-4 text-[0.84rem] text-soft backdrop-blur transition-colors hover:border-tint/25"
+            className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-accent/30 bg-brand/10 py-1.5 pl-2 pr-4 text-[0.82rem] text-soft shadow-[0_0_24px_-6px_rgba(124,58,237,0.45)] backdrop-blur-xl transition-colors hover:border-accent/60"
             data-hero=""
           >
-            <b className="shrink-0 rounded-full bg-brand/15 px-2.5 py-0.5 text-[0.75rem] font-semibold text-accent">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand px-2.5 py-0.5 text-[0.72rem] font-bold text-white">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4ade80]" />
               {t.home.heroPillBadge}
-            </b>
-            <span className="truncate">{t.home.heroPillText}</span>
+            </span>
+            <span className="truncate font-medium text-strong">{t.home.heroPillText}</span>
             <svg
-              className="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-0.5"
+              className="h-3.5 w-3.5 shrink-0 text-accent transition-transform group-hover:translate-x-0.5"
               viewBox="0 0 16 16"
               fill="none"
               stroke="currentColor"
@@ -134,8 +201,9 @@ export const HomePage: React.FC = () => {
             </svg>
           </Link>
 
+          {/* Bold Tight-Tracked Headline */}
           <h1
-            className="text-grad tight mx-auto mt-8 max-w-[980px] text-[min(2.35rem,7.9vw)] font-bold leading-[1.06] sm:text-[min(4.3rem,8vw)] lg:text-[4.9rem]"
+            className="text-grad tight mx-auto mt-7 max-w-[960px] text-[min(2.45rem,8.2vw)] font-extrabold leading-[1.04] sm:text-[min(4.4rem,8vw)] lg:text-[5rem]"
             data-hero=""
             style={{ '--d': '80ms' } as React.CSSProperties}
           >
@@ -145,196 +213,208 @@ export const HomePage: React.FC = () => {
           </h1>
 
           <p
-            className="mx-auto mt-7 max-w-[680px] text-[1.05rem] leading-relaxed text-muted sm:text-[1.16rem]"
+            className="mx-auto mt-6 max-w-[680px] text-[1.02rem] leading-relaxed text-muted sm:text-[1.15rem]"
             data-hero=""
             style={{ '--d': '160ms' } as React.CSSProperties}
           >
             {t.home.heroDesc}
           </p>
 
+          {/* High-Conversion Primary & Secondary CTAs */}
           <div
-            className="mt-10 flex flex-wrap justify-center gap-3"
+            className="mt-9 flex flex-wrap items-center justify-center gap-3"
             data-hero=""
-            style={{ '--d': '240ms' } as React.CSSProperties}
+            style={{ '--d': '220ms' } as React.CSSProperties}
           >
-            <Link to={lp('/course')} className="btn btn-primary">
-              {t.home.ctaStartCourse}
-              <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7">
+            <Link to={lp('/algo-bots')} className="btn btn-primary !px-7 !py-3.5 !text-[0.98rem]">
+              <span>{isVi ? `Khám phá Algo & Bots (${algoBots.length})` : `Explore Algo & Bots (${algoBots.length})`}</span>
+              <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M3 8h10m-4-4 4 4-4 4" />
               </svg>
             </Link>
-            <Link to={lp('/ib-partners')} className="btn btn-ghost !border-[#00e676]/40 !text-[#00e676]">
-              <span className="h-2 w-2 rounded-full bg-[#00e676] shadow-[0_0_8px_#00e676]" />
+            <Link
+              to={lp('/ib-partners')}
+              className="btn btn-ghost !border-[#22c55e]/45 !bg-[#22c55e]/10 !px-6 !py-3.5 !text-[#4ade80] hover:!bg-[#22c55e]/20"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#22c55e] shadow-[0_0_10px_#22c55e]" />
               {t.home.ctaIbPartner}
             </Link>
-            <Link to={lp('/brokers')} className="btn btn-ghost">
-              {t.home.ctaBrokerRank}
+            <Link to={lp('/macro-terminal')} className="btn btn-ghost !px-6 !py-3.5">
+              Macro Terminal
             </Link>
-            <Link to={lp('/algo-bots')} className="btn btn-ghost !border-[#00e5ff]/40 !text-[#00e5ff]">
-              🤖 Algo &amp; Bots ({algoBots.length})
+            <Link to={lp('/course')} className="btn btn-ghost !px-6 !py-3.5">
+              {t.home.ctaStartCourse}
             </Link>
-            <Link to={lp('/macro-terminal')} className="btn btn-ghost !border-accent/35 !text-accent">
-              Macro Terminal (2020–2026)
-            </Link>
+          </div>
+
+          {/* ForTraders Trustpilot & KPI Proof Band */}
+          <div
+            className="mx-auto mt-10 grid max-w-[960px] grid-cols-2 gap-3 sm:grid-cols-4"
+            data-hero=""
+            style={{ '--d': '280ms' } as React.CSSProperties}
+          >
+            {[
+              {
+                val: `${allBrokers.length}+`,
+                label: isVi ? 'Sàn kiểm định Trustpilot & FPA' : 'Verified Brokers Ranked',
+                accent: 'text-white',
+              },
+              {
+                val: `${allArticles.length + 39}`,
+                label: isVi ? 'Bài nghiên cứu & Forex 101' : 'Research & 101 Lessons',
+                accent: 'text-accent',
+              },
+              {
+                val: '14 Days',
+                label: isVi ? 'Dùng thử miễn phí Algo Bot' : 'Free MT5 / cTrader Trial',
+                accent: 'text-[#4ade80]',
+              },
+              {
+                val: 'ECDSA',
+                label: isVi ? 'Bảo mật bản quyền P-256' : 'P-256 License Security',
+                accent: 'text-cobalt',
+              },
+            ].map((kpi) => (
+              <div
+                key={kpi.label}
+                className="rounded-2xl border border-accent/15 bg-card/75 px-4 py-3.5 text-center backdrop-blur-xl"
+              >
+                <p className={`font-display text-2xl font-extrabold tracking-tight sm:text-3xl ${kpi.accent}`}>
+                  {kpi.val}
+                </p>
+                <p className="mt-1 text-[0.76rem] font-medium text-muted">{kpi.label}</p>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Bento Showcase */}
-        <div className="relative mx-auto mt-20 max-w-[1240px] px-5 sm:px-8">
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[auto_auto]">
-            {/* Lead 2x2 Card */}
-            <div className="md:col-span-2 lg:row-span-2" data-reveal="">
-              <Link
-                to={`/${heroArticle.slug}`}
-                className="glass glass-hover spot group flex h-full flex-col overflow-hidden"
-              >
-                <div className="thumb relative aspect-[16/9] overflow-hidden border-b border-tint/[0.07] bg-card-2">
-                  <ArticleVisual type={heroArticle.visualType} />
+        {/* Interactive Platform Preview Frame (ForTraders Hero Showcase Style) */}
+        <div className="relative mx-auto mt-12 max-w-[1240px] px-5 sm:px-8" data-reveal="">
+          <div className="ft-card-featured relative overflow-hidden p-5 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-accent/15 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="flex gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                 </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-8">
-                  <p className="tag flex flex-wrap items-center gap-2">
-                    <span>{heroArticle.categoryName}</span>
-                  </p>
-                  <h3 className="mt-3 text-[1.6rem] font-semibold leading-[1.16] text-strong sm:text-[1.95rem]">
-                    {heroArticle.title}
-                  </h3>
-                  <p className="mt-3 line-clamp-2 text-[0.95rem] leading-relaxed text-muted">
-                    {heroArticle.excerpt}
-                  </p>
-                  <p className="num mt-auto pt-5 text-[0.8rem] text-faint">
-                    {heroArticle.date} · {heroArticle.readMinutes} {isVi ? 'phút đọc' : 'min read'}
-                  </p>
-                </div>
-              </Link>
-            </div>
-
-            {/* Verified Articles Stat Card */}
-            <div
-              className="glass spot relative overflow-hidden p-6"
-              data-reveal=""
-              style={{ '--d': '80ms' } as React.CSSProperties}
-            >
-              <p className="text-sm text-muted">{t.home.articlesStatLabel}</p>
-              <p className="text-num font-display mt-2 text-6xl font-bold">{allArticles.length}</p>
-              <svg
-                className="absolute bottom-0 right-0 h-20 w-[75%]"
-                viewBox="0 0 200 60"
-                preserveAspectRatio="none"
-                fill="none"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="sl" x1="0" x2="1">
-                    <stop stopColor="#2f86f0" />
-                    <stop offset="1" stopColor="#8ba6ff" />
-                  </linearGradient>
-                  <linearGradient id="sf" x1="0" x2="0" y1="0" y2="1">
-                    <stop stopColor="#2f86f0" stopOpacity=".25" />
-                    <stop offset="1" stopColor="#2f86f0" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M0.0 57.9 L25.0 48.2 L50.0 44.6 L75.0 36.5 L100.0 30.7 L125.0 10.4 L150.0 9.5 L175.0 9.1 L200.0 6.0 L200 60 L0 60 Z"
-                  fill="url(#sf)"
-                />
-                <path
-                  d="M0.0 57.9 L25.0 48.2 L50.0 44.6 L75.0 36.5 L100.0 30.7 L125.0 10.4 L150.0 9.5 L175.0 9.1 L200.0 6.0"
-                  stroke="url(#sl)"
-                  strokeWidth="2"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-              <p className="relative mt-10 text-xs text-faint">
-                {isVi
-                  ? `${allArticles.length} bài nghiên cứu · +39 bài Forex 101`
-                  : `${allArticles.length} research guides · +39 Forex 101 lessons`}
-              </p>
-            </div>
-
-            {/* Verified Brokers Stat Card */}
-            <Link
-              to={lp('/brokers')}
-              className="glass glass-hover spot group relative overflow-hidden p-6"
-              data-reveal=""
-              style={{ '--d': '140ms' } as React.CSSProperties}
-            >
-              <p className="text-sm text-muted">{t.home.brokersStatLabel}</p>
-              <p className="text-num font-display mt-2 text-6xl font-bold">{allBrokers.length}</p>
-              <div className="mt-6 flex -space-x-2.5">
-                {topBrokers.slice(0, 5).map((b) => (
-                  <span
-                    key={b.id}
-                    className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border-[3px] border-card"
-                  >
-                    <BrokerBadge
-                      name={b.name}
-                      shortCode={b.shortCode}
-                      bg={b.brandBg}
-                      fg={b.brandFg}
-                      size={36}
-                      radius={999}
-                    />
-                  </span>
-                ))}
-                <span className="grid h-10 w-10 place-items-center rounded-full border-[3px] border-card bg-card-2 text-[0.72rem] font-semibold text-soft">
-                  +{Math.max(0, allBrokers.length - 5)}
+                <span className="font-mono text-xs font-semibold text-soft">
+                  TAKEPROFIT · LIVE MACRO &amp; ALGO WORKSPACE
                 </span>
               </div>
-            </Link>
-
-            {/* Sponsored Partner Card */}
-            <Link
-              to={`/${sponsorArticle.slug}`}
-              className="glass glass-hover spot group flex flex-col p-6"
-              data-reveal=""
-              style={{ '--d': '200ms' } as React.CSSProperties}
-            >
-              <p className="tag flex flex-wrap items-center gap-2">
-                <span>{sponsorArticle.categoryName}</span>
-                <span className="inline-flex shrink-0 items-center rounded-full border border-tint/20 bg-tint/[0.08] px-2 py-px font-sans text-[0.68rem] font-semibold text-strong">
-                  Sponsored
+              <div className="flex items-center gap-2 font-mono text-[11px]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 font-semibold text-emerald-400">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                  Twelve Data · {macroQuotes.asOf}
                 </span>
-              </p>
-              <h3 className="mt-2.5 line-clamp-3 text-[1.08rem] font-semibold leading-snug text-strong">
-                {sponsorArticle.title}
-              </h3>
-              <p className="num mt-auto pt-4 text-[0.78rem] text-faint">{sponsorArticle.date}</p>
-            </Link>
+                <Link
+                  to={lp('/macro-terminal')}
+                  className="rounded-full border border-accent/35 bg-brand/20 px-3 py-0.5 font-semibold text-accent transition hover:bg-brand/35 hover:text-white"
+                >
+                  {isVi ? 'Mở Terminal →' : 'Launch Terminal →'}
+                </Link>
+              </div>
+            </div>
 
-            {/* SMC BOS/CHoCH Card */}
-            <Link
-              to={`/${smcArticle.slug}`}
-              className="glass glass-hover spot group flex flex-col p-6"
-              data-reveal=""
-              style={{ '--d': '260ms' } as React.CSSProperties}
-            >
-              <p className="tag flex flex-wrap items-center gap-2">
-                <span>{smcArticle.categoryName}</span>
-              </p>
-              <h3 className="mt-2.5 line-clamp-3 text-[1.08rem] font-semibold leading-snug text-strong">
-                {smcArticle.title}
-              </h3>
-              <p className="num mt-auto pt-4 text-[0.78rem] text-faint">{smcArticle.date}</p>
-            </Link>
+            <div className="mt-5 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+              {/* Live 3-Asset Fair Value Matrix */}
+              <div className="grid gap-3 sm:grid-cols-3">
+                <Link
+                  to={lp('/macro-terminal')}
+                  className="group rounded-2xl border border-accent/15 bg-bg/75 p-4 transition hover:border-accent/50"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-[#38bdf8]">GBP/USD</span>
+                    <span className="rounded bg-amber-400/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-300">
+                      WAIT
+                    </span>
+                  </div>
+                  <p className="num mt-2 font-mono text-2xl font-bold text-strong">{macroQuotes.gbp}</p>
+                  <p className="mt-1 font-mono text-[11px] text-muted">2Y Spread: -1 bp (&lt;5 bps)</p>
+                </Link>
+
+                <Link
+                  to={lp('/macro-terminal')}
+                  className="group rounded-2xl border border-accent/15 bg-bg/75 p-4 transition hover:border-accent/50"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-[#c4b5fd]">EUR/USD</span>
+                    <span className="rounded bg-rose-400/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-rose-300">
+                      SHORT BIAS
+                    </span>
+                  </div>
+                  <p className="num mt-2 font-mono text-2xl font-bold text-strong">{macroQuotes.eur}</p>
+                  <p className="mt-1 font-mono text-[11px] text-muted">2Y Spread: -172 bps</p>
+                </Link>
+
+                <Link
+                  to={lp('/macro-terminal')}
+                  className="group rounded-2xl border border-accent/15 bg-bg/75 p-4 transition hover:border-accent/50"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-[#f5b82e]">XAU/USD</span>
+                    <span className="rounded bg-emerald-400/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-400">
+                      TIPS REGIME
+                    </span>
+                  </div>
+                  <p className="num mt-2 font-mono text-2xl font-bold text-strong">{macroQuotes.xau}</p>
+                  <p className="mt-1 font-mono text-[11px] text-muted">US 10Y TIPS: +2.30%</p>
+                </Link>
+              </div>
+
+              {/* Right Quick-Action Ecosystem Dock */}
+              <div className="flex flex-col justify-between gap-3 rounded-2xl border border-accent/15 bg-bg/75 p-4">
+                <div>
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-accent">
+                    {isVi ? 'Hệ sinh thái định lượng' : 'Quantitative Execution Stack'}
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-soft">
+                    {isVi
+                      ? 'Đồng bộ dữ liệu lãi suất vĩ mô với MT5 EA, cTrader cBot (ECDSA P-256) và sàn ECN minh bạch.'
+                      : 'Pair real-time sovereign yield differentials with verified MT5 EAs, cTrader cBots, and regulated ECN execution.'}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    to={lp('/algo-bots')}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-brand/20 px-3 py-1.5 font-display text-xs font-semibold text-accent transition hover:bg-brand hover:text-white"
+                  >
+                    🤖 {isVi ? 'Kho Algo & Bot' : 'Algo Store'}
+                  </Link>
+                  <Link
+                    to={lp('/brokers')}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-card px-3 py-1.5 font-display text-xs font-semibold text-soft transition hover:border-accent/50 hover:text-white"
+                  >
+                    🏆 {isVi ? 'Bảng xếp hạng sàn' : '20 Broker Rankings'}
+                  </Link>
+                  <Link
+                    to={lp('/ctrader-license')}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 font-display text-xs font-semibold text-emerald-400 transition hover:bg-emerald-400/20"
+                  >
+                    🔑 {isVi ? 'Cổng License' : 'License Portal'}
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. BROKER MARQUEE WITH OFFICIAL BROKER LOGOS */}
+      {/* 2. BROKER MARQUEE WITH OFFICIAL LOGOS */}
       <section
-        className="mx-auto mt-20 max-w-[1240px] px-5 sm:mt-24 sm:px-8"
+        className="mx-auto mt-16 max-w-[1240px] px-5 sm:mt-20 sm:px-8"
         aria-label="Official Forex Broker Logos"
       >
-        <p className="text-center text-sm text-muted" data-reveal="">
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-muted" data-reveal="">
           {t.home.marqueeCaption}
         </p>
-        <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+        <div className="relative mt-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
           <div className="marquee flex w-max gap-3">
             {[...MARQUEE_BROKERS, ...MARQUEE_BROKERS].map((item, idx) => (
               <Link
                 key={`${item.name}-${idx}`}
                 to={lp(`/${item.slug}`)}
-                className="flex shrink-0 items-center gap-3 rounded-2xl border border-tint/[0.08] bg-tint/[0.025] py-2 pl-2 pr-5 transition-colors hover:border-tint/20 hover:bg-tint/[0.05]"
+                className="flex shrink-0 items-center gap-3 rounded-2xl border border-accent/15 bg-card/70 py-2 pl-2 pr-5 transition-colors hover:border-accent/45 hover:bg-card-2"
               >
                 <BrokerBadge
                   name={item.name}
@@ -342,7 +422,7 @@ export const HomePage: React.FC = () => {
                   bg={item.bg}
                   fg={item.fg}
                   logoUrl={item.logoUrl}
-                  size={36}
+                  size={34}
                   radius={9}
                 />
                 <span className="font-display text-sm font-semibold text-soft">{item.name}</span>
@@ -352,16 +432,221 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2B. OFFICIAL TRADER & IB SPOTLIGHT (IC MARKETS & FXPRO) */}
-      <section className="mx-auto mt-16 max-w-[1240px] px-5 sm:mt-20 sm:px-8">
-        <div className="glass relative overflow-hidden p-6 sm:p-9" style={{ borderRadius: 28 }}>
+      {/* 3. FORTRADERS-STYLE "HOW IT WORKS" 3-STEP FLOW */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-28 sm:px-8">
+        <div className="mx-auto max-w-2xl text-center" data-reveal="">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-brand/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-accent">
+            {isVi ? 'Quy trình 3 bước' : 'How TAKEPROFIT Works'}
+          </span>
+          <h2 className="text-grad tight mt-4 text-[min(2.2rem,8vw)] font-extrabold leading-[1.08] sm:text-5xl">
+            {isVi ? 'Xây dựng lợi thế giao dịch bài bản' : 'Trade on Institutional Rules'}
+          </h2>
+          <p className="mt-3 text-base text-muted">
+            {isVi
+              ? 'Từ hạ tầng sàn ECN chuẩn đến công cụ định giá vĩ mô và hệ thống Algo tự động.'
+              : 'A clear 3-step blueprint connecting regulated ECN infrastructure, quantitative macro models, and disciplined execution.'}
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {steps.map((step, idx) => (
+            <div
+              key={step.num}
+              className="glass glass-hover spot flex flex-col justify-between p-7"
+              data-reveal=""
+              style={{ '--d': `${idx * 80}ms` } as React.CSSProperties}
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-accent">
+                    {step.tag}
+                  </span>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-accent/30 bg-brand/15 font-mono text-sm font-extrabold text-white">
+                    {step.num}
+                  </span>
+                </div>
+                <h3 className="mt-6 font-display text-xl font-bold text-strong">{step.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{step.desc}</p>
+              </div>
+              <Link
+                to={step.to}
+                className="mt-7 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-accent transition hover:text-white"
+              >
+                {step.cta}
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. FORTRADERS-STYLE ECOSYSTEM TIERS MATRIX (WITH "MOST POPULAR" FEATURED CARD) */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-32 sm:px-8">
+        <div className="mx-auto max-w-2xl text-center" data-reveal="">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-brand/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-accent">
+            {isVi ? 'Chọn lộ trình phù hợp' : 'Choose Your Trading Track'}
+          </span>
+          <h2 className="text-grad tight mt-4 text-[min(2.2rem,8vw)] font-extrabold leading-[1.08] sm:text-5xl">
+            {isVi ? 'Hệ sinh thái TAKEPROFIT' : 'Built for Every Trader Tier'}
+          </h2>
+        </div>
+
+        <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+          {/* Tier 1: Academy */}
+          <div className="glass glass-hover flex flex-col justify-between p-7" data-reveal="">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-muted">
+                  {isVi ? 'Nền tảng' : 'Foundation'}
+                </span>
+                <span className="rounded-full border border-accent/25 bg-brand/10 px-3 py-0.5 font-mono text-xs font-bold text-accent">
+                  FREE
+                </span>
+              </div>
+              <h3 className="mt-4 font-display text-2xl font-extrabold text-strong">
+                {isVi ? 'Học viện Forex 101' : 'Forex Academy & 101'}
+              </h3>
+              <p className="mt-2 text-sm text-muted">
+                {isVi
+                  ? 'Lộ trình từ con số 0 với 9 chương, bài kiểm tra và thư viện nghiên cứu chuyên sâu.'
+                  : 'Complete 9-chapter curriculum from zero with progress tracking and institutional guides.'}
+              </p>
+              <ul className="mt-6 space-y-3 border-t border-line pt-6 text-sm text-soft">
+                <li className="flex items-center gap-2.5">
+                  <span className="text-emerald-400">✓</span>
+                  {isVi ? '39 bài học Forex 101 lưu tiến độ' : '39 structured Forex 101 lessons'}
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="text-emerald-400">✓</span>
+                  {isVi ? `${allArticles.length} bài phân tích SMC, Price Action, Vĩ mô` : `${allArticles.length} SMC, Price Action & Macro guides`}
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="text-emerald-400">✓</span>
+                  {isVi ? '20 bài review sách tài chính kinh điển' : '20 classic trading book reviews'}
+                </li>
+              </ul>
+            </div>
+            <Link to={lp('/course')} className="btn btn-ghost mt-8 w-full">
+              {isVi ? 'Học miễn phí ngay' : 'Start Learning Free'}
+            </Link>
+          </div>
+
+          {/* Tier 2: MOST POPULAR — VIP Algo & IB */}
+          <div
+            className="ft-card-featured relative flex flex-col justify-between p-7"
+            data-reveal=""
+            style={{ '--d': '90ms' } as React.CSSProperties}
+          >
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7c3aed] via-[#9333ea] to-[#6366f1] px-4 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-white shadow-[0_6px_24px_rgba(124,58,237,0.65)]">
+                ★ {isVi ? 'Phổ biến nhất' : 'Most Popular'}
+              </span>
+            </div>
+
+            <div className="pt-2">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-accent">
+                  {isVi ? 'Tự động hóa & IB' : 'Algo & VIP Execution'}
+                </span>
+                <span className="rounded-full border border-emerald-400/40 bg-emerald-400/15 px-3 py-0.5 font-mono text-xs font-bold text-emerald-400">
+                  VIP VIA IB
+                </span>
+              </div>
+              <h3 className="mt-4 font-display text-2xl font-extrabold text-white">
+                {isVi ? 'Kho Algo Bot & License VIP' : 'VIP Algo Store & IB Desk'}
+              </h3>
+              <p className="mt-2 text-sm text-soft">
+                {isVi
+                  ? 'Trọn bộ MT5 EA, cTrader cBot, bộ Setup Parameter, video hướng dẫn và báo cáo Backtest PDF.'
+                  : 'Full access to MT5 EAs, cTrader cBots, Setup Parameter Packs, video walkthroughs & PDF backtests.'}
+              </p>
+              <ul className="mt-6 space-y-3 border-t border-accent/20 pt-6 text-sm text-strong">
+                <li className="flex items-center gap-2.5">
+                  <span className="text-emerald-400">✓</span>
+                  {isVi ? 'Dùng thử 14 ngày miễn phí mọi Bot' : 'Free 14-day trial on all Algo Bots'}
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="text-emerald-400">✓</span>
+                  {isVi ? 'Miễn phí VIP trọn đời khi giao dịch qua IB' : 'Free VIP license via IC Markets / FxPro IB'}
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="text-emerald-400">✓</span>
+                  {isVi ? 'Bộ Setup Parameter & Video cài đặt MT5' : 'Setup Parameter Packs & MT5 Video Guides'}
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="text-emerald-400">✓</span>
+                  {isVi ? 'Bảo mật bản quyền ECDSA P-256 (Sandbox-safe)' : 'ECDSA P-256 License Guard (Sandbox-safe)'}
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-8 grid gap-2.5">
+              <Link to={lp('/algo-bots')} className="btn btn-primary w-full">
+                {isVi ? 'Mở Kho Algo & Bots →' : 'Explore Algo Store →'}
+              </Link>
+              <Link
+                to={lp('/ib-partners')}
+                className="text-center font-mono text-xs font-semibold text-emerald-400 hover:underline"
+              >
+                {isVi ? 'Nhận VIP miễn phí qua cổng IB ↗' : 'Unlock Free VIP via IB Hub ↗'}
+              </Link>
+            </div>
+          </div>
+
+          {/* Tier 3: Macro Terminal */}
+          <div
+            className="glass glass-hover flex flex-col justify-between p-7"
+            data-reveal=""
+            style={{ '--d': '160ms' } as React.CSSProperties}
+          >
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-muted">
+                  {isVi ? 'Vĩ mô định lượng' : 'Macro Intelligence'}
+                </span>
+                <span className="rounded-full border border-sky-400/35 bg-sky-400/10 px-3 py-0.5 font-mono text-xs font-bold text-sky-300">
+                  LIVE 2026
+                </span>
+              </div>
+              <h3 className="mt-4 font-display text-2xl font-extrabold text-strong">
+                Macro Rate Spread Terminal
+              </h3>
+              <p className="mt-2 text-sm text-muted">
+                {isVi
+                  ? 'Mô phỏng Fair Value & Z-Score theo lợi suất trái phiếu 2Y, TIPS và DXY theo thời gian thực.'
+                  : 'Real-time Fair Value & Mispricing Z-Score engine powered by 2Y sovereign yields, TIPS & DXY.'}
+              </p>
+              <ul className="mt-6 space-y-3 border-t border-line pt-6 text-sm text-soft">
+                <li className="flex items-center gap-2.5">
+                  <span className="text-emerald-400">✓</span>
+                  {isVi ? 'Dữ liệu live Twelve Data (GBP, EUR, XAU)' : 'Live Twelve Data feed (GBP, EUR, XAU)'}
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="text-emerald-400">✓</span>
+                  {isVi ? 'Quy tắc lọc nhiễu <5 bps = WAIT rõ ràng' : 'Strict <5 bps = WAIT no-noise discipline'}
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="text-emerald-400">✓</span>
+                  {isVi ? 'Xuất dữ liệu CSV tích hợp trực tiếp cTrader' : 'One-click CSV export for cTrader bots'}
+                </li>
+              </ul>
+            </div>
+            <Link to={lp('/macro-terminal')} className="btn btn-ghost mt-8 w-full">
+              {isVi ? 'Mở Macro Terminal' : 'Launch Macro Terminal'}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. OFFICIAL TRADER & IB SPOTLIGHT (IC MARKETS & FXPRO) */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-28 sm:px-8">
+        <div className="glass relative overflow-hidden p-6 sm:p-9" style={{ borderRadius: 28 }} data-reveal="">
           <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 lg:flex-row lg:items-end">
             <div>
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-[#00e676] uppercase">
-                <span className="h-2 w-2 rounded-full bg-[#00e676] shadow-[0_0_8px_#00e676]" />
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#4ade80]">
+                <span className="h-2 w-2 rounded-full bg-[#22c55e] shadow-[0_0_8px_#22c55e]" />
                 {t.home.partnerSectionTag}
               </span>
-              <h2 className="text-grad tight mt-2 text-2xl font-bold sm:text-3xl">
+              <h2 className="text-grad tight mt-2 text-2xl font-extrabold sm:text-3xl">
                 {t.home.partnerSectionTitle}
               </h2>
               <p className="mt-1.5 max-w-2xl text-sm text-muted">{t.home.partnerSectionDesc}</p>
@@ -375,7 +660,7 @@ export const HomePage: React.FC = () => {
             {[icPartner, fxproPartner].map((partner) => (
               <div
                 key={partner.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-tint/10 bg-tint/[0.025] p-5"
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-accent/15 bg-bg/65 p-5 transition hover:border-accent/40"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3.5">
@@ -396,12 +681,13 @@ export const HomePage: React.FC = () => {
                         >
                           {partner.name}
                         </Link>
-                        <span className="rounded-full border border-[#00e676]/30 bg-[#00e676]/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[#00e676]">
+                        <span className="rounded-full border border-emerald-400/30 bg-emerald-400/15 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-400">
                           IB
                         </span>
                       </div>
                       <p className="mt-0.5 text-xs text-muted">
-                        ★ {partner.tpScore?.toFixed(1)} Trustpilot · Spread {partner.spreadFrom} · {partner.licenses.slice(0, 2).join(', ')}
+                        ★ {partner.tpScore?.toFixed(1)} Trustpilot · Spread {partner.spreadFrom} ·{' '}
+                        {partner.licenses.slice(0, 2).join(', ')}
                       </p>
                     </div>
                   </div>
@@ -411,7 +697,7 @@ export const HomePage: React.FC = () => {
                   <a
                     href={partner.traderRefUrl}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="sponsored nofollow noopener noreferrer"
                     className="btn btn-primary flex items-center justify-center gap-1.5 !py-2.5 !text-xs"
                   >
                     <span>🔹 {t.home.openTraderBtn}</span>
@@ -420,8 +706,8 @@ export const HomePage: React.FC = () => {
                   <a
                     href={partner.ibRefUrl}
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#00e676]/45 bg-[#00e676]/15 px-4 py-2.5 font-display text-xs font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
+                    rel="sponsored nofollow noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-400/45 bg-emerald-400/12 px-4 py-2.5 font-display text-xs font-bold text-emerald-400 transition hover:bg-emerald-400/22"
                   >
                     <span>🤝 {t.home.registerIbBtn}</span>
                     <span>↗</span>
@@ -433,86 +719,75 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2.5 FEATURED TOOL: MULTI-ASSET MACRO & RATE SPREAD TERMINAL */}
-      <section className="mx-auto mt-20 max-w-[1240px] px-5 sm:mt-24 sm:px-8">
-        <Link
-          to={lp('/macro-terminal')}
-          className="glass glass-hover spot group relative block overflow-hidden p-6 sm:p-8"
-          data-reveal=""
-        >
-          <div className="grid items-center gap-6 lg:grid-cols-[1.35fr_1fr]">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-brand/15 px-3 py-0.5 font-mono text-xs font-semibold text-accent">
-                  <span className="h-1.5 w-1.5 rounded-full bg-success" />
-                  LIVE MACRO TERMINAL
-                </span>
-                <span className="rounded-full border border-tint/10 bg-tint/[0.04] px-2.5 py-0.5 font-mono text-[0.72rem] text-muted">
-                  7-YEAR CYCLE (2020–2026) • SWING H4–Q1
-                </span>
-              </div>
-              <h2 className="text-grad tight mt-3.5 text-2xl font-bold sm:text-3xl">
-                Multi-Asset Macro &amp; Rate Spread Terminal
-              </h2>
-              <p className="mt-2.5 max-w-xl text-[0.96rem] leading-relaxed text-muted">
-                {isVi ? (
-                  <>
-                    Mô phỏng định giá Fair Value cho <strong className="text-strong">GBP/USD</strong>,{' '}
-                    <strong className="text-strong">EUR/USD</strong> và{' '}
-                    <strong className="text-strong">XAU/USD</strong> theo chênh lệch lợi suất trái phiếu 2Y, hợp đồng tương lai SONIA/SOFR/Euribor, US 10Y TIPS &amp; DXY, tích hợp Twelve Data Realtime và xuất CSV cho cTrader.
-                  </>
-                ) : (
-                  <>
-                    Model institutional Fair Value &amp; Mispricing Z-Scores across{' '}
-                    <strong className="text-strong">GBP/USD</strong>,{' '}
-                    <strong className="text-strong">EUR/USD</strong>, and{' '}
-                    <strong className="text-strong">XAU/USD</strong> driven by 2Y sovereign yield differentials, SONIA/SOFR/Euribor futures, US 10Y TIPS &amp; DXY — with live Twelve Data OHLC sync and cTrader CSV export.
-                  </>
-                )}
-              </p>
-              <span className="mt-5 inline-flex items-center gap-2 font-display text-sm font-semibold text-accent group-hover:underline">
-                {isVi ? 'Mở Macro Terminal ngay →' : 'Launch Macro Terminal →'}
-              </span>
-            </div>
-
-            <div className="space-y-2 rounded-2xl border border-tint/10 bg-bg/60 p-3.5 font-mono text-xs">
-              <div className="grid grid-cols-3 gap-2.5">
-                <div className="rounded-xl border border-tint/10 bg-card p-3">
-                  <span className="block text-[10px] text-[#00e5ff]">GBP/USD</span>
-                  <span className="num mt-1 block text-base font-bold text-strong">{macroQuotes.gbp}</span>
-                  <span className="num mt-0.5 block text-[10px] text-amber-300">-1 bp · WAIT</span>
-                </div>
-                <div className="rounded-xl border border-tint/10 bg-card p-3">
-                  <span className="block text-[10px] text-[#b388ff]">EUR/USD</span>
-                  <span className="num mt-1 block text-base font-bold text-strong">{macroQuotes.eur}</span>
-                  <span className="num mt-0.5 block text-[10px] text-rose-300">-172 bps · SHORT</span>
-                </div>
-                <div className="rounded-xl border border-tint/10 bg-card p-3">
-                  <span className="block text-[10px] text-[#f5b82e]">XAU/USD</span>
-                  <span className="num mt-1 block text-base font-bold text-strong">{macroQuotes.xau}</span>
-                  <span className="num mt-0.5 block text-[10px] text-emerald-400">TIPS +2.30%</span>
-                </div>
-              </div>
-              <p className="text-right text-[10px] text-faint">
-                Twelve Data · {macroQuotes.asOf}
-              </p>
-            </div>
+      {/* 6. DATA-DRIVEN BROKER RANKING PREVIEW */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-32 sm:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+          <div data-reveal="">
+            <p className="inline-flex items-center gap-2 text-[0.8rem] font-semibold text-accent">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_#a78bfa]" />
+              {t.home.rankingSectionTag}
+            </p>
+            <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-extrabold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
+              {t.home.rankingSectionTitle1}{' '}
+              <span className="text-aurora">{t.home.rankingSectionTitle2}</span>
+            </h2>
+            <p className="mt-5 max-w-md leading-relaxed text-muted">{t.home.rankingSectionDesc}</p>
+            <Link to={lp('/brokers')} className="btn btn-primary mt-8">
+              {t.nav.viewFullRanking}
+            </Link>
           </div>
-        </Link>
+
+          <div
+            className="glass overflow-hidden p-2.5"
+            data-reveal=""
+            style={{ '--d': '100ms' } as React.CSSProperties}
+          >
+            {topBrokers.map((b, i) => (
+              <Link
+                key={b.id}
+                to={`/${b.slug}`}
+                className="group grid grid-cols-[2rem_2.75rem_1fr_auto] items-center gap-4 rounded-2xl px-4 py-3.5 transition-colors hover:bg-brand/10 sm:grid-cols-[2rem_2.75rem_1fr_8rem_auto]"
+              >
+                <span className="num font-mono text-sm font-bold text-faint">0{i + 1}</span>
+                <BrokerBadge
+                  name={b.name}
+                  shortCode={b.shortCode}
+                  bg={b.brandBg}
+                  fg={b.brandFg}
+                  size={44}
+                  radius={11}
+                />
+                <span className="truncate font-display font-semibold text-strong transition-colors group-hover:text-accent">
+                  {b.name}
+                </span>
+                <span
+                  className="hidden h-1.5 overflow-hidden rounded-full bg-tint/[0.08] sm:block"
+                  aria-hidden="true"
+                >
+                  <span
+                    className="block h-full rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a78bfa]"
+                    style={{ width: `${Math.round((b.overallScore / 5) * 100)}%` }}
+                  />
+                </span>
+                <span className="text-num font-display text-xl font-bold">{b.overallScore.toFixed(1)}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* 3. LATEST ARTICLES */}
+      {/* 7. LATEST RESEARCH & GUIDES */}
       <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-32 sm:px-8">
         <div
           className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
           data-reveal=""
         >
           <div>
-            <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
-              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
+            <p className="inline-flex items-center gap-2 text-[0.8rem] font-semibold text-accent">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_#a78bfa]" />
               {isVi ? 'Blog' : 'Research'}
             </p>
-            <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
+            <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-extrabold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
               {isVi ? 'Bài viết mới nhất' : 'Latest Research & Guides'}
             </h2>
           </div>
@@ -542,7 +817,7 @@ export const HomePage: React.FC = () => {
                   <p className="tag flex flex-wrap items-center gap-2">
                     <span>{art.categoryName}</span>
                   </p>
-                  <h3 className="mt-2.5 line-clamp-3 text-[1.15rem] font-semibold leading-[1.4] text-strong">
+                  <h3 className="mt-2.5 line-clamp-3 text-[1.12rem] font-semibold leading-[1.4] text-strong transition-colors group-hover:text-accent">
                     {art.title}
                   </h3>
                   <p className="num mt-auto pt-5 text-[0.8rem] text-faint">
@@ -555,119 +830,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. LEARN BY TOPIC (5+1 Cards with Aurora Backdrop) */}
-      <section className="relative mt-24 sm:mt-36">
-        <div className="aurora aurora-soft" />
-        <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8">
-          <div className="mb-10 flex flex-col items-center gap-6 text-center" data-reveal="">
-            <div className="flex flex-col items-center">
-              <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
-                <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
-                {isVi ? 'Chuyên mục' : 'Curriculum'}
-              </p>
-              <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
-                {isVi ? 'Học theo chủ đề' : 'Explore by Topic'}
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted">
-                {isVi
-                  ? 'Mỗi chủ đề một chuyên mục, bạn chọn đúng phần mình cần học.'
-                  : 'Structured modules covering technical execution, macro valuation, equities, and regulated broker due diligence.'}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                to: lp('/chuyen-muc/kien-thuc-forex'),
-                count: isVi ? '117 bài' : '117 guides',
-                title: isVi ? 'Kiến thức Forex' : 'Forex Trading Academy',
-                desc: isVi
-                  ? 'Phân tích kỹ thuật, mô hình nến, chỉ báo và quản lý vốn.'
-                  : 'Technical structure, candlesticks, Smart Money Concepts & risk sizing.',
-                icon: 'M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25a8.97 8.97 0 0 1 6-2.29c1.05 0 2.06.18 3 .51v14.25A8.99 8.99 0 0 0 18 18a8.97 8.97 0 0 0-6 2.29m0-14.25v14.25',
-              },
-              {
-                to: lp('/course'),
-                count: isVi ? '43 bài · 9 chương' : '39 lessons · 9 chapters',
-                title: isVi ? 'Khóa học Forex cho người mới' : 'Forex 101 Beginner Course',
-                desc: isVi
-                  ? 'Lộ trình bài bản cho người mới, từ con số 0 có lưu tiến độ.'
-                  : 'Step-by-step curriculum from zero with interactive quiz & progress tracking.',
-                icon: 'M4.26 10.15A50.6 50.6 0 0 0 2.66 15.6 60.4 60.4 0 0 1 12 20.9a60.4 60.4 0 0 1 9.34-5.3 50.6 50.6 0 0 0-1.6-5.45m-15.48 0A50.7 50.7 0 0 1 12 6.1a50.7 50.7 0 0 1 7.74 4.05M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.68A55.4 55.4 0 0 1 12 8.44',
-              },
-              {
-                to: lp('/chuyen-muc/kien-thuc-chung-khoan'),
-                count: isVi ? '101 bài' : '101 guides',
-                title: isVi ? 'Kiến thức chứng khoán' : 'Equities & Stock Valuation',
-                desc: isVi
-                  ? 'Cổ phiếu, chỉ số P/E, ROE, Beta, đọc bảng giá và báo cáo tài chính.'
-                  : 'Equity fundamentals, P/E, ROE, Beta, financial statements & macro cycles.',
-                icon: 'M2.25 18 9 11.25l4.3 4.3a11.95 11.95 0 0 1 5.81-5.52l2.74-1.22m0 0-5.94-2.28m5.94 2.28-2.28 5.94',
-              },
-              {
-                to: lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex'),
-                count: isVi ? '58 bài' : '58 reviews',
-                title: isVi ? 'Đánh giá sàn Forex' : 'In-Depth Broker Reviews',
-                desc: isVi
-                  ? 'Giấy phép FCA, ASIC, CySEC, phí giao dịch, nạp rút của từng sàn.'
-                  : 'FCA, ASIC & CySEC regulation checks, raw ECN spreads, fees & withdrawals.',
-                icon: 'M9 12.75 11.25 15 15 9.75m-3-7.04A11.96 11.96 0 0 1 3.6 6 12 12 0 0 0 3 9.75c0 5.6 3.82 10.3 9 11.62 5.18-1.33 9-6.03 9-11.62 0-1.31-.21-2.57-.6-3.75h-.15c-3.2 0-6.1-1.25-8.25-3.29Z',
-              },
-              {
-                to: lp('/ctrader-license'),
-                count: 'ECDSA P-256',
-                title: isVi ? 'Quản lý License cTrader Algo' : 'cTrader Algo License Manager',
-                desc: isVi
-                  ? 'Cấp phát khóa bản quyền ECDSA P-256, kiểm tra Heartbeat & mã C# cho cBot/Tool.'
-                  : 'Cryptographic ECDSA P-256 license issuance, live heartbeat API & C# SDK for cBots.',
-                icon: 'M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z',
-              },
-              {
-                to: lp('/books'),
-                count: isVi ? '20 cuốn' : '20 classics',
-                title: isVi ? 'Review sách tài chính, trading' : 'Trading & Investing Books',
-                desc: isVi
-                  ? 'Review sách trading, đầu tư: tóm tắt, bài học và nơi mua sách bản quyền.'
-                  : 'Key takeaways from classic books on trading psychology, risk & Wall Street.',
-                icon: 'M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.4.87 6 2.29m0-14.25v14.25M15.75 3.75h4.5v16.5h-4.5z',
-              },
-            ].map((topic, idx) => (
-              <Link
-                key={topic.to}
-                to={topic.to}
-                className="glass glass-hover spot group flex flex-col p-7"
-                data-reveal=""
-                style={{ '--d': `${(idx % 3) * 70}ms` } as React.CSSProperties}
-              >
-                <div className="flex items-start justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-tint/10 bg-gradient-to-br from-brand/20 to-royal/20 text-accent">
-                    <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" d={topic.icon} />
-                    </svg>
-                  </span>
-                  <span className="num rounded-full border border-tint/10 px-2.5 py-1 text-xs text-muted">
-                    {topic.count}
-                  </span>
-                </div>
-                <h3 className="tight mt-8 text-[1.4rem] font-semibold leading-[1.2] text-strong">
-                  {topic.title}
-                </h3>
-                <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">{topic.desc}</p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent opacity-80 transition-all group-hover:gap-2.5 group-hover:opacity-100">
-                  {isVi ? 'Xem chuyên mục' : 'Explore module'}
-                  <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7">
-                    <path d="M3 8h10m-4-4 4 4-4 4" />
-                  </svg>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. 4-QUADRANT CATEGORY SHOWCASE */}
-      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-36 sm:px-8">
+      {/* 8. 4-QUADRANT CATEGORY SHOWCASE */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-32 sm:px-8">
         <div className="grid gap-5 lg:grid-cols-2">
           {quadrantBlocks.map((block, bIdx) => (
             <div
@@ -685,7 +849,7 @@ export const HomePage: React.FC = () => {
                 </div>
                 <Link
                   to={block.to}
-                  className="shrink-0 text-sm text-muted transition-colors hover:text-strong"
+                  className="shrink-0 text-sm text-muted transition-colors hover:text-accent"
                 >
                   {isVi ? 'Xem tất cả →' : 'View all →'}
                 </Link>
@@ -702,7 +866,7 @@ export const HomePage: React.FC = () => {
                       <ArticleVisual type={art.visualType} />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="mt-0.5 line-clamp-2 text-[0.98rem] font-semibold leading-snug text-strong group-hover:text-accent transition-colors">
+                      <h3 className="mt-0.5 line-clamp-2 text-[0.98rem] font-semibold leading-snug text-strong transition-colors group-hover:text-accent">
                         {art.title}
                       </h3>
                       <p className="num mt-1.5 text-[0.75rem] text-faint">{art.date}</p>
@@ -715,79 +879,18 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. DATA-DRIVEN BROKER RANKING PREVIEW */}
-      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-36 sm:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
-          <div data-reveal="">
-            <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
-              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
-              {t.home.rankingSectionTag}
-            </p>
-            <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
-              {t.home.rankingSectionTitle1}{' '}
-              <span className="text-aurora">{t.home.rankingSectionTitle2}</span>
-            </h2>
-            <p className="mt-5 max-w-md leading-relaxed text-muted">
-              {t.home.rankingSectionDesc}
-            </p>
-            <Link to={lp('/brokers')} className="btn btn-primary mt-8">
-              {t.nav.viewFullRanking}
-            </Link>
-          </div>
-
-          <div
-            className="glass overflow-hidden p-2"
-            data-reveal=""
-            style={{ '--d': '100ms' } as React.CSSProperties}
-          >
-            {topBrokers.map((b, i) => (
-              <Link
-                key={b.id}
-                to={`/${b.slug}`}
-                className="group grid grid-cols-[2rem_2.75rem_1fr_auto] items-center gap-4 rounded-2xl px-4 py-3.5 transition-colors hover:bg-tint/[0.04] sm:grid-cols-[2rem_2.75rem_1fr_8rem_auto]"
-              >
-                <span className="num text-sm font-semibold text-faint">{i + 1}</span>
-                <BrokerBadge
-                  name={b.name}
-                  shortCode={b.shortCode}
-                  bg={b.brandBg}
-                  fg={b.brandFg}
-                  size={44}
-                  radius={11}
-                />
-                <span className="truncate font-display font-semibold text-strong group-hover:text-accent transition-colors">
-                  {b.name}
-                </span>
-                <span
-                  className="hidden h-1.5 overflow-hidden rounded-full bg-tint/[0.06] sm:block"
-                  aria-hidden="true"
-                >
-                  <span
-                    className="block h-full rounded-full bg-gradient-to-r from-brand to-cobalt"
-                    style={{ width: `${Math.round((b.overallScore / 5) * 100)}%` }}
-                  />
-                </span>
-                <span className="text-num font-display text-xl font-bold">
-                  {b.overallScore.toFixed(1)}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. BOOKSHELF WITH 3D PERSPECTIVE TILT */}
-      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-36 sm:px-8">
+      {/* 9. ESSENTIAL TRADING LIBRARY */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-32 sm:px-8">
         <div
           className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
           data-reveal=""
         >
           <div>
-            <p className="inline-flex items-center gap-2 text-[0.8rem] font-medium text-soft">
-              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-cobalt shadow-[0_0_10px_rgb(124_200_255/0.8)]" />
+            <p className="inline-flex items-center gap-2 text-[0.8rem] font-semibold text-accent">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_#a78bfa]" />
               {t.nav.books}
             </p>
-            <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-bold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
+            <h2 className="text-grad tight mt-3 text-[min(2.1rem,8vw)] font-extrabold leading-[1.08] sm:text-[min(2.8rem,6.5vw)]">
               {isVi ? 'Tủ sách nên đọc' : 'Essential Trading Library'}
             </h2>
           </div>
@@ -812,27 +915,30 @@ export const HomePage: React.FC = () => {
               style={{ '--d': `${idx * 60}ms` } as React.CSSProperties}
             >
               <div className="relative transition-transform duration-500 [transform:perspective(900px)_rotateY(0deg)] group-hover:-translate-y-2 group-hover:[transform:perspective(900px)_rotateY(-8deg)]">
-                <div className="relative aspect-[2/3] overflow-hidden rounded-xl border border-tint/10 bg-card-2 shadow-[0_24px_50px_-18px_rgb(0_0_0/0.85)]">
+                <div className="relative aspect-[2/3] overflow-hidden rounded-xl border border-accent/20 bg-card-2 shadow-[0_24px_50px_-18px_rgb(0_0_0/0.85)]">
                   <BookCoverArt book={book} />
                 </div>
-                <div className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br from-brand/0 to-royal/0 opacity-0 blur-2xl transition-opacity duration-500 group-hover:from-brand/25 group-hover:to-royal/25 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br from-brand/0 to-royal/0 opacity-0 blur-2xl transition-opacity duration-500 group-hover:from-brand/35 group-hover:to-royal/30 group-hover:opacity-100" />
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 8. COMMUNITY CTA BANNER */}
-      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-36 sm:px-8">
+      {/* 10. FORTRADERS-STYLE COSMIC VIOLET CTA BANNER */}
+      <section className="mx-auto mt-24 max-w-[1240px] px-5 sm:mt-32 sm:px-8">
         <div
-          className="glass relative overflow-hidden px-6 py-16 text-center sm:px-16 sm:py-28"
+          className="ft-card-featured relative overflow-hidden px-6 py-16 text-center sm:px-16 sm:py-24"
           style={{ borderRadius: 32 }}
           data-reveal=""
         >
-          <div className="aurora !inset-0 !h-full" />
+          <div className="ft-hero-dome absolute inset-0" />
           <div className="grid-bg" />
           <div className="relative">
-            <h2 className="text-grad tight mx-auto max-w-3xl text-[min(2.3rem,8.2vw)] font-bold leading-[1.05] sm:text-6xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-brand/20 px-4 py-1 font-mono text-xs font-bold uppercase tracking-wider text-accent">
+              TAKEPROFIT GLOBAL COMMUNITY
+            </span>
+            <h2 className="text-grad tight mx-auto mt-5 max-w-3xl text-[min(2.3rem,8.2vw)] font-extrabold leading-[1.05] sm:text-6xl">
               {isVi ? (
                 <>
                   Trên thị trường,
@@ -847,21 +953,29 @@ export const HomePage: React.FC = () => {
                 </>
               )}
             </h2>
-            <p className="mx-auto mt-6 max-w-xl leading-relaxed text-muted sm:text-lg">
+            <p className="mx-auto mt-5 max-w-xl leading-relaxed text-soft sm:text-lg">
               {isVi
-                ? 'Nơi cộng đồng trader chia sẻ góc nhìn vĩ mô lãi suất, công cụ cTrader Algo và kinh nghiệm thực chiến mỗi ngày.'
-                : 'Join traders worldwide sharing sovereign rate-spread setups, automated cTrader Algo strategies, and verified broker insights.'}
+                ? 'Nơi cộng đồng trader chia sẻ góc nhìn vĩ mô lãi suất, công cụ MT5/cTrader Algo và kinh nghiệm thực chiến mỗi ngày.'
+                : 'Join traders worldwide sharing sovereign rate-spread setups, automated MT5 & cTrader strategies, and verified broker insights.'}
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
               <a
-                href="https://www.facebook.com/groups/1728973975626329"
+                href={SITE_FB_GROUP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary"
+                className="btn btn-primary !px-7 !py-3.5"
               >
-                {isVi ? 'Tham gia Group Facebook TAKEPROFIT ↗' : 'Join Official TAKEPROFIT Facebook Group ↗'}
+                {isVi ? 'Tham gia Group Facebook ↗' : 'Join Facebook Group ↗'}
               </a>
-              <Link to={lp('/about')} className="btn btn-ghost">
+              <a
+                href={SITE_TG_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost !border-sky-400/40 !bg-sky-400/10 !px-6 !py-3.5 !text-sky-300 hover:!bg-sky-400/20"
+              >
+                {isVi ? 'Kênh Telegram TAKEPROFIT ↗' : 'Join Telegram Channel ↗'}
+              </a>
+              <Link to={lp('/about')} className="btn btn-ghost !px-6 !py-3.5">
                 {isVi ? 'Về TAKEPROFIT' : 'About TAKEPROFIT'}
               </Link>
             </div>
