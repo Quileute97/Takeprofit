@@ -23,42 +23,42 @@ import {
 } from '../i18n/translations';
 
 const EN_CATEGORY_SEO: Record<string, { title: string; desc: string; name: string }> = {
-  'kien-thuc-forex': {
+  'forex-academy': {
     name: 'Forex Trading Academy',
     title: 'Forex Trading Academy — Price Action, SMC & Risk Management | TAKEPROFIT',
     desc: 'In-depth Forex trading tutorials covering candlestick patterns, Smart Money Concepts (BOS/CHoCH), liquidity sweeps, backtesting, and position sizing.',
   },
-  'kien-thuc-chung-khoan': {
+  'stock-investing': {
     name: 'Equities & Stock Investing',
     title: 'Stock Market & Equity Valuation Guides (P/E, ROE, Macro) | TAKEPROFIT',
     desc: 'Fundamental equity analysis, financial statement valuation, market cycles, and portfolio construction guides for long-term investors.',
   },
-  'huong-dan-mo-tai-khoan-forex': {
+  'account-guides': {
     name: 'Broker Account Setup & KYC Guides',
     title: 'How to Open & Verify Regulated Forex Trading Accounts | TAKEPROFIT',
     desc: 'Step-by-step account registration, KYC verification, deposit, and fast withdrawal guides for Tier-1 regulated Forex brokers.',
   },
-  'danh-gia-chi-tiet-cac-san-forex': {
+  'broker-reviews': {
     name: 'In-Depth Forex Broker Reviews',
     title: 'Verified Forex Broker Reviews — Regulation, Spreads & Fees | TAKEPROFIT',
     desc: 'Independent data-backed broker reviews cross-verified against FCA, ASIC, CySEC licenses, raw ECN spreads, and 290,000+ Trustpilot & FPA trader ratings.',
   },
-  'ngoi-den-huyen-thoai': {
+  'market-legends': {
     name: 'Wall Street & Macro Legends',
     title: 'Legendary Traders & Macro Hedge Fund Profiles | TAKEPROFIT',
     desc: 'Trading philosophies, risk frameworks, and timeless lessons from the greatest macro and quantitative traders in financial history.',
   },
-  'bai-viet': {
+  'trading-insights': {
     name: 'Trading Psychology & Market Insights',
     title: 'Trading Psychology, Prop-Firm Risk & Execution Insights | TAKEPROFIT',
     desc: 'Real-world trading psychology, prop-firm drawdown management, algorithmic trading discipline, and institutional execution notes.',
   },
-  'tong-hop-khuyen-mai-forex': {
+  'forex-promotions': {
     name: 'Broker Rebates & Promotions',
     title: 'Official Forex Broker Promotions, Cashback & Rebates | TAKEPROFIT',
     desc: 'Verified trading fee rebates, deposit programs, and partner incentives from regulated global Forex brokers.',
   },
-  'khoa-hoc-forex-cho-nguoi-moi-bat-dau': {
+  'forex-101-course': {
     name: 'Forex 101 Beginner Course',
     title: 'Free Forex 101 Course for Beginners (9 Chapters · 39 Lessons) | TAKEPROFIT',
     desc: 'Complete structured Forex curriculum from zero: pips, lot sizing, margin, execution platforms, technical analysis, and risk management.',
@@ -109,7 +109,7 @@ const CANONICAL_BASE_PATH_MAP: Record<string, string> = {
   '/doi-tac-ib': '/ib-partners',
   '/khoa-hoc': '/course',
   '/khoa-hoc/forex-101': '/course',
-  '/chuyen-muc/review-sach': '/books',
+  '/books': '/books',
 };
 
 function normalizeCanonicalBasePath(path: string): string {
@@ -294,7 +294,7 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
     basePath === '/algo-bots' ||
     basePath === '/algo-trade' ||
     basePath === '/bots' ||
-    basePath === '/chuyen-muc/algo-trade'
+    basePath === '/category/algo-trade'
   ) {
     title = isVi
       ? 'Chuyên Mục Algo Trade & Bot Trade cTrader — Tải Dùng Thử Google Drive | TAKEPROFIT'
@@ -343,7 +343,7 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
     basePath === '/doi-tac-ib' ||
     basePath === '/ib' ||
     basePath === '/ib-partners' ||
-    basePath === '/chuyen-muc/doi-tac-ib'
+    basePath === '/category/doi-tac-ib'
   ) {
     title = dict.ibTitle;
     description = dict.ibDesc;
@@ -452,7 +452,7 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
         sameAs: SITE_ORIGIN,
       },
     };
-  } else if (basePath === '/chuyen-muc/review-sach' || basePath === '/books') {
+  } else if (basePath === '/books' || basePath === '/books') {
     title = dict.booksTitle;
     description = dict.booksDesc;
     breadcrumbName = TRANSLATIONS[locale].nav.books;
@@ -504,8 +504,8 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
       ? 'Tra cứu nhanh kiến thức giao dịch Forex, bảng xếp hạng 20 sàn và thuật ngữ tài chính trên TAKEPROFIT.'
       : 'Instant search across 70+ Forex guides & lessons, 20 verified broker profiles, Forex 101 lessons, and quantitative macro tools on takeprofit.cloud.';
     breadcrumbName = TRANSLATIONS[locale].nav.search;
-  } else if (basePath.startsWith('/chuyen-muc/')) {
-    const catSlug = basePath.replace('/chuyen-muc/', '');
+  } else if (basePath.startsWith('/category/')) {
+    const catSlug = basePath.replace('/category/', '');
     const brokerAlias = getAllBrokers().find((b) => b.id === catSlug);
     if (brokerAlias) {
       title = isVi

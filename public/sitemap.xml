@@ -73,6 +73,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/macro-terminal" />
   </url>
   <url>
+    <loc>https://takeprofit.cloud/news</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/news" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/news" />
+  </url>
+  <url>
+    <loc>https://takeprofit.cloud/vi/news</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/news" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/news" />
+  </url>
+  <url>
     <loc>https://takeprofit.cloud/algo-bots</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -307,529 +325,523 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
   </url>
   <url>
-    <loc>https://takeprofit.cloud/chuyen-muc/kien-thuc-forex</loc>
+    <loc>https://takeprofit.cloud/category/forex-academy</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/chuyen-muc/kien-thuc-chung-khoan</loc>
+    <loc>https://takeprofit.cloud/category/stock-investing</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau</loc>
+    <loc>https://takeprofit.cloud/category/forex-101-course</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/chuyen-muc/danh-gia-chi-tiet-cac-san-forex</loc>
+    <loc>https://takeprofit.cloud/category/broker-reviews</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/chuyen-muc/bai-viet</loc>
+    <loc>https://takeprofit.cloud/category/trading-insights</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/chuyen-muc/huong-dan-mo-tai-khoan-forex</loc>
+    <loc>https://takeprofit.cloud/category/account-guides</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/chuyen-muc/ngoi-den-huyen-thoai</loc>
+    <loc>https://takeprofit.cloud/category/market-legends</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/chuyen-muc/tong-hop-khuyen-mai-forex</loc>
+    <loc>https://takeprofit.cloud/category/forex-promotions</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/chuyen-muc/tong-hop-cuoc-thi-forex</loc>
+    <loc>https://takeprofit.cloud/category/trading-contests</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/chuyen-muc/tin-doi-tac</loc>
+    <loc>https://takeprofit.cloud/category/partner-news</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-global-prime</loc>
+    <loc>https://takeprofit.cloud/global-prime-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-icmarkets</loc>
+    <loc>https://takeprofit.cloud/ic-markets-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-nordfx</loc>
+    <loc>https://takeprofit.cloud/nordfx-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-fp-markets</loc>
+    <loc>https://takeprofit.cloud/fp-markets-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-exness</loc>
+    <loc>https://takeprofit.cloud/exness-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-pepperstone</loc>
+    <loc>https://takeprofit.cloud/pepperstone-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-xm</loc>
+    <loc>https://takeprofit.cloud/xm-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-tickmill</loc>
+    <loc>https://takeprofit.cloud/tickmill-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-ig</loc>
+    <loc>https://takeprofit.cloud/ig-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-oanda</loc>
+    <loc>https://takeprofit.cloud/oanda-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-interactive-brokers</loc>
+    <loc>https://takeprofit.cloud/interactive-brokers-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-darwinex</loc>
+    <loc>https://takeprofit.cloud/darwinex-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-dukascopy</loc>
+    <loc>https://takeprofit.cloud/dukascopy-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-fbs</loc>
+    <loc>https://takeprofit.cloud/fbs-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-vantage-fx</loc>
+    <loc>https://takeprofit.cloud/vantage-fx-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-fxpro</loc>
+    <loc>https://takeprofit.cloud/fxpro-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-avatrade</loc>
+    <loc>https://takeprofit.cloud/avatrade-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-etoro</loc>
+    <loc>https://takeprofit.cloud/etoro-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-octafx</loc>
+    <loc>https://takeprofit.cloud/octafx-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/danh-gia-san-tigerwit</loc>
+    <loc>https://takeprofit.cloud/tigerwit-review</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/san</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://takeprofit.cloud/backtest-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-backtesting</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/bos-choch-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-bos-and-choch</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/xm-nen-tang-giao-dich-da-tai-san</loc>
+    <loc>https://takeprofit.cloud/xm-multi-asset-trading-platform</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/breakout-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-breakout-trading</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/ea-forex-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-forex-ea</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/gio-giao-dich-vang</loc>
+    <loc>https://takeprofit.cloud/gold-xauusd-trading-hours</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/ke-hoach-giao-dich</loc>
+    <loc>https://takeprofit.cloud/trading-plan-guide</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/nhat-ky-giao-dich</loc>
+    <loc>https://takeprofit.cloud/trading-journal-guide</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/phan-ky-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-divergence-trading</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/quan-ly-von-khi-thi-quy</loc>
+    <loc>https://takeprofit.cloud/prop-firm-risk-management</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/quet-thanh-khoan-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-liquidity-sweep</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/tai-khoan-demo-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-demo-trading-account</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/vung-cung-cau-la-gi</loc>
+    <loc>https://takeprofit.cloud/supply-and-demand-zones-guide</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/nen-trade-quy-hay-tai-khoan-ca-nhan</loc>
+    <loc>https://takeprofit.cloud/prop-firm-vs-personal-account</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/vi-sao-lai-100-thi-be-teo-ma-mat-100-thi-dau-the</loc>
+    <loc>https://takeprofit.cloud/loss-aversion-trading-psychology</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/dep-dat-muc-tieu-theo-ngay-di</loc>
+    <loc>https://takeprofit.cloud/why-daily-profit-targets-fail</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/toi-bi-quy-funding-traders-tu-choi-tai-khoan-100k</loc>
+    <loc>https://takeprofit.cloud/funding-traders-100k-payout-rejection-case-study</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/top-san-forex-o-nhat</loc>
+    <loc>https://takeprofit.cloud/top-forex-brokers-in-japan</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/top-san-forex-dao-sip</loc>
+    <loc>https://takeprofit.cloud/top-cysec-forex-brokers-cyprus</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/top-san-forex-o-anh</loc>
+    <loc>https://takeprofit.cloud/top-fca-forex-brokers-uk</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/top-san-forex-o-my</loc>
+    <loc>https://takeprofit.cloud/top-regulated-forex-brokers-usa</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/lich-kinh-te-la-gi</loc>
+    <loc>https://takeprofit.cloud/economic-calendar-trading-guide</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/webtrader-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-webtrader</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/cap-tien-te-trong-forex-la-gi</loc>
+    <loc>https://takeprofit.cloud/forex-currency-pairs-explained</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/cpi-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-cpi-inflation-trading</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/co-phieu-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-a-stock</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/mo-tai-khoan-chung-khoan</loc>
+    <loc>https://takeprofit.cloud/how-to-open-stock-brokerage-account</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/cach-doc-bang-gia-chung-khoan</loc>
+    <loc>https://takeprofit.cloud/how-to-read-stock-price-board</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/cach-doc-bao-cao-tai-chinh</loc>
+    <loc>https://takeprofit.cloud/how-to-read-financial-statements</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/he-so-beta-trong-chung-khoan</loc>
+    <loc>https://takeprofit.cloud/what-is-stock-beta-coefficient</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/roce-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-roce-ratio</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/roi-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-roi-return-on-investment</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/paul-tudor-jones-huyen-thoai-quan-tri-rui-ro</loc>
+    <loc>https://takeprofit.cloud/paul-tudor-jones-risk-management-legend</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/huong-dan-xac-minh-kyc-va-bao-mat-tai-khoan</loc>
+    <loc>https://takeprofit.cloud/forex-kyc-verification-security-guide</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/luu-y-khi-nhan-bonus-san-forex</loc>
+    <loc>https://takeprofit.cloud/forex-broker-bonus-terms-guide</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/forex-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-forex</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/cfd-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-cfd-trading</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/forex-co-hop-phap-o-viet-nam-khong</loc>
+    <loc>https://takeprofit.cloud/forex-trading-regulation-and-legality</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/bid-ask-la-gi</loc>
+    <loc>https://takeprofit.cloud/bid-ask-spread-explained</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/long-short-la-gi</loc>
+    <loc>https://takeprofit.cloud/long-and-short-positions-explained</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/pip-va-point-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-pip-and-point</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/lot-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-forex-lot-size</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/don-bay-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-forex-leverage</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/margin-forex-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-forex-margin</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/thuat-ngu-trong-giao-dich-ky-quy</loc>
+    <loc>https://takeprofit.cloud/margin-trading-glossary</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/stop-out-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-stop-out-level</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/spread-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-forex-spread</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/commission-la-gi</loc>
+    <loc>https://takeprofit.cloud/forex-commission-vs-spread</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/swap-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-forex-swap-rollover</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/truot-gia-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-slippage-in-forex</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/cac-loai-lenh-giao-dich</loc>
+    <loc>https://takeprofit.cloud/forex-order-types-explained</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/stop-loss-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-stop-loss-order</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/take-profit-la-gi</loc>
+    <loc>https://takeprofit.cloud/what-is-take-profit-order</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/dau-hieu-san-forex-lua-dao</loc>
+    <loc>https://takeprofit.cloud/how-to-spot-scam-forex-brokers</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/huong-dan-nap-rut-an-toan</loc>
+    <loc>https://takeprofit.cloud/safe-forex-deposit-withdrawal-guide</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/ty-le-risk-reward</loc>
+    <loc>https://takeprofit.cloud/risk-reward-ratio-guide</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://takeprofit.cloud/khi-nao-len-tai-khoan-that</loc>
+    <loc>https://takeprofit.cloud/when-to-switch-demo-to-live-account</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>

@@ -88,7 +88,7 @@ export const CoursePage: React.FC = () => {
             <li className="opacity-60">›</li>
             <li>
               <Link
-                to={lp('/chuyen-muc/khoa-hoc-forex-cho-nguoi-moi-bat-dau')}
+                to={lp('/category/forex-101-course')}
                 className="transition-colors hover:text-strong hover:underline"
               >
                 Academy

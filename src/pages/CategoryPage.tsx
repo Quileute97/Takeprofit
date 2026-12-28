@@ -19,7 +19,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
     setPage(1);
   }, [slug, allBlog, searchQuery]);
 
-  const currentSlug = allBlog ? 'blog' : slug ?? 'kien-thuc-forex';
+  const currentSlug = allBlog ? 'blog' : slug ?? 'forex-academy';
   const meta = allBlog
     ? {
         slug: 'blog',
@@ -33,7 +33,7 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
         badgeCount: isVi ? `${allArticles.length} bài viết` : `${allArticles.length} articles`,
         tagLabel: isVi ? 'Kho bài viết' : 'Research Library',
       }
-    : CATEGORIES[currentSlug] ?? CATEGORIES['kien-thuc-forex'];
+    : CATEGORIES[currentSlug] ?? CATEGORIES['forex-academy'];
 
   const filteredArticles = useMemo(() => {
     const base = allBlog
@@ -65,12 +65,12 @@ export const CategoryPage: React.FC<{ allBlog?: boolean }> = ({ allBlog = false 
   const pagedArticles = gridArticles.slice((page - 1) * pageSize, page * pageSize);
 
   const navPills = [
-    { slug: 'kien-thuc-forex', label: isVi ? 'Kiến thức Forex' : 'Forex Academy', to: lp('/chuyen-muc/kien-thuc-forex') },
-    { slug: 'kien-thuc-chung-khoan', label: isVi ? 'Kiến thức chứng khoán' : 'Equities & Investing', to: lp('/chuyen-muc/kien-thuc-chung-khoan') },
+    { slug: 'forex-academy', label: isVi ? 'Kiến thức Forex' : 'Forex Academy', to: lp('/category/forex-academy') },
+    { slug: 'stock-investing', label: isVi ? 'Kiến thức chứng khoán' : 'Equities & Investing', to: lp('/category/stock-investing') },
     { slug: 'khoa-hoc', label: isVi ? 'Khóa học cho người mới' : 'Forex 101 Course', to: lp('/course') },
-    { slug: 'danh-gia-chi-tiet-cac-san-forex', label: isVi ? 'Đánh giá sàn Forex' : 'Broker Reviews', to: lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex') },
-    { slug: 'ngoi-den-huyen-thoai', label: isVi ? 'Ngôi đền huyền thoại' : 'Market Legends', to: lp('/chuyen-muc/ngoi-den-huyen-thoai') },
-    { slug: 'bai-viet', label: isVi ? 'Chuyện Trading' : 'Trading Insights', to: lp('/chuyen-muc/bai-viet') },
+    { slug: 'broker-reviews', label: isVi ? 'Đánh giá sàn Forex' : 'Broker Reviews', to: lp('/category/broker-reviews') },
+    { slug: 'market-legends', label: isVi ? 'Ngôi đền huyền thoại' : 'Market Legends', to: lp('/category/market-legends') },
+    { slug: 'trading-insights', label: isVi ? 'Chuyện Trading' : 'Trading Insights', to: lp('/category/trading-insights') },
   ];
 
   const scrollTrack = (dir: -1 | 1) => {

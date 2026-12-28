@@ -228,11 +228,11 @@ export const SearchPage: React.FC = () => {
               </p>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {[
-                  { to: lp('/chuyen-muc/kien-thuc-forex'), name: 'Forex Trading Academy', count: '117 guides' },
+                  { to: lp('/category/forex-academy'), name: 'Forex Trading Academy', count: '117 guides' },
                   { to: lp('/course'), name: 'Forex 101 Beginner Course', count: '39 lessons' },
-                  { to: lp('/chuyen-muc/kien-thuc-chung-khoan'), name: 'Equities & Stock Valuation', count: '101 guides' },
+                  { to: lp('/category/stock-investing'), name: 'Equities & Stock Valuation', count: '101 guides' },
                   { to: lp('/brokers'), name: 'Verified Broker Rankings', count: '49 brokers' },
-                  { to: lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex'), name: 'In-Depth Broker Reviews', count: '58 reviews' },
+                  { to: lp('/category/broker-reviews'), name: 'In-Depth Broker Reviews', count: '58 reviews' },
                   { to: lp('/books'), name: 'Trading & Investing Books', count: '20 classics' },
                 ].map((c) => (
                   <Link

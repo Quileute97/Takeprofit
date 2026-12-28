@@ -18,6 +18,31 @@ export const HomePage: React.FC = () => {
     xau: '$3,720.5',
     asOf: 'Last close',
   });
+  const [liveNews, setLiveNews] = useState<
+    Array<{
+      title: string;
+      news_url: string;
+      source_name: string;
+      sentiment: string;
+      currency: string[];
+      date: string;
+    }>
+  >([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/v1/forex-news?section=general&items=4')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json: { data?: typeof liveNews } | null) => {
+        if (active && Array.isArray(json?.data)) {
+          setLiveNews(json.data.slice(0, 4));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -51,17 +76,17 @@ export const HomePage: React.FC = () => {
   const algoBots = useCmsAlgoBots().filter((b) => b.active !== false);
   const icPartner = allBrokers.find((b) => b.id === 'icmarkets') ?? allBrokers[0];
   const fxproPartner = allBrokers.find((b) => b.id === 'fxpro') ?? allBrokers[1];
-  const heroArticle = allArticles.find((a) => a.slug === 'backtest-la-gi') ?? allArticles[0];
-  const sponsorArticle = allArticles.find((a) => a.slug === 'xm-nen-tang-giao-dich-da-tai-san') ?? allArticles[1];
-  const smcArticle = allArticles.find((a) => a.slug === 'bos-choch-la-gi') ?? allArticles[2];
+  const heroArticle = allArticles.find((a) => a.slug === 'what-is-backtesting') ?? allArticles[0];
+  const sponsorArticle = allArticles.find((a) => a.slug === 'xm-multi-asset-trading-platform') ?? allArticles[1];
+  const smcArticle = allArticles.find((a) => a.slug === 'what-is-bos-and-choch') ?? allArticles[2];
 
   const latestSlugs = [
-    'breakout-la-gi',
-    'ea-forex-la-gi',
-    'gio-giao-dich-vang',
-    'ke-hoach-giao-dich',
-    'nhat-ky-giao-dich',
-    'phan-ky-la-gi',
+    'what-is-breakout-trading',
+    'what-is-forex-ea',
+    'gold-xauusd-trading-hours',
+    'trading-plan-guide',
+    'trading-journal-guide',
+    'what-is-divergence-trading',
   ];
   const latestArticles = [
     ...allArticles
@@ -80,9 +105,9 @@ export const HomePage: React.FC = () => {
     {
       tag: isVi ? 'Nền tảng' : 'Core Strategy',
       title: isVi ? 'Kiến thức Forex' : 'Forex Academy',
-      to: lp('/chuyen-muc/kien-thuc-forex'),
+      to: lp('/category/forex-academy'),
       items: allArticles.filter((a) =>
-        ['quan-ly-von-khi-thi-quy', 'quet-thanh-khoan-la-gi', 'tai-khoan-demo-la-gi', 'vung-cung-cau-la-gi'].includes(
+        ['prop-firm-risk-management', 'what-is-liquidity-sweep', 'what-is-demo-trading-account', 'supply-and-demand-zones-guide'].includes(
           a.slug
         )
       ),
@@ -90,21 +115,21 @@ export const HomePage: React.FC = () => {
     {
       tag: isVi ? 'Góc nhìn' : 'Mindset & Risk',
       title: isVi ? 'Chuyện Trading' : 'Trading Insights',
-      to: lp('/chuyen-muc/bai-viet'),
-      items: allArticles.filter((a) => a.categorySlug === 'bai-viet').slice(0, 4),
+      to: lp('/category/trading-insights'),
+      items: allArticles.filter((a) => a.categorySlug === 'trading-insights').slice(0, 4),
     },
     {
       tag: isVi ? 'Chọn sàn' : 'Due Diligence',
       title: isVi ? 'Đánh giá sàn Forex' : 'Verified Broker Reviews',
-      to: lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex'),
-      items: allArticles.filter((a) => a.categorySlug === 'danh-gia-chi-tiet-cac-san-forex').slice(0, 4),
+      to: lp('/category/broker-reviews'),
+      items: allArticles.filter((a) => a.categorySlug === 'broker-reviews').slice(0, 4),
     },
     {
       tag: isVi ? 'Cho người mới' : 'Structured Path',
       title: isVi ? 'Khóa học Forex cho người mới' : 'Forex 101 Beginner Course',
       to: lp('/course'),
       items: allArticles.filter((a) =>
-        ['lich-kinh-te-la-gi', 'webtrader-la-gi', 'cap-tien-te-trong-forex-la-gi', 'cpi-la-gi'].includes(a.slug)
+        ['economic-calendar-trading-guide', 'what-is-webtrader', 'forex-currency-pairs-explained', 'what-is-cpi-inflation-trading'].includes(a.slug)
       ),
     },
   ];
@@ -393,12 +418,83 @@ export const HomePage: React.FC = () => {
                   >
                     🔑 {isVi ? 'Cổng License' : 'License Portal'}
                   </Link>
+                  <Link
+                    to={lp('/news')}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1.5 font-display text-xs font-semibold text-sky-300 transition hover:bg-sky-400/20"
+                  >
+                    📰 {isVi ? 'Tin Forex Live' : 'Forex News'}
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* 1B. LIVE FOREX NEWS WIRE (FOREXNEWSAPI.COM) */}
+      {liveNews.length > 0 && (
+        <section className="mx-auto mt-14 max-w-[1240px] px-5 sm:px-8" data-reveal="">
+          <div className="glass p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+              <div className="flex items-center gap-2.5">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_#4ade80]" />
+                <h2 className="font-display text-base font-bold text-strong sm:text-lg">
+                  {isVi ? 'Tin Tức Forex Trực Tiếp' : 'Live Forex News Wire'}
+                </h2>
+                <span className="hidden rounded-full border border-accent/25 bg-brand/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-accent sm:inline">
+                  forexnewsapi.com
+                </span>
+              </div>
+              <Link
+                to={lp('/news')}
+                className="font-display text-xs font-semibold text-accent transition hover:text-white"
+              >
+                {isVi ? 'Xem tất cả tin tức →' : 'Open full news wire →'}
+              </Link>
+            </div>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {liveNews.map((item, idx) => {
+                const external = item.news_url.startsWith('http') && !item.news_url.includes('takeprofit.cloud');
+                const sentLower = (item.sentiment || '').toLowerCase();
+                const sentColor =
+                  sentLower === 'positive'
+                    ? 'text-emerald-400'
+                    : sentLower === 'negative'
+                    ? 'text-rose-400'
+                    : 'text-muted';
+                return (
+                  <a
+                    key={`${item.news_url}-${idx}`}
+                    href={item.news_url || lp('/news')}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                    className="group flex flex-col justify-between rounded-2xl border border-line bg-bg/65 p-4 transition hover:border-accent/45 hover:bg-card-2"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                        <span className="truncate font-bold text-accent">{item.source_name}</span>
+                        <span className={`shrink-0 font-bold uppercase ${sentColor}`}>
+                          {item.sentiment || 'Neutral'}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 line-clamp-2 font-display text-sm font-semibold leading-snug text-strong transition-colors group-hover:text-accent">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-2 font-mono text-[10px] text-faint">
+                      <span className="truncate">
+                        {item.currency?.length ? item.currency.slice(0, 2).join(' · ').replace(/-/g, '/') : 'FX Macro'}
+                      </span>
+                      <span className="shrink-0 text-accent">↗</span>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 2. BROKER MARQUEE WITH OFFICIAL LOGOS */}
       <section
@@ -909,7 +1005,7 @@ export const HomePage: React.FC = () => {
           {BOOKS.map((book, idx) => (
             <Link
               key={book.id}
-              to={`/chuyen-muc/review-sach#${book.id}`}
+              to={`/books#${book.id}`}
               className="group"
               data-reveal=""
               style={{ '--d': `${idx * 60}ms` } as React.CSSProperties}

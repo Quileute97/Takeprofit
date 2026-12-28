@@ -60,8 +60,8 @@ export interface Article {
 }
 
 export const CATEGORIES: Record<string, CategoryMeta> = {
-  'kien-thuc-forex': {
-    slug: 'kien-thuc-forex',
+  'forex-academy': {
+    slug: 'forex-academy',
     name: 'Forex Trading Academy',
     shortDesc: 'Technical structure, candlestick action, indicators & risk management.',
     longDesc:
@@ -69,8 +69,8 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     badgeCount: '117 articles',
     tagLabel: 'Core Strategy',
   },
-  'kien-thuc-chung-khoan': {
-    slug: 'kien-thuc-chung-khoan',
+  'stock-investing': {
+    slug: 'stock-investing',
     name: 'Equities & Stock Investing',
     shortDesc: 'Stocks, fundamental valuation ratios & long-term portfolio building.',
     longDesc:
@@ -78,8 +78,8 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     badgeCount: '101 articles',
     tagLabel: 'Equities',
   },
-  'khoa-hoc-forex-cho-nguoi-moi-bat-dau': {
-    slug: 'khoa-hoc-forex-cho-nguoi-moi-bat-dau',
+  'forex-101-course': {
+    slug: 'forex-101-course',
     name: 'Forex 101 for Beginners',
     shortDesc: 'Structured step-by-step curriculum from zero.',
     longDesc:
@@ -87,8 +87,8 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     badgeCount: '94 articles',
     tagLabel: 'Beginners',
   },
-  'danh-gia-chi-tiet-cac-san-forex': {
-    slug: 'danh-gia-chi-tiet-cac-san-forex',
+  'broker-reviews': {
+    slug: 'broker-reviews',
     name: 'Verified Broker Reviews',
     shortDesc: 'Regulation checks, execution fees, spreads & funding audits.',
     longDesc:
@@ -96,8 +96,8 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     badgeCount: '58 articles',
     tagLabel: 'Broker Audits',
   },
-  'bai-viet': {
-    slug: 'bai-viet',
+  'trading-insights': {
+    slug: 'trading-insights',
     name: 'Trading Psychology & Insights',
     shortDesc: 'Mindset, prop-firm risk frameworks & real market lessons.',
     longDesc:
@@ -105,8 +105,8 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     badgeCount: '64 articles',
     tagLabel: 'Insights',
   },
-  'huong-dan-mo-tai-khoan-forex': {
-    slug: 'huong-dan-mo-tai-khoan-forex',
+  'account-guides': {
+    slug: 'account-guides',
     name: 'Account Setup & KYC Guides',
     shortDesc: 'Registration, KYC verification, 2FA security & safe withdrawals.',
     longDesc:
@@ -114,8 +114,8 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     badgeCount: '32 articles',
     tagLabel: 'Onboarding',
   },
-  'ngoi-den-huyen-thoai': {
-    slug: 'ngoi-den-huyen-thoai',
+  'market-legends': {
+    slug: 'market-legends',
     name: 'Wall Street & Macro Legends',
     shortDesc: 'Profiles of legendary macro hedge fund & quantitative traders.',
     longDesc:
@@ -123,8 +123,8 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     badgeCount: '24 articles',
     tagLabel: 'Legends',
   },
-  'tong-hop-khuyen-mai-forex': {
-    slug: 'tong-hop-khuyen-mai-forex',
+  'forex-promotions': {
+    slug: 'forex-promotions',
     name: 'Broker Promotions & Bonuses',
     shortDesc: 'Deposit credits, fee rebates & swap-free programs explained.',
     longDesc:
@@ -132,8 +132,8 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     badgeCount: '12 articles',
     tagLabel: 'Promotions',
   },
-  'tong-hop-cuoc-thi-forex': {
-    slug: 'tong-hop-cuoc-thi-forex',
+  'trading-contests': {
+    slug: 'trading-contests',
     name: 'Trading Competitions',
     shortDesc: 'Global Demo & Live trading tournaments.',
     longDesc:
@@ -141,8 +141,8 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     badgeCount: '9 articles',
     tagLabel: 'Events',
   },
-  'tin-doi-tac': {
-    slug: 'tin-doi-tac',
+  'partner-news': {
+    slug: 'partner-news',
     name: 'Broker Platform Updates',
     shortDesc: 'Product releases & execution upgrades from global brokers.',
     longDesc:
@@ -154,11 +154,11 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
 
 export const ARTICLES: Article[] = [
   {
-    slug: 'backtest-la-gi',
+    slug: 'what-is-backtesting',
     title: 'What Is Backtesting? How to Backtest a Forex Strategy Properly',
     excerpt:
       'Backtesting evaluates a trading strategy on historical price data. Learn manual chart testing, TradingView Bar Replay, MT5 Strategy Tester, and the key statistical traps to avoid.',
-    categorySlug: 'kien-thuc-forex',
+    categorySlug: 'forex-academy',
     categoryName: 'Forex Trading Academy',
     date: 'Oct 16, 2026',
     readMinutes: 10,
@@ -243,11 +243,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'bos-choch-la-gi',
+    slug: 'what-is-bos-and-choch',
     title: 'BOS vs. CHoCH Explained: Reading Market Structure in Smart Money Concepts',
     excerpt:
       'Master the difference between Break of Structure (BOS — trend continuation) and Change of Character (CHoCH — early reversal signal), plus how to filter out lower-timeframe fakeouts.',
-    categorySlug: 'kien-thuc-forex',
+    categorySlug: 'forex-academy',
     categoryName: 'Forex Trading Academy',
     date: 'Oct 16, 2026',
     readMinutes: 11,
@@ -304,11 +304,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'xm-nen-tang-giao-dich-da-tai-san',
+    slug: 'xm-multi-asset-trading-platform',
     title: 'Comprehensive Guide to the XM Multi-Asset Trading Ecosystem',
     excerpt:
       'An overview of XM’s 1,400+ CFD instruments, commission-free Ultra Low accounts, mobile execution architecture, and client protection standards.',
-    categorySlug: 'tin-doi-tac',
+    categorySlug: 'partner-news',
     categoryName: 'Broker Platform Updates',
     date: 'Dec 7, 2026',
     readMinutes: 9,
@@ -337,11 +337,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'breakout-la-gi',
+    slug: 'what-is-breakout-trading',
     title: 'What Is Breakout Trading? Spotting True Breakouts vs. Bull & Bear Traps',
     excerpt:
       'How to trade range expansions safely: 3 warning signs of a False Breakout (stop-hunt trap) and why tight pre-breakout consolidation matters.',
-    categorySlug: 'kien-thuc-forex',
+    categorySlug: 'forex-academy',
     categoryName: 'Forex Trading Academy',
     date: 'Oct 16, 2026',
     readMinutes: 8,
@@ -375,11 +375,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'ea-forex-la-gi',
+    slug: 'what-is-forex-ea',
     title: 'Algorithmic Trading Bots (EAs & cBots): Setup, Vetting & Martingale Risks',
     excerpt:
       'Understand automated trading systems on MT4/MT5 and cTrader Automate: how to distinguish disciplined trend-following bots from account-blowing Grid/Martingale scripts.',
-    categorySlug: 'kien-thuc-forex',
+    categorySlug: 'forex-academy',
     categoryName: 'Forex Trading Academy',
     date: 'Oct 16, 2026',
     readMinutes: 10,
@@ -411,11 +411,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'gio-giao-dich-vang',
+    slug: 'gold-xauusd-trading-hours',
     title: 'Global Gold (XAU/USD) Trading Sessions & Peak Liquidity Hours (2026 Guide)',
     excerpt:
       'Complete Asian, London, and New York session schedule for XAU/USD across Daylight Saving shifts, peak London–NY overlap volatility, and the daily rollover spread trap.',
-    categorySlug: 'kien-thuc-forex',
+    categorySlug: 'forex-academy',
     categoryName: 'Forex Trading Academy',
     date: 'Oct 16, 2026',
     readMinutes: 7,
@@ -452,11 +452,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'ke-hoach-giao-dich',
+    slug: 'trading-plan-guide',
     title: 'How to Build an Institutional-Grade Trading Plan (7-Part Template)',
     excerpt:
       'The 7 mandatory components of a battle-tested Trading Plan so you know exactly which pairs to trade, what A+ confluence to wait for, and when to shut down your terminal.',
-    categorySlug: 'kien-thuc-forex',
+    categorySlug: 'forex-academy',
     categoryName: 'Forex Trading Academy',
     date: 'Oct 16, 2026',
     readMinutes: 12,
@@ -486,11 +486,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'nhat-ky-giao-dich',
+    slug: 'trading-journal-guide',
     title: 'Why Keep a Trading Journal? How Tagging Mistakes Fixes P&L Leaks Fast',
     excerpt:
       'Logging pre-trade screenshots, macro context, and rule violations reveals hidden profit leaks faster than switching indicators ever will.',
-    categorySlug: 'kien-thuc-forex',
+    categorySlug: 'forex-academy',
     categoryName: 'Forex Trading Academy',
     date: 'Oct 16, 2026',
     readMinutes: 8,
@@ -510,11 +510,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'phan-ky-la-gi',
+    slug: 'what-is-divergence-trading',
     title: 'RSI & MACD Divergence Guide: Regular vs. Hidden Momentum Divergence',
     excerpt:
       'Combine Regular and Hidden RSI/MACD momentum divergence with higher-timeframe support, resistance, and sovereign rate-spread extremes.',
-    categorySlug: 'kien-thuc-forex',
+    categorySlug: 'forex-academy',
     categoryName: 'Forex Trading Academy',
     date: 'Oct 16, 2026',
     readMinutes: 7,
@@ -543,11 +543,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'quan-ly-von-khi-thi-quy',
+    slug: 'prop-firm-risk-management',
     title: 'Prop-Firm Risk Management: Passing Challenges Without Breaching Daily Drawdown',
     excerpt:
       'Why risking 0.25%–0.50% per trade is essential when trading prop-firm accounts governed by a 5% Maximum Daily Loss and 10% Maximum Overall Drawdown.',
-    categorySlug: 'kien-thuc-forex',
+    categorySlug: 'forex-academy',
     categoryName: 'Forex Trading Academy',
     date: 'Oct 16, 2026',
     readMinutes: 9,
@@ -568,11 +568,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'quet-thanh-khoan-la-gi',
+    slug: 'what-is-liquidity-sweep',
     title: 'What Is a Liquidity Sweep? How Institutions Hunt Stops Before Reversing',
     excerpt:
       'Why price routinely pierces obvious double bottoms to trigger your Stop Loss right before rallying in your predicted direction — and how to trade after the sweep.',
-    categorySlug: 'kien-thuc-forex',
+    categorySlug: 'forex-academy',
     categoryName: 'Forex Trading Academy',
     date: 'Oct 16, 2026',
     readMinutes: 9,
@@ -592,11 +592,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'tai-khoan-demo-la-gi',
+    slug: 'what-is-demo-trading-account',
     title: 'How to Use a Forex Demo Account Effectively Without Building Bad Habits',
     excerpt:
       'Configure your Demo balance to match your realistic live deposit so you master lot-size execution and discipline instead of gambling virtual six-figure balances.',
-    categorySlug: 'khoa-hoc-forex-cho-nguoi-moi-bat-dau',
+    categorySlug: 'forex-101-course',
     categoryName: 'Forex 101 for Beginners',
     date: 'Oct 16, 2026',
     readMinutes: 7,
@@ -616,11 +616,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'vung-cung-cau-la-gi',
+    slug: 'supply-and-demand-zones-guide',
     title: 'Supply and Demand Zones: Identifying High-Probability Institutional Imbalances',
     excerpt:
       'Learn the 4 classic Supply & Demand structures (RBR, DBD, DBR, RBD) and how to score zone quality using departure velocity and freshness.',
-    categorySlug: 'kien-thuc-forex',
+    categorySlug: 'forex-academy',
     categoryName: 'Forex Trading Academy',
     date: 'Oct 16, 2026',
     readMinutes: 10,
@@ -640,11 +640,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'nen-trade-quy-hay-tai-khoan-ca-nhan',
+    slug: 'prop-firm-vs-personal-account',
     title: 'Prop Firms vs. Personal Live Accounts: An Honest Capital Allocation Comparison',
     excerpt:
       'A candid breakdown of paying $500 for a $100K evaluation versus compounding a personal ECN brokerage account: drawdown psychology, rule risk, and payout diversification.',
-    categorySlug: 'bai-viet',
+    categorySlug: 'trading-insights',
     categoryName: 'Trading Psychology & Insights',
     date: 'Aug 19, 2026',
     readMinutes: 11,
@@ -664,11 +664,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'vi-sao-lai-100-thi-be-teo-ma-mat-100-thi-dau-the',
+    slug: 'loss-aversion-trading-psychology',
     title: 'Loss Aversion in Trading: Why Losing $100 Hurts Twice as Much as Winning $100',
     excerpt:
       'Nobel laureate Daniel Kahneman’s Prospect Theory explains why retail traders cut winners prematurely at +$20 yet hold losing trades down to -$200.',
-    categorySlug: 'bai-viet',
+    categorySlug: 'trading-insights',
     categoryName: 'Trading Psychology & Insights',
     date: 'May 13, 2026',
     readMinutes: 8,
@@ -689,11 +689,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'dep-dat-muc-tieu-theo-ngay-di',
+    slug: 'why-daily-profit-targets-fail',
     title: 'Stop Setting Daily Dollar Profit Targets in Trading',
     excerpt:
       'Forcing a "$100 every single day" quota turns you into a hostage during choppy, low-probability sessions and triggers destructive overtrading.',
-    categorySlug: 'bai-viet',
+    categorySlug: 'trading-insights',
     categoryName: 'Trading Psychology & Insights',
     date: 'Mar 8, 2026',
     readMinutes: 7,
@@ -713,11 +713,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'toi-bi-quy-funding-traders-tu-choi-tai-khoan-100k',
+    slug: 'funding-traders-100k-payout-rejection-case-study',
     title: 'Lessons from a Denied $100K Prop Payout: Hidden Consistency Rules & Firm Vetting',
     excerpt:
       'Real-world lessons on hidden lot-size consistency clauses, news-trading restrictions, and why counterparty due diligence matters as much as chart analysis.',
-    categorySlug: 'bai-viet',
+    categorySlug: 'trading-insights',
     categoryName: 'Trading Psychology & Insights',
     date: 'Jan 20, 2026',
     readMinutes: 10,
@@ -737,11 +737,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'top-san-forex-o-nhat',
+    slug: 'top-forex-brokers-in-japan',
     title: 'JFSA Regulated Forex Brokers in Japan: Strict 1:25 Leverage & Trust Bank Protection',
     excerpt:
       'Inside Japan’s Financial Services Agency (JFSA) framework: mandatory 100% independent Trust Bank fund segregation, 1:25 leverage caps, and leading global brokers.',
-    categorySlug: 'danh-gia-chi-tiet-cac-san-forex',
+    categorySlug: 'broker-reviews',
     categoryName: 'Verified Broker Reviews',
     date: 'Feb 28, 2026',
     readMinutes: 9,
@@ -761,11 +761,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'top-san-forex-dao-sip',
+    slug: 'top-cysec-forex-brokers-cyprus',
     title: 'Top 6 CySEC Regulated Forex Brokers in Europe (2026 MiFID II Guide)',
     excerpt:
       'How Cyprus Securities and Exchange Commission (CySEC) oversight, EU MiFID II transparency, and the €20,000 Investor Compensation Fund (ICF) protect traders.',
-    categorySlug: 'danh-gia-chi-tiet-cac-san-forex',
+    categorySlug: 'broker-reviews',
     categoryName: 'Verified Broker Reviews',
     date: 'Feb 26, 2026',
     readMinutes: 10,
@@ -785,11 +785,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'top-san-forex-o-anh',
+    slug: 'top-fca-forex-brokers-uk',
     title: 'Top 4 UK FCA Regulated Forex Brokers (2026): Verifying FRN Licenses & £85,000 FSCS',
     excerpt:
       'Why the UK Financial Conduct Authority (FCA) remains the global gold standard in broker supervision, featuring £85,000 FSCS protection and public FRN registry checks.',
-    categorySlug: 'danh-gia-chi-tiet-cac-san-forex',
+    categorySlug: 'broker-reviews',
     categoryName: 'Verified Broker Reviews',
     date: 'Feb 25, 2026',
     readMinutes: 11,
@@ -810,11 +810,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'top-san-forex-o-my',
+    slug: 'top-regulated-forex-brokers-usa',
     title: 'US NFA & CFTC Regulated Forex Brokers: The $20 Million Net Capital Standard',
     excerpt:
       'Why strict Dodd-Frank $20M adjusted net capital rules leave fewer than 10 retail FX dealers legally operating in the United States.',
-    categorySlug: 'danh-gia-chi-tiet-cac-san-forex',
+    categorySlug: 'broker-reviews',
     categoryName: 'Verified Broker Reviews',
     date: 'Feb 25, 2026',
     readMinutes: 9,
@@ -834,11 +834,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'lich-kinh-te-la-gi',
+    slug: 'economic-calendar-trading-guide',
     title: 'How to Read the Forex Economic Calendar: Actual vs. Consensus Forecast Surprises',
     excerpt:
       'Filter high-impact Tier-1 macro releases, interpret Actual vs. Forecast deviations, and protect open positions from news-release slippage.',
-    categorySlug: 'khoa-hoc-forex-cho-nguoi-moi-bat-dau',
+    categorySlug: 'forex-101-course',
     categoryName: 'Forex 101 for Beginners',
     date: 'May 16, 2026',
     readMinutes: 9,
@@ -859,11 +859,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'webtrader-la-gi',
+    slug: 'what-is-webtrader',
     title: 'WebTrader vs. Desktop MT5 & cTrader: When to Trade in Your Browser',
     excerpt:
       'Execute trades directly in Chrome or Safari with zero installation: HTML5 WebTerminal advantages and when you need Desktop/VPS software for cBots & EAs.',
-    categorySlug: 'khoa-hoc-forex-cho-nguoi-moi-bat-dau',
+    categorySlug: 'forex-101-course',
     categoryName: 'Forex 101 for Beginners',
     date: 'May 16, 2026',
     readMinutes: 8,
@@ -884,11 +884,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'cap-tien-te-trong-forex-la-gi',
+    slug: 'forex-currency-pairs-explained',
     title: 'Major Currency Pairs Explained: Base vs. Quote Currency & Global Liquidity',
     excerpt:
       'Understand Base and Quote currency mechanics and why focusing on the 7 USD Major pairs delivers the tightest Raw ECN spreads and cleanest macro trends.',
-    categorySlug: 'khoa-hoc-forex-cho-nguoi-moi-bat-dau',
+    categorySlug: 'forex-101-course',
     categoryName: 'Forex 101 for Beginners',
     date: 'May 15, 2026',
     readMinutes: 10,
@@ -909,11 +909,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'cpi-la-gi',
+    slug: 'what-is-cpi-inflation-trading',
     title: 'US CPI Inflation & Interest Rate Transmission: How CPI Moves Yields, DXY & Gold',
     excerpt:
       'Follow the institutional macro chain reaction: US Core CPI surprise → Fed funds rate repricing → 2Y/10Y Treasury yields → DXY, GBP/USD, EUR/USD & XAU/USD.',
-    categorySlug: 'khoa-hoc-forex-cho-nguoi-moi-bat-dau',
+    categorySlug: 'forex-101-course',
     categoryName: 'Forex 101 for Beginners',
     date: 'May 15, 2026',
     readMinutes: 10,
@@ -934,11 +934,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'co-phieu-la-gi',
+    slug: 'what-is-a-stock',
     title: 'Equities 101: How Stock Ownership, EPS Growth & Dividend Compounding Work',
     excerpt:
       'Understand fractional business ownership, capital appreciation vs. dividend yield, and why long-term stock prices track Earnings Per Share (EPS) and ROE.',
-    categorySlug: 'kien-thuc-chung-khoan',
+    categorySlug: 'stock-investing',
     categoryName: 'Equities & Stock Investing',
     date: 'Jun 10, 2026',
     readMinutes: 14,
@@ -959,11 +959,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'mo-tai-khoan-chung-khoan',
+    slug: 'how-to-open-stock-brokerage-account',
     title: 'How to Choose a Regulated Equity Brokerage Account: Fees, Margin & Custody',
     excerpt:
       'Key criteria for selecting a licensed securities brokerage: execution commissions, margin lending rates, custody safety, and institutional research access.',
-    categorySlug: 'kien-thuc-chung-khoan',
+    categorySlug: 'stock-investing',
     categoryName: 'Equities & Stock Investing',
     date: 'Jun 9, 2026',
     readMinutes: 12,
@@ -984,11 +984,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'cach-doc-bang-gia-chung-khoan',
+    slug: 'how-to-read-stock-price-board',
     title: 'Reading Level-2 Equity Order Books: Bid/Ask Depth, Volume & Settlement Cycles',
     excerpt:
       'Decode reference prices, bid-ask order book depth, matched volume clusters, and T+1 / T+2 clearing settlement mechanics for active equity traders.',
-    categorySlug: 'kien-thuc-chung-khoan',
+    categorySlug: 'stock-investing',
     categoryName: 'Equities & Stock Investing',
     date: 'Jun 8, 2026',
     readMinutes: 11,
@@ -1009,11 +1009,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'cach-doc-bao-cao-tai-chinh',
+    slug: 'how-to-read-financial-statements',
     title: 'How to Audit Corporate Financial Statements in 15 Minutes',
     excerpt:
       'Cross-verify the Balance Sheet, Income Statement, and Cash Flow Statement to spot accounting red flags before investing a dollar.',
-    categorySlug: 'kien-thuc-chung-khoan',
+    categorySlug: 'stock-investing',
     categoryName: 'Equities & Stock Investing',
     date: 'Jun 6, 2026',
     readMinutes: 14,
@@ -1034,11 +1034,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'he-so-beta-trong-chung-khoan',
+    slug: 'what-is-stock-beta-coefficient',
     title: 'Stock Beta Explained: Managing Portfolio Volatility Across Macro Cycles',
     excerpt:
       'Beta measures a stock’s sensitivity relative to the benchmark index (Beta = 1.0): when to rotate between high-beta growth and low-beta defensive sectors.',
-    categorySlug: 'kien-thuc-chung-khoan',
+    categorySlug: 'stock-investing',
     categoryName: 'Equities & Stock Investing',
     date: 'Jun 2, 2026',
     readMinutes: 11,
@@ -1058,11 +1058,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'roce-la-gi',
+    slug: 'what-is-roce-ratio',
     title: 'ROCE (Return on Capital Employed): Formula & Why It Beats ROE for Heavy Industry',
     excerpt:
       'Why ROCE reveals true capital efficiency across debt-intensive industries like utilities, steel, energy, and manufacturing far better than ROE alone.',
-    categorySlug: 'kien-thuc-chung-khoan',
+    categorySlug: 'stock-investing',
     categoryName: 'Equities & Stock Investing',
     date: 'Jun 2, 2026',
     readMinutes: 13,
@@ -1082,11 +1082,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'roi-la-gi',
+    slug: 'what-is-roi-return-on-investment',
     title: 'ROI vs. CAGR: Calculating True Compound Annualized Investment Returns',
     excerpt:
       'Learn the standard Return on Investment (ROI) formula, why raw ROI ignores the time value of money, and how to normalize any asset into annualized CAGR.',
-    categorySlug: 'kien-thuc-chung-khoan',
+    categorySlug: 'stock-investing',
     categoryName: 'Equities & Stock Investing',
     date: 'Jun 2, 2026',
     readMinutes: 12,
@@ -1106,11 +1106,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'paul-tudor-jones-huyen-thoai-quan-tri-rui-ro',
+    slug: 'paul-tudor-jones-risk-management-legend',
     title: 'Paul Tudor Jones: The Asymmetric 5:1 Risk Rule Behind Predicting Black Monday 1987',
     excerpt:
       'Why Tudor Investment’s billionaire founder believes "defense is ten times more important than offense" — achieving nearly four decades without a losing year.',
-    categorySlug: 'ngoi-den-huyen-thoai',
+    categorySlug: 'market-legends',
     categoryName: 'Wall Street & Macro Legends',
     date: 'Sep 14, 2026',
     readMinutes: 12,
@@ -1130,11 +1130,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'huong-dan-xac-minh-kyc-va-bao-mat-tai-khoan',
+    slug: 'forex-kyc-verification-security-guide',
     title: 'Broker KYC Verification & 4-Layer Trading Account Security Checklist',
     excerpt:
       'Pass Proof of Identity (POI) and Proof of Address (POA) verification on your first upload, follow strict first-party AML banking rules, and lock down 2FA.',
-    categorySlug: 'huong-dan-mo-tai-khoan-forex',
+    categorySlug: 'account-guides',
     categoryName: 'Account Setup & KYC Guides',
     date: 'Sep 22, 2026',
     readMinutes: 8,
@@ -1154,11 +1154,11 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'luu-y-khi-nhan-bonus-san-forex',
+    slug: 'forex-broker-bonus-terms-guide',
     title: 'Forex Broker Deposit Bonuses Explained: Drawdown-Bearing Credit vs. Margin-Only Traps',
     excerpt:
       'Avoid surprise stop-outs by knowing whether a broker’s deposit bonus actually cushions floating drawdown or vanishes the instant equity touches your cash balance.',
-    categorySlug: 'tong-hop-khuyen-mai-forex',
+    categorySlug: 'forex-promotions',
     categoryName: 'Broker Promotions & Bonuses',
     date: 'Dec 1, 2026',
     readMinutes: 8,

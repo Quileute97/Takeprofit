@@ -70,8 +70,8 @@ function createBlankArticle(): Article {
     slug: '',
     title: '',
     excerpt: '',
-    categorySlug: 'kien-thuc-forex',
-    categoryName: CATEGORIES['kien-thuc-forex'].name,
+    categorySlug: 'forex-academy',
+    categoryName: CATEGORIES['forex-academy'].name,
     date: today,
     readMinutes: 6,
     author: SITE_FOUNDER_NAME,
@@ -367,7 +367,7 @@ export const AdminPage: React.FC = () => {
       showToast('Please enter an Article Title and URL Slug.');
       return;
     }
-    const catMeta = CATEGORIES[editingArticle.categorySlug] ?? CATEGORIES['kien-thuc-forex'];
+    const catMeta = CATEGORIES[editingArticle.categorySlug] ?? CATEGORIES['forex-academy'];
     const cleanSections: ArticleSection[] = editingArticle.sections
       .filter((s) => s.heading.trim() || s.paragraphs.some((p) => p.trim()))
       .map((s, idx) => ({

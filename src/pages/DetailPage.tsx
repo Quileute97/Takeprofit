@@ -66,7 +66,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
         slug: lesson.slug,
         title: `${lesson.title} — Lesson ${lesson.number} (Forex 101)`,
         excerpt: `Lesson ${lesson.number} of Chapter ${chapter.number}: "${chapter.title}" in the free Forex 101 foundational curriculum on TAKEPROFIT (takeprofit.cloud).`,
-        categorySlug: 'khoa-hoc-forex-cho-nguoi-moi-bat-dau',
+        categorySlug: 'forex-101-course',
         categoryName: 'Forex 101 Course',
         date: 'Dec 7, 2026',
         readMinutes: lesson.readMinutes,
@@ -588,7 +588,7 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                     to={
                       courseLessonInfo
                         ? '/course'
-                        : `/chuyen-muc/${article.categorySlug}`
+                        : `/category/${article.categorySlug}`
                     }
                     className="transition-colors hover:text-strong hover:underline"
                   >

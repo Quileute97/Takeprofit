@@ -4,12 +4,14 @@ import {
   KNOWN_CONTENT_SLUGS,
   KNOWN_ENGLISH_ONLY_SLUGS,
 } from './known-routes';
+import { CATEGORY_SLUG_REDIRECTS, CONTENT_SLUG_REDIRECTS } from './slug-redirects';
 
 export interface WorkerEnv {
   ASSETS: {
     fetch(request: Request): Promise<Response>;
   };
   LICENSE_PUBLIC_KEY?: string;
+  FOREX_NEWS_API_TOKEN?: string;
 }
 
 interface SignedLicensePayload {
@@ -42,7 +44,7 @@ interface ValidateRequestBody {
 const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-TP-Public-Key',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-TP-Public-Key, X-Forex-News-Token',
   'Cache-Control': 'no-store',
 };
 
@@ -187,6 +189,29 @@ function resolveCanonicalSeoRedirect(url: URL, request: Request): string | null 
   if (CANONICAL_SLUG_MAP[lowerRest]) {
     restPath = CANONICAL_SLUG_MAP[lowerRest];
     changed = true;
+  } else if (lowerRest === '/chuyen-muc/algo-trade') {
+    restPath = '/algo-bots';
+    changed = true;
+  } else if (lowerRest === '/chuyen-muc/doi-tac-ib') {
+    restPath = '/ib-partners';
+    changed = true;
+  } else if (lowerRest.startsWith('/chuyen-muc/')) {
+    const oldCat = lowerRest.slice('/chuyen-muc/'.length);
+    const mappedCat = CATEGORY_SLUG_REDIRECTS[oldCat] || oldCat;
+    restPath = `/category/${mappedCat}`;
+    changed = true;
+  } else if (lowerRest.startsWith('/category/')) {
+    const cat = lowerRest.slice('/category/'.length);
+    if (CATEGORY_SLUG_REDIRECTS[cat]) {
+      restPath = `/category/${CATEGORY_SLUG_REDIRECTS[cat]}`;
+      changed = true;
+    }
+  } else if (lowerRest.startsWith('/') && !lowerRest.slice(1).includes('/')) {
+    const slugOnly = lowerRest.slice(1);
+    if (CONTENT_SLUG_REDIRECTS[slugOnly]) {
+      restPath = `/${CONTENT_SLUG_REDIRECTS[slugOnly]}`;
+      changed = true;
+    }
   }
 
   // 3. Canonicalize localized prefixes on English-only articles/lessons -> root English URL (prevents lang=vi on English content)
@@ -580,6 +605,14 @@ const EDGE_ROUTE_META: Record<string, { enTitle: string; enDesc: string; viTitle
     enDesc:
       'Explore research articles on Price Action, Smart Money Concepts (SMC), prop-firm risk management, sovereign yield spreads, and broker reviews.',
   },
+  '/news': {
+    enTitle: 'Live Forex News & Market Sentiment Feed (EUR/USD, GBP/USD, XAU/USD) | TAKEPROFIT',
+    enDesc:
+      'Real-time Forex headlines, central bank catalysts, and AI sentiment tags powered by Forex News API across EUR/USD, GBP/USD, XAU/USD, and USD/JPY.',
+    viTitle: 'Tin Tức Forex Trực Tiếp & Tâm Lý Thị Trường (EUR/USD, GBP/USD, XAU/USD) | TAKEPROFIT',
+    viDesc:
+      'Cập nhật tin tức Forex trực tiếp, quyết định lãi suất NHTW và chỉ báo tâm lý thị trường theo thời gian thực qua Forex News API.',
+  },
   '/search': {
     enTitle: 'Search Forex Guides, Broker Reviews & Macro Tools | TAKEPROFIT',
     enDesc:
@@ -655,6 +688,8 @@ const KNOWN_STATIC_PATHS = new Set([
   '/brokers',
   '/course',
   '/blog',
+  '/news',
+  '/forex-news',
   '/books',
   '/search',
   '/about',
@@ -676,6 +711,10 @@ function isKnownAppRoute(basePath: string): boolean {
   if (lower.startsWith('/algo-bots/') || lower.startsWith('/bots/') || lower.startsWith('/algo-trade/')) {
     const slug = lower.split('/').pop() || '';
     return KNOWN_BOT_SLUGS.has(slug);
+  }
+  if (lower.startsWith('/category/')) {
+    const slug = lower.slice('/category/'.length);
+    return KNOWN_CATEGORY_SLUGS.has(slug);
   }
   if (lower.startsWith('/chuyen-muc/')) {
     const slug = lower.slice('/chuyen-muc/'.length);
@@ -970,6 +1009,218 @@ export default {
           count: DEFAULT_CATALOG.length,
           data: DEFAULT_CATALOG,
         });
+      }
+
+      if (url.pathname === '/api/v1/forex-news' && request.method === 'GET') {
+        const section = (url.searchParams.get('section') || 'general').toLowerCase();
+        const currencypair = (url.searchParams.get('currencypair') || '').trim().toUpperCase();
+        const sentiment = (url.searchParams.get('sentiment') || '').trim().toLowerCase();
+        const itemsRaw = Number(url.searchParams.get('items') || '12');
+        const items = Number.isFinite(itemsRaw) ? Math.min(Math.max(Math.round(itemsRaw), 1), 50) : 12;
+        const pageRaw = Number(url.searchParams.get('page') || '1');
+        const page = Number.isFinite(pageRaw) ? Math.max(Math.round(pageRaw), 1) : 1;
+
+        const headerToken = (request.headers.get('X-Forex-News-Token') || '').trim();
+        const apiToken = headerToken || (env.FOREX_NEWS_API_TOKEN || '').trim();
+
+        const buildFallbackItems = () => {
+          const now = Date.now();
+          const all = [
+            {
+              news_url: 'https://takeprofit.cloud/macro-terminal',
+              image_url: 'https://takeprofit.cloud/og-cover.png',
+              title: 'EUR/USD Eyes 2Y Bund–Treasury Spread as ECB Signals Measured Easing Pace',
+              text: 'Front-end sovereign yield differentials continue to anchor EUR/USD swing valuation ahead of upcoming Eurozone CPI and US PCE releases.',
+              source_name: 'TAKEPROFIT Macro Desk',
+              date: new Date(now - 18 * 60 * 1000).toUTCString(),
+              topics: ['ECB', 'Yield Spread', 'Inflation'],
+              sentiment: 'Negative',
+              type: 'Article',
+              currency: ['EUR-USD'],
+            },
+            {
+              news_url: 'https://takeprofit.cloud/macro-terminal',
+              image_url: 'https://takeprofit.cloud/og-cover.png',
+              title: 'GBP/USD Holds Near Fair Value Ahead of Bank of England Rate Path Guidance',
+              text: 'SONIA futures pricing remains tightly balanced against SOFR curves, keeping GBP/USD near equilibrium with sub-5 bps spread divergence.',
+              source_name: 'TAKEPROFIT Macro Desk',
+              date: new Date(now - 46 * 60 * 1000).toUTCString(),
+              topics: ['BoE', 'SONIA', 'Sterling'],
+              sentiment: 'Neutral',
+              type: 'Article',
+              currency: ['GBP-USD'],
+            },
+            {
+              news_url: 'https://takeprofit.cloud/macro-terminal',
+              image_url: 'https://takeprofit.cloud/og-cover.png',
+              title: 'Gold (XAU/USD) Tracks US 10Y Real Yields & Central Bank Reserve Demand',
+              text: 'Spot gold maintains structural bid as sovereign reserve diversification offsets elevated 10Y TIPS real yield levels.',
+              source_name: 'TAKEPROFIT Macro Desk',
+              date: new Date(now - 95 * 60 * 1000).toUTCString(),
+              topics: ['Gold', 'TIPS', 'Central Banks'],
+              sentiment: 'Positive',
+              type: 'Article',
+              currency: ['XAU-USD'],
+            },
+            {
+              news_url: 'https://takeprofit.cloud/macro-terminal',
+              image_url: 'https://takeprofit.cloud/og-cover.png',
+              title: 'USD/JPY Volatility Builds Around BoJ Policy Normalization & Treasury Auctions',
+              text: 'Japanese Yen crosses react sharply to JGB yield moves and verbal intervention checkpoints near multi-month resistance zones.',
+              source_name: 'TAKEPROFIT Macro Desk',
+              date: new Date(now - 140 * 60 * 1000).toUTCString(),
+              topics: ['BoJ', 'USD-JPY', 'Bonds'],
+              sentiment: 'Neutral',
+              type: 'Article',
+              currency: ['USD-JPY'],
+            },
+            {
+              news_url: 'https://takeprofit.cloud/macro-terminal',
+              image_url: 'https://takeprofit.cloud/og-cover.png',
+              title: 'AUD/USD & Commodity Currencies Respond to China Stimulus & Iron Ore Rebound',
+              text: 'Risk-sensitive G10 currencies gain traction during Asia-London overlap as industrial metals stabilize and RBA holds a cautious stance.',
+              source_name: 'TAKEPROFIT Macro Desk',
+              date: new Date(now - 210 * 60 * 1000).toUTCString(),
+              topics: ['RBA', 'Commodities', 'AUD-USD'],
+              sentiment: 'Positive',
+              type: 'Article',
+              currency: ['AUD-USD'],
+            },
+            {
+              news_url: 'https://takeprofit.cloud/macro-terminal',
+              image_url: 'https://takeprofit.cloud/og-cover.png',
+              title: 'US Dollar Index (DXY) Consolidates Ahead of NFP & Federal Reserve Minutes',
+              text: 'Institutional desks trim directional dollar exposure prior to Tier-1 labor market data and Fed dot-plot repricing.',
+              source_name: 'TAKEPROFIT Macro Desk',
+              date: new Date(now - 290 * 60 * 1000).toUTCString(),
+              topics: ['Fed', 'DXY', 'NFP'],
+              sentiment: 'Neutral',
+              type: 'Article',
+              currency: ['EUR-USD', 'GBP-USD', 'USD-JPY'],
+            },
+          ];
+
+          return all
+            .filter((item) => {
+              if (currencypair && !item.currency.includes(currencypair)) return false;
+              if (sentiment && item.sentiment.toLowerCase() !== sentiment) return false;
+              return true;
+            })
+            .slice(0, items);
+        };
+
+        if (!apiToken) {
+          return jsonResponse({
+            ok: true,
+            mode: 'demo_fallback',
+            configured: false,
+            provider: 'forexnewsapi.com',
+            message:
+              'FOREX_NEWS_API_TOKEN chưa được cấu hình trên Cloudflare Worker Secrets. Đang hiển thị bản tin mẫu.',
+            page,
+            items,
+            data: buildFallbackItems(),
+            server_time: new Date().toISOString(),
+          });
+        }
+
+        try {
+          const upstream = new URL(
+            currencypair
+              ? 'https://forexnewsapi.com/api/v1'
+              : 'https://forexnewsapi.com/api/v1/category'
+          );
+          if (currencypair) {
+            upstream.searchParams.set('currencypair', currencypair);
+          } else {
+            upstream.searchParams.set('section', section === 'allcurrencypairs' ? 'allcurrencypairs' : 'general');
+          }
+          if (sentiment && ['positive', 'negative', 'neutral'].includes(sentiment)) {
+            upstream.searchParams.set('sentiment', sentiment);
+          }
+          upstream.searchParams.set('items', String(items));
+          upstream.searchParams.set('page', String(page));
+          upstream.searchParams.set('token', apiToken);
+
+          const res = await fetch(upstream.toString(), {
+            headers: { Accept: 'application/json' },
+            cf: { cacheTtl: 180, cacheEverything: true } as RequestInitCfProperties,
+          });
+
+          if (!res.ok) {
+            const errText = await res.text().catch(() => '');
+            return jsonResponse({
+              ok: true,
+              mode: 'demo_fallback',
+              configured: true,
+              provider: 'forexnewsapi.com',
+              upstream_status: res.status,
+              message: `Forex News API returned HTTP ${res.status}. Showing fallback headlines.`,
+              detail: errText.slice(0, 200),
+              page,
+              items,
+              data: buildFallbackItems(),
+              server_time: new Date().toISOString(),
+            });
+          }
+
+          const payload = (await res.json()) as {
+            data?: Array<Record<string, unknown>>;
+            total_pages?: number;
+          };
+          const normalized = Array.isArray(payload?.data)
+            ? payload.data.map((row) => ({
+                news_url: String(row.news_url || row.url || ''),
+                image_url: String(row.image_url || row.image || ''),
+                title: String(row.title || ''),
+                text: String(row.text || row.description || ''),
+                source_name: String(row.source_name || row.source || 'Forex News API'),
+                date: String(row.date || row.publishedDate || new Date().toUTCString()),
+                topics: Array.isArray(row.topics) ? row.topics.map(String) : [],
+                sentiment: String(row.sentiment || 'Neutral'),
+                type: String(row.type || 'Article'),
+                currency: Array.isArray(row.currency)
+                  ? row.currency.map(String)
+                  : currencypair
+                  ? [currencypair]
+                  : [],
+              }))
+            : [];
+
+          return new Response(
+            JSON.stringify({
+              ok: true,
+              mode: 'live',
+              configured: true,
+              provider: 'forexnewsapi.com',
+              page,
+              items,
+              total_pages: payload?.total_pages ?? null,
+              data: normalized,
+              server_time: new Date().toISOString(),
+            }),
+            {
+              status: 200,
+              headers: {
+                'Content-Type': 'application/json; charset=utf-8',
+                ...CORS_HEADERS,
+                'Cache-Control': 'public, max-age=180',
+              },
+            }
+          );
+        } catch (err) {
+          return jsonResponse({
+            ok: true,
+            mode: 'demo_fallback',
+            configured: true,
+            provider: 'forexnewsapi.com',
+            message: err instanceof Error ? err.message : 'Upstream fetch error',
+            page,
+            items,
+            data: buildFallbackItems(),
+            server_time: new Date().toISOString(),
+          });
+        }
       }
 
       if (url.pathname === '/api/v1/license/validate' && request.method === 'POST') {

@@ -208,7 +208,7 @@ export const Layout: React.FC = () => {
             {/* 1. Kiến thức Mega Menu */}
             <div className="group relative">
               <Link
-                to={lp('/chuyen-muc/kien-thuc-forex')}
+                to={lp('/category/forex-academy')}
                 className="flex items-center gap-1 rounded-full px-3 py-2 font-display text-[0.86rem] font-medium text-soft transition-colors hover:text-strong xl:px-3.5"
               >
                 {t.nav.knowledge}
@@ -229,13 +229,13 @@ export const Layout: React.FC = () => {
                   <div className="grid grid-cols-2 gap-1 p-2.5">
                     {[
                       {
-                        to: lp('/chuyen-muc/kien-thuc-forex'),
+                        to: lp('/category/forex-academy'),
                         title: isVi ? 'Kiến thức Forex' : 'Forex Academy',
                         desc: isVi ? 'Phân tích kỹ thuật, nến, chỉ báo' : 'Price Action, SMC, candlesticks & indicators',
                         icon: 'M3 13.13C3 12.5 3.5 12 4.13 12h2.25c.62 0 1.12.5 1.12 1.13v6.75c0 .62-.5 1.12-1.12 1.12H4.13C3.5 21 3 20.5 3 19.88v-6.75ZM9.75 8.63c0-.63.5-1.13 1.13-1.13h2.25c.62 0 1.12.5 1.12 1.13v11.25c0 .62-.5 1.12-1.12 1.12h-2.25c-.63 0-1.13-.5-1.13-1.12V8.63ZM16.5 4.13c0-.63.5-1.13 1.13-1.13h2.25C20.5 3 21 3.5 21 4.13v15.75c0 .62-.5 1.12-1.12 1.12h-2.25c-.63 0-1.13-.5-1.13-1.12V4.13Z',
                       },
                       {
-                        to: lp('/chuyen-muc/kien-thuc-chung-khoan'),
+                        to: lp('/category/stock-investing'),
                         title: isVi ? 'Kiến thức chứng khoán' : 'Equities & Investing',
                         desc: isVi ? 'Cổ phiếu, định giá, đầu tư dài hạn' : 'Stocks, valuation ratios & macro cycles',
                         icon: 'M2.25 18 9 11.25l4.3 4.3a11.95 11.95 0 0 1 5.81-5.52l2.74-1.22m0 0-5.94-2.28m5.94 2.28-2.28 5.94',
@@ -247,19 +247,19 @@ export const Layout: React.FC = () => {
                         icon: 'M4.26 10.15A50.6 50.6 0 0 0 2.66 15.6 60.4 60.4 0 0 1 12 20.9a60.4 60.4 0 0 1 9.34-5.3 50.6 50.6 0 0 0-1.6-5.45m-15.48 0A50.7 50.7 0 0 1 12 6.1a50.7 50.7 0 0 1 7.74 4.05M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.68A55.4 55.4 0 0 1 12 8.44',
                       },
                       {
-                        to: lp('/chuyen-muc/huong-dan-mo-tai-khoan-forex'),
+                        to: lp('/category/account-guides'),
                         title: isVi ? 'Hướng dẫn mở tài khoản' : 'Account & KYC Guides',
                         desc: isVi ? 'Đăng ký, xác minh KYC, nạp rút' : 'Registration, KYC verification & funding',
                         icon: 'M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.13a3.38 3.38 0 1 1-6.75 0 3.38 3.38 0 0 1 6.75 0ZM3 19.24v-.12a6.38 6.38 0 0 1 12.75 0v.12A12.32 12.32 0 0 1 9.37 21c-2.33 0-4.5-.64-6.37-1.76Z',
                       },
                       {
-                        to: lp('/chuyen-muc/ngoi-den-huyen-thoai'),
+                        to: lp('/category/market-legends'),
                         title: isVi ? 'Ngôi đền huyền thoại' : 'Market Legends',
                         desc: isVi ? 'Chân dung các trader huyền thoại' : 'Profiles of legendary macro & quant traders',
                         icon: 'M11.48 3.5a.56.56 0 0 1 1.04 0l2.13 5.11c.08.2.27.33.47.34l5.52.45c.5.04.7.66.32.99l-4.2 3.6a.56.56 0 0 0-.18.56l1.28 5.38a.56.56 0 0 1-.84.61l-4.72-2.88a.56.56 0 0 0-.59 0l-4.72 2.88a.56.56 0 0 1-.84-.61l1.28-5.38a.56.56 0 0 0-.18-.56l-4.2-3.6a.56.56 0 0 1 .32-.99l5.52-.45c.2-.01.39-.14.47-.34L11.48 3.5Z',
                       },
                       {
-                        to: lp('/chuyen-muc/bai-viet'),
+                        to: lp('/category/trading-insights'),
                         title: isVi ? 'Chuyện Trading' : 'Trading Insights',
                         desc: isVi ? 'Góc nhìn, tâm lý, bài học thực chiến' : 'Psychology, prop-firm risk & real lessons',
                         icon: 'M8.63 12a.38.38 0 1 1-.75 0 .38.38 0 0 1 .75 0Zm4.13 0a.38.38 0 1 1-.75 0 .38.38 0 0 1 .75 0Zm4.12 0a.38.38 0 1 1-.75 0 .38.38 0 0 1 .75 0ZM21 12c0 4.56-4.03 8.25-9 8.25a9.76 9.76 0 0 1-2.54-.33 5.97 5.97 0 0 1-3.9 1.29c.32-.38.56-.84.68-1.33.08-.37-.03-.75-.29-1.02C4.53 17.24 3 14.82 3 12c0-4.56 4.03-8.25 9-8.25s9 3.69 9 8.25Z',
@@ -283,7 +283,7 @@ export const Layout: React.FC = () => {
                     ))}
                   </div>
                   <Link
-                    to={lp('/chuyen-muc/kien-thuc-forex')}
+                    to={lp('/category/forex-academy')}
                     className="flex items-center justify-between border-t border-tint/[0.07] bg-tint/[0.02] px-5 py-3.5 text-[0.84rem] text-soft transition-colors hover:text-strong"
                   >
                     {t.nav.viewAllKnowledge}
@@ -378,7 +378,7 @@ export const Layout: React.FC = () => {
                     ))}
 
                     <Link
-                      to={lp('/chuyen-muc/danh-gia-chi-tiet-cac-san-forex')}
+                      to={lp('/category/broker-reviews')}
                       className="group/item flex items-center gap-3.5 rounded-[14px] p-2.5 transition-colors hover:bg-tint/[0.06]"
                     >
                       <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[11px] border border-tint/10 bg-gradient-to-br from-brand/15 to-royal/20 text-accent transition-colors group-hover/item:border-accent/40">
@@ -428,6 +428,14 @@ export const Layout: React.FC = () => {
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-display text-[0.86rem] font-medium text-soft transition-colors hover:bg-tint/[0.06] hover:text-strong xl:px-3.5"
             >
               🤖 Algo &amp; Bots
+            </Link>
+
+            {/* 4B. Live Forex News Wire */}
+            <Link
+              to={lp('/news')}
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-display text-[0.86rem] font-medium text-soft transition-colors hover:bg-tint/[0.06] hover:text-strong xl:px-3.5"
+            >
+              {isVi ? 'Tin Forex' : 'News'}
             </Link>
 
             {/* 5. Review sách */}
@@ -758,6 +766,7 @@ export const Layout: React.FC = () => {
                 {[
                   { to: lp('/ib-partners'), label: t.nav.ibPartners, green: true },
                   { to: lp('/algo-bots'), label: 'Algo & Bot Trade', green: true },
+                  { to: lp('/news'), label: isVi ? 'Tin Forex Live' : 'Forex News Wire', green: false },
                   { to: lp('/macro-terminal'), label: t.nav.macroTerminal, green: false },
                   { to: lp('/brokers'), label: t.nav.brokers, green: false },
                   ...(isAdmin ? [{ to: lp('/admin'), label: 'Admin CMS', green: true }] : []),
@@ -775,9 +784,9 @@ export const Layout: React.FC = () => {
 
               <div className="mt-5 space-y-1 border-t border-tint/[0.08] pt-4">
                 {[
-                  { to: lp('/chuyen-muc/kien-thuc-forex'), title: t.nav.knowledge, sub: 'Price Action, SMC, Risk Management' },
+                  { to: lp('/category/forex-academy'), title: t.nav.knowledge, sub: 'Price Action, SMC, Risk Management' },
                   { to: lp('/books'), title: t.nav.books, sub: 'Classic Trading & Investing Books' },
-                  { to: lp('/chuyen-muc/tong-hop-khuyen-mai-forex'), title: t.nav.promos, sub: 'Broker Bonuses & Contests' },
+                  { to: lp('/category/forex-promotions'), title: t.nav.promos, sub: 'Broker Bonuses & Contests' },
                   { to: lp('/about'), title: t.nav.about, sub: 'takeprofit.cloud' },
                 ].map((m) => (
                   <Link
@@ -887,12 +896,12 @@ export const Layout: React.FC = () => {
                 <p className="font-display text-sm font-semibold text-strong">{t.footer.topicsCol}</p>
                 <ul className="mt-5 space-y-3.5 leading-snug">
                   <li>
-                    <Link to={lp('/chuyen-muc/kien-thuc-forex')} className="text-sm text-muted transition-colors hover:text-accent">
+                    <Link to={lp('/category/forex-academy')} className="text-sm text-muted transition-colors hover:text-accent">
                       {isVi ? 'Kiến thức Forex' : 'Forex Academy'}
                     </Link>
                   </li>
                   <li>
-                    <Link to={lp('/chuyen-muc/kien-thuc-chung-khoan')} className="text-sm text-muted transition-colors hover:text-accent">
+                    <Link to={lp('/category/stock-investing')} className="text-sm text-muted transition-colors hover:text-accent">
                       {isVi ? 'Kiến thức chứng khoán' : 'Equities & Investing'}
                     </Link>
                   </li>
@@ -923,12 +932,12 @@ export const Layout: React.FC = () => {
                     </Link>
                   </li>
                   <li>
-                    <Link to={lp('/danh-gia-san-icmarkets')} className="text-sm text-muted transition-colors hover:text-accent">
+                    <Link to={lp('/ic-markets-review')} className="text-sm text-muted transition-colors hover:text-accent">
                       IC Markets
                     </Link>
                   </li>
                   <li>
-                    <Link to={lp('/danh-gia-san-fxpro')} className="text-sm text-muted transition-colors hover:text-accent">
+                    <Link to={lp('/fxpro-review')} className="text-sm text-muted transition-colors hover:text-accent">
                       FxPro
                     </Link>
                   </li>
@@ -941,6 +950,11 @@ export const Layout: React.FC = () => {
                   <li>
                     <Link to={lp('/macro-terminal')} className="text-sm font-medium text-accent transition-colors hover:underline">
                       Macro &amp; Rate Spread Terminal
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to={lp('/news')} className="text-sm font-medium text-accent transition-colors hover:underline">
+                      {isVi ? 'Tin Tức Forex Live (Forex News API)' : 'Live Forex News Wire'}
                     </Link>
                   </li>
                   <li>

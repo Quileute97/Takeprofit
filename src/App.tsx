@@ -32,6 +32,9 @@ const AdminPage = lazy(() =>
 const AuthPage = lazy(() =>
   import('./pages/AuthPage').then((m) => ({ default: m.AuthPage }))
 );
+const ForexNewsPage = lazy(() =>
+  import('./pages/ForexNewsPage').then((m) => ({ default: m.ForexNewsPage }))
+);
 
 const RouteLoadingFallback: React.FC = () => (
   <div className="flex min-h-[60vh] items-center justify-center px-5 pt-28 text-center">
@@ -60,6 +63,8 @@ function renderLocalizedChildRoutes(prefix = '') {
       )}
       <Route path={p('/macro-terminal')} element={<MacroTerminalPage />} />
       <Route path={p('/terminal')} element={<MacroTerminalPage />} />
+      <Route path={p('/news')} element={<ForexNewsPage />} />
+      <Route path={p('/forex-news')} element={<ForexNewsPage />} />
       <Route path={p('/algo-bots')} element={<AlgoBotsPage />} />
       <Route path={p('/algo-bots/:slug')} element={<AlgoBotDetailPage />} />
       <Route path={p('/algo-trade')} element={<AlgoBotsPage />} />
@@ -89,7 +94,18 @@ function renderLocalizedChildRoutes(prefix = '') {
       <Route path={p('/chuyen-muc/review-sach')} element={<BooksPage />} />
       <Route path={p('/books')} element={<BooksPage />} />
 
-      {/* Broker category aliases */}
+      {/* Canonical English Category & Broker Alias Routes */}
+      <Route path={p('/category/exness')} element={<DetailPage brokerAliasId="exness" />} />
+      <Route path={p('/category/icmarkets')} element={<DetailPage brokerAliasId="icmarkets" />} />
+      <Route path={p('/category/fxpro')} element={<DetailPage brokerAliasId="fxpro" />} />
+      <Route path={p('/category/xm')} element={<DetailPage brokerAliasId="xm" />} />
+      <Route path={p('/category/tickmill')} element={<DetailPage brokerAliasId="tickmill" />} />
+      <Route path={p('/category/fbs')} element={<DetailPage brokerAliasId="fbs" />} />
+      <Route path={p('/category/nordfx')} element={<DetailPage brokerAliasId="nordfx" />} />
+      <Route path={p('/category/etoro')} element={<DetailPage brokerAliasId="etoro" />} />
+      <Route path={p('/category/:slug')} element={<CategoryPage />} />
+
+      {/* Legacy Vietnamese Category Aliases (Edge Worker also issues HTTP 301) */}
       <Route path={p('/chuyen-muc/exness')} element={<DetailPage brokerAliasId="exness" />} />
       <Route path={p('/chuyen-muc/icmarkets')} element={<DetailPage brokerAliasId="icmarkets" />} />
       <Route path={p('/chuyen-muc/fxpro')} element={<DetailPage brokerAliasId="fxpro" />} />
@@ -98,7 +114,6 @@ function renderLocalizedChildRoutes(prefix = '') {
       <Route path={p('/chuyen-muc/fbs')} element={<DetailPage brokerAliasId="fbs" />} />
       <Route path={p('/chuyen-muc/nordfx')} element={<DetailPage brokerAliasId="nordfx" />} />
       <Route path={p('/chuyen-muc/etoro')} element={<DetailPage brokerAliasId="etoro" />} />
-
       <Route path={p('/chuyen-muc/:slug')} element={<CategoryPage />} />
       <Route path={p('/tim-kiem')} element={<SearchPage />} />
       <Route path={p('/search')} element={<SearchPage />} />

@@ -528,7 +528,7 @@ function rowToArticle(r: Record<string, unknown>): Article {
     slug: String(r.slug),
     title: String(r.title),
     excerpt: String(r.excerpt || ''),
-    categorySlug: String(r.category_slug || 'kien-thuc-forex'),
+    categorySlug: String(r.category_slug || 'forex-academy'),
     categoryName: String(r.category_name || 'Forex Trading Academy'),
     date: String(r.date || ''),
     readMinutes: Number(r.read_minutes || 6),

@@ -96,6 +96,7 @@ addLocalizedUrl('/', '1.0', 'daily', TODAY);
 addLocalizedUrl('/brokers', '0.95', 'weekly', TODAY);
 addLocalizedUrl('/ib-partners', '0.95', 'weekly', TODAY);
 addLocalizedUrl('/macro-terminal', '0.95', 'daily', TODAY);
+addLocalizedUrl('/news', '0.90', 'hourly', TODAY);
 addLocalizedUrl('/algo-bots', '0.95', 'weekly', TODAY);
 addLocalizedUrl('/course', '0.90', 'monthly', '2026-12-20');
 addLocalizedUrl('/books', '0.80', 'monthly', '2026-12-15');
@@ -113,10 +114,10 @@ for (const slug of botSlugs) {
   addLocalizedUrl(`/algo-bots/${slug}`, '0.90', 'weekly', TODAY);
 }
 
-// Category hubs
+// Category hubs (canonical English URLs)
 for (const slug of categorySlugs) {
   if (slug === 'review-sach') continue;
-  addSingleEnUrl(`/chuyen-muc/${slug}`, '0.80', 'weekly', '2026-12-20');
+  addSingleEnUrl(`/category/${slug}`, '0.80', 'weekly', '2026-12-20');
 }
 
 // All 20 verified Broker review pages
