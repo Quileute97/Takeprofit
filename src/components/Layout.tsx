@@ -954,7 +954,7 @@ export const Layout: React.FC = () => {
                   </li>
                   <li>
                     <Link to={lp('/news')} className="text-sm font-medium text-accent transition-colors hover:underline">
-                      {isVi ? 'Tin Tức Forex Live (Forex News API)' : 'Live Forex News Wire'}
+                      {isVi ? 'Tin Tức Thị Trường Live' : 'Live Market News Wire'}
                     </Link>
                   </li>
                   <li>

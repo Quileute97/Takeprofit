@@ -31,7 +31,7 @@ export const HomePage: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/v1/forex-news?section=general&items=4')
+    fetch('/api/v1/forex-news?limit=8')
       .then((r) => (r.ok ? r.json() : null))
       .then((json: { data?: typeof liveNews } | null) => {
         if (active && Array.isArray(json?.data)) {
@@ -442,7 +442,7 @@ export const HomePage: React.FC = () => {
                   {isVi ? 'Tin Tức Forex Trực Tiếp' : 'Live Forex News Wire'}
                 </h2>
                 <span className="hidden rounded-full border border-accent/25 bg-brand/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-accent sm:inline">
-                  forexnewsapi.com
+                  LIVE · FXTRUSTS API
                 </span>
               </div>
               <Link

@@ -1012,190 +1012,107 @@ export default {
       }
 
       if (url.pathname === '/api/v1/forex-news' && request.method === 'GET') {
-        const section = (url.searchParams.get('section') || 'general').toLowerCase();
-        const currencypair = (url.searchParams.get('currencypair') || '').trim().toUpperCase();
-        const sentiment = (url.searchParams.get('sentiment') || '').trim().toLowerCase();
-        const itemsRaw = Number(url.searchParams.get('items') || '12');
-        const items = Number.isFinite(itemsRaw) ? Math.min(Math.max(Math.round(itemsRaw), 1), 50) : 12;
-        const pageRaw = Number(url.searchParams.get('page') || '1');
-        const page = Number.isFinite(pageRaw) ? Math.max(Math.round(pageRaw), 1) : 1;
-
-        const headerToken = (request.headers.get('X-Forex-News-Token') || '').trim();
-        const apiToken = headerToken || (env.FOREX_NEWS_API_TOKEN || '').trim();
-
-        const buildFallbackItems = () => {
-          const now = Date.now();
-          const all = [
-            {
-              news_url: 'https://takeprofit.cloud/macro-terminal',
-              image_url: 'https://takeprofit.cloud/og-cover.png',
-              title: 'EUR/USD Eyes 2Y Bund–Treasury Spread as ECB Signals Measured Easing Pace',
-              text: 'Front-end sovereign yield differentials continue to anchor EUR/USD swing valuation ahead of upcoming Eurozone CPI and US PCE releases.',
-              source_name: 'TAKEPROFIT Macro Desk',
-              date: new Date(now - 18 * 60 * 1000).toUTCString(),
-              topics: ['ECB', 'Yield Spread', 'Inflation'],
-              sentiment: 'Negative',
-              type: 'Article',
-              currency: ['EUR-USD'],
-            },
-            {
-              news_url: 'https://takeprofit.cloud/macro-terminal',
-              image_url: 'https://takeprofit.cloud/og-cover.png',
-              title: 'GBP/USD Holds Near Fair Value Ahead of Bank of England Rate Path Guidance',
-              text: 'SONIA futures pricing remains tightly balanced against SOFR curves, keeping GBP/USD near equilibrium with sub-5 bps spread divergence.',
-              source_name: 'TAKEPROFIT Macro Desk',
-              date: new Date(now - 46 * 60 * 1000).toUTCString(),
-              topics: ['BoE', 'SONIA', 'Sterling'],
-              sentiment: 'Neutral',
-              type: 'Article',
-              currency: ['GBP-USD'],
-            },
-            {
-              news_url: 'https://takeprofit.cloud/macro-terminal',
-              image_url: 'https://takeprofit.cloud/og-cover.png',
-              title: 'Gold (XAU/USD) Tracks US 10Y Real Yields & Central Bank Reserve Demand',
-              text: 'Spot gold maintains structural bid as sovereign reserve diversification offsets elevated 10Y TIPS real yield levels.',
-              source_name: 'TAKEPROFIT Macro Desk',
-              date: new Date(now - 95 * 60 * 1000).toUTCString(),
-              topics: ['Gold', 'TIPS', 'Central Banks'],
-              sentiment: 'Positive',
-              type: 'Article',
-              currency: ['XAU-USD'],
-            },
-            {
-              news_url: 'https://takeprofit.cloud/macro-terminal',
-              image_url: 'https://takeprofit.cloud/og-cover.png',
-              title: 'USD/JPY Volatility Builds Around BoJ Policy Normalization & Treasury Auctions',
-              text: 'Japanese Yen crosses react sharply to JGB yield moves and verbal intervention checkpoints near multi-month resistance zones.',
-              source_name: 'TAKEPROFIT Macro Desk',
-              date: new Date(now - 140 * 60 * 1000).toUTCString(),
-              topics: ['BoJ', 'USD-JPY', 'Bonds'],
-              sentiment: 'Neutral',
-              type: 'Article',
-              currency: ['USD-JPY'],
-            },
-            {
-              news_url: 'https://takeprofit.cloud/macro-terminal',
-              image_url: 'https://takeprofit.cloud/og-cover.png',
-              title: 'AUD/USD & Commodity Currencies Respond to China Stimulus & Iron Ore Rebound',
-              text: 'Risk-sensitive G10 currencies gain traction during Asia-London overlap as industrial metals stabilize and RBA holds a cautious stance.',
-              source_name: 'TAKEPROFIT Macro Desk',
-              date: new Date(now - 210 * 60 * 1000).toUTCString(),
-              topics: ['RBA', 'Commodities', 'AUD-USD'],
-              sentiment: 'Positive',
-              type: 'Article',
-              currency: ['AUD-USD'],
-            },
-            {
-              news_url: 'https://takeprofit.cloud/macro-terminal',
-              image_url: 'https://takeprofit.cloud/og-cover.png',
-              title: 'US Dollar Index (DXY) Consolidates Ahead of NFP & Federal Reserve Minutes',
-              text: 'Institutional desks trim directional dollar exposure prior to Tier-1 labor market data and Fed dot-plot repricing.',
-              source_name: 'TAKEPROFIT Macro Desk',
-              date: new Date(now - 290 * 60 * 1000).toUTCString(),
-              topics: ['Fed', 'DXY', 'NFP'],
-              sentiment: 'Neutral',
-              type: 'Article',
-              currency: ['EUR-USD', 'GBP-USD', 'USD-JPY'],
-            },
-          ];
-
-          return all
-            .filter((item) => {
-              if (currencypair && !item.currency.includes(currencypair)) return false;
-              if (sentiment && item.sentiment.toLowerCase() !== sentiment) return false;
-              return true;
-            })
-            .slice(0, items);
-        };
-
-        if (!apiToken) {
-          return jsonResponse({
-            ok: true,
-            mode: 'demo_fallback',
-            configured: false,
-            provider: 'forexnewsapi.com',
-            message:
-              'FOREX_NEWS_API_TOKEN chưa được cấu hình trên Cloudflare Worker Secrets. Đang hiển thị bản tin mẫu.',
-            page,
-            items,
-            data: buildFallbackItems(),
-            server_time: new Date().toISOString(),
-          });
-        }
+        const category = (url.searchParams.get('category') || 'all').trim().toLowerCase();
+        const sentiment = (url.searchParams.get('sentiment') || 'all').trim().toLowerCase();
+        const q = (url.searchParams.get('q') || '').trim();
+        const ticker = (url.searchParams.get('ticker') || url.searchParams.get('currencypair') || '').trim().toUpperCase();
+        const limitRaw = Number(url.searchParams.get('limit') || url.searchParams.get('items') || '50');
+        const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.round(limitRaw), 1), 50) : 50;
 
         try {
-          const upstream = new URL(
-            currencypair
-              ? 'https://forexnewsapi.com/api/v1'
-              : 'https://forexnewsapi.com/api/v1/category'
-          );
-          if (currencypair) {
-            upstream.searchParams.set('currencypair', currencypair);
-          } else {
-            upstream.searchParams.set('section', section === 'allcurrencypairs' ? 'allcurrencypairs' : 'general');
-          }
-          if (sentiment && ['positive', 'negative', 'neutral'].includes(sentiment)) {
+          const upstream = new URL('https://fxtrusts.com/api/v1/market-news');
+          upstream.searchParams.set('limit', String(limit));
+          if (category && category !== 'all') upstream.searchParams.set('category', category);
+          if (sentiment && sentiment !== 'all' && ['positive', 'negative', 'neutral'].includes(sentiment)) {
             upstream.searchParams.set('sentiment', sentiment);
           }
-          upstream.searchParams.set('items', String(items));
-          upstream.searchParams.set('page', String(page));
-          upstream.searchParams.set('token', apiToken);
+          if (q) upstream.searchParams.set('q', q);
+          if (ticker) upstream.searchParams.set('ticker', ticker);
 
           const res = await fetch(upstream.toString(), {
-            headers: { Accept: 'application/json' },
+            headers: {
+              Accept: 'application/json',
+              'User-Agent': 'TAKEPROFIT-Cloud/2.0 (+https://takeprofit.cloud)',
+            },
             cf: { cacheTtl: 180, cacheEverything: true } as RequestInitCfProperties,
           });
 
           if (!res.ok) {
-            const errText = await res.text().catch(() => '');
-            return jsonResponse({
-              ok: true,
-              mode: 'demo_fallback',
-              configured: true,
-              provider: 'forexnewsapi.com',
-              upstream_status: res.status,
-              message: `Forex News API returned HTTP ${res.status}. Showing fallback headlines.`,
-              detail: errText.slice(0, 200),
-              page,
-              items,
-              data: buildFallbackItems(),
-              server_time: new Date().toISOString(),
-            });
+            return jsonResponse(
+              {
+                ok: false,
+                mode: 'error',
+                provider: 'fxtrusts.com',
+                upstream_status: res.status,
+                message: `FxTrusts Market News API returned HTTP ${res.status}`,
+                data: [],
+                server_time: new Date().toISOString(),
+              },
+              502
+            );
           }
 
           const payload = (await res.json()) as {
-            data?: Array<Record<string, unknown>>;
-            total_pages?: number;
+            ok?: boolean;
+            service?: string;
+            updatedAt?: string;
+            totalMatched?: number;
+            count?: number;
+            articles?: Array<{
+              id?: string;
+              title?: string;
+              summary?: string;
+              publishedAt?: string;
+              url?: string;
+              imageUrl?: string;
+              publisher?: string;
+              tickers?: string[];
+              keywords?: string[];
+              category?: string;
+              sentiment?: string;
+              insights?: Array<{ ticker?: string; sentiment?: string; reasoning?: string }>;
+            }>;
           };
-          const normalized = Array.isArray(payload?.data)
-            ? payload.data.map((row) => ({
-                news_url: String(row.news_url || row.url || ''),
-                image_url: String(row.image_url || row.image || ''),
-                title: String(row.title || ''),
-                text: String(row.text || row.description || ''),
-                source_name: String(row.source_name || row.source || 'Forex News API'),
-                date: String(row.date || row.publishedDate || new Date().toUTCString()),
-                topics: Array.isArray(row.topics) ? row.topics.map(String) : [],
-                sentiment: String(row.sentiment || 'Neutral'),
-                type: String(row.type || 'Article'),
-                currency: Array.isArray(row.currency)
-                  ? row.currency.map(String)
-                  : currencypair
-                  ? [currencypair]
-                  : [],
-              }))
-            : [];
+
+          const rawArticles = Array.isArray(payload?.articles) ? payload.articles : [];
+          const normalized = rawArticles.map((row) => {
+            const rawImg = String(row.imageUrl || '').trim();
+            const safeImg =
+              rawImg && !/\.html?(\?|$)/i.test(rawImg) && /^https?:\/\//i.test(rawImg) ? rawImg : '';
+            const rawSent = String(row.sentiment || 'neutral').toLowerCase();
+            const capSent = rawSent ? rawSent[0].toUpperCase() + rawSent.slice(1) : 'Neutral';
+            return {
+              id: String(row.id || row.url || row.title || ''),
+              news_url: String(row.url || ''),
+              image_url: safeImg,
+              title: String(row.title || ''),
+              text: String(row.summary || ''),
+              source_name: String(row.publisher || 'Market Wire'),
+              date: String(row.publishedAt || new Date().toISOString()),
+              category: String(row.category || 'macro').toLowerCase(),
+              topics: Array.isArray(row.keywords) ? row.keywords.slice(0, 4).map(String) : [],
+              sentiment: capSent,
+              currency: Array.isArray(row.tickers) ? row.tickers.slice(0, 4).map(String) : [],
+              insights: Array.isArray(row.insights)
+                ? row.insights.slice(0, 2).map((ins) => ({
+                    ticker: String(ins.ticker || ''),
+                    sentiment: String(ins.sentiment || ''),
+                    reasoning: String(ins.reasoning || ''),
+                  }))
+                : [],
+            };
+          });
 
           return new Response(
             JSON.stringify({
               ok: true,
               mode: 'live',
               configured: true,
-              provider: 'forexnewsapi.com',
-              page,
-              items,
-              total_pages: payload?.total_pages ?? null,
+              provider: 'fxtrusts.com',
+              service: payload?.service || 'FxTrusts Market & Forex News API',
+              updated_at: payload?.updatedAt || new Date().toISOString(),
+              total_matched: payload?.totalMatched ?? normalized.length,
+              count: normalized.length,
               data: normalized,
               server_time: new Date().toISOString(),
             }),
@@ -1209,17 +1126,17 @@ export default {
             }
           );
         } catch (err) {
-          return jsonResponse({
-            ok: true,
-            mode: 'demo_fallback',
-            configured: true,
-            provider: 'forexnewsapi.com',
-            message: err instanceof Error ? err.message : 'Upstream fetch error',
-            page,
-            items,
-            data: buildFallbackItems(),
-            server_time: new Date().toISOString(),
-          });
+          return jsonResponse(
+            {
+              ok: false,
+              mode: 'error',
+              provider: 'fxtrusts.com',
+              message: err instanceof Error ? err.message : 'Upstream fetch error',
+              data: [],
+              server_time: new Date().toISOString(),
+            },
+            502
+          );
         }
       }
 
