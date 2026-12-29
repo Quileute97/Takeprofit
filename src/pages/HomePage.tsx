@@ -31,14 +31,47 @@ export const HomePage: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/v1/forex-news?limit=8')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json: { data?: typeof liveNews } | null) => {
+    const loadNews = async () => {
+      try {
+        const direct = await fetch('https://fxtrusts.com/api/v1/market-news?limit=6', {
+          headers: { Accept: 'application/json' },
+        });
+        if (direct.ok) {
+          const json = (await direct.json()) as {
+            ok?: boolean;
+            articles?: Array<{
+              title?: string;
+              url?: string;
+              publisher?: string;
+              sentiment?: string;
+              tickers?: string[];
+              publishedAt?: string;
+            }>;
+          };
+          if (active && json?.ok && Array.isArray(json.articles)) {
+            setLiveNews(
+              json.articles.slice(0, 4).map((a) => ({
+                title: String(a.title || ''),
+                news_url: String(a.url || ''),
+                source_name: String(a.publisher || 'Market Wire'),
+                sentiment: String(a.sentiment || 'Neutral'),
+                currency: Array.isArray(a.tickers) ? a.tickers.map(String) : [],
+                date: String(a.publishedAt || ''),
+              }))
+            );
+            return;
+          }
+        }
+      } catch {}
+      try {
+        const res = await fetch('/api/v1/forex-news?limit=6');
+        const json = (await res.json()) as { data?: typeof liveNews };
         if (active && Array.isArray(json?.data)) {
           setLiveNews(json.data.slice(0, 4));
         }
-      })
-      .catch(() => {});
+      } catch {}
+    };
+    void loadNews();
     return () => {
       active = false;
     };

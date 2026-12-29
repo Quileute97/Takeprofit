@@ -938,7 +938,7 @@ function injectEdgeSeoHtml(response: Response, pathname: string): Response {
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   headers.set(
     'Content-Security-Policy',
-    "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.twelvedata.com wss://ws.twelvedata.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://fundingchoicesmessages.google.com; frame-src 'self' https://drive.google.com https://docs.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://fxtrusts.com https://*.supabase.co wss://*.supabase.co https://api.twelvedata.com wss://ws.twelvedata.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://fundingchoicesmessages.google.com; frame-src 'self' https://drive.google.com https://docs.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
   );
   headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
   if (noIndexNoFollow) {
@@ -1019,6 +1019,71 @@ export default {
         const limitRaw = Number(url.searchParams.get('limit') || url.searchParams.get('items') || '50');
         const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.round(limitRaw), 1), 50) : 50;
 
+        const parseRssItems = (xml: string, sourceLabel: string) => {
+          const items: Array<{
+            id: string;
+            news_url: string;
+            image_url: string;
+            title: string;
+            text: string;
+            source_name: string;
+            date: string;
+            category: string;
+            topics: string[];
+            sentiment: string;
+            currency: string[];
+            insights: Array<{ ticker: string; sentiment: string; reasoning: string }>;
+          }> = [];
+          const stripCdata = (s: string) =>
+            s
+              .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+              .replace(/<[^>]+>/g, ' ')
+              .replace(/&amp;/g, '&')
+              .replace(/&quot;/g, '"')
+              .replace(/&#39;|&apos;/g, "'")
+              .replace(/&lt;/g, '<')
+              .replace(/&gt;/g, '>')
+              .replace(/\s+/g, ' ')
+              .trim();
+          const itemMatches = xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi);
+          for (const m of itemMatches) {
+            const block = m[1];
+            const title = stripCdata((block.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
+            const link = stripCdata((block.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || '');
+            const desc = stripCdata((block.match(/<description[^>]*>([\s\S]*?)<\/description>/i) || [])[1] || '');
+            const pubDate = stripCdata((block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i) || [])[1] || '');
+            const imgMatch = block.match(/(?:media:content|enclosure)[^>]+url=["']([^"']+)["']/i);
+            const img = imgMatch && /^https?:\/\//i.test(imgMatch[1]) ? imgMatch[1] : '';
+            if (!title || !link) continue;
+            const upper = `${title} ${desc}`.toUpperCase();
+            const pairs: string[] = [];
+            for (const p of ['EUR/USD', 'GBP/USD', 'XAU/USD', 'USD/JPY', 'AUD/USD', 'USD/CAD', 'DXY']) {
+              if (upper.includes(p) || upper.includes(p.replace('/', ''))) pairs.push(p.replace('/', ''));
+            }
+            const sent =
+              /\b(SURGE|RALLY|GAIN|BULLISH|JUMP|HIGHER|BEAT|GROWTH|UP)\b/.test(upper)
+                ? 'Positive'
+                : /\b(DROP|FALL|SLUMP|BEARISH|PLUNGE|LOWER|MISS|CUT|RISK|DECLINE)\b/.test(upper)
+                ? 'Negative'
+                : 'Neutral';
+            items.push({
+              id: link,
+              news_url: link,
+              image_url: img,
+              title,
+              text: desc.slice(0, 280),
+              source_name: sourceLabel,
+              date: pubDate ? new Date(pubDate).toISOString() : new Date().toISOString(),
+              category: pairs.length ? 'forex' : 'macro',
+              topics: pairs.length ? pairs.slice(0, 3) : ['FX', 'Macro'],
+              sentiment: sent,
+              currency: pairs.slice(0, 3),
+              insights: [],
+            });
+          }
+          return items;
+        };
+
         try {
           const upstream = new URL('https://fxtrusts.com/api/v1/market-news');
           upstream.searchParams.set('limit', String(limit));
@@ -1032,88 +1097,121 @@ export default {
           const res = await fetch(upstream.toString(), {
             headers: {
               Accept: 'application/json',
-              'User-Agent': 'TAKEPROFIT-Cloud/2.0 (+https://takeprofit.cloud)',
+              'User-Agent': 'Mozilla/5.0 (compatible; TAKEPROFIT/2.0)',
             },
-            cf: { cacheTtl: 180, cacheEverything: true } as RequestInitCfProperties,
           });
 
-          if (!res.ok) {
-            return jsonResponse(
-              {
-                ok: false,
-                mode: 'error',
+          if (res.ok) {
+            const payload = (await res.json()) as {
+              service?: string;
+              updatedAt?: string;
+              totalMatched?: number;
+              articles?: Array<{
+                id?: string;
+                title?: string;
+                summary?: string;
+                publishedAt?: string;
+                url?: string;
+                imageUrl?: string;
+                publisher?: string;
+                tickers?: string[];
+                keywords?: string[];
+                category?: string;
+                sentiment?: string;
+                insights?: Array<{ ticker?: string; sentiment?: string; reasoning?: string }>;
+              }>;
+            };
+
+            const rawArticles = Array.isArray(payload?.articles) ? payload.articles : [];
+            const normalized = rawArticles.map((row) => {
+              const rawImg = String(row.imageUrl || '').trim();
+              const safeImg =
+                rawImg && !/\.html?(\?|$)/i.test(rawImg) && /^https?:\/\//i.test(rawImg) ? rawImg : '';
+              const rawSent = String(row.sentiment || 'neutral').toLowerCase();
+              const capSent = rawSent ? rawSent[0].toUpperCase() + rawSent.slice(1) : 'Neutral';
+              return {
+                id: String(row.id || row.url || row.title || ''),
+                news_url: String(row.url || ''),
+                image_url: safeImg,
+                title: String(row.title || ''),
+                text: String(row.summary || ''),
+                source_name: String(row.publisher || 'Market Wire'),
+                date: String(row.publishedAt || new Date().toISOString()),
+                category: String(row.category || 'macro').toLowerCase(),
+                topics: Array.isArray(row.keywords) ? row.keywords.slice(0, 4).map(String) : [],
+                sentiment: capSent,
+                currency: Array.isArray(row.tickers) ? row.tickers.slice(0, 4).map(String) : [],
+                insights: Array.isArray(row.insights)
+                  ? row.insights.slice(0, 2).map((ins) => ({
+                      ticker: String(ins.ticker || ''),
+                      sentiment: String(ins.sentiment || ''),
+                      reasoning: String(ins.reasoning || ''),
+                    }))
+                  : [],
+              };
+            });
+
+            return new Response(
+              JSON.stringify({
+                ok: true,
+                mode: 'live',
+                configured: true,
                 provider: 'fxtrusts.com',
-                upstream_status: res.status,
-                message: `FxTrusts Market News API returned HTTP ${res.status}`,
-                data: [],
+                service: payload?.service || 'FxTrusts Market & Forex News API',
+                updated_at: payload?.updatedAt || new Date().toISOString(),
+                total_matched: payload?.totalMatched ?? normalized.length,
+                count: normalized.length,
+                data: normalized,
                 server_time: new Date().toISOString(),
-              },
-              502
+              }),
+              {
+                status: 200,
+                headers: {
+                  'Content-Type': 'application/json; charset=utf-8',
+                  ...CORS_HEADERS,
+                  'Cache-Control': 'public, max-age=180',
+                },
+              }
             );
           }
 
-          const payload = (await res.json()) as {
-            ok?: boolean;
-            service?: string;
-            updatedAt?: string;
-            totalMatched?: number;
-            count?: number;
-            articles?: Array<{
-              id?: string;
-              title?: string;
-              summary?: string;
-              publishedAt?: string;
-              url?: string;
-              imageUrl?: string;
-              publisher?: string;
-              tickers?: string[];
-              keywords?: string[];
-              category?: string;
-              sentiment?: string;
-              insights?: Array<{ ticker?: string; sentiment?: string; reasoning?: string }>;
-            }>;
-          };
+          // Live RSS fallback when Cloudflare Worker encounters 525/5xx talking to fxtrusts.com origin
+          const [fxsRes, yahooRes] = await Promise.allSettled([
+            fetch('https://www.fxstreet.com/rss/news', {
+              headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TAKEPROFIT/2.0)' },
+            }),
+            fetch(
+              'https://feeds.finance.yahoo.com/rss/2.0/headline?s=EURUSD=X,GBPUSD=X,GC=F,USDJPY=X&region=US&lang=en-US',
+              { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TAKEPROFIT/2.0)' } }
+            ),
+          ]);
 
-          const rawArticles = Array.isArray(payload?.articles) ? payload.articles : [];
-          const normalized = rawArticles.map((row) => {
-            const rawImg = String(row.imageUrl || '').trim();
-            const safeImg =
-              rawImg && !/\.html?(\?|$)/i.test(rawImg) && /^https?:\/\//i.test(rawImg) ? rawImg : '';
-            const rawSent = String(row.sentiment || 'neutral').toLowerCase();
-            const capSent = rawSent ? rawSent[0].toUpperCase() + rawSent.slice(1) : 'Neutral';
-            return {
-              id: String(row.id || row.url || row.title || ''),
-              news_url: String(row.url || ''),
-              image_url: safeImg,
-              title: String(row.title || ''),
-              text: String(row.summary || ''),
-              source_name: String(row.publisher || 'Market Wire'),
-              date: String(row.publishedAt || new Date().toISOString()),
-              category: String(row.category || 'macro').toLowerCase(),
-              topics: Array.isArray(row.keywords) ? row.keywords.slice(0, 4).map(String) : [],
-              sentiment: capSent,
-              currency: Array.isArray(row.tickers) ? row.tickers.slice(0, 4).map(String) : [],
-              insights: Array.isArray(row.insights)
-                ? row.insights.slice(0, 2).map((ins) => ({
-                    ticker: String(ins.ticker || ''),
-                    sentiment: String(ins.sentiment || ''),
-                    reasoning: String(ins.reasoning || ''),
-                  }))
-                : [],
-            };
-          });
+          const combined: ReturnType<typeof parseRssItems> = [];
+          if (fxsRes.status === 'fulfilled' && fxsRes.value.ok) {
+            combined.push(...parseRssItems(await fxsRes.value.text(), 'FXStreet'));
+          }
+          if (yahooRes.status === 'fulfilled' && yahooRes.value.ok) {
+            combined.push(...parseRssItems(await yahooRes.value.text(), 'Yahoo Finance'));
+          }
+
+          const filtered = combined
+            .filter((item) => {
+              if (sentiment && sentiment !== 'all' && item.sentiment.toLowerCase() !== sentiment) return false;
+              if (q && !`${item.title} ${item.text}`.toLowerCase().includes(q.toLowerCase())) return false;
+              return true;
+            })
+            .slice(0, limit);
 
           return new Response(
             JSON.stringify({
               ok: true,
               mode: 'live',
               configured: true,
-              provider: 'fxtrusts.com',
-              service: payload?.service || 'FxTrusts Market & Forex News API',
-              updated_at: payload?.updatedAt || new Date().toISOString(),
-              total_matched: payload?.totalMatched ?? normalized.length,
-              count: normalized.length,
-              data: normalized,
+              provider: 'fxstreet+yahoo-rss',
+              updated_at: new Date().toISOString(),
+              total_matched: filtered.length,
+              count: filtered.length,
+              data: filtered,
               server_time: new Date().toISOString(),
             }),
             {
@@ -1134,6 +1232,60 @@ export default {
               message: err instanceof Error ? err.message : 'Upstream fetch error',
               data: [],
               server_time: new Date().toISOString(),
+            },
+            502
+          );
+        }
+      }
+
+      if (url.pathname === '/api/v1/economic-calendar' && request.method === 'GET') {
+        const limitRaw = Number(url.searchParams.get('limit') || '25');
+        const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.round(limitRaw), 1), 50) : 25;
+        const impact = (url.searchParams.get('impact') || 'all').trim().toLowerCase();
+        const currency = (url.searchParams.get('currency') || 'all').trim().toUpperCase();
+
+        try {
+          const upstream = new URL('https://fxtrusts.com/api/v1/economic-calendar');
+          upstream.searchParams.set('limit', String(limit));
+          if (impact && impact !== 'all') upstream.searchParams.set('impact', impact);
+          if (currency && currency !== 'ALL') upstream.searchParams.set('currency', currency);
+
+          const res = await fetch(upstream.toString(), {
+            headers: {
+              Accept: 'application/json',
+              'User-Agent': 'Mozilla/5.0 (compatible; TAKEPROFIT/2.0)',
+            },
+          });
+
+          if (!res.ok) {
+            return jsonResponse(
+              {
+                ok: false,
+                upstream_status: res.status,
+                message: `FxTrusts Economic Calendar API returned HTTP ${res.status}`,
+                events: [],
+                macroSnapshot: [],
+              },
+              502
+            );
+          }
+
+          const data = await res.json();
+          return new Response(JSON.stringify(data), {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              ...CORS_HEADERS,
+              'Cache-Control': 'public, max-age=300',
+            },
+          });
+        } catch (err) {
+          return jsonResponse(
+            {
+              ok: false,
+              message: err instanceof Error ? err.message : 'Economic calendar upstream error',
+              events: [],
+              macroSnapshot: [],
             },
             502
           );
