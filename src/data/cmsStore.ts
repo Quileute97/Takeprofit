@@ -268,7 +268,7 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     category: 'cBot',
     platform: 'cTrader (.NET 6)',
     version: 'v1.0.0',
-    timeframe: 'H1 – D1',
+    timeframe: 'M1',
     markets: 'EUR/GBP, AUD/NZD, AUD/CAD, NZD/CAD',
     tagline:
       'cTrader Algo Fixed-Lot Grid Bot (100% Closed-Basket Win Rate) engineered from 2020–2026 G10 cross-pair Ornstein–Uhlenbeck Mean-Reversion research.',
@@ -1066,13 +1066,15 @@ export function getAllAlgoBots(): AlgoBotItem[] {
     for (const b of stored) {
       if (deleted.has(b.id)) continue;
       const def = defaultById.get(b.id);
+      const isCmr = b.id === 'algo-crosspair-meanreversion';
       const resolvedLogo =
-        b.id === 'algo-crosspair-meanreversion' && (!b.logoUrl || b.logoUrl.endsWith('/crosspair-meanreversion.svg'))
+        isCmr && (!b.logoUrl || b.logoUrl.endsWith('/crosspair-meanreversion.svg'))
           ? def?.logoUrl
           : b.logoUrl || def?.logoUrl;
       merged.push({
         ...b,
         logoUrl: resolvedLogo,
+        ...(isCmr && b.timeframe === 'H1 – D1' ? { timeframe: 'M1' } : {}),
       });
     }
 
