@@ -759,6 +759,16 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
                   >
                     {article.ctaCard.primaryLabel}
                   </a>
+                  {article.ctaCard.secondaryLabel && article.ctaCard.secondaryExternalUrl && (
+                    <a
+                      href={article.ctaCard.secondaryExternalUrl}
+                      target="_blank"
+                      rel="sponsored nofollow noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-400/45 bg-emerald-400/15 px-5 py-3 font-display text-sm font-bold text-emerald-300 transition hover:bg-emerald-400/25"
+                    >
+                      {article.ctaCard.secondaryLabel}
+                    </a>
+                  )}
                   {article.ctaCard.secondaryLabel && article.ctaCard.secondaryTo && (
                     <Link to={lp(article.ctaCard.secondaryTo)} className="btn btn-ghost !py-3 !text-sm">
                       {article.ctaCard.secondaryLabel}

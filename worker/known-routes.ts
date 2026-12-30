@@ -42,6 +42,7 @@ export const KNOWN_BOT_SLUGS = new Set<string>([
 ]);
 
 export const KNOWN_ENGLISH_ONLY_SLUGS = new Set<string>([
+  "how-to-open-forex-demo-account-icmarkets-fxpro",
   "ctrader-trading-platform-review-and-guide",
   "what-is-backtesting",
   "what-is-bos-and-choch",
@@ -103,6 +104,7 @@ export const KNOWN_ENGLISH_ONLY_SLUGS = new Set<string>([
 ]);
 
 export const KNOWN_CONTENT_SLUGS = new Set<string>([
+  "how-to-open-forex-demo-account-icmarkets-fxpro",
   "ctrader-trading-platform-review-and-guide",
   "what-is-backtesting",
   "what-is-bos-and-choch",

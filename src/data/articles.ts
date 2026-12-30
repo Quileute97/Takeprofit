@@ -63,6 +63,7 @@ export interface Article {
     primaryUrl: string;
     secondaryLabel?: string;
     secondaryTo?: string;
+    secondaryExternalUrl?: string;
     sponsored?: boolean;
   };
   faqs?: { q: string; a: string }[];
@@ -172,6 +173,163 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
 };
 
 export const ARTICLES: Article[] = [
+  {
+    slug: 'how-to-open-forex-demo-account-icmarkets-fxpro',
+    title: 'How to Open a Free Forex Demo Account in 2026: Complete IC Markets & FxPro Step-by-Step Guide',
+    excerpt:
+      'Learn how to open a free, realistic Raw ECN Forex Demo account on IC Markets and FxPro (MT5 & cTrader) in under 3 minutes — including virtual balance sizing, bot backtesting setup, and the 5 demo mistakes to avoid before going Live.',
+    categorySlug: 'account-guides',
+    categoryName: 'Account Opening & KYC Guides',
+    date: 'Dec 30, 2026',
+    readMinutes: 10,
+    author: 'NGUYEN DAT',
+    authorRole: 'Founder & Quantitative Researcher',
+    sourcesCount: 5,
+    visualType: 'demo',
+    ctaCard: {
+      badge: 'OFFICIAL ECN DEMO ACCOUNTS · $0 COST',
+      title: 'Open Your Free Raw ECN Forex Demo Account Today',
+      description:
+        'Test live interbank spreads (from 0.0 pips), practice manual Price Action, or run free cTrader/MT5 Algo backtests with virtual funds on Tier-1 regulated brokers IC Markets and FxPro.',
+      primaryLabel: 'Open IC Markets Demo ↗',
+      primaryUrl: '/go/icmarkets',
+      secondaryLabel: 'Open FxPro Demo ↗',
+      secondaryExternalUrl: '/go/fxpro',
+      sponsored: true,
+    },
+    sections: [
+      {
+        id: '1-why-raw-ecn-demo',
+        number: '01',
+        heading: '1. Why Choose a Raw ECN Demo Account Instead of a Generic Practice App?',
+        paragraphs: [
+          'A Forex Demo account lets you trade real-time global currency, gold (XAU/USD), and index prices using virtual capital with zero financial risk. However, not all demo accounts behave like real markets: many unregulated apps simulate artificial zero-slippage fills or delayed quotes that distort your win rate.',
+          'Professional traders open Demo accounts directly on Tier-1 regulated Raw ECN/STP brokers — specifically IC Markets and FxPro — so that spreads, tick density, swap rates, and MT5/cTrader execution speeds closely mirror live institutional conditions.',
+        ],
+        bullets: [
+          'Zero deposit required: practice freely on EUR/USD, GBP/USD, EUR/GBP, AUD/NZD, and XAU/USD.',
+          'Identical charting & order execution to Live accounts across MetaTrader 5, cTrader (.NET 6), and WebTrader.',
+          'Ideal sandbox for testing automated cBots/EAs (such as CrossPair MeanReversion) before risking real money.',
+        ],
+      },
+      {
+        id: '2-icmarkets-vs-fxpro-demo',
+        number: '02',
+        heading: '2. IC Markets vs FxPro Demo Account Comparison (2026)',
+        paragraphs: [
+          'Both IC Markets and FxPro are long-standing, multi-regulated global brokers that support free MT4, MT5, and cTrader Demo accounts. Compare their key demo specifications below to choose the best fit — or open both to benchmark live spreads side by side:',
+        ],
+        table: {
+          headers: ['Criteria', 'IC Markets Demo', 'FxPro Demo'],
+          rows: [
+            ['Primary Regulation', 'ASIC, CySEC, FSA', 'FCA (UK), CySEC, FSCA, SCB'],
+            ['Supported Platforms', 'cTrader, MT5, MT4, TradingView', 'cTrader, MT5, MT4, FxPro Edge'],
+            ['Raw Spreads From', '0.0 pips (Raw Spread)', '0.0 pips (cTrader / Raw+)'],
+            ['Customizable Virtual Balance', '$200 – $5,000,000', '$500 – $100,000 (Instant Top-Up)'],
+            ['Leverage Options', 'Up to 1:500 (Global)', 'Up to 1:500 (Dynamic)'],
+            ['Best For', 'Scalping, cTrader Algo & Raw ECN', 'Multi-asset CFDs, FCA security & beginners'],
+          ],
+        },
+      },
+      {
+        id: '3-open-icmarkets-demo',
+        number: '03',
+        heading: '3. Step-by-Step: How to Open an IC Markets Forex Demo Account',
+        paragraphs: [
+          'Opening an IC Markets Demo account takes less than two minutes and unlocks full access to their Raw Spread cTrader and MetaTrader 5 servers:',
+        ],
+        bullets: [
+          'Step 1: Visit the official IC Markets registration portal via TAKEPROFIT (/go/icmarkets) and click "Try a Free Demo".',
+          'Step 2: Enter your name, email address, and phone number to create your IC Markets Client Area login.',
+          'Step 3: Inside the Client Area, select "Accounts" → "Open a New Demo Account". Choose cTrader (recommended for .algo bots and Level II DoM) or MetaTrader 5.',
+          'Step 4: Select "Raw Spread" account type, USD base currency, 1:200 or 1:500 leverage, and a realistic starting virtual balance ($1,000 to $10,000 — matching what you plan to trade Live).',
+          'Step 5: Check your email for the Demo login credentials, connect to cTrader or MT5, and start trading immediately.',
+        ],
+        callout: {
+          title: 'Pro Tip for IC Markets Demo Users',
+          text: 'Choose Raw Spread on cTrader or MT5 instead of Standard Demo so your backtests and manual scalp trades accurately include raw spreads + commission.',
+        },
+      },
+      {
+        id: '4-open-fxpro-demo',
+        number: '04',
+        heading: '4. Step-by-Step: How to Open an FxPro Forex Demo Account',
+        paragraphs: [
+          'FxPro offers an ultra-clean client hub (FxPro Direct) where you can spin up multiple MT5, cTrader, and FxPro Edge Demo accounts and reset your virtual balance in one click:',
+        ],
+        bullets: [
+          'Step 1: Access the official FxPro partner portal via TAKEPROFIT (/go/fxpro) and register your free FxPro Direct profile.',
+          'Step 2: Verify your email address and sign in to FxPro Direct (no deposit or ID upload is required just to test Demo).',
+          'Step 3: Click "Create New Account" → switch to the "Demo" tab → choose FxPro cTrader or FxPro MT5.',
+          'Step 4: Set your virtual balance (e.g., $2,000 or $5,000) and leverage (1:200 – 1:500), then launch WebTrader or download the desktop terminal.',
+        ],
+      },
+      {
+        id: '5-backtest-bots-on-demo',
+        number: '05',
+        heading: '5. Using Your Demo Account for Free Algo Backtesting & Forward Testing',
+        paragraphs: [
+          'Once your IC Markets or FxPro Demo account is active on cTrader or MT5, you can download algorithmic trading tools from the TAKEPROFIT Algo Store completely free for historical backtesting and live demo forward-testing.',
+          'For example, when testing CrossPair MeanReversion on cTrader Demo (M1 timeframe on EUR/GBP, AUD/NZD, AUD/CAD), set your virtual balance to $1,000 (Sparse 50p grid) or $1,700 (Dense 25p grid) so your margin usage and floating drawdown match real-world conditions 1-to-1.',
+        ],
+        bullets: [
+          'Run at least 30–50 Demo trades or 4 weeks of forward testing before transitioning to a Live account.',
+          'Log every setup in a trading journal: entry reason, spread at entry, Risk:Reward ratio, and emotional discipline.',
+          'Only upgrade to a Live account and Live License Key once your Demo equity curve is repeatable and rule-based.',
+        ],
+      },
+      {
+        id: '6-demo-mistakes-to-avoid',
+        number: '06',
+        heading: '6. Five Common Demo Trading Mistakes That Sabotage Live Results',
+        paragraphs: [
+          'Most beginners fail when moving from Demo to Live not because the market changes, but because they treated Demo like a video game. Avoid these five traps:',
+        ],
+        bullets: [
+          'Opening a $100,000 Demo when your real capital is $500 — always match Demo size to your planned Live deposit.',
+          'Trading oversized lots (1.0–5.0 lots) with no Stop Loss and hoping trades recover.',
+          'Ignoring overnight swap fees and London/NY rollover spread widening.',
+          'Switching strategies every 3 days instead of collecting a statistically valid 50-trade sample.',
+          'Skipping position-size calculation (keep risk fixed at 0.5%–1.0% per trade for manual trading, or follow the exact 500-pip Fixed-Lot grid capital matrix for automated grid bots).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does opening a Forex Demo account on IC Markets or FxPro cost any money?',
+        a: 'No. Both IC Markets and FxPro provide 100% free Forex Demo accounts with no credit card or deposit required. You can open multiple MT5 and cTrader demo accounts and top up virtual funds anytime.',
+      },
+      {
+        q: 'Do IC Markets or FxPro Demo accounts expire?',
+        a: 'Inactive MT4/MT5 demo accounts typically expire after 30 to 90 days of zero logins, while active demo accounts remain open. On cTrader and FxPro Direct you can also create a fresh demo account in seconds.',
+      },
+      {
+        q: 'Should I choose cTrader or MT5 for my Forex Demo account?',
+        a: 'Choose cTrader if you want native Level II Depth of Market, built-in Risk/Reward sizing, modern C# (.NET 6) cBots like CrossPair MeanReversion, and 24/7 cTrader Cloud execution. Choose MT5 if you rely on legacy MQL5 Expert Advisors or custom indicators.',
+      },
+      {
+        q: 'What virtual balance should I select when creating a Demo account?',
+        a: 'Always match your realistic Live capital — typically $500, $1,000, or $2,000. Practicing with an unrealistic $100,000 demo creates bad lot-sizing habits that lead to over-leveraging on a real account.',
+      },
+    ],
+    sources: [
+      {
+        title: 'IC Markets Official Raw ECN Demo & Live Portal',
+        org: 'IC Markets (Partner Link)',
+        url: 'https://takeprofit.cloud/go/icmarkets',
+      },
+      {
+        title: 'FxPro Official Direct Demo & Live Portal',
+        org: 'FxPro (Partner Link)',
+        url: 'https://takeprofit.cloud/go/fxpro',
+      },
+      {
+        title: 'TAKEPROFIT Algo Store — Free Download & Backtest Bots',
+        org: 'TAKEPROFIT Research',
+        url: 'https://takeprofit.cloud/algo-bots',
+      },
+    ],
+  },
   {
     slug: 'ctrader-trading-platform-review-and-guide',
     title: 'cTrader Platform Review 2026: Institutional ECN Execution, cTrader Automate (.NET 6) & Complete Guide',
