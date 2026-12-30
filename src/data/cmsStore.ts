@@ -293,7 +293,7 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     licenseProductId: 'TAKEPROFIT_CODE',
     rating: 4.9,
     downloads: 640,
-    priceLabel: 'Free 14D Trial · VIP via IB',
+    priceLabel: 'Free Download & Backtest · Live via PayPal License',
     author: 'NGUYEN DAT',
     active: true,
     featured: true,
@@ -405,7 +405,7 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     licenseProductId: 'TAKEPROFIT_CODE',
     rating: 4.9,
     downloads: 1480,
-    priceLabel: 'Free 14D Trial · VIP via IB',
+    priceLabel: 'Free Download & Backtest · Live via PayPal License',
     author: 'NGUYEN DAT',
     documents: [
       {
@@ -459,7 +459,7 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     licenseProductId: 'TAKEPROFIT_CODE',
     rating: 4.8,
     downloads: 1120,
-    priceLabel: 'Free 14D Trial · VIP via IB',
+    priceLabel: 'Free Download & Backtest · Live via PayPal License',
     author: 'NGUYEN DAT',
     documents: [
       {
@@ -513,7 +513,7 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     licenseProductId: 'TAKEPROFIT_CODE',
     rating: 4.9,
     downloads: 1890,
-    priceLabel: 'Free 14D Trial · VIP via IB',
+    priceLabel: 'Free Download & Backtest · Live via PayPal License',
     author: 'NGUYEN DAT',
     documents: [
       {

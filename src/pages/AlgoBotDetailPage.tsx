@@ -224,8 +224,11 @@ export const AlgoBotDetailPage: React.FC = () => {
                   <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-slate-200">
                     {bot.platform} · {bot.version}
                   </span>
+                  <span className="rounded-full border border-[#00e676]/40 bg-[#00e676]/15 px-3 py-1 font-mono text-[11px] font-bold text-[#00e676]">
+                    {isVi ? 'TẢI & BACKTEST MIỄN PHÍ' : 'FREE DOWNLOAD & BACKTEST'}
+                  </span>
                   <span className="rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1 font-mono text-[11px] font-bold text-amber-300">
-                    {bot.trialDays}-DAY FREE TRIAL
+                    {isVi ? 'CHẠY LIVE CẦN LICENSE KEY' : 'LIVE REQUIRES LICENSE KEY'}
                   </span>
                   <span className="font-mono text-[11px] text-slate-400">
                     by <strong className="text-white">{bot.author || SITE_FOUNDER_NAME}</strong> · Updated {bot.updatedAt}
@@ -285,7 +288,13 @@ export const AlgoBotDetailPage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00e5ff] to-[#3b82f6] px-5 py-3 font-display text-sm font-extrabold text-slate-950 shadow-[0_0_24px_-4px_rgba(0,229,255,0.6)] transition hover:brightness-110"
                   >
-                    ⬇ {isVi ? 'Tải Dùng Thử Miễn Phí (Google Drive)' : 'Download Free Trial (Google Drive)'} ↗
+                    ⬇ {isVi ? 'Tải & Backtest Miễn Phí (Google Drive)' : 'Free Download & Backtest (Google Drive)'} ↗
+                  </a>
+                  <a
+                    href="#paypal-license"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0070ba] to-[#003087] px-4 py-3 font-display text-sm font-bold text-white shadow-[0_0_20px_-4px_rgba(0,112,186,0.65)] transition hover:brightness-110"
+                  >
+                    💳 {isVi ? 'Mua License Live (PayPal)' : 'Buy Live License (PayPal)'}
                   </a>
                   {bot.setupParameterUrl && (
                     <a
@@ -307,8 +316,110 @@ export const AlgoBotDetailPage: React.FC = () => {
                     to={lp('/ctrader-license')}
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#00e676]/45 bg-[#00e676]/15 px-4 py-3 font-display text-sm font-bold text-[#00e676] transition hover:bg-[#00e676]/25"
                   >
-                    🔑 {isVi ? 'License' : 'Activate'}
+                    🔑 {isVi ? 'Cổng License' : 'License Portal'}
                   </Link>
+                </div>
+              </div>
+
+              {/* Free Backtest vs Live License Key (PayPal + Direct Facebook/Telegram Contact) */}
+              <div
+                id="paypal-license"
+                className="scroll-mt-28 rounded-2xl border border-[#0070ba]/45 bg-gradient-to-br from-[#0c1428] via-[#0b1022] to-[#081523] p-5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#38bdf8]">
+                      💳 {isVi ? 'Chính Sách Bản Quyền & Thanh Toán PayPal' : 'Licensing Model & PayPal Checkout Guide'}
+                    </span>
+                    <h2 className="mt-1 font-display text-base font-extrabold text-white sm:text-lg">
+                      {isVi
+                        ? 'Tải xuống & Backtest Miễn phí 100% — Chỉ mua License Key khi chạy Live'
+                        : '100% Free Download & Backtest — Buy License Key Only for Live Trading'}
+                    </h2>
+                  </div>
+                  <span className="rounded-full border border-accent/35 bg-brand/20 px-3 py-1 font-mono text-[11px] font-bold text-accent">
+                    Product Code: {bot.licenseProductId || 'TAKEPROFIT_CODE'}
+                  </span>
+                </div>
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-[#00e676]/30 bg-[#00e676]/[0.06] p-3.5">
+                    <p className="font-mono text-xs font-bold uppercase text-[#00e676]">
+                      ✓ {isVi ? 'Miễn Phí (Không cần mua)' : 'Free Tier ($0)'}
+                    </p>
+                    <ul className="mt-2 space-y-1.5 text-xs text-slate-200">
+                      <li>• {isVi ? 'Tải file bot đầy đủ trực tiếp từ Google Drive.' : 'Full bot download directly via Google Drive.'}</li>
+                      <li>• {isVi ? 'Chạy Backtest lịch sử không giới hạn trên cTrader / MT5.' : 'Unlimited historical Backtest on cTrader / MT5.'}</li>
+                      <li>• {isVi ? 'Kiểm chứng chiến lược, độ sụt giảm & tốc độ khớp lệnh trước khi mua.' : 'Verify strategy logic, drawdown & execution before purchasing.'}</li>
+                    </ul>
+                  </div>
+
+                  <div className="rounded-xl border border-[#0070ba]/45 bg-[#0070ba]/[0.12] p-3.5">
+                    <p className="font-mono text-xs font-bold uppercase text-[#60a5fa]">
+                      🔑 {isVi ? 'Mua License Key (Chạy tài khoản Live)' : 'Live License Key (Real Accounts)'}
+                    </p>
+                    <ol className="mt-2 space-y-1.5 text-xs text-slate-200">
+                      <li>
+                        <strong className="text-white">1.</strong>{' '}
+                        {isVi
+                          ? 'Nhắn trực tiếp Facebook hoặc Telegram của NGUYEN DAT để nhận link/hóa đơn thanh toán PayPal.'
+                          : 'Message NGUYEN DAT on Facebook or Telegram to receive your official PayPal payment link/invoice.'}
+                      </li>
+                      <li>
+                        <strong className="text-white">2.</strong>{' '}
+                        {isVi
+                          ? 'Thanh toán qua PayPal và gửi ảnh biên lai + Số tài khoản Live + Tên sàn.'
+                          : 'Complete PayPal checkout and send your receipt + Live Account ID + Broker name.'}
+                      </li>
+                      <li>
+                        <strong className="text-white">3.</strong>{' '}
+                        {isVi
+                          ? 'Nhận ngay License Key (TAKEPROFIT_CODE) đã kích hoạt cho tài khoản Live của bạn.'
+                          : 'Receive your signed TAKEPROFIT_CODE Live License Key activated for your trading account.'}
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+
+                {/* Direct Contact Buttons: Founder Facebook & Telegram */}
+                <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-4">
+                  <span className="font-mono text-[11px] font-semibold text-slate-300">
+                    {isVi ? 'Liên hệ mua Key qua PayPal:' : 'Contact for PayPal & Live Key:'}
+                  </span>
+                  <a
+                    href={SITE_FOUNDER_FB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#1877F2] px-4 py-2 font-display text-xs font-bold text-white shadow-sm transition hover:brightness-110"
+                  >
+                    <span>Facebook ({SITE_FOUNDER_NAME})</span>
+                    <span>↗</span>
+                  </a>
+                  <a
+                    href={SITE_TG_GROUP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#26A5E4] px-4 py-2 font-display text-xs font-bold text-white shadow-sm transition hover:brightness-110"
+                  >
+                    <span>Telegram Group</span>
+                    <span>↗</span>
+                  </a>
+                  <a
+                    href={SITE_TG_CHANNEL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#26A5E4]/45 bg-[#26A5E4]/15 px-3.5 py-2 font-display text-xs font-bold text-[#38bdf8] transition hover:bg-[#26A5E4]/25"
+                  >
+                    <span>Telegram Channel ↗</span>
+                  </a>
+                  <a
+                    href={SITE_FB_GROUP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#1877F2]/45 bg-[#1877F2]/15 px-3.5 py-2 font-display text-xs font-bold text-[#93c5fd] transition hover:bg-[#1877F2]/25"
+                  >
+                    <span>FB Group ↗</span>
+                  </a>
                 </div>
               </div>
             </div>
