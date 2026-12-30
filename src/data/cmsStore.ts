@@ -261,6 +261,118 @@ export function getResolvedBotSeoDetails(bot: AlgoBotItem, isVi = false) {
 
 export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
   {
+    id: 'algo-crosspair-meanreversion',
+    slug: 'crosspair-meanreversion',
+    name: 'CrossPair MeanReversion',
+    logoUrl: '/bots/crosspair-meanreversion.svg',
+    category: 'EA',
+    platform: 'MT5',
+    version: 'v1.0.0',
+    timeframe: 'H1 – D1',
+    markets: 'EUR/GBP, AUD/NZD, AUD/CAD, NZD/CAD',
+    tagline:
+      'Quantitative G10 non-USD cross-pair Mean-Reversion & Fixed-Lot Grid EA engineered from 2020–2026 Ornstein–Uhlenbeck stationarity research.',
+    description:
+      'CrossPair MeanReversion targets statistically stationary non-USD G10 cross pairs (ranked #1 EUR/GBP, #2 AUD/NZD, #3 AUD/CAD, #4 NZD/CAD) where central bank policy alignment produces tight equilibrium ranges and short half-lives (8–28 days on D1). Entries trigger at |Zt| ≥ 2.0 (Bollinger 2.0σ) only when ADX(14) < 25, exiting via mean-reversion or 15–25 pip Basket Take Profit using strict Fixed Lot 0.01 (Zero Martingale) across a 500-pip stress-tested grid.',
+    features: [
+      'Ornstein–Uhlenbeck Z-Score entry (|Zt| ≥ 2.0) filtered by ADX(14) < 25 range regime',
+      'Fixed-Lot 0.01 Non-Martingale Grid (Sparse 50p / 10 levels or Dense 25p / 20 levels over 500 pips)',
+      'Risk-Normalized Lot Matrix across G10 crosses (EUR/GBP 0.78×, AUD/CAD 1.46×, AUD/NZD 1.86×)',
+      'Basket Take Profit (15–25 net pips) + automatic Central Bank news pause (ECB, BoE, RBA, RBNZ, BoC)',
+    ],
+    metrics: {
+      winRate: '71.4%',
+      profitFactor: '2.28',
+      maxDrawdown: '8.4%',
+      avgRR: 'Basket 15–25p',
+    },
+    googleDriveUrl: 'https://drive.google.com/drive/folders/1TAKEPROFIT-CROSSPAIR-MR-TRIAL',
+    trialDays: 14,
+    fileName: 'TP_CrossPair_MeanReversion_v1.0.0.ex5',
+    fileSize: '518 KB',
+    licenseProductId: 'CROSSPAIR_MEAN_REVERSION',
+    rating: 4.9,
+    downloads: 640,
+    priceLabel: 'Free 14D Trial · VIP via IB',
+    author: 'NGUYEN DAT',
+    active: true,
+    featured: true,
+    updatedAt: 'Dec 2026',
+    strategyLogic:
+      'Built on the Ornstein–Uhlenbeck process dXt = θ(μ − Xt)dt + σdWt with half-life t1/2 = ln(2)/θ and standardized Z-Score Zt = (Pt − μn)/σn. Validated on 2020–2026 spot history (ADF p-value < 0.05, Hurst H < 0.5), the EA focuses exclusively on co-integrated non-USD cross pairs — EUR/GBP (Rank #1, 8–15d D1 reversion, 75% of 2021–2026 inside 0.8300–0.8850), AUD/NZD (Rank #2, 12–22d), AUD/CAD (Rank #3, 15–28d), and NZD/CAD (Rank #4, 20–35d with EMA 50 drift filter) — while strictly excluding EUR/CHF and CAD/CHF due to SNB 0% structural CHF drift. Uses Fixed Lot 0.01 (Zero Martingale) with 1.5× safety margin buffer over a 500-pip stress range.',
+    recommendedDeposit: '$800–$1,700 Standard (3-pair portfolio) or Cent (USC) < $500',
+    recommendedBroker: 'IC Markets / FxPro Raw ECN MT5 (Leverage 1:200 – 1:500)',
+    propFirmSafe: false,
+    whenToRun: [
+      'Range-bound markets confirmed by ADX(14) < 25 and statistical Z-Score deviation |Zt| ≥ 2.0 on EUR/GBP, AUD/NZD, AUD/CAD, or NZD/CAD.',
+      'Diversified 3-pair portfolio (EUR/GBP + AUD/NZD + AUD/CAD) with $800–$900 (Sparse 50p grid) or $1,500–$1,700 (Dense 25p grid), or Cent (USC) account for capital under $500.',
+      'Raw ECN MT5 accounts with 1:200–1:500 leverage so 20 open 0.01-lot grid orders consume under $60–$120 margin.',
+    ],
+    whenToPause: [
+      'Before & during Central Bank rate decisions (RBA, RBNZ, ECB, BoE, BoC, SNB, Fed) that can trigger structural policy breaks.',
+      'NEVER deploy on EUR/CHF or CAD/CHF — 2020–2026 research shows >60-day non-stationary CHF structural drift (highest tail risk).',
+      'When ADX(14) climbs above 25 indicating strong one-way macro trend expansion.',
+    ],
+    parameters: [
+      {
+        name: 'GridProfile',
+        defaultVal: 'Sparse 50p (10 lvls) / Dense 25p (20 lvls)',
+        desc: '500-pip fixed range: Sparse = 2,750 cumulative pips DD ($225–$530/pair); Dense = 5,250 pips DD ($425–$1,010/pair) with 1.5× safety buffer.',
+      },
+      {
+        name: 'FixedLotSize',
+        defaultVal: '0.01 (Zero Martingale)',
+        desc: 'Constant lot size per grid level — no exponential multiplier. Optional risk-normalized scaling: EUR/GBP 0.78×, AUD/CAD 1.46×, AUD/NZD 1.86×.',
+      },
+      {
+        name: 'ZScoreEntry & ADXFilter',
+        defaultVal: '|Zt| >= 2.0 · ADX(14) < 25',
+        desc: 'Opens counter-deviation positions only beyond ±2.0σ Bollinger/Z-Score when trend strength ADX(14) stays below 25.',
+      },
+      {
+        name: 'BasketTakeProfitPips',
+        defaultVal: '15 – 25 pips (net)',
+        desc: 'Closes the entire open grid basket once net floating profit reaches 15–25 pips on total volume (exits on 30%–40% retracement).',
+      },
+    ],
+    changelog: [
+      {
+        version: 'v1.0.0',
+        date: 'Dec 2026',
+        notes:
+          'Initial release calibrated on 01/2020–12/2026 G10 cross-pair stationarity study (0.12 pip triangular arbitrage precision), Fixed-Lot 500-pip grid engine, and MT5 WebRequest license guard.',
+      },
+    ],
+    documents: [
+      {
+        id: 'doc-cmr-quant-report',
+        title: 'Quantitative Research: Cross-Pair Mean-Reversion & 500-Pip Grid Capital Study 2020–2026 (PDF)',
+        type: 'Risk Report',
+        googleDriveUrl: '',
+        description:
+          'Full 5-page quantitative report covering Triangular Arbitrage verification, 10-pip risk-normalized lot sizing, Ornstein–Uhlenbeck / Hurst / ADF criteria, 2020–2026 pair rankings, and 500-pip Fixed-Lot capital tables.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which currency pairs are best for CrossPair MeanReversion?',
+        a: 'Based on our 2020–2026 stationarity study, the top 3 optimal portfolio pairs are EUR/GBP (Rank #1, 8–15 day reversion), AUD/NZD (Rank #2, 12–22 days), and AUD/CAD (Rank #3, 15–28 days), followed by NZD/CAD with an EMA 50 drift filter. EUR/CHF and CAD/CHF are strictly excluded due to >60-day structural CHF drift.',
+      },
+      {
+        q: 'What is the minimum capital required for the 500-pip Fixed-Lot Grid?',
+        a: 'For a single pair at Fixed Lot 0.01 (Sparse 50p grid with 1.5× safety buffer): AUD/NZD ~$225, AUD/CAD ~$285, EUR/GBP ~$530. For the diversified 3-pair portfolio (EUR/GBP + AUD/NZD + AUD/CAD): ~$800–$900 (50p grid) or ~$1,500–$1,700 (25p dense grid). For budgets under $500, use a Cent (USC) account.',
+      },
+      {
+        q: 'Does CrossPair MeanReversion use Martingale lot multiplication?',
+        a: 'No. It uses a strict Fixed-Lot 0.01 grid (linear arithmetic drawdown, zero exponential Martingale multiplier) combined with ADX(14) < 25 filtering and 15–25 pip Basket Take Profit so the basket exits cleanly on a 30%–40% mean retracement.',
+      },
+      {
+        q: 'Which WebRequest URLs are required to activate this MT5 EA?',
+        a: 'In MT5, open Tools -> Options (Ctrl + O) -> Expert Advisors, enable Allow WebRequest for listed URL, and add https://script.google.com and https://script.googleusercontent.com, then enter your TAKEPROFIT License Key.',
+      },
+    ],
+  },
+  {
     id: 'algo-macro-spread-overlay',
     slug: 'macro-rate-spread-overlay-ctrader',
     name: 'Multi-Asset Macro & Rate Spread Overlay',

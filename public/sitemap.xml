@@ -253,6 +253,24 @@
     <priority>0.45</priority>
   </url>
   <url>
+    <loc>https://takeprofit.cloud/algo-bots/crosspair-meanreversion</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/crosspair-meanreversion" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/crosspair-meanreversion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/crosspair-meanreversion" />
+  </url>
+  <url>
+    <loc>https://takeprofit.cloud/vi/algo-bots/crosspair-meanreversion</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/crosspair-meanreversion" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://takeprofit.cloud/vi/algo-bots/crosspair-meanreversion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://takeprofit.cloud/algo-bots/crosspair-meanreversion" />
+  </url>
+  <url>
     <loc>https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>

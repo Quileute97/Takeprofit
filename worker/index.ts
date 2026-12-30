@@ -236,6 +236,13 @@ function resolveCanonicalSeoRedirect(url: URL, request: Request): string | null 
 
 const DEFAULT_CATALOG = [
   {
+    id: 'CROSSPAIR_MEAN_REVERSION',
+    name: 'CrossPair MeanReversion',
+    category: 'EA',
+    version: '1.0.0',
+    platform: 'MetaTrader 5 (.ex5)',
+  },
+  {
     id: 'MACRO_SPREAD_OVERLAY',
     name: 'Multi-Asset Macro & Rate Spread Overlay',
     category: 'Indicator',

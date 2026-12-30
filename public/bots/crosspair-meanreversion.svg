@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="cmr-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191338"/>
+      <stop offset="100%" stop-color="#07060d"/>
+    </linearGradient>
+    <linearGradient id="cmr-wave" x1="16" y1="64" x2="112" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#cmr-bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Upper & Lower Bollinger / Z-Score +-2.0 Bands -->
+  <line x1="18" y1="34" x2="110" y2="34" stroke="#fb7185" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="18" y1="64" x2="110" y2="64" stroke="#c4b5fd" stroke-opacity="0.7" stroke-width="1.8"/>
+  <line x1="18" y1="94" x2="110" y2="94" stroke="#4ade80" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- Mean-Reversion Ornstein-Uhlenbeck Oscillation Wave -->
+  <path d="M18 64 C28 30, 38 30, 48 64 C58 96, 68 96, 78 64 C88 36, 98 38, 108 62" stroke="url(#cmr-wave)" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- Z-Score Extreme Entry & Mean Exit Nodes -->
+  <circle cx="33" cy="37" r="4.5" fill="#fb7185"/>
+  <circle cx="63" cy="91" r="4.5" fill="#4ade80"/>
+  <circle cx="108" cy="62" r="5" fill="#ffffff" stroke="#4ade80" stroke-width="2"/>
+  <!-- Labels -->
+  <text x="108" y="28" text-anchor="end" fill="#fb7185" font-family="Consolas, monospace" font-size="9" font-weight="700">+2σ</text>
+  <text x="108" y="106" text-anchor="end" fill="#4ade80" font-family="Consolas, monospace" font-size="9" font-weight="700">-2σ</text>
+  <text x="64" y="116" text-anchor="middle" fill="#c4b5fd" font-family="Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">CROSSPAIR MR</text>
+</svg>

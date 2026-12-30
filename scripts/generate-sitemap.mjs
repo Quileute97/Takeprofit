@@ -29,7 +29,7 @@ const brokerSlugs = extractSlugs('src/data/brokers.ts', /\bslug:\s*'([a-z0-9-]+)
 const brokerIds = extractSlugs('src/data/brokers.ts', /\bid:\s*'([a-z0-9-]+)'/g);
 const lessonSlugs = extractSlugs('src/data/course.ts', /\bslug:\s*'([a-z0-9-]+)'/g);
 const botSlugs = extractSlugs('src/data/cmsStore.ts', /\bslug:\s*'([a-z0-9-]+)'/g).filter((s) =>
-  ['macro-rate-spread-overlay-ctrader', 'gbpusd-yield-spread-swing-alchemist', 'xauusd-real-yield-session-sniper', 'prop-firm-daily-drawdown-equity-guard'].includes(s)
+  ['crosspair-meanreversion', 'macro-rate-spread-overlay-ctrader', 'gbpusd-yield-spread-swing-alchemist', 'xauusd-real-yield-session-sniper', 'prop-firm-daily-drawdown-equity-guard'].includes(s)
 );
 
 // 2. Write worker/known-routes.ts so Edge Worker can return true HTTP 404 & 301 English-only articles

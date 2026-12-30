@@ -33,6 +33,7 @@ export const KNOWN_CATEGORY_SLUGS = new Set<string>([
 ]);
 
 export const KNOWN_BOT_SLUGS = new Set<string>([
+  "crosspair-meanreversion",
   "macro-rate-spread-overlay-ctrader",
   "gbpusd-yield-spread-swing-alchemist",
   "xauusd-real-yield-session-sniper",
