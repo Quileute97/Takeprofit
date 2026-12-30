@@ -264,7 +264,7 @@ export const DEFAULT_ALGO_BOTS: AlgoBotItem[] = [
     id: 'algo-crosspair-meanreversion',
     slug: 'crosspair-meanreversion',
     name: 'CrossPair MeanReversion',
-    logoUrl: '/bots/crosspair-meanreversion.svg',
+    logoUrl: '/bots/crosspair-meanreversion.webp',
     category: 'EA',
     platform: 'MT5',
     version: 'v1.0.0',
@@ -1066,9 +1066,13 @@ export function getAllAlgoBots(): AlgoBotItem[] {
     for (const b of stored) {
       if (deleted.has(b.id)) continue;
       const def = defaultById.get(b.id);
+      const resolvedLogo =
+        b.id === 'algo-crosspair-meanreversion' && (!b.logoUrl || b.logoUrl.endsWith('/crosspair-meanreversion.svg'))
+          ? def?.logoUrl
+          : b.logoUrl || def?.logoUrl;
       merged.push({
         ...b,
-        logoUrl: b.logoUrl || def?.logoUrl,
+        logoUrl: resolvedLogo,
       });
     }
 
