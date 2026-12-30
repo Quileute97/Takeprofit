@@ -124,6 +124,7 @@ async function verifyEcdsaToken(
 }
 
 const OFFICIAL_BROKER_REDIRECTS: Record<string, string> = {
+  '/go/ctrader': 'https://ctraderltd.pxf.io/VOqBqa',
   '/go/icmarkets': 'https://ic.com/?camp=84126',
   '/go/icmarkets-trader': 'https://ic.com/?camp=84126',
   '/go/icmarkets-ib': 'https://www.icmarkets-vno.com/vn/open-trading-account/live?camp=84126',

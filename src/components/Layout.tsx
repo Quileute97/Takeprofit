@@ -259,6 +259,12 @@ export const Layout: React.FC = () => {
                         icon: 'M11.48 3.5a.56.56 0 0 1 1.04 0l2.13 5.11c.08.2.27.33.47.34l5.52.45c.5.04.7.66.32.99l-4.2 3.6a.56.56 0 0 0-.18.56l1.28 5.38a.56.56 0 0 1-.84.61l-4.72-2.88a.56.56 0 0 0-.59 0l-4.72 2.88a.56.56 0 0 1-.84-.61l1.28-5.38a.56.56 0 0 0-.18-.56l-4.2-3.6a.56.56 0 0 1 .32-.99l5.52-.45c.2-.01.39-.14.47-.34L11.48 3.5Z',
                       },
                       {
+                        to: lp('/category/trading-platforms'),
+                        title: isVi ? 'Nền tảng Trade' : 'Trading Platforms',
+                        desc: isVi ? 'cTrader, MT5, nền tảng ECN & Algo' : 'cTrader, MT5, ECN execution & Algo tools',
+                        icon: 'M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25',
+                      },
+                      {
                         to: lp('/category/trading-insights'),
                         title: isVi ? 'Chuyện Trading' : 'Trading Insights',
                         desc: isVi ? 'Góc nhìn, tâm lý, bài học thực chiến' : 'Psychology, prop-firm risk & real lessons',
@@ -785,6 +791,7 @@ export const Layout: React.FC = () => {
               <div className="mt-5 space-y-1 border-t border-tint/[0.08] pt-4">
                 {[
                   { to: lp('/category/forex-academy'), title: t.nav.knowledge, sub: 'Price Action, SMC, Risk Management' },
+                  { to: lp('/category/trading-platforms'), title: isVi ? 'Nền tảng Trade' : 'Trading Platforms', sub: 'cTrader, MT5 & ECN Execution Guides' },
                   { to: lp('/books'), title: t.nav.books, sub: 'Classic Trading & Investing Books' },
                   { to: lp('/category/forex-promotions'), title: t.nav.promos, sub: 'Broker Bonuses & Contests' },
                   { to: lp('/about'), title: t.nav.about, sub: 'takeprofit.cloud' },
@@ -903,6 +910,11 @@ export const Layout: React.FC = () => {
                   <li>
                     <Link to={lp('/category/stock-investing')} className="text-sm text-muted transition-colors hover:text-accent">
                       {isVi ? 'Kiến thức chứng khoán' : 'Equities & Investing'}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to={lp('/category/trading-platforms')} className="text-sm font-medium text-accent transition-colors hover:underline">
+                      {isVi ? 'Nền tảng Trade (cTrader / MT5)' : 'Trading Platforms (cTrader / MT5)'}
                     </Link>
                   </li>
                   <li>

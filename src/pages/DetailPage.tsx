@@ -732,6 +732,42 @@ export const DetailPage: React.FC<{ brokerAliasId?: string }> = ({ brokerAliasId
               <ArticleVisual type={article.visualType} />
             </div>
 
+            {/* Optional Featured Partner / Platform CTA Card */}
+            {article.ctaCard && (
+              <div className="ft-card-featured my-7 p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-accent">
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_#4ade80]" />
+                    {article.ctaCard.badge}
+                  </span>
+                  {article.ctaCard.sponsored && (
+                    <span className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-soft">
+                      Partner Link
+                    </span>
+                  )}
+                </div>
+                <h2 className="mt-3 font-display text-xl font-extrabold text-white sm:text-2xl">
+                  {article.ctaCard.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-soft">{article.ctaCard.description}</p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a
+                    href={article.ctaCard.primaryUrl}
+                    target="_blank"
+                    rel="sponsored nofollow noopener noreferrer"
+                    className="btn btn-primary !py-3 !text-sm"
+                  >
+                    {article.ctaCard.primaryLabel}
+                  </a>
+                  {article.ctaCard.secondaryLabel && article.ctaCard.secondaryTo && (
+                    <Link to={lp(article.ctaCard.secondaryTo)} className="btn btn-ghost !py-3 !text-sm">
+                      {article.ctaCard.secondaryLabel}
+                    </Link>
+                  )}
+                </div>
+              </div>
+            )}
+
             {/* Lead Summary */}
             <div id="article-body" className="rp-prose">
               <p className="text-[1.1rem] text-ink">

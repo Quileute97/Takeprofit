@@ -9,6 +9,7 @@ export const KNOWN_CATEGORY_SLUGS = new Set<string>([
   "market-legends",
   "forex-promotions",
   "trading-contests",
+  "trading-platforms",
   "partner-news",
   "global-prime",
   "icmarkets",
@@ -41,6 +42,7 @@ export const KNOWN_BOT_SLUGS = new Set<string>([
 ]);
 
 export const KNOWN_ENGLISH_ONLY_SLUGS = new Set<string>([
+  "ctrader-trading-platform-review-and-guide",
   "what-is-backtesting",
   "what-is-bos-and-choch",
   "xm-multi-asset-trading-platform",
@@ -101,6 +103,7 @@ export const KNOWN_ENGLISH_ONLY_SLUGS = new Set<string>([
 ]);
 
 export const KNOWN_CONTENT_SLUGS = new Set<string>([
+  "ctrader-trading-platform-review-and-guide",
   "what-is-backtesting",
   "what-is-bos-and-choch",
   "xm-multi-asset-trading-platform",

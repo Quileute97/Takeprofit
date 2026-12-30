@@ -55,6 +55,16 @@ export interface Article {
     | 'stock'
     | 'legend';
   sections: ArticleSection[];
+  ctaCard?: {
+    badge: string;
+    title: string;
+    description: string;
+    primaryLabel: string;
+    primaryUrl: string;
+    secondaryLabel?: string;
+    secondaryTo?: string;
+    sponsored?: boolean;
+  };
   faqs?: { q: string; a: string }[];
   sources?: { title: string; org: string; url: string }[];
 }
@@ -141,6 +151,15 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     badgeCount: '9 articles',
     tagLabel: 'Events',
   },
+  'trading-platforms': {
+    slug: 'trading-platforms',
+    name: 'Trading Platforms',
+    shortDesc: 'cTrader, MetaTrader 5 (MT5), algorithmic engines & ECN execution tools.',
+    longDesc:
+      'Independent technical reviews, execution benchmarks, and institutional setup guides for modern Forex & CFD trading platforms including cTrader (.NET 6), MetaTrader 5, and WebTrader.',
+    badgeCount: '1 flagship guide',
+    tagLabel: 'Trading Platforms',
+  },
   'partner-news': {
     slug: 'partner-news',
     name: 'Broker Platform Updates',
@@ -153,6 +172,161 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
 };
 
 export const ARTICLES: Article[] = [
+  {
+    slug: 'ctrader-trading-platform-review-and-guide',
+    title: 'cTrader Platform Review 2026: Institutional ECN Execution, cTrader Automate (.NET 6) & Complete Guide',
+    excerpt:
+      'Discover why professional ECN traders and quant developers choose cTrader: full Level II Depth of Market (DoM), native C#/.NET 6 cBots with AccessRights.None, zero-VPS cTrader Cloud execution, and a complete comparison against MetaTrader 5.',
+    categorySlug: 'trading-platforms',
+    categoryName: 'Trading Platforms',
+    date: 'Dec 30, 2026',
+    readMinutes: 11,
+    author: 'NGUYEN DAT',
+    authorRole: 'Founder & Quantitative Researcher',
+    sourcesCount: 5,
+    visualType: 'ea',
+    ctaCard: {
+      badge: 'OFFICIAL TRADING PLATFORM · CTRADER',
+      title: 'Download & Experience cTrader Desktop, Web & Mobile',
+      description:
+        'Access transparent Level II Depth of Market, sub-millisecond Raw ECN execution, built-in Risk/Reward sizing, and 24/7 Cloud cBot execution on cTrader.',
+      primaryLabel: 'Open cTrader Official Platform ↗',
+      primaryUrl: 'https://ctraderltd.pxf.io/VOqBqa',
+      secondaryLabel: 'Browse cTrader Algo Store →',
+      secondaryTo: '/algo-bots',
+      sponsored: true,
+    },
+    sections: [
+      {
+        id: '1-what-is-ctrader',
+        number: '01',
+        heading: '1. What Is cTrader? Built from the Ground Up for Raw ECN/STP Trading',
+        paragraphs: [
+          'Developed by Spotware Systems in 2011 and continuously modernized through 2026, cTrader is a flagship multi-asset Forex and CFD trading platform engineered specifically for No Dealing Desk (NDD), ECN, and STP brokerage execution. Unlike legacy terminals that were originally designed for market-maker desks, cTrader prioritizes full pricing transparency, modern UI ergonomics, and institutional order protection.',
+          'Today, cTrader is offered by top-tier regulated ECN brokers including IC Markets, FxPro, Pepperstone, and FP Markets, and runs natively across Windows Desktop, macOS, Web Browser, iOS, and Android with unified cTrader ID (cTID) cloud synchronization.',
+        ],
+        bullets: [
+          'True ECN/STP architecture with zero dealer intervention and transparent tick-level order receipts.',
+          'Unified cTrader ID (cTID) lets you switch seamlessly between multiple brokers, Live and Demo accounts, workspaces, and chart templates.',
+          'Built-in Position Sizing & Risk-to-Reward calculator directly on the chart — no third-party scripts needed to risk an exact 0.5% or 1.0% per trade.',
+        ],
+        callout: {
+          title: 'Official Partner Access',
+          text: 'You can explore cTrader Desktop, Web, Mobile, and Cloud cBot execution directly via the official cTrader portal (https://ctraderltd.pxf.io/VOqBqa) or pair it with a Raw ECN account at IC Markets / FxPro.',
+        },
+      },
+      {
+        id: '2-level-2-dom-execution',
+        number: '02',
+        heading: '2. Level II Depth of Market (DoM), VWAP & Advanced Order Protection',
+        paragraphs: [
+          'One of cTrader’s biggest advantages over retail platforms is its native Level II Depth of Market (DoM), displaying live institutional liquidity pools directly from liquidity providers across three specialized views: Standard DoM, Price DoM (ideal for high-frequency scalping), and VWAP DoM (Volume-Weighted Average Price for large institutional orders).',
+          'Risk management is executed server-side: you can pre-configure multi-level Partial Take Profits (e.g., close 50% at 1.5R, 30% at 3R, trail remaining 20%) and automatic Server-Side Trailing Stops that continue working even if your computer is turned off.',
+        ],
+        bullets: [
+          'Standard, Price, and VWAP Depth of Market views for exact slippage forecasting before clicking Buy/Sell.',
+          'Advanced Take Profit (multi-target scaling out) and Break-Even triggers executed on the broker server.',
+          'Detachable multi-monitor charts with 54+ timeframes (including Renko, Range, Tick, and Heikin-Ashi natively).',
+        ],
+      },
+      {
+        id: '3-ctrader-automate-dotnet6',
+        number: '03',
+        heading: '3. cTrader Automate (.NET 6): C# cBots, AccessRights.None & Free Cloud Execution',
+        paragraphs: [
+          'For algorithmic traders and quantitative researchers, cTrader Automate replaces proprietary scripting languages with modern C# on .NET 6. Developers can write, debug, and optimize cBots and custom Indicators using full Visual Studio / VS Code IntelliSense, NuGet libraries, and multi-threaded tick-data backtesting.',
+          'Crucially, cTrader’s AccessRights.None sandbox security model allows third-party .algo bots (such as TAKEPROFIT’s CrossPair MeanReversion Grid cBot) to run safely without requesting dangerous filesystem permissions, and cTrader Cloud enables 24/7 server-side execution directly inside the platform without paying for an external Windows VPS.',
+        ],
+        bullets: [
+          'Modern C# (.NET 6) API with native async HTTP support under AccessRights.None.',
+          'Visual tick-data backtesting with real spread simulation, genetic optimization, and exportable equity reports.',
+          'cTrader Cloud runs your cBots 24/7 with ultra-low latency and zero external VPS maintenance.',
+        ],
+      },
+      {
+        id: '4-ctrader-vs-mt5-comparison',
+        number: '04',
+        heading: '4. cTrader vs MetaTrader 5 (MT5): Head-to-Head Comparison (2026)',
+        paragraphs: [
+          'Both cTrader and MetaTrader 5 are battle-tested platforms, but they serve slightly different trader profiles. Use the institutional benchmark matrix below to decide which platform matches your workflow:',
+        ],
+        table: {
+          headers: ['Feature / Criteria', 'cTrader (Spotware)', 'MetaTrader 5 (MetaQuotes)'],
+          rows: [
+            ['Primary Execution Model', 'Built natively for Raw ECN / STP', 'Multi-model (ECN & Market Maker)'],
+            ['Depth of Market (DoM)', 'Standard, Price & VWAP DoM built-in', 'Basic DoM'],
+            ['Algo Language', 'Modern C# (.NET 6) + Visual Studio', 'MQL5 (C++-like proprietary)'],
+            ['Built-in Cloud Bot Hosting', 'Native cTrader Cloud (24/7)', 'Paid MQL5 Virtual Hosting'],
+            ['Multi-Target Partial TP', 'Native Server-Side Advanced TP', 'Requires EA / manual split'],
+            ['Security Sandbox', 'AccessRights.None (Zero Full-Access warning)', 'DLL / WebRequest whitelist'],
+            ['Chart UX & Timeframes', '54+ TFs, Tick, Renko, Range native', '21 TFs (Renko/Tick via custom scripts)'],
+          ],
+        },
+      },
+      {
+        id: '5-ctrader-copy-and-ecosystem',
+        number: '05',
+        heading: '5. cTrader Copy, Institutional Analytics & TAKEPROFIT Algo Integration',
+        paragraphs: [
+          'Beyond manual and automated trading, cTrader includes cTrader Copy — a transparent copy-trading ecosystem with equity-to-equity proportional allocation, real-time performance fees, and hard equity stop-loss protection for investors.',
+          'On TAKEPROFIT (takeprofit.cloud), you can combine cTrader with our live Macro Rate Spread Terminal (exporting 2Y sovereign yield CSV overlays) and our cTrader Algo Store — including CrossPair MeanReversion, which allows 100% free download and historical backtesting before activating a Live License Key.',
+        ],
+        bullets: [
+          'Transparent cTrader Analyze tab tracks Sharpe Ratio, Profit Factor, Max Balance/Equity Drawdown, and win rate by symbol.',
+          'Direct compatibility with TAKEPROFIT cTrader .algo bots using our unified TAKEPROFIT_CODE ECDSA P-256 License System.',
+          'Full macOS native app and responsive WebTrader for institutional monitoring on the go.',
+        ],
+      },
+      {
+        id: '6-how-to-start-ctrader',
+        number: '06',
+        heading: '6. How to Get Started on cTrader in 3 Minutes',
+        paragraphs: [
+          'Setting up cTrader for manual ECN execution or automated cBot backtesting takes less than three minutes and requires zero software cost:',
+        ],
+        bullets: [
+          'Step 1: Launch or download cTrader via the official cTrader link (https://ctraderltd.pxf.io/VOqBqa) and create your free cTrader ID (cTID).',
+          'Step 2: Connect a regulated Raw ECN broker (such as IC Markets or FxPro cTrader) to access 0.0 pip spreads and deep Level II liquidity.',
+          'Step 3: Download a free .algo bot from the TAKEPROFIT Algo Store (e.g., CrossPair MeanReversion), double-click to install in cTrader Automate, and run free tick-data backtests before going Live.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is cTrader free to download and use?',
+        a: 'Yes. cTrader Desktop, Web, Mac, and Mobile are 100% free for traders. You simply create a cTrader ID (cTID) via the official cTrader portal and connect a Demo or Live account from a supported ECN broker.',
+      },
+      {
+        q: 'Can I run cTrader cBots 24/7 without buying a VPS?',
+        a: 'Yes. cTrader Cloud allows you to deploy .algo cBots directly to Spotware’s cloud infrastructure so your algorithmic strategies run 24/7 without maintaining a third-party Windows VPS.',
+      },
+      {
+        q: 'Which brokers are best for cTrader?',
+        a: 'IC Markets and FxPro are among the highest-rated cTrader brokers globally, offering Raw ECN spreads from 0.0 pips, Tier-1 regulation (ASIC, CySEC, FCA), and fast institutional execution.',
+      },
+      {
+        q: 'Is cTrader better than MT5 for algorithmic trading?',
+        a: 'If you prefer modern C# (.NET 6), native tick/Renko charts, Level II VWAP DoM, AccessRights.None sandbox safety, and built-in Cloud execution, cTrader Automate is widely considered more modern than MT5. MT5 still has a larger legacy library of retail MQL5 indicators.',
+      },
+    ],
+    sources: [
+      {
+        title: 'cTrader Official Trading Platform Portal',
+        org: 'cTrader / Spotware Systems',
+        url: 'https://ctraderltd.pxf.io/VOqBqa',
+      },
+      {
+        title: 'cTrader Automate (.NET 6) Official Documentation',
+        org: 'Spotware Developer Docs',
+        url: 'https://help.ctrader.com/ctrader-automate/',
+      },
+      {
+        title: 'TAKEPROFIT cTrader Algo Store & Free Backtest Downloads',
+        org: 'TAKEPROFIT Research',
+        url: 'https://takeprofit.cloud/algo-bots',
+      },
+    ],
+  },
   {
     slug: 'what-is-backtesting',
     title: 'What Is Backtesting? How to Backtest a Forex Strategy Properly',
