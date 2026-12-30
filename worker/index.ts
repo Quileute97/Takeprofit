@@ -234,7 +234,16 @@ function resolveCanonicalSeoRedirect(url: URL, request: Request): string | null 
   return `${targetOrigin}${finalPath}${url.search}`;
 }
 
+const UNIVERSAL_PRODUCT_CODE = 'TAKEPROFIT_CODE';
+
 const DEFAULT_CATALOG = [
+  {
+    id: UNIVERSAL_PRODUCT_CODE,
+    name: 'TAKEPROFIT Universal Bot Suite (All MT5 EAs & cTrader Algos)',
+    category: 'Universal License',
+    version: '2.0.0',
+    platform: 'MetaTrader 5 (.ex5) & cTrader (.NET 6)',
+  },
   {
     id: 'CROSSPAIR_MEAN_REVERSION',
     name: 'CrossPair MeanReversion',
@@ -345,8 +354,15 @@ async function evaluateLicenseValidation(
       };
     }
 
-    // 1. Check Product ID
-    if (lic.pid !== '*' && lic.pid.toUpperCase() !== productId.toUpperCase()) {
+    // 1. Check Product ID (TAKEPROFIT_CODE is the universal master product code for all bots)
+    const licPidUpper = lic.pid.trim().toUpperCase();
+    const reqPidUpper = productId.trim().toUpperCase();
+    const productMatched =
+      licPidUpper === '*' ||
+      licPidUpper === UNIVERSAL_PRODUCT_CODE ||
+      licPidUpper === reqPidUpper;
+
+    if (!productMatched) {
       return {
         statusHttp: 403,
         payload: {
@@ -355,7 +371,8 @@ async function evaluateLicenseValidation(
           code: 'PRODUCT_MISMATCH',
           license_id: lic.id,
           expected_product: lic.pid,
-          message: `License Key này chỉ cấp cho sản phẩm "${lic.pid}", không khớp với "${productId}".`,
+          universal_product_code: UNIVERSAL_PRODUCT_CODE,
+          message: `License Key này chỉ cấp cho sản phẩm "${lic.pid}", không khớp với "${productId}" (Mã chung: ${UNIVERSAL_PRODUCT_CODE}).`,
           server_time: now.toISOString(),
         },
       };
@@ -1299,14 +1316,28 @@ export default {
         }
       }
 
-      if (url.pathname === '/api/v1/license/validate' && request.method === 'POST') {
+      if (
+        url.pathname === '/api/v1/license/validate' &&
+        (request.method === 'POST' || request.method === 'GET')
+      ) {
         try {
-          const body = (await request.json()) as ValidateRequestBody;
+          const body: ValidateRequestBody =
+            request.method === 'GET'
+              ? {
+                  license_key: url.searchParams.get('license_key') || undefined,
+                  product_id: url.searchParams.get('product_id') || UNIVERSAL_PRODUCT_CODE,
+                  account_number: url.searchParams.get('account_number') || undefined,
+                  broker: url.searchParams.get('broker') || undefined,
+                  environment: url.searchParams.get('environment') || undefined,
+                  public_key: url.searchParams.get('public_key') || undefined,
+                }
+              : ((await request.json()) as ValidateRequestBody);
+          if (!body.product_id) body.product_id = UNIVERSAL_PRODUCT_CODE;
           const headerPub = request.headers.get('X-TP-Public-Key');
           const { statusHttp, payload } = await evaluateLicenseValidation(body, env, headerPub);
           console.log(
             JSON.stringify({
-              event: 'ctrader_license_validate',
+              event: 'bot_license_validate',
               product_id: body.product_id,
               broker: body.broker,
               valid: payload.valid,

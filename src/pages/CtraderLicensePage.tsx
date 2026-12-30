@@ -71,7 +71,18 @@ const STORAGE_PRODUCTS = 'tp_ctrader_products_v1';
 const STORAGE_LICENSES = 'tp_ctrader_licenses_v1';
 const STORAGE_AUDITS = 'tp_ctrader_audits_v1';
 
+const UNIVERSAL_PRODUCT_CODE = 'TAKEPROFIT_CODE';
+
 const DEFAULT_PRODUCTS: AlgoProduct[] = [
+  {
+    id: UNIVERSAL_PRODUCT_CODE,
+    name: 'TAKEPROFIT Universal Bot Suite (All MT5 EAs & cTrader Algos)',
+    category: 'cBot',
+    version: '2.0.0',
+    timeframe: 'All TFs',
+    description:
+      'Mã Product Code chung (TAKEPROFIT_CODE) dùng cho toàn bộ hệ sinh thái Bot MT5 (CrossPair MeanReversion, EA) và cTrader (cBot, Indicator, Tool) của TAKEPROFIT.',
+  },
   {
     id: 'MACRO_SPREAD_OVERLAY',
     name: 'Multi-Asset Macro & Rate Spread Overlay',
@@ -516,7 +527,15 @@ export const CtraderLicensePage: React.FC<{ embedded?: boolean }> = ({ embedded 
   const [products, setProducts] = useState<AlgoProduct[]>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_PRODUCTS);
-      return raw ? JSON.parse(raw) : DEFAULT_PRODUCTS;
+      if (raw) {
+        const parsed = JSON.parse(raw) as AlgoProduct[];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.some((p) => p.id === UNIVERSAL_PRODUCT_CODE)
+            ? parsed
+            : [DEFAULT_PRODUCTS[0], ...parsed];
+        }
+      }
+      return DEFAULT_PRODUCTS;
     } catch {
       return DEFAULT_PRODUCTS;
     }
@@ -540,7 +559,7 @@ export const CtraderLicensePage: React.FC<{ embedded?: boolean }> = ({ embedded 
 
   // Create License Modal
   const [issueOpen, setIssueOpen] = useState(false);
-  const [formProductId, setFormProductId] = useState('MACRO_SPREAD_OVERLAY');
+  const [formProductId, setFormProductId] = useState(UNIVERSAL_PRODUCT_CODE);
   const [formCustomerName, setFormCustomerName] = useState('');
   const [formCustomerEmail, setFormCustomerEmail] = useState('');
   const [formAccounts, setFormAccounts] = useState('');
@@ -569,7 +588,7 @@ export const CtraderLicensePage: React.FC<{ embedded?: boolean }> = ({ embedded 
 
   // Live Validator & Heartbeat Simulator State
   const [testKey, setTestKey] = useState('');
-  const [testProductId, setTestProductId] = useState('MACRO_SPREAD_OVERLAY');
+  const [testProductId, setTestProductId] = useState(UNIVERSAL_PRODUCT_CODE);
   const [testAccountNum, setTestAccountNum] = useState('5019201');
   const [testBroker, setTestBroker] = useState('IC Markets');
   const [testEnv, setTestEnv] = useState<'live' | 'demo'>('live');
@@ -581,8 +600,96 @@ export const CtraderLicensePage: React.FC<{ embedded?: boolean }> = ({ embedded 
     body: Record<string, unknown>;
   } | null>(null);
 
-  // SDK Selected Product
-  const [sdkProductId, setSdkProductId] = useState('MACRO_SPREAD_OVERLAY');
+  // SDK Selected Product & Platform (MT5 MQL5 / cTrader C#)
+  const [sdkProductId, setSdkProductId] = useState(UNIVERSAL_PRODUCT_CODE);
+  const [sdkLang, setSdkLang] = useState<'mql5' | 'csharp'>('mql5');
+
+  const buildMql5SdkSnippet = (prodId: string, pubKey: string) => {
+    const safeProd = prodId || UNIVERSAL_PRODUCT_CODE;
+    return `//+------------------------------------------------------------------+
+//| TakeProfitLicenseGuard_${safeProd}.mqh
+//| TAKEPROFIT Universal Bot License Guard for MetaTrader 5 (MQL5)
+//| Product Code: ${safeProd}
+//| Endpoint: ${SITE_ORIGIN}/api/v1/license/validate
+//+------------------------------------------------------------------+
+// MT5 Setup: Tools -> Options (Ctrl+O) -> Expert Advisors ->
+//   [x] Allow WebRequest for listed URL:
+//   Add: ${SITE_ORIGIN}
+//+------------------------------------------------------------------+
+#property strict
+
+input string InpLicenseKey = "ALG-DEMO-TRIAL14"; // TAKEPROFIT License Key
+
+const string TP_PRODUCT_CODE = "${safeProd}";
+const string TP_VALIDATE_URL = "${SITE_ORIGIN}/api/v1/license/validate";
+const string TP_PUBLIC_KEY   = "${pubKey || '<PASTE_ECDSA_PUBLIC_KEY>'}";
+
+bool     g_tpLicenseValid   = false;
+datetime g_tpLastCheckTime  = 0;
+string   g_tpLicenseMessage = "Not checked";
+
+bool TP_ValidateLicense()
+{
+   string accountNum = IntegerToString((long)AccountInfoInteger(ACCOUNT_LOGIN));
+   string brokerName = AccountInfoString(ACCOUNT_COMPANY);
+   string envMode    = (AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_REAL) ? "live" : "demo";
+
+   string jsonBody = StringFormat(
+      "{\\"product_id\\":\\"%s\\",\\"license_key\\":\\"%s\\",\\"account_number\\":\\"%s\\",\\"broker\\":\\"%s\\",\\"environment\\":\\"%s\\",\\"public_key\\":\\"%s\\"}",
+      TP_PRODUCT_CODE, InpLicenseKey, accountNum, brokerName, envMode, TP_PUBLIC_KEY
+   );
+
+   char postData[];
+   StringToCharArray(jsonBody, postData, 0, StringLen(jsonBody));
+
+   char   resultData[];
+   string resultHeaders;
+   string reqHeaders = "Content-Type: application/json\\r\\nX-TP-Public-Key: " + TP_PUBLIC_KEY + "\\r\\n";
+
+   ResetLastError();
+   int httpCode = WebRequest("POST", TP_VALIDATE_URL, reqHeaders, 8000, postData, resultData, resultHeaders);
+   if(httpCode == -1)
+   {
+      int err = GetLastError();
+      g_tpLicenseMessage = "WebRequest blocked (Error " + IntegerToString(err) + "). Add " + "${SITE_ORIGIN}" + " in MT5 Options.";
+      // 24h Grace Period: keep existing open positions safe if network hiccups
+      if(g_tpLastCheckTime > 0 && (TimeCurrent() - g_tpLastCheckTime) < 86400)
+         return g_tpLicenseValid;
+      return false;
+   }
+
+   string resp = CharArrayToString(resultData, 0, ArraySize(resultData));
+   bool isAuthorized = (httpCode == 200 && StringFind(resp, "\\"valid\\":true") >= 0);
+
+   g_tpLicenseValid  = isAuthorized;
+   g_tpLastCheckTime = TimeCurrent();
+   g_tpLicenseMessage = isAuthorized ? "AUTHORIZED (" + TP_PRODUCT_CODE + ")" : "DENIED (HTTP " + IntegerToString(httpCode) + ")";
+   Print("[TAKEPROFIT License] ", g_tpLicenseMessage, " | Account=", accountNum, " | Broker=", brokerName);
+   return isAuthorized;
+}
+
+// Call inside OnInit() and OnTimer() (every 15 minutes):
+//   if(!TP_CanOpenNewOrders()) return; // Safety rule: pause new entries only, NEVER force-close open trades!
+bool TP_CanOpenNewOrders()
+{
+   if(g_tpLastCheckTime == 0 || (TimeCurrent() - g_tpLastCheckTime) >= 900)
+      TP_ValidateLicense();
+   return g_tpLicenseValid;
+}
+`;
+  };
+
+  const downloadMql5File = () => {
+    const code = buildMql5SdkSnippet(sdkProductId, keypair?.publicKeySpkiB64Url || '');
+    const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `TakeProfitLicenseGuard_${sdkProductId}.mqh`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Đã tải xuống TakeProfitLicenseGuard_${sdkProductId}.mqh!`);
+  };
 
   const pushAudit = useCallback(
     (action: string, target: string, detail: string, tone: AuditEntry['tone'] = 'ok') => {
@@ -2208,19 +2315,49 @@ export const CtraderLicensePage: React.FC<{ embedded?: boolean }> = ({ embedded 
               </div>
             </div>
 
-            {/* C# cTrader Code Generator */}
+            {/* MT5 (MQL5) & cTrader (C#) Code Generator */}
             <div className="glass space-y-4 p-6">
               <div className="flex flex-col justify-between gap-3 border-b border-line pb-4 sm:flex-row sm:items-center">
                 <div>
-                  <h2 className="font-display text-lg font-bold text-strong">
-                    Mã Nguồn C# Tích Hợp cTrader Automate (`TakeProfitLicenseGuard.cs`)
-                  </h2>
-                  <p className="text-xs text-muted">
-                    Tương thích cTrader Desktop 4.x / 5.x (.NET 6) · Đã tích hợp sẵn cơ chế ân hạn 24h (Grace Period) &amp; Quy tắc bảo vệ lệnh đang mở khi hết hạn
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="font-display text-lg font-bold text-strong">
+                      {sdkLang === 'mql5'
+                        ? `Mã Nguồn MQL5 Tích Hợp MetaTrader 5 (TakeProfitLicenseGuard_${sdkProductId}.mqh)`
+                        : `Mã Nguồn C# Tích Hợp cTrader Automate (TakeProfitLicenseGuard_${sdkProductId}.cs)`}
+                    </h2>
+                    <span className="rounded-full border border-accent/35 bg-brand/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-accent">
+                      Product Code: {sdkProductId}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-muted">
+                    {sdkLang === 'mql5'
+                      ? 'Dành cho EA MT5 (như CrossPair MeanReversion) · Xác thực WebRequest tới takeprofit.cloud · Ân hạn 24h & Không đóng cưỡng bức lệnh đang mở'
+                      : 'Tương thích cTrader Desktop 4.x / 5.x (.NET 6) · Đã tích hợp sẵn cơ chế ân hạn 24h (Grace Period) & Quy tắc bảo vệ lệnh đang mở khi hết hạn'}
                   </p>
                 </div>
 
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <div className="flex rounded-xl border border-line bg-bg/80 p-0.5 font-mono text-xs font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setSdkLang('mql5')}
+                      className={`cursor-pointer rounded-lg px-3 py-1.5 transition ${
+                        sdkLang === 'mql5' ? 'bg-brand text-white' : 'text-muted hover:text-strong'
+                      }`}
+                    >
+                      MT5 (MQL5)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSdkLang('csharp')}
+                      className={`cursor-pointer rounded-lg px-3 py-1.5 transition ${
+                        sdkLang === 'csharp' ? 'bg-brand text-white' : 'text-muted hover:text-strong'
+                      }`}
+                    >
+                      cTrader (C#)
+                    </button>
+                  </div>
+
                   <select
                     value={sdkProductId}
                     onChange={(e) => setSdkProductId(e.target.value)}
@@ -2237,27 +2374,31 @@ export const CtraderLicensePage: React.FC<{ embedded?: boolean }> = ({ embedded 
                     type="button"
                     onClick={() =>
                       copyText(
-                        buildCSharpSdkSnippet(sdkProductId, keypair?.publicKeySpkiB64Url || ''),
-                        'mã nguồn C# cTrader'
+                        sdkLang === 'mql5'
+                          ? buildMql5SdkSnippet(sdkProductId, keypair?.publicKeySpkiB64Url || '')
+                          : buildCSharpSdkSnippet(sdkProductId, keypair?.publicKeySpkiB64Url || ''),
+                        sdkLang === 'mql5' ? 'mã nguồn MQL5 MT5' : 'mã nguồn C# cTrader'
                       )
                     }
                     className="cursor-pointer rounded-xl bg-brand px-4 py-2 font-display text-xs font-bold text-white"
                   >
-                    Copy C# Code
+                    {sdkLang === 'mql5' ? 'Copy MQL5 Code' : 'Copy C# Code'}
                   </button>
 
                   <button
                     type="button"
-                    onClick={downloadCSharpFile}
+                    onClick={sdkLang === 'mql5' ? downloadMql5File : downloadCSharpFile}
                     className="cursor-pointer rounded-xl border border-[#00e676]/40 bg-[#00e676]/15 px-4 py-2 font-mono text-xs font-bold text-[#00e676]"
                   >
-                    ↓ Tải file .cs
+                    {sdkLang === 'mql5' ? '↓ Tải file .mqh' : '↓ Tải file .cs'}
                   </button>
                 </div>
               </div>
 
               <pre className="max-h-[520px] overflow-auto rounded-2xl border border-line bg-[#080b12] p-4 font-mono text-xs leading-relaxed text-slate-200">
-                {buildCSharpSdkSnippet(sdkProductId, keypair?.publicKeySpkiB64Url || '')}
+                {sdkLang === 'mql5'
+                  ? buildMql5SdkSnippet(sdkProductId, keypair?.publicKeySpkiB64Url || '')
+                  : buildCSharpSdkSnippet(sdkProductId, keypair?.publicKeySpkiB64Url || '')}
               </pre>
             </div>
           </div>
