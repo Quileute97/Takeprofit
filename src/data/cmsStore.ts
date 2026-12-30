@@ -1044,19 +1044,43 @@ export function deleteCmsBroker(id: string) {
 }
 
 // ==================== ALGO / BOT TRADE CMS ====================
+const KEY_DELETED_ALGOBOTS = 'tp_cms_deleted_algobots_v1';
+
 export function getAllAlgoBots(): AlgoBotItem[] {
   const stored = readJson<AlgoBotItem[] | null>(KEY_ALGOBOTS, null);
+  const deleted = new Set(readJson<string[]>(KEY_DELETED_ALGOBOTS, []));
+
   if (stored && Array.isArray(stored) && stored.length > 0) {
-    const defaultLogoById = new Map(DEFAULT_ALGO_BOTS.map((b) => [b.id, b.logoUrl]));
-    return stored.map((b) => ({
-      ...b,
-      logoUrl: b.logoUrl || defaultLogoById.get(b.id),
-    }));
+    const defaultById = new Map(DEFAULT_ALGO_BOTS.map((b) => [b.id, b]));
+    const storedById = new Map(stored.map((b) => [b.id, b]));
+    const merged: AlgoBotItem[] = [];
+
+    // 1. Include newly added built-in bots that are not yet in Supabase/localStorage (and not deleted)
+    for (const def of DEFAULT_ALGO_BOTS) {
+      if (!storedById.has(def.id) && !deleted.has(def.id)) {
+        merged.push(def);
+      }
+    }
+
+    // 2. Include all stored/Supabase bots (preserving Admin overrides, active/hidden status, Google Drive links, PDFs)
+    for (const b of stored) {
+      if (deleted.has(b.id)) continue;
+      const def = defaultById.get(b.id);
+      merged.push({
+        ...b,
+        logoUrl: b.logoUrl || def?.logoUrl,
+      });
+    }
+
+    return merged;
   }
-  return DEFAULT_ALGO_BOTS;
+  return DEFAULT_ALGO_BOTS.filter((b) => !deleted.has(b.id));
 }
 
 export function saveCmsAlgoBot(bot: AlgoBotItem) {
+  const deleted = readJson<string[]>(KEY_DELETED_ALGOBOTS, []).filter((id) => id !== bot.id);
+  writeJson(KEY_DELETED_ALGOBOTS, deleted);
+
   const current = [...getAllAlgoBots()];
   const idx = current.findIndex((b) => b.id === bot.id);
   if (idx >= 0) {
@@ -1073,6 +1097,9 @@ export function saveCmsAlgoBot(bot: AlgoBotItem) {
 }
 
 export function deleteCmsAlgoBot(id: string) {
+  const deleted = Array.from(new Set([...readJson<string[]>(KEY_DELETED_ALGOBOTS, []), id]));
+  writeJson(KEY_DELETED_ALGOBOTS, deleted);
+
   const next = getAllAlgoBots().filter((b) => b.id !== id);
   writeJson(KEY_ALGOBOTS, next);
 
