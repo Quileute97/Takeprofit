@@ -247,9 +247,9 @@ const DEFAULT_CATALOG = [
   {
     id: 'CROSSPAIR_MEAN_REVERSION',
     name: 'CrossPair MeanReversion',
-    category: 'EA',
+    category: 'cBot',
     version: '1.0.0',
-    platform: 'MetaTrader 5 (.ex5)',
+    platform: 'cTrader 4.x / 5.x (.NET 6)',
   },
   {
     id: 'MACRO_SPREAD_OVERLAY',
