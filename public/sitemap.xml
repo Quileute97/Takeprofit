@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://takeprofit.cloud/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/" />
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/brokers</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/brokers" />
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/brokers</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/brokers" />
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/ib-partners</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ib-partners" />
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/ib-partners</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/ib-partners" />
@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/macro-terminal</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/macro-terminal</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/macro-terminal" />
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/news</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/news" />
@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/news</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/news" />
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/algo-bots</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots" />
@@ -101,7 +101,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/algo-bots</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots" />
@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/blog</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
@@ -173,7 +173,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/blog</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/blog" />
@@ -182,79 +182,79 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/privacy</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/privacy</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.45</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/terms</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/terms</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.45</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/affiliate-disclosure</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/affiliate-disclosure</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.45</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/cookie-policy</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/cookie-policy</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.45</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/disclaimer</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/disclaimer</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.45</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/gdpr</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/gdpr</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.45</priority>
   </url>
   <url>
     <loc>https://takeprofit.cloud/algo-bots/crosspair-meanreversion</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/crosspair-meanreversion" />
@@ -263,7 +263,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/algo-bots/crosspair-meanreversion</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/crosspair-meanreversion" />
@@ -272,7 +272,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
@@ -281,7 +281,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/algo-bots/macro-rate-spread-overlay-ctrader</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/macro-rate-spread-overlay-ctrader" />
@@ -290,7 +290,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
@@ -299,7 +299,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/algo-bots/gbpusd-yield-spread-swing-alchemist</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/gbpusd-yield-spread-swing-alchemist" />
@@ -308,7 +308,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
@@ -317,7 +317,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/algo-bots/xauusd-real-yield-session-sniper</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/xauusd-real-yield-session-sniper" />
@@ -326,7 +326,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />
@@ -335,7 +335,7 @@
   </url>
   <url>
     <loc>https://takeprofit.cloud/vi/algo-bots/prop-firm-daily-drawdown-equity-guard</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://takeprofit.cloud/algo-bots/prop-firm-daily-drawdown-equity-guard" />

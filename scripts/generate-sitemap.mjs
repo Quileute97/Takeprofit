@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ORIGIN = 'https://takeprofit.cloud';
-const TODAY = '2026-12-26';
+const TODAY = new Date().toISOString().slice(0, 10);
 
 const LOCALIZED_LOCALES = [
   { prefix: '', hreflang: 'en' },

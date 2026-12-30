@@ -4,6 +4,9 @@ Disallow: /admin
 Disallow: /login
 Disallow: /signup
 Disallow: /auth/
+Disallow: /api/
+Disallow: /go/
+Disallow: /search
 
 Host: takeprofit.cloud
 Sitemap: https://takeprofit.cloud/sitemap.xml

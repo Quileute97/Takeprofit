@@ -58,6 +58,11 @@ const EN_CATEGORY_SEO: Record<string, { title: string; desc: string; name: strin
     title: 'Official Forex Broker Promotions, Cashback & Rebates | TAKEPROFIT',
     desc: 'Verified trading fee rebates, deposit programs, and partner incentives from regulated global Forex brokers.',
   },
+  'trading-platforms': {
+    name: 'Trading Platforms (cTrader & MT5)',
+    title: 'Trading Platforms Review 2026 — cTrader, MT5 & ECN Execution | TAKEPROFIT',
+    desc: 'Institutional reviews and setup guides for cTrader (.NET 6), MetaTrader 5, Level II Depth of Market, and automated algorithmic trading platforms.',
+  },
   'forex-101-course': {
     name: 'Forex 101 Beginner Course',
     title: 'Free Forex 101 Course for Beginners (9 Chapters · 39 Lessons) | TAKEPROFIT',
@@ -135,6 +140,23 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
   if (basePath === '/') {
     title = dict.homeTitle;
     description = dict.homeDesc;
+  } else if (basePath === '/news' || basePath === '/forex-news') {
+    title = isVi
+      ? 'Tin Tức Thị Trường Forex Trực Tiếp & Lịch Kinh Tế FRED | TAKEPROFIT'
+      : 'Live Forex News Wire & FRED Economic Calendar (AI Sentiment) | TAKEPROFIT';
+    description = isVi
+      ? 'Cập nhật trực tiếp 50 bản tin Vĩ mô, Forex, Vàng, Crypto kèm phân tích tâm lý AI và lịch kinh tế FRED / lợi suất trái phiếu Mỹ theo thời gian thực.'
+      : 'Real-time Forex, Macro, Gold, Crypto & Equities news wire with AI sentiment insights alongside live FRED economic releases and U.S. Treasury yield snapshots.';
+    breadcrumbName = isVi ? 'Tin Tức & Lịch Kinh Tế' : 'Live News & Calendar';
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: title,
+      url: canonicalUrl,
+      inLanguage: locale,
+      description,
+      isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+    };
   } else if (basePath === '/macro-terminal' || basePath === '/terminal') {
     title = dict.macroTitle;
     description = dict.macroDesc;
@@ -204,7 +226,7 @@ function resolveMultilingualSeo(locale: LocaleCode, rawBasePath: string) {
     const bot = getAllAlgoBots().find((b) => b.slug === botSlug || b.id === botSlug);
     if (bot) {
       const details = getResolvedBotSeoDetails(bot, isVi);
-      title = `${bot.name} (${bot.platform} ${bot.version}) — Free ${bot.trialDays}D Trial | ${SITE_NAME}`;
+      title = `${bot.name} (${bot.platform.split(' ')[0]} ${bot.category}) — Free Download & Backtest | ${SITE_NAME}`;
       description = `${bot.tagline} ${bot.description}`.slice(0, 165);
       ogType = 'article';
       breadcrumbName = bot.name;

@@ -631,12 +631,32 @@ const EDGE_ROUTE_META: Record<string, { enTitle: string; enDesc: string; viTitle
       'Explore research articles on Price Action, Smart Money Concepts (SMC), prop-firm risk management, sovereign yield spreads, and broker reviews.',
   },
   '/news': {
-    enTitle: 'Live Forex News & Market Sentiment Feed (EUR/USD, GBP/USD, XAU/USD) | TAKEPROFIT',
+    enTitle: 'Live Forex News Wire & FRED Economic Calendar (AI Sentiment) | TAKEPROFIT',
     enDesc:
-      'Real-time Forex headlines, central bank catalysts, and AI sentiment tags powered by Forex News API across EUR/USD, GBP/USD, XAU/USD, and USD/JPY.',
-    viTitle: 'Tin Tức Forex Trực Tiếp & Tâm Lý Thị Trường (EUR/USD, GBP/USD, XAU/USD) | TAKEPROFIT',
+      'Real-time Forex, Macro, Gold, Crypto & Equities news wire with AI sentiment insights alongside live FRED economic releases and U.S. Treasury yields.',
+    viTitle: 'Tin Tức Thị Trường Forex Trực Tiếp & Lịch Kinh Tế FRED | TAKEPROFIT',
     viDesc:
-      'Cập nhật tin tức Forex trực tiếp, quyết định lãi suất NHTW và chỉ báo tâm lý thị trường theo thời gian thực qua Forex News API.',
+      'Cập nhật trực tiếp 50 bản tin Vĩ mô, Forex, Hàng hóa, Crypto kèm nhận định tâm lý AI và lịch kinh tế FRED / lợi suất trái phiếu Mỹ.',
+  },
+  '/category/trading-platforms': {
+    enTitle: 'Trading Platforms Review 2026 — cTrader, MT5 & ECN Execution | TAKEPROFIT',
+    enDesc:
+      'Institutional reviews and setup guides for cTrader (.NET 6), MetaTrader 5, Level II Depth of Market, and automated algorithmic trading platforms.',
+  },
+  '/ctrader-trading-platform-review-and-guide': {
+    enTitle: 'cTrader Platform Review 2026: ECN Execution & cTrader Automate Guide | TAKEPROFIT',
+    enDesc:
+      'Complete cTrader review: Level II Depth of Market, C# .NET 6 cBots with AccessRights.None, 24/7 cTrader Cloud execution, and cTrader vs MT5 comparison.',
+  },
+  '/how-to-open-forex-demo-account-icmarkets-fxpro': {
+    enTitle: 'How to Open a Free Forex Demo Account (IC Markets & FxPro Guide) | TAKEPROFIT',
+    enDesc:
+      'Step-by-step guide to opening a free Raw ECN Forex Demo account on IC Markets and FxPro (cTrader & MT5) for realistic trading and free bot backtesting.',
+  },
+  '/algo-bots/crosspair-meanreversion': {
+    enTitle: 'CrossPair MeanReversion (cTrader Grid cBot · M1) — Free Backtest | TAKEPROFIT',
+    enDesc:
+      'Download CrossPair MeanReversion cTrader Algo (.NET 6) free for backtesting. Fixed-Lot Grid cBot on EUR/GBP, AUD/NZD, AUD/CAD with 100% closed-basket win rate.',
   },
   '/search': {
     enTitle: 'Search Forex Guides, Broker Reviews & Macro Tools | TAKEPROFIT',
@@ -827,7 +847,12 @@ function resolveEdgeSeoContext(pathname: string) {
     description = `Read ${pretty} on TAKEPROFIT (takeprofit.cloud) — Quantitative Forex Academy, 20 Verified Brokers & Macro Rate Spread Terminal.`;
   }
 
-  const canonicalUrl = buildLocalizedEdgeUrl(basePath, activeLocale.prefix);
+  const singleSegSlug = lowerBase.startsWith('/') && !lowerBase.slice(1).includes('/') ? lowerBase.slice(1) : '';
+  const isEnglishOnly =
+    Boolean(singleSegSlug && KNOWN_ENGLISH_ONLY_SLUGS.has(singleSegSlug)) ||
+    lowerBase.startsWith('/category/');
+
+  const canonicalUrl = buildLocalizedEdgeUrl(basePath, isEnglishOnly ? '' : activeLocale.prefix);
   return {
     activeLocale,
     basePath,
@@ -837,6 +862,7 @@ function resolveEdgeSeoContext(pathname: string) {
     isPrivate,
     isSearchPage,
     isNotFound,
+    isEnglishOnly,
   };
 }
 
@@ -853,14 +879,19 @@ function injectEdgeSeoHtml(response: Response, pathname: string): Response {
     <h1 style="font-size:2rem;font-weight:700;margin-bottom:12px;color:#ffffff">${escapeHtml(ctx.title)}</h1>
     <p style="font-size:1rem;line-height:1.6;color:#a3a8b8;margin-bottom:24px">${escapeHtml(ctx.description)}</p>
     <nav aria-label="Primary" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;font-size:0.9rem">
-      <a href="/" style="color:#7cc8ff">Home</a>
-      <a href="/brokers" style="color:#7cc8ff">Verified Broker Rankings</a>
-      <a href="/ib-partners" style="color:#00e676">IB Partner Hub</a>
-      <a href="/macro-terminal" style="color:#7cc8ff">Macro Rate Spread Terminal</a>
-      <a href="/algo-bots" style="color:#7cc8ff">cTrader Algo Store</a>
-      <a href="/course" style="color:#7cc8ff">Forex 101 Course</a>
-      <a href="/blog" style="color:#7cc8ff">Research Blog</a>
-      <a href="/about" style="color:#7cc8ff">About NGUYEN DAT</a>
+      <a href="/" style="color:#a78bfa">Home</a>
+      <a href="/algo-bots" style="color:#a78bfa">cTrader &amp; MT5 Algo Store</a>
+      <a href="/algo-bots/crosspair-meanreversion" style="color:#4ade80">CrossPair MeanReversion cBot</a>
+      <a href="/news" style="color:#a78bfa">Live Forex News &amp; Calendar</a>
+      <a href="/macro-terminal" style="color:#a78bfa">Macro Rate Spread Terminal</a>
+      <a href="/brokers" style="color:#a78bfa">Verified Broker Rankings</a>
+      <a href="/ib-partners" style="color:#4ade80">IB Partner Hub</a>
+      <a href="/category/trading-platforms" style="color:#a78bfa">Trading Platforms</a>
+      <a href="/ctrader-trading-platform-review-and-guide" style="color:#a78bfa">cTrader Review 2026</a>
+      <a href="/how-to-open-forex-demo-account-icmarkets-fxpro" style="color:#a78bfa">Forex Demo Account Guide</a>
+      <a href="/course" style="color:#a78bfa">Forex 101 Course</a>
+      <a href="/blog" style="color:#a78bfa">Research Blog</a>
+      <a href="/about" style="color:#a78bfa">About NGUYEN DAT</a>
     </nav>
     <footer style="border-top:1px solid #ffffff1a;padding-top:16px;font-size:0.8rem;color:#828899">
       <a href="/privacy" style="color:#a3a8b8;margin-right:12px">Privacy Policy</a>
@@ -875,7 +906,7 @@ function injectEdgeSeoHtml(response: Response, pathname: string): Response {
   const rewriter = new HTMLRewriter()
     .on('html', {
       element(el) {
-        el.setAttribute('lang', ctx.activeLocale.htmlLang);
+        el.setAttribute('lang', ctx.isEnglishOnly ? 'en' : ctx.activeLocale.htmlLang);
       },
     })
     .on('title', {
@@ -902,8 +933,16 @@ function injectEdgeSeoHtml(response: Response, pathname: string): Response {
       element(el) {
         const hl = el.getAttribute('hreflang');
         if (!hl) return;
+        if (noIndexNoFollow) {
+          el.remove();
+          return;
+        }
         if (hl === 'x-default') {
           el.setAttribute('href', buildLocalizedEdgeUrl(ctx.basePath, ''));
+          return;
+        }
+        if (ctx.isEnglishOnly && hl !== 'en') {
+          el.remove();
           return;
         }
         const match = EDGE_LOCALES.find((l) => l.hreflang === hl);
